@@ -14,38 +14,54 @@ const entries = items.flatMap(c => [
   { c, grade: c.data.grade, term: termOf(level, c.data.category, c.data.term), category: c.data.category, order: c.data.order },
   ...c.data.also.map(a => ({ c, grade: a.grade, term: a.term, category: a.category, order: a.order })),
 ]).sort((a, b) => a.order - b.order);
-const groups = Object.values(Object.groupBy(entries, e => `${e.grade}|${e.term ?? ''}|${e.category}`)).map(list => {
-  const { grade, term, category } = list![0];
-  return { grade, category, term, list: list!.map(e => e.c) };
+// 학년(과목)·학기 묶음 → 그 안의 단원 묶음
+const label = (grade: string, term: 1 | 2 | null) => `${gradeLabel(grade)}${term ? ` ${term}학기` : ''}`;
+const blocks = Object.values(Object.groupBy(entries, e => `${e.grade}|${e.term ?? ''}`)).map(list => {
+  const { grade, term } = list![0];
+  const units = Object.values(Object.groupBy(list!, e => e.category)).map(us => ({ category: us![0].category, list: us!.map(e => e.c) }));
+  return { grade, term, label: label(grade, term), units };
 });
+const gradeNames = Object.fromEntries(blocks.map(b => [b.grade, gradeLabel(b.grade)]));
 ---
 <Base title={`${LEVELS[level].name} 수학 개념·공식 모음`} description={`${LEVELS[level].name} 수학 개념과 공식, 유도 과정 정리: ${LEVELS[level].desc}`}>
-  <h1><span class={`badge ${level}`}>{LEVELS[level].name}</span> 수학 개념·공식</h1>
-  {groups.map(g => (
-    <section class="concept-group" data-grade={g.grade} data-term={g.term ?? ''}>
-      <h2>{gradeLabel(g.grade)}{g.term ? ` ${g.term}학기` : ''} · {g.category}</h2>
-      <ul class="card-list">
-        {g.list.map(c => (
-          <li><a href={u(`/concepts/${c.id}`)}>
-            <strong>{c.data.title}</strong>
-            <div class="sub">{c.data.summary}</div>
-          </a></li>
-        ))}
-      </ul>
+  <p class={`eyebrow ${level}`}>{LEVELS[level].name} 수학</p>
+  <h1 id="page-title">전체 개념·공식</h1>
+  {blocks.map(b => (
+    <section class="term-block" data-grade={b.grade} data-term={b.term ?? ''}>
+      <h2 class="term-title">{b.label}</h2>
+      {b.units.map(un => (
+        <section class="concept-group">
+          <h3>{un.category}</h3>
+          <ul class="card-list">
+            {un.list.map(c => (
+              <li><a href={u(`/concepts/${c.id}`)}>
+                <strong>{c.data.title}</strong>
+                <div class="sub">{c.data.summary}</div>
+              </a></li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </section>
   ))}
   <p id="f-empty" class="meta" hidden>선택한 조건에 해당하는 개념이 아직 없습니다.</p>
   <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_LIST} />
-  <script is:inline>
-    // 상단 메뉴에서 고른 학년·학기(주소의 ?grade=&term=)만 보여 줌
-    (() => {
-      const q = new URLSearchParams(location.search), g = q.get('grade'), t = q.get('term');
-      let shown = 0;
-      for (const s of document.querySelectorAll('.concept-group')) {
-        const ok = (!g || s.dataset.grade === g) && (!t || s.dataset.term === t);
-        s.hidden = !ok; if (ok) shown++;
-      }
-      document.getElementById('f-empty').hidden = shown > 0;
-    })();
+  <script is:inline define:vars={{ gradeNames }}>
+    // 상단 메뉴에서 고른 학년·학기(주소의 ?grade=&term=)만 보여 주고, 제목에 표시
+    const q = new URLSearchParams(location.search), g = q.get('grade'), t = q.get('term');
+    const blocks = [...document.querySelectorAll('.term-block')];
+    let shown = 0;
+    for (const s of blocks) {
+      const ok = (!g || s.dataset.grade === g) && (!t || s.dataset.term === t);
+      s.hidden = !ok; if (ok) shown++;
+    }
+    if (g && gradeNames[g]) {
+      const title = gradeNames[g] + (t ? ` ${t}학기` : '');
+      document.getElementById('page-title').textContent = title;
+      document.title = title + ' · ' + document.title;
+      // 한 학기만 보일 때는 묶음 제목이 제목과 겹치므로 숨김
+      if (shown === 1) for (const s of blocks) s.querySelector('.term-title').hidden = true;
+    }
+    document.getElementById('f-empty').hidden = shown > 0;
   </script>
 </Base>

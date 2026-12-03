@@ -11,8 +11,7 @@ const all = await getCollection('concepts');
   <p>개념과 공식을 학년별로 정리하고, 각 공식이 <strong>어떻게 나왔는지</strong> 유도 과정을 함께 적었습니다. 회원가입 없이 바로 볼 수 있습니다.</p>
   <ul class="card-list">
     {Object.entries(LEVELS).map(([key, l]) => (
-      <li><a href={u(`/level/${key}`)}>
-        <span class={`badge ${key}`}>{l.name}</span>
+      <li><a class={`level-card ${key}`} href={u(`/level/${key}`)}>
         <strong>{l.name} 수학</strong> <span class="sub">({all.filter(c => c.data.level === key).length}개)</span>
         <div class="sub">{l.desc}</div>
       </a></li>
