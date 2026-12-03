@@ -40,6 +40,13 @@ for (const f of targets) {
   const formula = fm.match(/^formula:\s*'(.*)'\s*$/m);
   if (formula) render(f, formula[1].replace(/''/g, "'"), true);
   else err(f, "formula는 작은따옴표 한 줄로: formula: '...'");
+  // 핵심 정리(points): 각 줄의 $...$ 수식 검사, 짝 안 맞는 $ 검사
+  let data = {}; try { data = yaml.load(fm) || {}; } catch {}
+  for (const p of data.points || []) {
+    if (typeof p !== 'string') { err(f, 'points 항목은 문자열이어야 합니다'); continue; }
+    if ((p.match(/\$/g) || []).length % 2) err(f, `points의 $ 짝이 맞지 않음: ${p.slice(0, 40)}`);
+    for (const m of p.matchAll(/\$([^$]+)\$/g)) render(f, m[1], false);
+  }
   const pre = fm.match(/^prerequisites:\s*\[(.*)\]/m);
   if (pre) for (const p of pre[1].split(',').map(s => s.trim()).filter(Boolean))
     if (!allIds.has(p)) warn(f, `선행 개념 파일이 아직 없음: ${p}`);
