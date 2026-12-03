@@ -1,0 +1,31 @@
+---
+import { u } from '../../url';
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { getCollection } from 'astro:content';
+import { LEVELS, type Level } from '../../levels';
+export function getStaticPaths() {
+  return Object.keys(LEVELS).map(level => ({ params: { level } }));
+}
+const level = Astro.params.level as Level;
+const items = (await getCollection('concepts', c => c.data.level === level))
+  .sort((a, b) => a.data.order - b.data.order);
+const byCategory = Object.groupBy(items, c => c.data.category);
+---
+<Base title={`${LEVELS[level].name} 수학 개념·공식 모음`} description={`${LEVELS[level].name} 수학 개념과 공식, 유도 과정 정리: ${LEVELS[level].desc}`}>
+  <h1><span class={`badge ${level}`}>{LEVELS[level].name}</span> 수학 개념·공식</h1>
+  {Object.entries(byCategory).map(([cat, list]) => (
+    <section>
+      <h2>{cat}</h2>
+      <ul class="card-list">
+        {list!.map(c => (
+          <li><a href={u(`/concepts/${c.id}`)}>
+            <strong>{c.data.title}</strong> <span class="sub">· {c.data.grade}</span>
+            <div class="sub">{c.data.summary}</div>
+          </a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <AdSlot slot={import.meta.env.PUBLIC_AD_SLOT_LIST} />
+</Base>

@@ -1,0 +1,38 @@
+---
+import { u } from '../url';
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+interface Props { title: string; description?: string }
+const { title, description = '초등·중등·고등 수학 개념과 공식, 그리고 유도 과정을 한곳에 정리했습니다.' } = Astro.props;
+const client = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+const fullTitle = title === '수학 개념 노트' ? title : `${title} | 수학 개념 노트`;
+---
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="article" />
+  {client && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`} crossorigin="anonymous"></script>}
+</head>
+<body>
+  <header class="site-header">
+    <a href={u("/")} class="logo">수학 개념 노트</a>
+    <nav>
+      <a href={u("/level/elementary")}>초등</a>
+      <a href={u("/level/middle")}>중등</a>
+      <a href={u("/level/high")}>고등</a>
+    </nav>
+  </header>
+  <main><slot /></main>
+  <footer class="site-footer">
+    <a href={u("/about")}>소개</a> · <a href={u("/privacy")}>개인정보처리방침</a>
+    <p>© {new Date().getFullYear()} 수학 개념 노트</p>
+  </footer>
+</body>
+</html>

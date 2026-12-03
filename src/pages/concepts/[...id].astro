@@ -1,0 +1,40 @@
+---
+import { u } from '../../url';
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { getCollection, render } from 'astro:content';
+import katex from 'katex';
+import { LEVELS } from '../../levels';
+export async function getStaticPaths() {
+  const all = await getCollection('concepts');
+  return all.map(entry => ({ params: { id: entry.id }, props: { entry, all } }));
+}
+const { entry, all } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const formulaHtml = katex.renderToString(d.formula, { displayMode: true, throwOnError: false, strict: false });
+const prereqs = all.filter(c => d.prerequisites.includes(c.id));
+const related = all.filter(c => c.data.prerequisites.includes(entry.id));
+---
+<Base title={`${d.title} 공식과 유도 과정`} description={d.summary}>
+  <article>
+    <p class="meta">
+      <span class={`badge ${d.level}`}>{LEVELS[d.level].name}</span>
+      <a href={u(`/level/${d.level}`)}>{LEVELS[d.level].name}</a> › {d.category} · {d.grade}
+    </p>
+    <h1>{d.title}</h1>
+    <p>{d.summary}</p>
+    <div class="formula-box" set:html={formulaHtml} />
+    {prereqs.length > 0 && (
+      <p class="meta">먼저 알면 좋은 개념: {prereqs.map((p, i) => <>{i > 0 && ', '}<a href={u(`/concepts/${p.id}`)}>{p.data.title}</a></>)}</p>
+    )}
+    <AdSlot slot={import.meta.env.PUBLIC_AD_SLOT_TOP} />
+    <Content />
+    <AdSlot slot={import.meta.env.PUBLIC_AD_SLOT_BOTTOM} />
+    {related.length > 0 && (
+      <section><h2>이어서 볼 개념</h2>
+        <ul class="card-list">{related.map(r => <li><a href={u(`/concepts/${r.id}`)}><strong>{r.data.title}</strong><div class="sub">{r.data.summary}</div></a></li>)}</ul>
+      </section>
+    )}
+  </article>
+</Base>
