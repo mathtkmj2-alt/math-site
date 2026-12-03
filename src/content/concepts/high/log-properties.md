@@ -1,7 +1,7 @@
 ---
 title: 로그의 성질
 level: high
-grade: 수학I
+grade: 대수
 category: 지수와 로그
 summary: 곱의 로그는 로그의 합, 몫의 로그는 로그의 차가 됩니다. 모두 지수법칙에서 바로 나옵니다.
 formula: '\log_a MN = \log_a M + \log_a N'

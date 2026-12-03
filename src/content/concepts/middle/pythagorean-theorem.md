@@ -1,7 +1,7 @@
 ---
 title: 피타고라스 정리
 level: middle
-grade: 중학교
+grade: 중2
 category: 도형
 summary: 직각삼각형에서 빗변 길이의 제곱은 나머지 두 변 길이의 제곱의 합과 같습니다.
 formula: 'a^2 + b^2 = c^2 \quad (c\text{는 빗변})'

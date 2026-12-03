@@ -1,7 +1,7 @@
 ---
 title: 등차수열의 합
 level: high
-grade: 수학I
+grade: 대수
 category: 수열
 summary: 등차수열의 첫째항부터 제n항까지의 합은 (항의 개수) × (첫째항 + 끝항) ÷ 2입니다. 순서를 뒤집어 더하면 바로 보입니다.
 formula: 'S_n = \frac{n(a_1 + a_n)}{2} = \frac{n\{2a_1 + (n-1)d\}}{2}'
