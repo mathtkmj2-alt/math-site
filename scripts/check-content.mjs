@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import katex from 'katex';
+import yaml from 'js-yaml';
 
 const ROOT = 'src/content/concepts';
 const toc = fs.readFileSync('TOC.md', 'utf8');
@@ -31,6 +32,7 @@ for (const f of targets) {
   const m = src.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!m) { err(f, 'frontmatter 없음'); continue; }
   const [, fm, body] = m;
+  try { yaml.load(fm); } catch (e) { err(f, `frontmatter YAML 오류 (콜론 등은 따옴표로 감싸기): ${e.message.split('\n')[0]}`); }
   for (const k of ['title', 'level', 'grade', 'category', 'summary', 'formula', 'order'])
     if (!new RegExp(`^${k}:`, 'm').test(fm)) err(f, `frontmatter에 ${k} 없음`);
   const id = path.relative(ROOT, f).replace(/\.md$/, '');
