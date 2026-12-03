@@ -1,11 +1,12 @@
 ---
 title: 자연수의 혼합 계산
 level: elementary
-grade: 초5~6
-category: 수와 연산
+grade: 초5
+category: 자연수의 혼합 계산
 summary: 덧셈, 뺄셈, 곱셈, 나눗셈이 섞인 식은 괄호 안, 곱셈과 나눗셈, 덧셈과 뺄셈 순서로 계산합니다. 순서를 지켜야 누가 계산해도 답이 하나로 정해집니다.
 formula: '\text{괄호} \rightarrow \times, \div \rightarrow +, -'
-order: 300
+order: 500
+term: 1
 prerequisites: [elementary/multi-digit-multiplication, elementary/division]
 ---
 

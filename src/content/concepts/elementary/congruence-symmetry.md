@@ -1,11 +1,12 @@
 ---
 title: 합동과 대칭
 level: elementary
-grade: 초5~6
-category: 도형과 측정
+grade: 초5
+category: 합동과 대칭
 summary: 모양과 크기가 같아 완전히 포개어지는 두 도형을 합동이라고 합니다. 한 직선을 따라 접거나 한 점을 중심으로 180° 돌렸을 때 완전히 겹치는 도형이 선대칭도형, 점대칭도형입니다.
 formula: '\text{합동} \Rightarrow \text{대응변, 대응각의 크기가 같음}'
-order: 320
+order: 566
+term: 2
 prerequisites: [elementary/transformations, elementary/polygons]
 ---
 

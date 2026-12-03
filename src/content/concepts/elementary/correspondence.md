@@ -1,11 +1,12 @@
 ---
 title: 대응 관계
 level: elementary
-grade: 초5~6
-category: 변화와 관계
+grade: 초5
+category: 규칙과 대응
 summary: 한 양이 변할 때 다른 양이 그에 따라 일정하게 변하는 관계를 대응 관계라고 합니다. 표에서 규칙을 찾아 □, △ 같은 기호를 사용한 식으로 나타냅니다.
 formula: '\triangle = \square \times 3'
-order: 356
+order: 516
+term: 1
 prerequisites: [elementary/patterns-and-equality, elementary/multiplication-table]
 ---
 

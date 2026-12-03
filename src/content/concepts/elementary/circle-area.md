@@ -1,11 +1,12 @@
 ---
 title: 원의 넓이
 level: elementary
-grade: 초5~6
-category: 도형과 측정
+grade: 초6
+category: 원의 넓이
 summary: 원의 넓이는 반지름 × 반지름 × 원주율입니다. 원을 잘게 잘라 다시 붙이면 직사각형에 가까워지기 때문입니다.
 formula: '\begin{aligned} &\text{(원의 넓이)} \\ &= \text{(반지름)} \times \text{(반지름)} \times \text{(원주율)} \end{aligned}'
-order: 336
+order: 683
+term: 2
 prerequisites: [elementary/circumference, elementary/rectangle-area, elementary/parallelogram-area]
 ---
 

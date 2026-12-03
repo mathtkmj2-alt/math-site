@@ -1,11 +1,12 @@
 ---
 title: 소수의 덧셈과 뺄셈
 level: elementary
-grade: 초3~4
-category: 수와 연산
+grade: 초4
+category: 소수의 덧셈과 뺄셈
 summary: 소수의 덧셈과 뺄셈은 소수점을 세로로 맞추어 같은 자리끼리 계산합니다. 자연수의 덧셈, 뺄셈과 원리가 같고, 답에도 소수점을 그대로 내려 찍습니다.
 formula: '2.47 + 1.85 = 4.32'
-order: 212
+order: 466
+term: 2
 prerequisites: [elementary/decimal-basics, elementary/three-digit-addition]
 ---
 

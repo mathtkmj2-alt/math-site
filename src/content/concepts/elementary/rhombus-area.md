@@ -1,11 +1,12 @@
 ---
 title: 마름모의 넓이
 level: elementary
-grade: 초5~6
-category: 도형과 측정
+grade: 초5
+category: 다각형의 둘레와 넓이
 summary: 마름모의 넓이는 두 대각선의 길이를 곱한 값의 절반입니다. 마름모를 둘러싸는 직사각형을 그리면 마름모가 그 절반이기 때문입니다.
 formula: '\begin{aligned} &\text{(마름모의 넓이)} \\ &= \text{(한 대각선)} \times \text{(다른 대각선)} \div 2 \end{aligned}'
-order: 330
+order: 544
+term: 1
 prerequisites: [elementary/rectangle-area, elementary/triangle-area]
 ---
 

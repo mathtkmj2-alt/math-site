@@ -1,11 +1,12 @@
 ---
 title: 직육면체와 정육면체, 전개도
 level: elementary
-grade: 초5~6
-category: 도형과 측정
+grade: 초5
+category: 직육면체
 summary: 직사각형 6개로 둘러싸인 입체도형이 직육면체, 정사각형 6개로 둘러싸인 입체도형이 정육면체입니다. 모서리를 잘라 펼친 그림을 전개도라고 합니다.
 formula: '\text{면 } 6,\ \text{모서리 } 12,\ \text{꼭짓점 } 8'
-order: 338
+order: 582
+term: 2
 prerequisites: [elementary/quadrilateral-types, elementary/perpendicular-parallel]
 ---
 

@@ -1,11 +1,12 @@
 ---
 title: 쌓기나무
 level: elementary
-grade: 초5~6
-category: 도형과 측정
+grade: 초6
+category: 공간과 입체
 summary: 쌓기나무로 만든 입체도형은 보이지 않는 곳에 숨은 쌓기나무를 생각하며 개수를 셉니다. 위, 앞, 옆에서 본 모양과 위에서 본 모양에 쓴 수를 이용하면 모양과 개수를 정확히 알 수 있습니다.
 formula: '\text{(전체 개수)} = \text{(층별 개수의 합)}'
-order: 348
+order: 666
+term: 2
 prerequisites: [elementary/cuboid]
 ---
 

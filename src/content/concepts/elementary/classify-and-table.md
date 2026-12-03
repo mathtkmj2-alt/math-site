@@ -1,11 +1,13 @@
 ---
 title: 분류하기, 표와 그래프
 level: elementary
-grade: 초1~2
-category: 자료와 가능성
+grade: 초2
+category: 분류하기
 summary: 분명한 기준을 정해 물건을 나누고 개수를 셉니다. 센 결과를 표로 나타내면 수를 정확히 알 수 있고, ○나 ×로 그래프를 그리면 많고 적음을 한눈에 비교할 수 있습니다.
 formula: '\text{분류} \to \text{표} \to \text{그래프}'
-order: 112
+order: 232
+term: 1
+also: [{grade: 초2, term: 2, category: 표와 그래프, order: 289}]
 ---
 
 ## 분류하기

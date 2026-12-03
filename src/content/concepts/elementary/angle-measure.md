@@ -1,11 +1,12 @@
 ---
 title: 각도와 각도의 합·차
 level: elementary
-grade: 초3~4
-category: 도형과 측정
+grade: 초4
+category: 각도
 summary: 직각을 똑같이 90으로 나눈 한 칸의 크기를 1도(1°)라고 합니다. 각도기로 각을 재고, 각도도 자연수처럼 더하고 뺄 수 있습니다.
 formula: '\text{직각} = 90^\circ'
-order: 218
+order: 408
+term: 1
 prerequisites: [elementary/lines-and-angles]
 ---
 

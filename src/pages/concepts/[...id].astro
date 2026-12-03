@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { getCollection, render } from 'astro:content';
 import katex from 'katex';
-import { LEVELS } from '../../levels';
+import { LEVELS, gradeLabel, termOf } from '../../levels';
 export async function getStaticPaths() {
   const all = await getCollection('concepts');
   return all.map(entry => ({ params: { id: entry.id }, props: { entry, all } }));
@@ -20,7 +20,7 @@ const related = all.filter(c => c.data.prerequisites.includes(entry.id));
   <article>
     <p class="meta">
       <span class={`badge ${d.level}`}>{LEVELS[d.level].name}</span>
-      <a href={u(`/level/${d.level}`)}>{LEVELS[d.level].name}</a> › {d.category} · {d.grade}
+      <a href={u(`/level/${d.level}`)}>{LEVELS[d.level].name}</a> › {d.category} · {d.level === 'elementary' ? gradeLabel(d.grade) : d.grade}{termOf(d.level, d.category, d.term) ? ` ${termOf(d.level, d.category, d.term)}학기` : ''}
     </p>
     <h1>{d.title}</h1>
     <p>{d.summary}</p>

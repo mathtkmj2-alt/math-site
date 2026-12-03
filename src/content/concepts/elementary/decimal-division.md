@@ -1,11 +1,13 @@
 ---
 title: 소수의 나눗셈
 level: elementary
-grade: 초5~6
-category: 수와 연산
+grade: 초6
+category: 소수의 나눗셈
 summary: 소수로 나눌 때는 나누는 수와 나누어지는 수에 똑같이 10이나 100을 곱해 나누는 수를 자연수로 만든 뒤 나눕니다. 두 수를 같은 배수만큼 키워도 몫은 변하지 않기 때문입니다.
 formula: '2.4 \div 0.6 = 24 \div 6 = 4'
-order: 314
+order: 658
+term: 2
+also: [{grade: 초6, term: 1, category: 소수의 나눗셈, order: 623}]
 prerequisites: [elementary/decimal-multiplication, elementary/fraction-division]
 ---
 

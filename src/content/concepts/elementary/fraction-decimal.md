@@ -1,11 +1,12 @@
 ---
 title: 분수와 소수의 관계
 level: elementary
-grade: 초5~6
-category: 수와 연산
+grade: 초5
+category: 약분과 통분
 summary: 분수는 분모를 10, 100, 1000으로 바꾸거나 분자를 분모로 나누어 소수로 나타낼 수 있고, 소수는 분모가 10, 100, 1000인 분수로 나타낼 수 있습니다. 둘을 같은 모양으로 바꾸면 크기를 비교할 수 있습니다.
 formula: '\dfrac{3}{4} = \dfrac{75}{100} = 0.75'
-order: 316
+order: 525
+term: 1
 prerequisites: [elementary/decimal-basics, elementary/reduce-common-denominator, elementary/fraction-division]
 ---
 

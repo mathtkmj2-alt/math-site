@@ -1,11 +1,13 @@
 ---
 title: 넓이와 부피의 단위
 level: elementary
-grade: 초5~6
-category: 도형과 측정
+grade: 초5
+category: 다각형의 둘레와 넓이
 summary: 넓이 단위 cm², m², km²와 부피 단위 cm³, m³의 뜻과 관계를 알아봅니다. 1 m = 100 cm이지만 1 m² = 10000 cm², 1 m³ = 1000000 cm³입니다.
 formula: '1\,\text{m}^2 = 10000\,\text{cm}^2'
-order: 340
+order: 546
+term: 1
+also: [{grade: 초6, term: 1, category: 직육면체의 겉넓이와 부피, order: 647}]
 prerequisites: [elementary/units, elementary/rectangle-area]
 ---
 

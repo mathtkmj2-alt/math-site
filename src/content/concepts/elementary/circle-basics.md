@@ -1,11 +1,12 @@
 ---
 title: 원의 중심, 반지름, 지름
 level: elementary
-grade: 초3~4
-category: 도형과 측정
+grade: 초3
+category: 원
 summary: 원의 가운데 점이 중심이고, 중심에서 원 위의 한 점까지 이은 선분이 반지름입니다. 지름은 중심을 지나 원 위의 두 점을 이은 선분으로, 반지름의 2배입니다.
 formula: '\text{(지름)} = \text{(반지름)} \times 2'
-order: 224
+order: 366
+term: 2
 prerequisites: [elementary/basic-shapes, elementary/length]
 ---
 

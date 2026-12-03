@@ -1,11 +1,13 @@
 ---
 title: 시각과 시간
 level: elementary
-grade: 초1~2
-category: 도형과 측정
+grade: 초2
+category: 시각과 시간
 summary: 시계를 보고 몇 시 몇 분인지 읽고, 시각과 시각 사이의 시간을 구합니다. 1시간은 60분, 하루는 24시간, 1주일은 7일, 1년은 12개월입니다.
 formula: '1\,\text{시간} = 60\,\text{분}'
-order: 110
+order: 274
+term: 2
+also: [{grade: 초1, term: 2, category: 모양과 시각, order: 173}]
 prerequisites: [elementary/multiplication-table]
 ---
 

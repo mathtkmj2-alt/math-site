@@ -1,11 +1,12 @@
 ---
 title: 각기둥과 각뿔
 level: elementary
-grade: 초5~6
-category: 도형과 측정
+grade: 초6
+category: 각기둥과 각뿔
 summary: 두 밑면이 평행하고 합동인 다각형이고 옆면이 직사각형인 입체도형이 각기둥, 밑면이 다각형 하나이고 옆면이 삼각형인 입체도형이 각뿔입니다. 밑면의 모양에 따라 이름과 면, 모서리, 꼭짓점의 수가 정해집니다.
 formula: '\square\text{각기둥의 모서리 수} = \square \times 3'
-order: 344
+order: 608
+term: 1
 prerequisites: [elementary/cuboid, elementary/polygons]
 ---
 

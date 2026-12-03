@@ -1,11 +1,12 @@
 ---
 title: 평행사변형의 넓이
 level: elementary
-grade: 초5~6
-category: 도형과 측정
+grade: 초5
+category: 다각형의 둘레와 넓이
 summary: 평행사변형의 넓이는 밑변과 높이를 곱한 값입니다. 한쪽을 잘라 옮기면 직사각형이 되기 때문입니다.
 formula: '\text{(평행사변형의 넓이)} = \text{(밑변)} \times \text{(높이)}'
-order: 324
+order: 541
+term: 1
 prerequisites: [elementary/rectangle-area]
 ---
 

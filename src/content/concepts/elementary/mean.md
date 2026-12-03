@@ -1,11 +1,12 @@
 ---
 title: 평균
 level: elementary
-grade: 초5~6
-category: 자료와 가능성
+grade: 초5
+category: 평균과 가능성
 summary: 평균은 자료의 값을 고르게 했을 때의 값으로, 자료 전체를 대표하는 수입니다. 자료의 값을 모두 더한 뒤 자료의 수로 나누어 구합니다.
 formula: '\text{(평균)} = \text{(자료의 합)} \div \text{(자료의 수)}'
-order: 350
+order: 590
+term: 2
 prerequisites: [elementary/bar-line-graph, elementary/division]
 ---
 

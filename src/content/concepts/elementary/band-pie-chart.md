@@ -1,11 +1,12 @@
 ---
 title: 띠그래프와 원그래프
 level: elementary
-grade: 초5~6
-category: 자료와 가능성
+grade: 초6
+category: 여러 가지 그래프
 summary: 전체에 대한 각 부분의 비율을 띠 모양으로 나타낸 그래프가 띠그래프, 원 모양으로 나타낸 그래프가 원그래프입니다. 각 항목의 백분율을 구해 그립니다.
 formula: '\text{(백분율)} = \dfrac{\text{(항목의 수)}}{\text{(전체 수)}} \times 100'
-order: 354
+order: 632
+term: 1
 prerequisites: [elementary/ratio-percent, elementary/bar-line-graph]
 ---
 

@@ -1,11 +1,13 @@
 ---
 title: 길이·들이·무게·시간의 단위
 level: elementary
-grade: 초3~4
-category: 도형과 측정
+grade: 초3
+category: 길이와 시간
 summary: 1cm는 10mm, 1km는 1000m, 1L는 1000mL, 1kg은 1000g, 1t은 1000kg, 1분은 60초입니다. 같은 단위끼리 계산하고, 넘치면 큰 단위로 바꿉니다.
 formula: '1\,\text{km} = 1000\,\text{m}'
-order: 236
+order: 332
+term: 1
+also: [{grade: 초3, term: 2, category: 들이와 무게, order: 389}]
 prerequisites: [elementary/length, elementary/time]
 ---
 

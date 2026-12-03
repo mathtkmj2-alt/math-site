@@ -1,11 +1,13 @@
 ---
 title: 여러 가지 모양
 level: elementary
-grade: 초1~2
-category: 도형과 측정
+grade: 초1
+category: 여러 가지 모양
 summary: 주변 물건에서 상자, 둥근기둥, 공 모양 같은 입체 모양과 삼각형, 사각형, 원 같은 평면 모양을 찾아봅니다. 삼각형은 변과 꼭짓점이 3개, 사각형은 4개입니다.
 formula: '\text{삼각형: 변 3개, 꼭짓점 3개}'
-order: 106
+order: 108
+term: 1
+also: [{grade: 초1, term: 2, category: 모양과 시각, order: 173}, {grade: 초2, term: 1, category: 여러 가지 도형, order: 215}]
 ---
 
 ## 입체 모양

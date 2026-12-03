@@ -1,11 +1,13 @@
 ---
 title: 받아올림·받아내림이 있는 덧셈과 뺄셈
 level: elementary
-grade: 초1~2
-category: 수와 연산
+grade: 초2
+category: 덧셈과 뺄셈
 summary: 일의 자리끼리 더해 10이 넘으면 낱개 10개를 10묶음 하나로 바꾸어 십의 자리로 올립니다. 뺄 수 없으면 10묶음 하나를 풀어 낱개 10개로 바꿉니다.
 formula: '38 + 25 = 63'
-order: 102
+order: 216
+term: 1
+also: [{grade: 초1, term: 1, category: 덧셈과 뺄셈, order: 123}, {grade: 초1, term: 2, category: 덧셈과 뺄셈(2), order: 181}]
 prerequisites: [elementary/place-value]
 ---
 

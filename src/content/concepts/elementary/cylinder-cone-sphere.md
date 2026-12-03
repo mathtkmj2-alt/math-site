@@ -1,11 +1,12 @@
 ---
 title: 원기둥, 원뿔, 구
 level: elementary
-grade: 초5~6
-category: 도형과 측정
+grade: 초6
+category: 원기둥, 원뿔, 구
 summary: 직사각형, 직각삼각형, 반원을 한 직선을 중심으로 돌리면 원기둥, 원뿔, 구가 됩니다. 원기둥의 전개도에서 옆면은 가로가 밑면의 둘레, 세로가 높이인 직사각형입니다.
 formula: '\begin{aligned} &\text{(옆면의 가로)} \\ &= \text{(밑면의 지름)} \times \text{(원주율)} \end{aligned}'
-order: 346
+order: 690
+term: 2
 prerequisites: [elementary/prisms-pyramids, elementary/circumference]
 ---
 

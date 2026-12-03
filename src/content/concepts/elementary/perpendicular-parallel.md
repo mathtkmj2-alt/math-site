@@ -1,11 +1,12 @@
 ---
 title: 수직과 평행
 level: elementary
-grade: 초3~4
-category: 도형과 측정
+grade: 초4
+category: 사각형
 summary: 두 직선이 만나서 직각을 이루면 서로 수직이고, 한 직선에 수직인 두 직선은 아무리 늘여도 만나지 않으므로 서로 평행합니다.
 formula: '\text{만나서 직각} \to \text{수직}'
-order: 228
+order: 474
+term: 2
 prerequisites: [elementary/lines-and-angles, elementary/angle-measure]
 ---
 

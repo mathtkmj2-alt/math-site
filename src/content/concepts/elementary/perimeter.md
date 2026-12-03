@@ -1,11 +1,12 @@
 ---
 title: 다각형의 둘레
 level: elementary
-grade: 초5~6
-category: 도형과 측정
+grade: 초5
+category: 다각형의 둘레와 넓이
 summary: 둘레는 도형의 가장자리를 한 바퀴 돈 길이로, 모든 변의 길이를 더해 구합니다. 같은 길이의 변이 여러 개 있으면 곱셈으로 빠르게 구할 수 있습니다.
 formula: '\begin{aligned}&\text{(직사각형의 둘레)} \\ &= \{\text{(가로)} + \text{(세로)}\} \times 2\end{aligned}'
-order: 332
+order: 545
+term: 1
 prerequisites: [elementary/polygons, elementary/quadrilateral-types]
 ---
 

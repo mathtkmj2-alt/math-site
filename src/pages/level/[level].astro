@@ -8,18 +8,24 @@ export function getStaticPaths() {
   return Object.keys(LEVELS).map(level => ({ params: { level } }));
 }
 const level = Astro.params.level as Level;
-const items = (await getCollection('concepts', c => c.data.level === level))
-  .sort((a, b) => a.data.order - b.data.order);
-const groups = Object.values(Object.groupBy(items, c => `${c.data.grade}|${c.data.category}`)).map(list => {
-  const { grade, category } = list![0].data;
-  return { grade, category, term: termOf(level, category), list: list! };
+const items = await getCollection('concepts', c => c.data.level === level);
+// 각 개념의 기본 위치 + 다른 학기에 함께 보일 위치
+const entries = items.flatMap(c => [
+  { c, grade: c.data.grade, term: termOf(level, c.data.category, c.data.term), category: c.data.category, order: c.data.order },
+  ...c.data.also.map(a => ({ c, grade: a.grade, term: a.term, category: a.category, order: a.order })),
+]).sort((a, b) => a.order - b.order);
+const groups = Object.values(Object.groupBy(entries, e => `${e.grade}|${e.term ?? ''}|${e.category}`)).map(list => {
+  const { grade, term, category } = list![0];
+  return { grade, category, term, list: list!.map(e => e.c) };
 });
-const grades = [...GRADES[level], ...new Set(items.map(c => c.data.grade))].filter((g, i, a) => a.indexOf(g) === i && items.some(c => c.data.grade === g));
+const grades = [...GRADES[level], ...new Set(items.map(c => c.data.grade))].filter((g, i, a) => a.indexOf(g) === i && entries.some(e => e.grade === g));
 const hasTerms = HAS_TERMS[level];
 const gradeWord = level === 'high' ? '과목' : '학년';
 ---
 <Base title={`${LEVELS[level].name} 수학 개념·공식 모음`} description={`${LEVELS[level].name} 수학 개념과 공식, 유도 과정 정리: ${LEVELS[level].desc}`}>
   <h1><span class={`badge ${level}`}>{LEVELS[level].name}</span> 수학 개념·공식</h1>
+  {level === 'elementary' && <p class="meta">학년·학기는 2022 개정 교과서 기준입니다. 3~6학년은 출판사마다 단원 순서가 조금 다를 수 있고, 여러 학기에 걸쳐 배우는 개념은 해당 학기마다 함께 표시했습니다.</p>}
+  {level === 'middle' && <p class="meta">학년·학기는 2022 개정 교과서 기준이며, 출판사마다 단원 순서가 조금 다를 수 있습니다.</p>}
   <div class="filters">
     <label>{gradeWord}
       <select id="f-grade">

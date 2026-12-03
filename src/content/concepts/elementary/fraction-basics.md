@@ -1,11 +1,13 @@
 ---
 title: 분수의 뜻
 level: elementary
-grade: 초3~4
-category: 수와 연산
+grade: 초3
+category: 분수
 summary: 전체를 똑같이 나눈 것 중의 몇을 분수로 나타냅니다. 분자가 1인 단위분수, 분자가 분모보다 작은 진분수, 분자가 분모와 같거나 큰 가분수, 자연수와 진분수로 된 대분수를 알아봅니다.
 formula: '\dfrac{7}{4} = 1\dfrac{3}{4}'
-order: 206
+order: 374
+term: 2
+also: [{grade: 초3, term: 1, category: 분수와 소수, order: 339}]
 prerequisites: [elementary/division]
 ---
 

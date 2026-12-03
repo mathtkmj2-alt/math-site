@@ -1,11 +1,12 @@
 ---
 title: 평면도형의 이동
 level: elementary
-grade: 초3~4
-category: 도형과 측정
+grade: 초4
+category: 평면도형의 이동
 summary: 도형을 밀면 위치만 바뀌고, 뒤집으면 왼쪽과 오른쪽 또는 위와 아래가 서로 바뀌며, 돌리면 돌린 방향과 각도에 따라 위쪽이 가리키는 방향이 바뀝니다. 어떻게 움직여도 모양과 크기는 그대로입니다.
 formula: '\text{시계 방향 } 90^\circ = \text{시계 반대 방향 } 270^\circ'
-order: 234
+order: 424
+term: 1
 prerequisites: [elementary/angle-measure]
 ---
 

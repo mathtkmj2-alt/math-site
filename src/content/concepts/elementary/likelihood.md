@@ -1,11 +1,12 @@
 ---
 title: 가능성
 level: elementary
-grade: 초5~6
-category: 자료와 가능성
+grade: 초5
+category: 평균과 가능성
 summary: 어떤 일이 일어나길 기대할 수 있는 정도를 가능성이라고 합니다. 가능성은 '불가능하다'부터 '확실하다'까지 말로 나타내거나 0, 1/2, 1 같은 수로 나타낼 수 있습니다.
 formula: '\text{불가능} = 0,\ \ \text{반반} = \dfrac{1}{2},\ \ \text{확실} = 1'
-order: 352
+order: 591
+term: 2
 prerequisites: [elementary/fraction-basics]
 ---
 

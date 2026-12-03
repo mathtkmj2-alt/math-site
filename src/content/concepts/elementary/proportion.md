@@ -1,11 +1,12 @@
 ---
 title: 비례식과 비례배분
 level: elementary
-grade: 초5~6
-category: 변화와 관계
+grade: 초6
+category: 비례식과 비례배분
 summary: 비율이 같은 두 비를 등호로 나타낸 식을 비례식이라고 합니다. 비례식에서 외항의 곱과 내항의 곱은 같고, 전체를 주어진 비로 나누는 것을 비례배분이라고 합니다.
 formula: '2 : 3 = 4 : 6 \;\Rightarrow\; 2 \times 6 = 3 \times 4'
-order: 360
+order: 674
+term: 2
 prerequisites: [elementary/ratio-percent, elementary/reduce-common-denominator]
 ---
 

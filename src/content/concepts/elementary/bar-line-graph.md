@@ -1,11 +1,13 @@
 ---
 title: 그림그래프, 막대그래프, 꺾은선그래프
 level: elementary
-grade: 초3~4
-category: 자료와 가능성
+grade: 초3
+category: 그림그래프
 summary: 그림그래프는 그림의 크기와 개수로 수량을, 막대그래프는 막대의 길이로 크기를, 꺾은선그래프는 선의 오르내림으로 시간에 따른 변화를 나타냅니다. 크기를 비교할 때는 막대그래프, 변화를 볼 때는 꺾은선그래프가 편리합니다.
 formula: '\text{비교} \to \text{막대},\ \text{변화} \to \text{꺾은선}'
-order: 238
+order: 390
+term: 2
+also: [{grade: 초4, term: 1, category: 막대그래프, order: 439}, {grade: 초4, term: 2, category: 꺾은선그래프, order: 489}]
 prerequisites: [elementary/classify-and-table]
 ---
 

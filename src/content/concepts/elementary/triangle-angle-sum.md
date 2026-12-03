@@ -1,11 +1,12 @@
 ---
 title: 삼각형 세 각의 합
 level: elementary
-grade: 초3~4
-category: 도형과 측정
+grade: 초4
+category: 각도
 summary: 어떤 삼각형이든 세 각의 크기를 더하면 180°입니다. 세 꼭짓점을 오려 한 점에 모아 붙이면 일직선이 되는 것으로 확인할 수 있습니다.
 formula: '\text{(삼각형 세 각의 합)} = 180^\circ'
-order: 220
+order: 409
+term: 1
 prerequisites: [elementary/angle-measure]
 ---
 

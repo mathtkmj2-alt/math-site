@@ -7,13 +7,13 @@ export type Level = keyof typeof LEVELS;
 
 // 드롭다운에 보일 학년(과목) 순서
 export const GRADES: Record<Level, string[]> = {
-  elementary: ['초1~2', '초3~4', '초5~6'],
+  elementary: ['초1', '초2', '초3', '초4', '초5', '초6'],
   middle: ['중1', '중2', '중3'],
   high: ['공통수학1', '공통수학2', '대수', '미적분Ⅰ', '확률과 통계', '미적분Ⅱ', '기하'],
 };
 
 export const GRADE_LABEL: Record<string, string> = {
-  '초1~2': '1~2학년', '초3~4': '3~4학년', '초5~6': '5~6학년',
+  '초1': '1학년', '초2': '2학년', '초3': '3학년', '초4': '4학년', '초5': '5학년', '초6': '6학년',
   '공통수학1': '공통수학1 (고1 1학기)', '공통수학2': '공통수학2 (고1 2학기)',
 };
 export const gradeLabel = (g: string) => GRADE_LABEL[g] ?? g;
@@ -27,6 +27,7 @@ const MIDDLE_TERM: Record<string, 1 | 2> = {
   '실수와 그 계산': 1, '다항식의 곱셈과 인수분해': 1, '이차방정식': 1, '이차함수': 1,
   '삼각비': 2, '원의 성질': 2, '통계': 2,
 };
-export const termOf = (level: Level, category: string): 1 | 2 | null =>
-  level === 'middle' ? MIDDLE_TERM[category] ?? null : null;
-export const HAS_TERMS: Record<Level, boolean> = { elementary: false, middle: true, high: false };
+// 학기: frontmatter의 term이 있으면 그 값, 없으면 중학교는 단원 이름으로 정함
+export const termOf = (level: Level, category: string, term?: 1 | 2): 1 | 2 | null =>
+  term ?? (level === 'middle' ? MIDDLE_TERM[category] ?? null : null);
+export const HAS_TERMS: Record<Level, boolean> = { elementary: true, middle: true, high: false };

@@ -1,11 +1,13 @@
 ---
 title: 나눗셈의 뜻과 몫·나머지
 level: elementary
-grade: 초3~4
-category: 수와 연산
+grade: 초3
+category: 나눗셈
 summary: 나눗셈은 똑같이 나누어 주거나, 같은 수씩 몇 번 덜어 낼 수 있는지 구하는 계산입니다. 똑같이 나누고 남는 수가 나머지이며, 나머지는 나누는 수보다 항상 작습니다.
 formula: '17 \div 5 = 3 \cdots 2'
-order: 204
+order: 358
+term: 2
+also: [{grade: 초3, term: 1, category: 나눗셈, order: 323}, {grade: 초4, term: 1, category: 곱셈과 나눗셈, order: 423}]
 prerequisites: [elementary/multiplication-table, elementary/multi-digit-multiplication]
 ---
 

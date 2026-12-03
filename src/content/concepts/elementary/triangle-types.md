@@ -1,11 +1,12 @@
 ---
 title: 삼각형의 분류
 level: elementary
-grade: 초3~4
-category: 도형과 측정
+grade: 초4
+category: 삼각형
 summary: 삼각형은 변의 길이에 따라 이등변삼각형과 정삼각형으로, 각의 크기에 따라 예각삼각형, 직각삼각형, 둔각삼각형으로 나눌 수 있습니다.
 formula: '\text{정삼각형의 한 각} = 60^\circ'
-order: 226
+order: 458
+term: 2
 prerequisites: [elementary/triangle-angle-sum, elementary/lines-and-angles]
 ---
 

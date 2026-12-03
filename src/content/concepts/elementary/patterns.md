@@ -1,11 +1,13 @@
 ---
 title: 규칙 찾기
 level: elementary
-grade: 초1~2
-category: 변화와 관계
+grade: 초1
+category: 규칙 찾기
 summary: 물건, 무늬, 수가 늘어선 모양을 보고 되풀이되거나 일정하게 커지는 규칙을 찾습니다. 규칙을 알면 다음에 올 것과 중간에 빠진 것을 알아낼 수 있습니다.
 formula: '3,\ 6,\ 9,\ 12,\ \square'
-order: 114
+order: 182
+term: 2
+also: [{grade: 초2, term: 2, category: 규칙 찾기, order: 297}]
 prerequisites: [elementary/place-value]
 ---
 

@@ -1,11 +1,12 @@
 ---
 title: 다각형과 대각선
 level: elementary
-grade: 초3~4
-category: 도형과 측정
+grade: 초4
+category: 다각형
 summary: 선분으로만 둘러싸인 도형이 다각형이고, 변의 길이와 각의 크기가 모두 같은 다각형이 정다각형입니다. 서로 이웃하지 않는 두 꼭짓점을 이은 선분을 대각선이라고 합니다.
 formula: '\text{사각형의 대각선} = 2\text{개}'
-order: 232
+order: 490
+term: 2
 prerequisites: [elementary/quadrilateral-types, elementary/triangle-types]
 ---
 

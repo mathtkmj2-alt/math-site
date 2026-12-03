@@ -1,11 +1,13 @@
 ---
 title: 네 자리 이하의 수와 자릿값
 level: elementary
-grade: 초1~2
-category: 수와 연산
+grade: 초2
+category: 네 자리 수
 summary: 같은 숫자라도 어느 자리에 있느냐에 따라 나타내는 크기가 달라집니다. 낱개 10개를 묶으면 10, 10을 10개 묶으면 100, 100을 10개 묶으면 1000이 됩니다.
 formula: '3456 = 3000 + 400 + 50 + 6'
-order: 100
+order: 250
+term: 2
+also: [{grade: 초1, term: 2, category: 100까지의 수, order: 157}, {grade: 초2, term: 1, category: 세 자리 수, order: 207}]
 ---
 
 ## 개념

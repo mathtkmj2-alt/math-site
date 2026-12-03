@@ -1,11 +1,12 @@
 ---
 title: 직선, 선분, 반직선과 각
 level: elementary
-grade: 초3~4
-category: 도형과 측정
+grade: 초3
+category: 평면도형
 summary: 두 점을 곧게 이은 선분, 한쪽으로 끝없이 늘인 반직선, 양쪽으로 끝없이 늘인 직선을 구별합니다. 한 점에서 그은 두 반직선으로 이루어진 도형이 각입니다.
 formula: '\text{예각} < \text{직각} < \text{둔각}'
-order: 216
+order: 308
+term: 1
 prerequisites: [elementary/basic-shapes]
 ---
 

@@ -1,11 +1,12 @@
 ---
 title: 소수의 뜻
 level: elementary
-grade: 초3~4
-category: 수와 연산
+grade: 초3
+category: 분수와 소수
 summary: 1을 똑같이 10으로 나눈 것 중의 하나를 0.1이라고 씁니다. 소수점 오른쪽으로 한 자리 갈 때마다 자릿값이 바로 앞 자리의 10분의 1이 됩니다.
 formula: '0.1 = \dfrac{1}{10}'
-order: 208
+order: 340
+term: 1
 prerequisites: [elementary/fraction-basics, elementary/place-value]
 ---
 

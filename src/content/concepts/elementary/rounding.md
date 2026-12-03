@@ -1,11 +1,12 @@
 ---
 title: 수의 범위와 어림하기
 level: elementary
-grade: 초5~6
-category: 수와 연산
+grade: 초5
+category: 수의 범위와 어림하기
 summary: 이상, 이하, 초과, 미만으로 수의 범위를 나타내고, 올림, 버림, 반올림으로 어림값을 구합니다. 어떤 방법으로 어림할지는 상황에 따라 정합니다.
 formula: '2560 \xrightarrow{\text{반올림, 백의 자리}} 2600'
-order: 318
+order: 550
+term: 2
 prerequisites: [elementary/large-numbers, elementary/decimal-basics]
 ---
 

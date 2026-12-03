@@ -1,11 +1,12 @@
 ---
 title: 약분과 통분
 level: elementary
-grade: 초5~6
-category: 수와 연산
+grade: 초5
+category: 약분과 통분
 summary: 분모와 분자에 같은 수를 곱하거나 같은 수로 나누면 크기가 같은 분수가 됩니다. 이를 이용해 분수를 간단히 하는 것이 약분, 분모를 같게 만드는 것이 통분입니다.
 formula: '\dfrac{18}{24} = \dfrac{18 \div 6}{24 \div 6} = \dfrac{3}{4}'
-order: 304
+order: 524
+term: 1
 prerequisites: [elementary/fraction-basics, elementary/factors-multiples]
 ---
 

@@ -1,11 +1,12 @@
 ---
 title: 직육면체의 부피와 겉넓이
 level: elementary
-grade: 초5~6
-category: 도형과 측정
+grade: 초6
+category: 직육면체의 겉넓이와 부피
 summary: 직육면체의 부피는 가로 × 세로 × 높이이고, 겉넓이는 여섯 면의 넓이를 모두 더한 값입니다. 쌓기나무와 전개도로 그 이유를 알 수 있습니다.
 formula: '\text{(부피)} = \text{(가로)} \times \text{(세로)} \times \text{(높이)}'
-order: 342
+order: 640
+term: 1
 prerequisites: [elementary/cuboid, elementary/area-volume-units]
 ---
 

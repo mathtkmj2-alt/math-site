@@ -1,11 +1,12 @@
 ---
 title: 소수의 곱셈
 level: elementary
-grade: 초5~6
-category: 수와 연산
+grade: 초5
+category: 소수의 곱셈
 summary: 소수의 곱셈은 자연수처럼 곱한 뒤, 두 수의 소수점 아래 자리 수를 더한 만큼 소수점을 찍습니다. 소수를 분수로 바꾸어 보면 그 이유를 알 수 있습니다.
 formula: '2.3 \times 1.4 = \dfrac{23 \times 14}{100} = 3.22'
-order: 312
+order: 574
+term: 2
 prerequisites: [elementary/decimal-basics, elementary/fraction-multiplication]
 ---
 

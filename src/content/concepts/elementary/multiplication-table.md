@@ -1,11 +1,13 @@
 ---
 title: 곱셈의 뜻과 곱셈구구
 level: elementary
-grade: 초1~2
-category: 수와 연산
+grade: 초2
+category: 곱셈
 summary: 같은 수를 여러 번 더하는 것을 곱셈으로 간단히 나타냅니다. 곱셈구구는 한 자리 수끼리의 곱을 모아 놓은 것으로, 단마다 곱이 그 단의 수만큼 커집니다.
 formula: '4 + 4 + 4 = 4 \times 3 = 12'
-order: 104
+order: 240
+term: 1
+also: [{grade: 초2, term: 2, category: 곱셈구구, order: 265}]
 prerequisites: [elementary/addition-subtraction]
 ---
 

@@ -1,11 +1,12 @@
 ---
 title: 큰 수
 level: elementary
-grade: 초3~4
-category: 수와 연산
+grade: 초4
+category: 큰 수
 summary: 1000이 10개이면 10000(만), 1000만이 10개이면 1억, 1000억이 10개이면 1조입니다. 큰 수는 오른쪽부터 네 자리씩 끊어 읽습니다.
 formula: '10000 = 1000 \times 10'
-order: 214
+order: 400
+term: 1
 prerequisites: [elementary/place-value]
 ---
 

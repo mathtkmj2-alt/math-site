@@ -1,11 +1,12 @@
 ---
 title: 삼각형의 넓이
 level: elementary
-grade: 초5~6
-category: 도형과 측정
+grade: 초5
+category: 다각형의 둘레와 넓이
 summary: 삼각형의 넓이는 밑변과 높이를 곱한 값의 절반입니다. 똑같은 삼각형 두 개를 붙이면 평행사변형이 되기 때문입니다.
 formula: '\text{(삼각형의 넓이)} = \text{(밑변)} \times \text{(높이)} \div 2'
-order: 326
+order: 542
+term: 1
 prerequisites: [elementary/parallelogram-area]
 ---
 

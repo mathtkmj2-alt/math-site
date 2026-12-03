@@ -1,11 +1,13 @@
 ---
 title: 분수의 나눗셈
 level: elementary
-grade: 초5~6
-category: 수와 연산
+grade: 초6
+category: 분수의 나눗셈
 summary: 분수로 나눌 때는 나누는 분수의 분모와 분자를 바꾸어 곱합니다. 통분해서 나누어 보거나 "1에 몇 번 들어가나"를 생각하면 왜 그런지 알 수 있습니다.
 formula: '\dfrac{3}{4} \div \dfrac{2}{5} = \dfrac{3}{4} \times \dfrac{5}{2} = \dfrac{15}{8}'
-order: 310
+order: 650
+term: 2
+also: [{grade: 초6, term: 1, category: 분수의 나눗셈, order: 607}]
 prerequisites: [elementary/fraction-multiplication, elementary/division]
 ---
 

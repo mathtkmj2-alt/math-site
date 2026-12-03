@@ -1,11 +1,12 @@
 ---
 title: 규칙 찾기와 등호를 사용한 식
 level: elementary
-grade: 초3~4
-category: 변화와 관계
+grade: 초4
+category: 규칙 찾기
 summary: 수나 모양이 변하는 규칙을 찾아 수와 식으로 나타내고, 계산식의 배열에서 규칙을 찾아 다음 결과를 추측합니다. 등호(=)는 양쪽의 크기가 같다는 뜻입니다.
 formula: '23 + 18 = 25 + 16'
-order: 240
+order: 440
+term: 1
 prerequisites: [elementary/patterns, elementary/multi-digit-multiplication]
 ---
 

@@ -1,11 +1,12 @@
 ---
 title: 분모가 다른 분수의 덧셈과 뺄셈
 level: elementary
-grade: 초5~6
-category: 수와 연산
+grade: 초5
+category: 분수의 덧셈과 뺄셈
 summary: 분모가 다른 분수는 통분해서 조각의 크기를 같게 만든 다음, 분자끼리 더하거나 뺍니다.
 formula: '\dfrac{1}{2} + \dfrac{1}{3} = \dfrac{3}{6} + \dfrac{2}{6} = \dfrac{5}{6}'
-order: 306
+order: 532
+term: 1
 prerequisites: [elementary/like-fraction-addition, elementary/reduce-common-denominator]
 ---
 

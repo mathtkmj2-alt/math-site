@@ -1,11 +1,13 @@
 ---
 title: 길이 재기
 level: elementary
-grade: 초1~2
-category: 도형과 측정
+grade: 초2
+category: 길이 재기
 summary: 누구나 같은 길이로 알아들을 수 있도록 1cm, 1m 같은 약속된 단위로 길이를 잽니다. 100cm는 1m입니다.
 formula: '1\,\text{m} = 100\,\text{cm}'
-order: 108
+order: 266
+term: 2
+also: [{grade: 초2, term: 1, category: 길이 재기, order: 231}]
 prerequisites: [elementary/place-value, elementary/addition-subtraction]
 ---
 

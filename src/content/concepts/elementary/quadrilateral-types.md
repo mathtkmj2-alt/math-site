@@ -1,11 +1,12 @@
 ---
 title: 여러 가지 사각형
 level: elementary
-grade: 초3~4
-category: 도형과 측정
+grade: 초4
+category: 사각형
 summary: 평행한 변, 변의 길이, 각의 크기를 살펴 사다리꼴, 평행사변형, 마름모, 직사각형, 정사각형을 구별하고 각각의 간단한 성질을 알아봅니다.
 formula: '\begin{aligned}&\text{평행사변형:} \\ &\text{마주 보는 두 쌍의 변이 평행}\end{aligned}'
-order: 230
+order: 475
+term: 2
 prerequisites: [elementary/perpendicular-parallel, elementary/quadrilateral-angle-sum]
 ---
 

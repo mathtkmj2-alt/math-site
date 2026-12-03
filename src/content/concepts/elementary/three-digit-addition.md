@@ -1,11 +1,12 @@
 ---
 title: 세 자리 수의 덧셈과 뺄셈
 level: elementary
-grade: 초3~4
-category: 수와 연산
+grade: 초3
+category: 덧셈과 뺄셈
 summary: 세 자리 수도 일의 자리부터 같은 자리끼리 계산합니다. 10이 되면 윗자리로 받아올리고, 뺄 수 없으면 윗자리에서 10을 받아내립니다.
 formula: '456 + 278 = 734'
-order: 200
+order: 300
+term: 1
 prerequisites: [elementary/addition-subtraction, elementary/place-value]
 ---
 

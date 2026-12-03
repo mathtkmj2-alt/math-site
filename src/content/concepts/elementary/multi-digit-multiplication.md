@@ -1,11 +1,13 @@
 ---
 title: 곱셈 (두 자리 × 두 자리)
 level: elementary
-grade: 초3~4
-category: 수와 연산
+grade: 초3
+category: 곱셈
 summary: 큰 수의 곱셈은 수를 자리별로 나누어 곱한 다음 모두 더합니다. 34 × 26은 34 × 6과 34 × 20을 더한 것과 같습니다.
 formula: '34 \times 26 = 34 \times 6 + 34 \times 20'
-order: 202
+order: 350
+term: 2
+also: [{grade: 초3, term: 1, category: 곱셈, order: 331}, {grade: 초4, term: 1, category: 곱셈과 나눗셈, order: 423}]
 prerequisites: [elementary/multiplication-table, elementary/three-digit-addition]
 ---
 

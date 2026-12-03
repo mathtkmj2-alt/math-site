@@ -1,11 +1,12 @@
 ---
 title: 분모가 같은 분수의 덧셈과 뺄셈
 level: elementary
-grade: 초3~4
-category: 수와 연산
+grade: 초4
+category: 분수의 덧셈과 뺄셈
 summary: 분모가 같은 분수는 같은 크기의 조각이므로 조각의 개수인 분자끼리만 더하거나 뺍니다. 분모는 조각의 크기라서 바뀌지 않습니다.
 formula: '\dfrac{2}{7} + \dfrac{3}{7} = \dfrac{5}{7}'
-order: 210
+order: 450
+term: 2
 prerequisites: [elementary/fraction-basics]
 ---
 

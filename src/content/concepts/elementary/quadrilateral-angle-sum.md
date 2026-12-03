@@ -1,11 +1,12 @@
 ---
 title: 사각형 네 각의 합
 level: elementary
-grade: 초3~4
-category: 도형과 측정
+grade: 초4
+category: 각도
 summary: 어떤 사각형이든 네 각의 크기를 더하면 360°입니다. 사각형은 선분 하나로 삼각형 2개로 나눌 수 있고, 삼각형 한 개의 세 각의 합이 180°이기 때문입니다.
 formula: '180^\circ \times 2 = 360^\circ'
-order: 222
+order: 410
+term: 1
 prerequisites: [elementary/triangle-angle-sum]
 ---
 

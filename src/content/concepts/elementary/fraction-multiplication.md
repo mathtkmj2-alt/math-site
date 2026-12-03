@@ -1,11 +1,12 @@
 ---
 title: 분수의 곱셈
 level: elementary
-grade: 초5~6
-category: 수와 연산
+grade: 초5
+category: 분수의 곱셈
 summary: 분수끼리 곱할 때는 분자는 분자끼리, 분모는 분모끼리 곱합니다. 모눈종이 넓이 모델로 보면 그 이유를 알 수 있습니다.
 formula: '\dfrac{2}{3} \times \dfrac{4}{5} = \dfrac{2 \times 4}{3 \times 5} = \dfrac{8}{15}'
-order: 308
+order: 558
+term: 2
 prerequisites: [elementary/fraction-basics, elementary/reduce-common-denominator]
 ---
 
