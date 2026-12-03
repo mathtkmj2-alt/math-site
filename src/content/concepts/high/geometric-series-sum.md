@@ -5,8 +5,8 @@ grade: 대수
 category: 수열
 summary: 등비수열의 합은 원래 합에서 공비를 곱한 합을 빼서 구합니다. 가운데 항들이 모두 지워지기 때문입니다.
 formula: 'S_n = \frac{a(r^n - 1)}{r - 1} \quad (r \neq 1)'
-order: 31
-prerequisites: [high/arithmetic-series-sum]
+order: 3034
+prerequisites: [high/geometric-sequence]
 ---
 
 ## 공식

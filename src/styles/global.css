@@ -51,5 +51,6 @@ blockquote p { margin: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* 본문 표: 화면보다 넓으면 표 안에서만 가로 스크롤 */
 article table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 16px 0; font-size: .95rem; }
-article th, article td { border: 1px solid var(--line); padding: 6px 10px; text-align: center; white-space: nowrap; }
+article th, article td { border: 1px solid var(--line); padding: 6px 10px; text-align: center; word-break: keep-all; }
+article th, article td .katex { white-space: nowrap; }
 article th { background: var(--box); }
