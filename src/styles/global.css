@@ -39,15 +39,13 @@ blockquote p { margin: 0; }
   .formula-box { padding: 12px 14px; }
 }
 .site-header { row-gap: 10px; }
-.grade-menu select, .filters select {
+.grade-menu select {
   font: inherit; font-size: .9rem; color: var(--fg); background: var(--bg);
   border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; max-width: 100%;
 }
 .grade-menu { margin-left: 16px; display: flex; gap: 8px; }
 .grade-menu select:disabled { opacity: .5; }
 @media (max-width: 560px) { .grade-menu { margin-left: 0; width: 100%; } .grade-menu select { flex: 1; min-width: 0; } }
-.filters { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 8px; }
-.filters label { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: .95rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* 본문 표: 화면보다 넓으면 표 안에서만 가로 스크롤 */
 article table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 16px 0; font-size: .95rem; }
