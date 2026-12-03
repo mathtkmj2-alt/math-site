@@ -1,30 +1,54 @@
 ---
-// 상단 메뉴의 학년·학기 바로가기 드롭다운
+// 상단 메뉴의 학년 / 학기 바로가기 드롭다운 (두 개로 분리)
 import { u } from '../url';
 import { LEVELS, GRADES, HAS_TERMS, gradeLabel, type Level } from '../levels';
-const groups = (Object.keys(LEVELS) as Level[]).map(level => ({
-  name: LEVELS[level].name,
-  options: GRADES[level].flatMap(g => HAS_TERMS[level]
-    ? [1, 2].map(t => ({ value: u(`/level/${level}/?grade=${encodeURIComponent(g)}&term=${t}`), label: `${g} ${t}학기` }))
-    : [{ value: u(`/level/${level}/?grade=${encodeURIComponent(g)}`), label: `${LEVELS[level].name} ${gradeLabel(g)}` }]),
-}));
+const levels = Object.keys(LEVELS) as Level[];
 ---
-<label class="grade-menu">
-  <span class="sr-only">학년·학기 바로가기</span>
-  <select id="grade-menu" aria-label="학년·학기 바로가기">
-    <option value="">학년·학기 선택</option>
-    {groups.map(gr => (
-      <optgroup label={gr.name}>
-        {gr.options.map(o => <option value={o.value}>{o.label}</option>)}
+<div class="grade-menu" data-base={u('/level/')}>
+  <select id="gm-grade" aria-label="학년 선택">
+    <option value="">학년 선택</option>
+    {levels.map(level => (
+      <optgroup label={LEVELS[level].name}>
+        {GRADES[level].map(g => (
+          <option value={g} data-level={level} data-terms={HAS_TERMS[level] ? '1' : ''}>
+            {level === 'elementary' ? `초등 ${gradeLabel(g)}` : level === 'middle' ? g : gradeLabel(g)}
+          </option>
+        ))}
       </optgroup>
     ))}
   </select>
-</label>
+  <select id="gm-term" aria-label="학기 선택" disabled>
+    <option value="">학기 전체</option>
+    <option value="1">1학기</option>
+    <option value="2">2학기</option>
+  </select>
+</div>
 <script is:inline>
   (() => {
-    const s = document.getElementById('grade-menu');
-    const here = location.pathname.replace(/\/$/, '') + location.search;
-    for (const o of s.options) if (o.value && o.value.replace(/\/(\?|$)/, '$1') === here) o.selected = true;
-    s.addEventListener('change', () => { if (s.value) location.href = s.value; });
+    const box = document.querySelector('.grade-menu');
+    const g = document.getElementById('gm-grade'), t = document.getElementById('gm-term');
+    const base = box.dataset.base;
+    // 현재 주소에 맞춰 미리 선택
+    const m = location.pathname.match(/\/level\/(\w+)\/?$/);
+    const q = new URLSearchParams(location.search);
+    if (m && q.get('grade')) {
+      for (const o of g.options) if (o.value === q.get('grade') && o.dataset.level === m[1]) o.selected = true;
+    }
+    const sync = () => {
+      const o = g.selectedOptions[0];
+      t.disabled = !(o && o.dataset.terms);
+      if (t.disabled) t.value = '';
+    };
+    sync();
+    if (!t.disabled && q.get('term')) t.value = q.get('term');
+    const go = () => {
+      const o = g.selectedOptions[0];
+      if (!o || !o.value) return;
+      const p = new URLSearchParams({ grade: o.value });
+      if (!t.disabled && t.value) p.set('term', t.value);
+      location.href = base + o.dataset.level + '/?' + p;
+    };
+    g.addEventListener('change', () => { sync(); go(); });
+    t.addEventListener('change', go);
   })();
 </script>
