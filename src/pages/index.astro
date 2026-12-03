@@ -3,19 +3,77 @@ import { u } from '../url';
 import Base from '../layouts/Base.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { getCollection } from 'astro:content';
-import { LEVELS } from '../levels';
+import { LEVELS, type Level } from '../levels';
 const all = await getCollection('concepts');
+const byId = new Map(all.map(c => [c.id, c]));
+
+// 첫 화면에서 바로 열어 볼 대표 개념
+const FEATURED: Record<Level, string[]> = {
+  elementary: [
+    'elementary/place-value',
+    'elementary/factors-multiples',
+    'elementary/fraction-basics',
+    'elementary/triangle-area',
+    'elementary/circle-area',
+    'elementary/ratio-percent',
+  ],
+  middle: [
+    'middle/prime-factorization',
+    'middle/linear-equation',
+    'middle/linear-function',
+    'middle/pythagorean-theorem',
+    'middle/quadratic-formula',
+    'middle/similarity',
+  ],
+  high: [
+    'high/arithmetic-sequence',
+    'high/log-properties',
+    'high/trig-functions',
+    'high/derivative-definition',
+    'high/circle-equation',
+    'high/binomial-theorem',
+  ],
+};
+const featured = (level: Level) =>
+  FEATURED[level].map(id => byId.get(id)).filter(c => c !== undefined);
+const levels = Object.keys(LEVELS) as Level[];
+const count = (level: Level) => all.filter(c => c.data.level === level).length;
 ---
 <Base title="수학 개념 노트">
   <h1>초·중·고 수학, 공식이 왜 그런지까지</h1>
   <p>개념과 공식을 학년별로 정리하고, 각 공식이 <strong>어떻게 나왔는지</strong> 유도 과정을 함께 적었습니다. 회원가입 없이 바로 볼 수 있습니다.</p>
   <ul class="card-list">
-    {Object.entries(LEVELS).map(([key, l]) => (
+    {levels.map(key => (
       <li><a class={`level-card ${key}`} href={u(`/level/${key}`)}>
-        <strong>{l.name} 수학</strong> <span class="sub">({all.filter(c => c.data.level === key).length}개)</span>
-        <div class="sub">{l.desc}</div>
+        <strong>{LEVELS[key].name} 수학</strong> <span class="sub">({count(key)}개)</span>
+        <div class="sub">{LEVELS[key].desc}</div>
       </a></li>
     ))}
   </ul>
+
+  <h2>학년·학기로 찾기</h2>
+  <p>화면 위쪽의 <strong>학년 선택</strong> 메뉴에서 학년(고등은 과목)을 고르면 그 학년의 개념 목록으로 바로 이동합니다. 초등·중등은 이어서 <strong>학기</strong>를 골라 1학기·2학기로 범위를 좁힐 수 있습니다. 목록은 교과서 단원 순서를 따르고, 각 개념에는 먼저 알면 좋은 선행 개념과 이어서 볼 개념이 연결되어 있습니다.</p>
+
+  {levels.map(key => (
+    <section>
+      <h2>{LEVELS[key].name} 대표 개념</h2>
+      <ul class="card-list">
+        {featured(key).map(c => (
+          <li><a href={u(`/concepts/${c.id}`)}>
+            <strong>{c.data.title}</strong>
+            <div class="sub">{c.data.summary}</div>
+          </a></li>
+        ))}
+      </ul>
+      <p class="meta"><a href={u(`/level/${key}`)}>{LEVELS[key].name} 수학 전체 {count(key)}개 보기 →</a></p>
+    </section>
+  ))}
+
+  <h2>읽는 방법</h2>
+  <ol>
+    <li><strong>대표 공식</strong>을 먼저 확인합니다.</li>
+    <li><strong>유도 과정</strong>을 따라가며 공식이 어디에서 나왔는지 봅니다.</li>
+    <li><strong>예시</strong>와 <strong>자주 하는 실수</strong>로 실제 문제에서 주의할 지점을 정리합니다.</li>
+  </ol>
   <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_LIST} />
 </Base>

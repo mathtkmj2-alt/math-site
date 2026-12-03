@@ -1,17 +1,14 @@
 ---
-// Google AdSense 광고 슬롯. PUBLIC_ADSENSE_CLIENT가 없으면 자리표시만 보여줍니다.
+// Google AdSense 광고 슬롯. 슬롯 ID가 없으면(승인 전) 아무것도 그리지 않습니다.
 interface Props { adSlot?: string; label?: string }
 const { adSlot: slot = '', label = '광고' } = Astro.props;
-const client = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+const client = import.meta.env.PUBLIC_ADSENSE_CLIENT || 'ca-pub-8664760068391972';
+const show = Boolean(client && slot);
 ---
-<aside class="ad" aria-label={label}>
-  {client && slot ? (
-    <>
-      <ins class="adsbygoogle" style="display:block" data-ad-client={client}
-        data-ad-slot={slot} data-ad-format="auto" data-full-width-responsive="true"></ins>
-      <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </>
-  ) : (
-    <div class="ad-placeholder">광고 영역</div>
-  )}
-</aside>
+{show && (
+  <aside class="ad" aria-label={label}>
+    <ins class="adsbygoogle" style="display:block" data-ad-client={client}
+      data-ad-slot={slot} data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </aside>
+)}

@@ -5,7 +5,8 @@ import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 interface Props { title: string; description?: string }
 const { title, description = '초등·중등·고등 수학 개념과 공식, 그리고 유도 과정을 한곳에 정리했습니다.' } = Astro.props;
-const client = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+// 배포 환경변수가 없어도 게시자 ID는 고정값으로 넣습니다(검색엔진 확인 메타태그와 같은 방식).
+const client = import.meta.env.PUBLIC_ADSENSE_CLIENT || 'ca-pub-8664760068391972';
 const googleVerify = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || 'O8VQ673AoXmEUj62V9SoiXNSgXr_GW_yUG-3PstelOg';
 const naverVerify = import.meta.env.PUBLIC_NAVER_SITE_VERIFICATION || '8e968f78b974fd7d7f51bfd55376a5732885113e';
 const fullTitle = title === '수학 개념 노트' ? title : `${title} | 수학 개념 노트`;
