@@ -46,6 +46,7 @@ for (const f of targets) {
   for (const fx of data.formulas || []) {
     if (!fx || typeof fx.name !== 'string' || typeof fx.tex !== 'string') { err(f, 'formulas 항목에는 name과 tex가 필요합니다'); continue; }
     render(f, fx.tex, true);
+    for (const m of String(fx.name).matchAll(/\$([^$]+)\$/g)) render(f, m[1], false);
     if (fx.note) for (const m of String(fx.note).matchAll(/\$([^$]+)\$/g)) render(f, m[1], false);
   }
   for (const p of data.points || []) {

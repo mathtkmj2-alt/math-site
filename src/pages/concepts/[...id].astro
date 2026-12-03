@@ -21,7 +21,7 @@ const inline = (line: string) => line.split(/(\$[^$]+\$)/).map(part =>
     : esc(part).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')).join('');
 const pointsHtml = d.points.map(inline);
 const formulasHtml = d.formulas.map(f => ({
-  name: esc(f.name), note: f.note ? inline(f.note) : '',
+  name: inline(f.name), note: f.note ? inline(f.note) : '',
   tex: katex.renderToString(f.tex, { displayMode: true, throwOnError: false, strict: false }),
 }));
 const prereqs = all.filter(c => d.prerequisites.includes(c.id));
