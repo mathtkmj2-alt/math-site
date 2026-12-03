@@ -1,9 +1,12 @@
-# 전체 목차 (2022 개정 교육과정 기준 초안)
+# 전체 목차 (2022 개정 교육과정 기준)
+
+> 근거: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정의 성취기준과 고려 사항.
+> 공식 문서는 초등은 2개 학년씩(1~2, 3~4, 5~6), 중학교는 1~3학년을 한 묶음으로 제시합니다.
+> 중학교 학년 배치는 2022 개정 교과서 목차를 따랐고, 출판사마다 순서가 조금 다를 수 있습니다.
 
 - [x] = 작성 완료, [ ] = 작성 예정
 - 괄호 안 영문은 파일 이름(주소)으로 쓸 id입니다.
 - ★ = 공식 유도가 핵심인 항목, 표시가 없는 항목은 개념 설명 위주
-- 학년·과목 배치는 교과서마다 조금씩 다를 수 있어 확정 전 확인이 필요합니다.
 
 ---
 
@@ -38,9 +41,9 @@
 - [ ] 여러 가지 사각형 (사다리꼴, 평행사변형, 마름모, 직사각형, 정사각형) (`quadrilateral-types`)
 - [ ] 다각형과 대각선 (`polygons`)
 - [ ] 평면도형의 이동 (밀기, 뒤집기, 돌리기) (`transformations`)
-- [ ] 들이와 무게 (`volume-weight-units`)
-- [ ] 막대그래프와 꺾은선그래프 (`bar-line-graph`)
-- [ ] 규칙과 대응 (`correspondence`)
+- [ ] 길이·들이·무게·시간의 단위 (mm, km, L, mL, g, kg, t, 초) (`units`)
+- [ ] 그림그래프, 막대그래프, 꺾은선그래프 (`bar-line-graph`)
+- [ ] 규칙 찾기와 등호를 사용한 식 (`patterns-and-equality`)
 
 ### 5~6학년
 - [ ] 자연수의 혼합 계산 (계산 순서) (`order-of-operations`)
@@ -51,6 +54,7 @@
 - [ ] 분수의 나눗셈 (왜 뒤집어서 곱할까?) ★ (`fraction-division`)
 - [ ] 소수의 곱셈 ★ (`decimal-multiplication`)
 - [ ] 소수의 나눗셈 ★ (`decimal-division`)
+- [ ] 분수와 소수의 관계 ★ (`fraction-decimal`)
 - [ ] 수의 범위와 어림하기 (이상·이하·초과·미만, 올림·버림·반올림) (`rounding`)
 - [ ] 합동과 대칭 (`congruence-symmetry`)
 - [ ] 직사각형·정사각형의 넓이 ★ (`rectangle-area`)
@@ -62,13 +66,15 @@
 - [ ] 원주와 원주율 ★ (`circumference`)
 - [x] 원의 넓이 ★ (`circle-area`)
 - [ ] 직육면체와 정육면체, 전개도 (`cuboid`)
+- [ ] 넓이와 부피의 단위 (cm², m², km², cm³, m³) (`area-volume-units`)
 - [ ] 직육면체의 부피와 겉넓이 ★ (`cuboid-volume`)
 - [ ] 각기둥과 각뿔 (`prisms-pyramids`)
 - [ ] 원기둥, 원뿔, 구 (`cylinder-cone-sphere`)
 - [ ] 쌓기나무 (공간과 입체) (`stacked-cubes`)
 - [ ] 평균 ★ (`mean`)
 - [ ] 가능성 (`likelihood`)
-- [ ] 그림그래프, 띠그래프, 원그래프 (`pictograph-pie-chart`)
+- [ ] 띠그래프와 원그래프 (`band-pie-chart`)
+- [ ] 대응 관계 (`correspondence`)
 - [ ] 비와 비율, 백분율 ★ (`ratio-percent`)
 - [ ] 비례식과 비례배분 ★ (`proportion`)
 
@@ -119,8 +125,8 @@
 - [ ] 삼각형의 내심 ★ (`incenter`)
 - [ ] 평행사변형의 성질 ★ (`parallelogram-properties`)
 - [ ] 여러 가지 사각형의 관계 (`quadrilateral-relations`)
-- [ ] 도형의 닮음과 닮음 조건 ★ (`similarity`)
-- [ ] 닮은 도형의 넓이 비와 부피 비 ★ (`similarity-ratios`)
+- [ ] 도형의 닮음과 닮음비 ★ (`similarity`)
+- [ ] 삼각형의 닮음 조건 ★ (`triangle-similarity`)
 - [ ] 삼각형과 평행선 (선분의 길이의 비) ★ (`triangle-proportionality`)
 - [ ] 삼각형 두 변의 중점을 연결한 선분 ★ (`midpoint-theorem`)
 - [ ] 삼각형의 무게중심 ★ (`centroid`)
@@ -144,9 +150,8 @@
 - [ ] 원의 현에 대한 성질 ★ (`chord-properties`)
 - [ ] 원의 접선의 성질 ★ (`tangent-properties`)
 - [ ] 원주각의 성질 ★ (`inscribed-angle`)
-- [ ] 원에 내접하는 사각형 ★ (`cyclic-quadrilateral`)
 - [ ] 산포도: 분산과 표준편차 ★ (`variance-std`)
-- [ ] 상자그림 (`box-plot`)
+- [ ] 사분위수와 상자그림 (`box-plot`)
 - [ ] 산점도와 상관관계 (`scatter-correlation`)
 
 ---
@@ -163,6 +168,7 @@
 - [ ] 이차방정식의 판별식 ★ (`discriminant`)
 - [ ] 근과 계수의 관계 ★ (`vieta`)
 - [ ] 이차방정식과 이차함수의 관계 (`quadratic-equation-function`)
+- [ ] 이차함수의 그래프와 직선의 위치 관계 ★ (`quadratic-line`)
 - [ ] 이차함수의 최대·최소 ★ (`quadratic-extrema`)
 - [ ] 삼차방정식과 사차방정식 (`cubic-quartic-equations`)
 - [ ] 연립이차방정식 (`simultaneous-quadratic`)
@@ -188,7 +194,7 @@
 - [ ] 명제와 조건, 역·이·대우 (`propositions`)
 - [ ] 필요조건과 충분조건 (`necessary-sufficient`)
 - [ ] 귀류법과 대우를 이용한 증명 (`proof-methods`)
-- [ ] 절대부등식 (산술평균 ≥ 기하평균, 코시-슈바르츠) ★ (`am-gm`)
+- [ ] 절대부등식 (산술평균과 기하평균) ★ (`am-gm`)
 - [ ] 함수의 뜻과 일대일대응 (`functions`)
 - [ ] 합성함수 (`composite-functions`)
 - [ ] 역함수 ★ (`inverse-functions`)
@@ -203,9 +209,9 @@
 - [ ] 상용로그 (`common-logarithm`)
 - [ ] 지수함수와 그래프 (`exponential-function`)
 - [ ] 로그함수와 그래프 (`logarithmic-function`)
-- [ ] 지수·로그 방정식과 부등식 (`exp-log-equations`)
+- [ ] 지수함수·로그함수의 활용 (방정식과 부등식) (`exp-log-equations`)
 - [ ] 일반각과 호도법 ★ (`radian`)
-- [ ] 삼각함수의 정의와 관계 (sin²θ + cos²θ = 1) ★ (`trig-functions`)
+- [ ] 삼각함수의 정의와 성질 (sin²θ + cos²θ = 1) ★ (`trig-functions`)
 - [ ] 삼각함수의 그래프와 주기 (`trig-graphs`)
 - [ ] 사인법칙 ★ (`law-of-sines`)
 - [ ] 코사인법칙 ★ (`law-of-cosines`)
@@ -218,6 +224,7 @@
 - [ ] 합의 기호 Σ와 성질 (`sigma-notation`)
 - [ ] 자연수 거듭제곱의 합 (Σk, Σk², Σk³) ★ (`power-sums`)
 - [ ] 여러 가지 수열의 합 (부분분수) ★ (`telescoping-sums`)
+- [ ] 수열의 귀납적 정의 (`recursive-sequences`)
 - [ ] 수학적 귀납법 ★ (`mathematical-induction`)
 
 ### 미적분Ⅰ
@@ -241,7 +248,6 @@
 - [ ] 속도와 이동 거리 ★ (`distance-from-velocity`)
 
 ### 확률과 통계
-- [ ] 원순열 ★ (`circular-permutations`)
 - [ ] 중복순열 ★ (`permutations-with-repetition`)
 - [ ] 같은 것이 있는 순열 ★ (`multiset-permutations`)
 - [ ] 중복조합 ★ (`combinations-with-repetition`)
@@ -254,9 +260,10 @@
 - [ ] 이산확률변수의 평균·분산 ★ (`discrete-random-variable`)
 - [ ] 이항분포의 평균·분산 ★ (`binomial-distribution`)
 - [ ] 연속확률변수와 확률밀도함수 (`continuous-random-variable`)
-- [ ] 정규분포와 표준화 ★ (`normal-distribution`)
-- [ ] 모집단과 표본, 표본평균의 분포 ★ (`sampling-distribution`)
+- [ ] 정규분포와 표준정규분포, 이항분포와의 관계 ★ (`normal-distribution`)
+- [ ] 모집단과 표본, 표본평균과 표본비율의 분포 ★ (`sampling-distribution`)
 - [ ] 모평균의 추정 (신뢰구간) ★ (`confidence-interval`)
+- [ ] 모비율의 추정 ★ (`proportion-estimation`)
 
 ### 미적분Ⅱ
 - [ ] 수열의 극한 (`sequence-limits`)
@@ -265,7 +272,6 @@
 - [ ] 무리수 e와 자연로그 ★ (`number-e`)
 - [ ] 지수함수·로그함수의 극한과 미분 ★ (`exp-log-derivatives`)
 - [ ] 삼각함수의 덧셈정리 ★ (`trig-addition-formulas`)
-- [ ] 배각·반각 공식 ★ (`double-half-angle`)
 - [ ] lim sin x / x = 1 ★ (`sinx-over-x`)
 - [ ] 삼각함수의 미분 ★ (`trig-derivatives`)
 - [ ] 몫의 미분법 ★ (`quotient-rule`)
@@ -273,24 +279,24 @@
 - [ ] 매개변수로 나타낸 함수의 미분 ★ (`parametric-derivatives`)
 - [ ] 음함수와 역함수의 미분 ★ (`implicit-inverse-derivatives`)
 - [ ] 이계도함수, 오목·볼록과 변곡점 (`concavity`)
+- [ ] 여러 가지 함수의 부정적분 (xⁿ, 지수함수, 삼각함수) ★ (`integrals-of-functions`)
 - [ ] 치환적분법 ★ (`substitution`)
 - [ ] 부분적분법 ★ (`integration-by-parts`)
 - [ ] 정적분과 급수의 합 (구분구적법) ★ (`riemann-sums`)
-- [ ] 입체도형의 부피 ★ (`volume-by-integration`)
-- [ ] 곡선의 길이 ★ (`arc-length`)
+- [ ] 정적분과 도형의 넓이, 입체도형의 부피 ★ (`volume-by-integration`)
 
 ### 기하
 - [ ] 포물선 ★ (`parabola`)
 - [ ] 타원 ★ (`ellipse`)
 - [ ] 쌍곡선 ★ (`hyperbola`)
 - [ ] 이차곡선의 접선 ★ (`conic-tangents`)
-- [ ] 벡터의 뜻과 연산 (`vectors`)
-- [ ] 위치벡터와 내분점 ★ (`position-vectors`)
-- [ ] 벡터의 성분 (`vector-components`)
-- [ ] 벡터의 내적 ★ (`dot-product`)
-- [ ] 벡터를 이용한 직선과 원의 방정식 ★ (`vector-lines-circles`)
 - [ ] 직선과 평면의 위치 관계 (`lines-planes-space`)
 - [ ] 삼수선 정리 ★ (`three-perpendiculars`)
 - [ ] 정사영 ★ (`orthogonal-projection`)
-- [ ] 공간좌표, 두 점 사이 거리 ★ (`space-coordinates`)
+- [ ] 공간좌표, 두 점 사이 거리와 내분점 ★ (`space-coordinates`)
 - [ ] 구의 방정식 ★ (`sphere-equation`)
+- [ ] 벡터의 뜻과 연산 (평면벡터·공간벡터) (`vectors`)
+- [ ] 위치벡터와 벡터의 성분 ★ (`position-vectors`)
+- [ ] 벡터의 내적 ★ (`dot-product`)
+- [ ] 벡터를 이용한 직선의 방정식 ★ (`vector-line-equation`)
+- [ ] 벡터를 이용한 평면의 방정식 ★ (`plane-equation`)
