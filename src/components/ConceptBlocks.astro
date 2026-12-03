@@ -1,0 +1,26 @@
+---
+// 학년·학기 묶음 목록. showTitles=false면 묶음 제목을 숨김(한 학기만 보일 때)
+import { u } from '../url';
+import { gradePath, type Level } from '../levels';
+import type { toBlocks } from '../listing';
+interface Props { level: Level; blocks: ReturnType<typeof toBlocks>; showTitles?: boolean }
+const { level, blocks, showTitles = true } = Astro.props;
+---
+{blocks.map(b => (
+  <section class="term-block">
+    {showTitles && <h2 class="term-title"><a href={u(gradePath(level, b.grade, b.term))}>{b.label}</a></h2>}
+    {b.units.map(un => (
+      <section class="concept-group">
+        <h3>{un.category}</h3>
+        <ul class="card-list">
+          {un.list.map(c => (
+            <li><a href={u(`/concepts/${c.id}`)}>
+              <strong>{c.data.title}</strong>
+              <div class="sub">{c.data.summary}</div>
+            </a></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </section>
+))}

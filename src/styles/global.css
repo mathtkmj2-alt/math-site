@@ -75,3 +75,11 @@ article table { display: block; max-width: 100%; overflow-x: auto; border-collap
 article th, article td { border: 1px solid var(--line); padding: 6px 10px; text-align: center; word-break: keep-all; }
 article th, article td .katex { white-space: nowrap; }
 article th { background: var(--box); }
+.eyebrow a { color: inherit; }
+.term-title a { color: inherit; }
+/* 이전·다음 개념 */
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 32px 0 8px; }
+.pager a { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; color: var(--fg); }
+.pager a:hover { border-color: var(--accent); text-decoration: none; }
+.pager .next { text-align: right; grid-column: 2; }
+.pager .sub { color: var(--muted); font-size: .85rem; }

@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { getCollection, render } from 'astro:content';
 import katex from 'katex';
-import { LEVELS, gradeLabel, termOf } from '../../levels';
+import { LEVELS, gradeLabel, gradePath, termOf } from '../../levels';
 export async function getStaticPaths() {
   const all = await getCollection('concepts');
   return all.map(entry => ({ params: { id: entry.id }, props: { entry, all } }));
@@ -25,12 +25,22 @@ const formulasHtml = d.formulas.map(f => ({
   tex: katex.renderToString(f.tex, { displayMode: true, throwOnError: false, strict: false }),
 }));
 const prereqs = all.filter(c => d.prerequisites.includes(c.id));
-const related = all.filter(c => c.data.prerequisites.includes(entry.id));
+const byOrder = (a: typeof entry, b: typeof entry) => a.data.order - b.data.order;
+// 이 개념을 선행으로 하는 개념들 = 다음에 배울 개념
+const related = all.filter(c => c.data.prerequisites.includes(entry.id)).sort(byOrder);
+// 같은 학교급 안에서 목차 순서상 이전·다음 개념
+const seq = all.filter(c => c.data.level === d.level).sort(byOrder);
+const at = seq.findIndex(c => c.id === entry.id);
+const prev = seq[at - 1], next = seq[at + 1];
+// 위쪽 안내: 다음에 배울 개념(없으면 목차상 다음 개념)
+const nextUp = (related.length ? related : next ? [next] : []).slice(0, 4);
+const term = termOf(d.level, d.category, d.term);
+const gradeText = (d.level === 'elementary' ? gradeLabel(d.grade) : d.grade) + (term ? ` ${term}학기` : '');
 ---
 <Base title={`${d.title} 공식과 유도 과정`} description={d.summary}>
   <article>
     <p class="meta">
-      <a class={`level-link ${d.level}`} href={u(`/level/${d.level}`)}>{LEVELS[d.level].name}</a> › {d.category} · {d.level === 'elementary' ? gradeLabel(d.grade) : d.grade}{termOf(d.level, d.category, d.term) ? ` ${termOf(d.level, d.category, d.term)}학기` : ''}
+      <a class={`level-link ${d.level}`} href={u(`/level/${d.level}`)}>{LEVELS[d.level].name}</a> › <a href={u(gradePath(d.level, d.grade, term))}>{gradeText}</a> · {d.category}
     </p>
     <h1>{d.title}</h1>
     <p>{d.summary}</p>
@@ -51,11 +61,18 @@ const related = all.filter(c => c.data.prerequisites.includes(entry.id));
     {prereqs.length > 0 && (
       <p class="meta">먼저 알면 좋은 개념: {prereqs.map((p, i) => <>{i > 0 && ', '}<a href={u(`/concepts/${p.id}`)}>{p.data.title}</a></>)}</p>
     )}
+    {nextUp.length > 0 && (
+      <p class="meta">다음에 배울 개념: {nextUp.map((p, i) => <>{i > 0 && ', '}<a href={u(`/concepts/${p.id}`)}>{p.data.title}</a></>)}</p>
+    )}
     <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_TOP} />
     <Content />
+    <nav class="pager" aria-label="이전·다음 개념">
+      {prev ? <a class="prev" href={u(`/concepts/${prev.id}`)}><span class="sub">← 이전 개념</span><strong>{prev.data.title}</strong></a> : <span />}
+      {next ? <a class="next" href={u(`/concepts/${next.id}`)}><span class="sub">다음 개념 →</span><strong>{next.data.title}</strong></a> : <span />}
+    </nav>
     <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_BOTTOM} />
     {related.length > 0 && (
-      <section><h2>이어서 볼 개념</h2>
+      <section><h2>다음에 배울 개념</h2>
         <ul class="card-list">{related.map(r => <li><a href={u(`/concepts/${r.id}`)}><strong>{r.data.title}</strong><div class="sub">{r.data.summary}</div></a></li>)}</ul>
       </section>
     )}

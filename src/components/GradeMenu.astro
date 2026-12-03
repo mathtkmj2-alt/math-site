@@ -1,16 +1,18 @@
 ---
-// 상단 메뉴의 학년 / 학기 바로가기 드롭다운 (두 개로 분리)
+// 상단 메뉴: 학년(과목) / 학기 드롭다운. 고르면 해당 학년·학기의 고유 주소로 이동
 import { u } from '../url';
-import { LEVELS, GRADES, HAS_TERMS, gradeLabel, type Level } from '../levels';
+import { LEVELS, GRADES, HAS_TERMS, gradeLabel, gradePath, type Level } from '../levels';
 const levels = Object.keys(LEVELS) as Level[];
 ---
-<div class="grade-menu" data-base={u('/level/')}>
+<div class="grade-menu">
   <select id="gm-grade" aria-label="학년 선택">
     <option value="">학년 선택</option>
     {levels.map(level => (
       <optgroup label={LEVELS[level].name}>
         {GRADES[level].map(g => (
-          <option value={g} data-level={level} data-terms={HAS_TERMS[level] ? '1' : ''}>
+          <option value={u(gradePath(level, g))}
+            data-t1={HAS_TERMS[level] ? u(gradePath(level, g, 1)) : ''}
+            data-t2={HAS_TERMS[level] ? u(gradePath(level, g, 2)) : ''}>
             {level === 'elementary' ? `초등 ${gradeLabel(g)}` : level === 'middle' ? g : gradeLabel(g)}
           </option>
         ))}
@@ -25,30 +27,23 @@ const levels = Object.keys(LEVELS) as Level[];
 </div>
 <script is:inline>
   (() => {
-    const box = document.querySelector('.grade-menu');
     const g = document.getElementById('gm-grade'), t = document.getElementById('gm-term');
-    const base = box.dataset.base;
-    // 현재 주소에 맞춰 미리 선택
-    const m = location.pathname.match(/\/level\/(\w+)\/?$/);
-    const q = new URLSearchParams(location.search);
-    if (m && q.get('grade')) {
-      for (const o of g.options) if (o.value === q.get('grade') && o.dataset.level === m[1]) o.selected = true;
+    // 현재 주소에 맞춰 미리 선택: /level/x/slug/ 또는 /level/x/slug-학기/
+    const path = location.pathname.replace(/\/?$/, '/');
+    for (const o of g.options) {
+      if (!o.value) continue;
+      if (o.value === path) o.selected = true;
+      else if (o.dataset.t1 === path) { o.selected = true; t.value = '1'; }
+      else if (o.dataset.t2 === path) { o.selected = true; t.value = '2'; }
     }
-    const sync = () => {
-      const o = g.selectedOptions[0];
-      t.disabled = !(o && o.dataset.terms);
-      if (t.disabled) t.value = '';
-    };
+    const sync = () => { const o = g.selectedOptions[0]; t.disabled = !(o && o.dataset.t1); if (t.disabled) t.value = ''; };
     sync();
-    if (!t.disabled && q.get('term')) t.value = q.get('term');
     const go = () => {
       const o = g.selectedOptions[0];
       if (!o || !o.value) return;
-      const p = new URLSearchParams({ grade: o.value });
-      if (!t.disabled && t.value) p.set('term', t.value);
-      location.href = base + o.dataset.level + '/?' + p;
+      location.href = t.value ? o.dataset['t' + t.value] : o.value;
     };
-    g.addEventListener('change', () => { sync(); go(); });
+    g.addEventListener('change', () => { t.value = ''; sync(); go(); });
     t.addEventListener('change', go);
   })();
 </script>

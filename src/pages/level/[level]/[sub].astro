@@ -1,0 +1,41 @@
+---
+// 학년·과목 쪽, 학기 쪽 (예: /level/high/calculus-2/, /level/middle/1-1/)
+import { u } from '../../../url';
+import Base from '../../../layouts/Base.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import ConceptBlocks from '../../../components/ConceptBlocks.astro';
+import { LEVELS, GRADES, HAS_TERMS, GRADE_ALIAS, gradePath, gradeSlug, gradeTitle, type Level } from '../../../levels';
+import { getEntries, toBlocks } from '../../../listing';
+export async function getStaticPaths() {
+  const paths = [];
+  for (const level of Object.keys(LEVELS) as Level[]) {
+    const entries = await getEntries(level);
+    for (const grade of GRADES[level]) {
+      const inGrade = entries.filter(e => e.grade === grade);
+      if (!inGrade.length) continue;
+      paths.push({ params: { level, sub: gradeSlug(grade) }, props: { level, grade, term: null, entries: inGrade } });
+      if (HAS_TERMS[level]) for (const term of [1, 2] as const) {
+        const inTerm = inGrade.filter(e => e.term === term);
+        if (inTerm.length) paths.push({ params: { level, sub: gradeSlug(grade, term) }, props: { level, grade, term, entries: inTerm } });
+      }
+    }
+  }
+  return paths;
+}
+const { level, grade, term, entries } = Astro.props as { level: Level; grade: string; term: 1 | 2 | null; entries: Awaited<ReturnType<typeof getEntries>> };
+const blocks = toBlocks(entries);
+const title = gradeTitle(level, grade, term);
+const alias = GRADE_ALIAS[grade];
+const name = LEVELS[level].name;
+const count = new Set(entries.map(e => e.c.id)).size;
+const units = [...new Set(entries.map(e => e.category))];
+const heading = level === 'high' ? `${title} 공식 정리` : `${title} 수학 개념·공식 정리`;
+---
+<Base
+  title={`${heading}${alias ? ` (${alias})` : ''}`}
+  description={`${title}${alias ? `(${alias})` : ''} 수학 개념 ${count}개의 공식과 유도 과정을 정리했습니다. ${units.slice(0, 6).join(', ')}${units.length > 6 ? ' 등' : ''}.`}>
+  <p class={`eyebrow ${level}`}><a href={u(`/level/${level}/`)}>{name} 수학</a>{term && <> › <a href={u(gradePath(level, grade))}>{gradeTitle(level, grade).replace(/^초등 /, '')}</a></>}</p>
+  <h1>{heading}</h1>
+  <ConceptBlocks level={level} blocks={blocks} showTitles={blocks.length > 1} />
+  <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_LIST} />
+</Base>

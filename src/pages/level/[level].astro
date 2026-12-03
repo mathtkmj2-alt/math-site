@@ -2,66 +2,30 @@
 import { u } from '../../url';
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
-import { getCollection } from 'astro:content';
-import { LEVELS, gradeLabel, termOf, type Level } from '../../levels';
+import ConceptBlocks from '../../components/ConceptBlocks.astro';
+import { LEVELS, GRADES, HAS_TERMS, gradePath, gradeTitle, type Level } from '../../levels';
+import { getEntries, toBlocks } from '../../listing';
 export function getStaticPaths() {
   return Object.keys(LEVELS).map(level => ({ params: { level } }));
 }
 const level = Astro.params.level as Level;
-const items = await getCollection('concepts', c => c.data.level === level);
-// 각 개념의 기본 위치 + 다른 학기에 함께 보일 위치
-const entries = items.flatMap(c => [
-  { c, grade: c.data.grade, term: termOf(level, c.data.category, c.data.term), category: c.data.category, order: c.data.order },
-  ...c.data.also.map(a => ({ c, grade: a.grade, term: a.term, category: a.category, order: a.order })),
-]).sort((a, b) => a.order - b.order);
-// 학년(과목)·학기 묶음 → 그 안의 단원 묶음
-const label = (grade: string, term: 1 | 2 | null) => `${gradeLabel(grade)}${term ? ` ${term}학기` : ''}`;
-const blocks = Object.values(Object.groupBy(entries, e => `${e.grade}|${e.term ?? ''}`)).map(list => {
-  const { grade, term } = list![0];
-  const units = Object.values(Object.groupBy(list!, e => e.category)).map(us => ({ category: us![0].category, list: us!.map(e => e.c) }));
-  return { grade, term, label: label(grade, term), units };
-});
-const gradeNames = Object.fromEntries(blocks.map(b => [b.grade, gradeLabel(b.grade)]));
+const entries = await getEntries(level);
+const blocks = toBlocks(entries);
+// 예전 주소(?grade=…&term=…)로 들어오면 새 주소로 보냄
+const redirects: Record<string, string> = {};
+for (const g of GRADES[level]) {
+  redirects[g] = u(gradePath(level, g));
+  if (HAS_TERMS[level]) for (const t of [1, 2] as const) redirects[`${g}|${t}`] = u(gradePath(level, g, t));
+}
+const name = LEVELS[level].name;
 ---
-<Base title={`${LEVELS[level].name} 수학 개념·공식 모음`} description={`${LEVELS[level].name} 수학 개념과 공식, 유도 과정 정리: ${LEVELS[level].desc}`}>
-  <p class={`eyebrow ${level}`}>{LEVELS[level].name} 수학</p>
-  <h1 id="page-title">전체 개념·공식</h1>
-  {blocks.map(b => (
-    <section class="term-block" data-grade={b.grade} data-term={b.term ?? ''}>
-      <h2 class="term-title">{b.label}</h2>
-      {b.units.map(un => (
-        <section class="concept-group">
-          <h3>{un.category}</h3>
-          <ul class="card-list">
-            {un.list.map(c => (
-              <li><a href={u(`/concepts/${c.id}`)}>
-                <strong>{c.data.title}</strong>
-                <div class="sub">{c.data.summary}</div>
-              </a></li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </section>
-  ))}
-  <p id="f-empty" class="meta" hidden>선택한 조건에 해당하는 개념이 아직 없습니다.</p>
-  <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_LIST} />
-  <script is:inline define:vars={{ gradeNames }}>
-    // 상단 메뉴에서 고른 학년·학기(주소의 ?grade=&term=)만 보여 주고, 제목에 표시
+<Base title={`${name} 수학 개념·공식 정리`} description={`${name} 수학 개념과 공식을 학년·학기별로 정리하고 유도 과정까지 설명합니다: ${LEVELS[level].desc}`}>
+  <script is:inline define:vars={{ redirects }}>
     const q = new URLSearchParams(location.search), g = q.get('grade'), t = q.get('term');
-    const blocks = [...document.querySelectorAll('.term-block')];
-    let shown = 0;
-    for (const s of blocks) {
-      const ok = (!g || s.dataset.grade === g) && (!t || s.dataset.term === t);
-      s.hidden = !ok; if (ok) shown++;
-    }
-    if (g && gradeNames[g]) {
-      const title = gradeNames[g] + (t ? ` ${t}학기` : '');
-      document.getElementById('page-title').textContent = title;
-      document.title = title + ' · ' + document.title;
-      // 한 학기만 보일 때는 묶음 제목이 제목과 겹치므로 숨김
-      if (shown === 1) for (const s of blocks) s.querySelector('.term-title').hidden = true;
-    }
-    document.getElementById('f-empty').hidden = shown > 0;
+    if (g) { const to = redirects[t ? `${g}|${t}` : g] || redirects[g]; if (to) location.replace(to); }
   </script>
+  <p class={`eyebrow ${level}`}>{name} 수학</p>
+  <h1>전체 개념·공식</h1>
+  <ConceptBlocks level={level} blocks={blocks} />
+  <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_LIST} />
 </Base>

@@ -31,3 +31,18 @@ const MIDDLE_TERM: Record<string, 1 | 2> = {
 export const termOf = (level: Level, category: string, term?: 1 | 2): 1 | 2 | null =>
   term ?? (level === 'middle' ? MIDDLE_TERM[category] ?? null : null);
 export const HAS_TERMS: Record<Level, boolean> = { elementary: true, middle: true, high: false };
+
+// 학년·과목별 고유 주소 (/level/<level>/<slug>/), 학기는 <slug>-<학기>
+export const GRADE_SLUG: Record<string, string> = {
+  '초1': '1', '초2': '2', '초3': '3', '초4': '4', '초5': '5', '초6': '6',
+  '중1': '1', '중2': '2', '중3': '3',
+  '공통수학1': 'common-math-1', '공통수학2': 'common-math-2', '대수': 'algebra',
+  '미적분Ⅰ': 'calculus-1', '확률과 통계': 'probability-statistics', '미적분Ⅱ': 'calculus-2', '기하': 'geometry',
+};
+export const gradeSlug = (grade: string, term?: 1 | 2 | null) => GRADE_SLUG[grade] + (term ? `-${term}` : '');
+export const gradePath = (level: Level, grade: string, term?: 1 | 2 | null) => `/level/${level}/${gradeSlug(grade, term)}/`;
+// 제목·검색용 이름: 초등은 "초등 3학년", 중등은 "중1", 고등은 과목명
+export const gradeTitle = (level: Level, grade: string, term?: 1 | 2 | null) =>
+  (level === 'elementary' ? `초등 ${gradeLabel(grade)}` : grade) + (term ? ` ${term}학기` : '');
+// 검색에서 흔히 쓰는 다른 표기
+export const GRADE_ALIAS: Record<string, string> = { '미적분Ⅰ': '미적분1', '미적분Ⅱ': '미적분2', '확률과 통계': '확통' };
