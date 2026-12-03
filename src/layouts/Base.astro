@@ -1,5 +1,6 @@
 ---
 import { u } from '../url';
+import GradeMenu from '../components/GradeMenu.astro';
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 interface Props { title: string; description?: string }
@@ -33,6 +34,7 @@ const fullTitle = title === '수학 개념 노트' ? title : `${title} | 수학 
       <a href={u("/level/middle")}>중등</a>
       <a href={u("/level/high")}>고등</a>
     </nav>
+    <GradeMenu />
   </header>
   <main><slot /></main>
   <footer class="site-footer">

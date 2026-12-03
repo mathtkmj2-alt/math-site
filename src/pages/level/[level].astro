@@ -3,29 +3,75 @@ import { u } from '../../url';
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { getCollection } from 'astro:content';
-import { LEVELS, type Level } from '../../levels';
+import { LEVELS, GRADES, HAS_TERMS, gradeLabel, termOf, type Level } from '../../levels';
 export function getStaticPaths() {
   return Object.keys(LEVELS).map(level => ({ params: { level } }));
 }
 const level = Astro.params.level as Level;
 const items = (await getCollection('concepts', c => c.data.level === level))
   .sort((a, b) => a.data.order - b.data.order);
-const byCategory = Object.groupBy(items, c => `${c.data.grade} · ${c.data.category}`);
+const groups = Object.values(Object.groupBy(items, c => `${c.data.grade}|${c.data.category}`)).map(list => {
+  const { grade, category } = list![0].data;
+  return { grade, category, term: termOf(level, category), list: list! };
+});
+const grades = [...GRADES[level], ...new Set(items.map(c => c.data.grade))].filter((g, i, a) => a.indexOf(g) === i && items.some(c => c.data.grade === g));
+const hasTerms = HAS_TERMS[level];
+const gradeWord = level === 'high' ? '과목' : '학년';
 ---
 <Base title={`${LEVELS[level].name} 수학 개념·공식 모음`} description={`${LEVELS[level].name} 수학 개념과 공식, 유도 과정 정리: ${LEVELS[level].desc}`}>
   <h1><span class={`badge ${level}`}>{LEVELS[level].name}</span> 수학 개념·공식</h1>
-  {Object.entries(byCategory).map(([cat, list]) => (
-    <section>
-      <h2>{cat}</h2>
+  <div class="filters">
+    <label>{gradeWord}
+      <select id="f-grade">
+        <option value="">전체</option>
+        {grades.map(g => <option value={g}>{gradeLabel(g)}</option>)}
+      </select>
+    </label>
+    {hasTerms && (
+      <label>학기
+        <select id="f-term">
+          <option value="">전체</option>
+          <option value="1">1학기</option>
+          <option value="2">2학기</option>
+        </select>
+      </label>
+    )}
+  </div>
+  {groups.map(g => (
+    <section class="concept-group" data-grade={g.grade} data-term={g.term ?? ''}>
+      <h2>{gradeLabel(g.grade)}{g.term ? ` ${g.term}학기` : ''} · {g.category}</h2>
       <ul class="card-list">
-        {list!.map(c => (
+        {g.list.map(c => (
           <li><a href={u(`/concepts/${c.id}`)}>
-            <strong>{c.data.title}</strong> <span class="sub">· {c.data.grade}</span>
+            <strong>{c.data.title}</strong>
             <div class="sub">{c.data.summary}</div>
           </a></li>
         ))}
       </ul>
     </section>
   ))}
+  <p id="f-empty" class="meta" hidden>선택한 조건에 해당하는 개념이 아직 없습니다.</p>
   <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_LIST} />
+  <script is:inline>
+    (() => {
+      const g = document.getElementById('f-grade'), t = document.getElementById('f-term');
+      const q = new URLSearchParams(location.search);
+      if (q.get('grade')) g.value = q.get('grade');
+      if (t && q.get('term')) t.value = q.get('term');
+      const apply = () => {
+        let shown = 0;
+        for (const s of document.querySelectorAll('.concept-group')) {
+          const ok = (!g.value || s.dataset.grade === g.value) && (!t || !t.value || s.dataset.term === t.value);
+          s.hidden = !ok; if (ok) shown++;
+        }
+        document.getElementById('f-empty').hidden = shown > 0;
+        const p = new URLSearchParams();
+        if (g.value) p.set('grade', g.value);
+        if (t && t.value) p.set('term', t.value);
+        history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : ''));
+      };
+      g.addEventListener('change', apply); if (t) t.addEventListener('change', apply);
+      apply();
+    })();
+  </script>
 </Base>

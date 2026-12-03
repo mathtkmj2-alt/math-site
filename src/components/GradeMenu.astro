@@ -1,0 +1,30 @@
+---
+// 상단 메뉴의 학년·학기 바로가기 드롭다운
+import { u } from '../url';
+import { LEVELS, GRADES, HAS_TERMS, gradeLabel, type Level } from '../levels';
+const groups = (Object.keys(LEVELS) as Level[]).map(level => ({
+  name: LEVELS[level].name,
+  options: GRADES[level].flatMap(g => HAS_TERMS[level]
+    ? [1, 2].map(t => ({ value: u(`/level/${level}/?grade=${encodeURIComponent(g)}&term=${t}`), label: `${g} ${t}학기` }))
+    : [{ value: u(`/level/${level}/?grade=${encodeURIComponent(g)}`), label: `${LEVELS[level].name} ${gradeLabel(g)}` }]),
+}));
+---
+<label class="grade-menu">
+  <span class="sr-only">학년·학기 바로가기</span>
+  <select id="grade-menu" aria-label="학년·학기 바로가기">
+    <option value="">학년·학기 선택</option>
+    {groups.map(gr => (
+      <optgroup label={gr.name}>
+        {gr.options.map(o => <option value={o.value}>{o.label}</option>)}
+      </optgroup>
+    ))}
+  </select>
+</label>
+<script is:inline>
+  (() => {
+    const s = document.getElementById('grade-menu');
+    const here = location.pathname.replace(/\/$/, '') + location.search;
+    for (const o of s.options) if (o.value && o.value.replace(/\/(\?|$)/, '$1') === here) o.selected = true;
+    s.addEventListener('change', () => { if (s.value) location.href = s.value; });
+  })();
+</script>
