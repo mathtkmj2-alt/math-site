@@ -35,6 +35,15 @@ h2 { margin-top: 2em; padding-bottom: .3em; border-bottom: 1px solid var(--line)
 .meta { color: var(--muted); font-size: .9rem; }
 .key-points { margin: 8px 0 0; padding-left: 1.2em; line-height: 1.75; }
 .key-points li + li { margin-top: 2px; }
+/* 이름 붙은 공식 목록 */
+.key-formulas { margin: 0; }
+.kf + .kf { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.kf dt { font-weight: 700; font-size: .95rem; }
+.kf dd { margin: 0; }
+.kf-tex .katex-display { margin: .35em 0 .1em; text-align: left; }
+.kf-tex .katex-display > .katex { text-align: left; }
+.kf-note { color: var(--muted); font-size: .88rem; }
+.key-points.after-list { border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 12px; }
 .formula-box > div + .key-points { border-top: 1px dashed var(--line); padding-top: 10px; }
 .formula-box { background: var(--box); border-left: 4px solid var(--accent); padding: 16px 20px; margin: 20px 0; border-radius: 6px; overflow-x: auto; }
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }

@@ -20,6 +20,10 @@ const inline = (line: string) => line.split(/(\$[^$]+\$)/).map(part =>
     ? katex.renderToString(part.slice(1, -1), { throwOnError: false, strict: false })
     : esc(part).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')).join('');
 const pointsHtml = d.points.map(inline);
+const formulasHtml = d.formulas.map(f => ({
+  name: esc(f.name), note: f.note ? inline(f.note) : '',
+  tex: katex.renderToString(f.tex, { displayMode: true, throwOnError: false, strict: false }),
+}));
 const prereqs = all.filter(c => d.prerequisites.includes(c.id));
 const related = all.filter(c => c.data.prerequisites.includes(entry.id));
 ---
@@ -31,8 +35,18 @@ const related = all.filter(c => c.data.prerequisites.includes(entry.id));
     <h1>{d.title}</h1>
     <p>{d.summary}</p>
     <div class="formula-box">
-      {d.formula.trim() && <div set:html={formulaHtml} />}
-      {pointsHtml.length > 0 && <ul class="key-points">{pointsHtml.map(h => <li set:html={h} />)}</ul>}
+      {formulasHtml.length > 0 ? (
+        <dl class="key-formulas">
+          {formulasHtml.map(f => (
+            <div class="kf">
+              <dt set:html={f.name} />
+              <dd class="kf-tex" set:html={f.tex} />
+              {f.note && <dd class="kf-note" set:html={f.note} />}
+            </div>
+          ))}
+        </dl>
+      ) : d.formula.trim() && <div set:html={formulaHtml} />}
+      {pointsHtml.length > 0 && <ul class={`key-points${formulasHtml.length ? ' after-list' : ''}`}>{pointsHtml.map(h => <li set:html={h} />)}</ul>}
     </div>
     {prereqs.length > 0 && (
       <p class="meta">먼저 알면 좋은 개념: {prereqs.map((p, i) => <>{i > 0 && ', '}<a href={u(`/concepts/${p.id}`)}>{p.data.title}</a></>)}</p>

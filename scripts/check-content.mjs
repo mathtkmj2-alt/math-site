@@ -42,6 +42,12 @@ for (const f of targets) {
   else err(f, "formula는 작은따옴표 한 줄로: formula: '...'");
   // 핵심 정리(points): 각 줄의 $...$ 수식 검사, 짝 안 맞는 $ 검사
   let data = {}; try { data = yaml.load(fm) || {}; } catch {}
+  // 이름 붙은 공식(formulas): 이름·공식 필수, 수식 검사
+  for (const fx of data.formulas || []) {
+    if (!fx || typeof fx.name !== 'string' || typeof fx.tex !== 'string') { err(f, 'formulas 항목에는 name과 tex가 필요합니다'); continue; }
+    render(f, fx.tex, true);
+    if (fx.note) for (const m of String(fx.note).matchAll(/\$([^$]+)\$/g)) render(f, m[1], false);
+  }
   for (const p of data.points || []) {
     if (typeof p !== 'string') { err(f, 'points 항목은 문자열이어야 합니다'); continue; }
     if ((p.match(/\$/g) || []).length % 2) err(f, `points의 $ 짝이 맞지 않음: ${p.slice(0, 40)}`);
