@@ -4,7 +4,7 @@ level: high
 grade: 대수
 category: 지수함수와 로그함수
 summary: 곱의 로그는 로그의 합, 몫의 로그는 로그의 차가 됩니다. 모두 지수법칙에서 바로 나옵니다.
-formula: '\log_a MN = \log_a M + \log_a N'
+formula: '\begin{aligned}&\log_a MN = \log_a M + \log_a N \\ &\log_a \frac{M}{N} = \log_a M - \log_a N \\ &\log_a M^k = k\log_a M \\ &\log_a b = \frac{\log_c b}{\log_c a}\end{aligned}'
 order: 3006
 prerequisites: [high/logarithm-definition]
 ---
