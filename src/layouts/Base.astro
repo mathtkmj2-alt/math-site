@@ -5,6 +5,8 @@ import '../styles/global.css';
 interface Props { title: string; description?: string }
 const { title, description = '초등·중등·고등 수학 개념과 공식, 그리고 유도 과정을 한곳에 정리했습니다.' } = Astro.props;
 const client = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+const googleVerify = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
+const naverVerify = import.meta.env.PUBLIC_NAVER_SITE_VERIFICATION;
 const fullTitle = title === '수학 개념 노트' ? title : `${title} | 수학 개념 노트`;
 ---
 <!doctype html>
@@ -18,6 +20,9 @@ const fullTitle = title === '수학 개념 노트' ? title : `${title} | 수학 
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="article" />
+  {client && <meta name="google-adsense-account" content={client} />}
+  {googleVerify && <meta name="google-site-verification" content={googleVerify} />}
+  {naverVerify && <meta name="naver-site-verification" content={naverVerify} />}
   {client && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`} crossorigin="anonymous"></script>}
 </head>
 <body>

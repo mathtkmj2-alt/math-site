@@ -35,6 +35,8 @@ jobs:
           PUBLIC_AD_SLOT_TOP: ${{ vars.PUBLIC_AD_SLOT_TOP }}
           PUBLIC_AD_SLOT_BOTTOM: ${{ vars.PUBLIC_AD_SLOT_BOTTOM }}
           PUBLIC_AD_SLOT_LIST: ${{ vars.PUBLIC_AD_SLOT_LIST }}
+          PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.PUBLIC_GOOGLE_SITE_VERIFICATION }}
+          PUBLIC_NAVER_SITE_VERIFICATION: ${{ vars.PUBLIC_NAVER_SITE_VERIFICATION }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

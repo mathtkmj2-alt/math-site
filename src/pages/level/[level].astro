@@ -10,7 +10,7 @@ export function getStaticPaths() {
 const level = Astro.params.level as Level;
 const items = (await getCollection('concepts', c => c.data.level === level))
   .sort((a, b) => a.data.order - b.data.order);
-const byCategory = Object.groupBy(items, c => c.data.category);
+const byCategory = Object.groupBy(items, c => `${c.data.grade} · ${c.data.category}`);
 ---
 <Base title={`${LEVELS[level].name} 수학 개념·공식 모음`} description={`${LEVELS[level].name} 수학 개념과 공식, 유도 과정 정리: ${LEVELS[level].desc}`}>
   <h1><span class={`badge ${level}`}>{LEVELS[level].name}</span> 수학 개념·공식</h1>
