@@ -2,10 +2,11 @@
 title: 근의 공식
 level: middle
 grade: 중3
-category: 방정식
+category: 이차방정식
 summary: 이차방정식 ax²+bx+c=0의 해는 근의 공식으로 한 번에 구할 수 있습니다. 완전제곱식을 만드는 과정에서 나옵니다.
 formula: 'x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}'
-order: 20
+order: 312
+prerequisites: [middle/quadratic-equation]
 ---
 
 ## 공식
@@ -54,13 +55,15 @@ $$
 x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
 $$
 
-## 해의 개수 (판별식)
+## 해의 개수
 
 근호 안의 $b^2 - 4ac$를 보면 해의 개수를 알 수 있습니다.
 
 - $b^2 - 4ac > 0$: 서로 다른 두 근
 - $b^2 - 4ac = 0$: 중근(한 근)
 - $b^2 - 4ac < 0$: 실수인 근이 없음
+
+> 참고: 고등학교에서는 $b^2 - 4ac$를 **판별식**이라고 부릅니다.
 
 ## 예시
 
