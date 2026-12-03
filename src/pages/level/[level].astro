@@ -27,5 +27,5 @@ const byCategory = Object.groupBy(items, c => `${c.data.grade} · ${c.data.categ
       </ul>
     </section>
   ))}
-  <AdSlot slot={import.meta.env.PUBLIC_AD_SLOT_LIST} />
+  <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_LIST} />
 </Base>

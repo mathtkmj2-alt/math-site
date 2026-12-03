@@ -1,7 +1,7 @@
 ---
 // Google AdSense 광고 슬롯. PUBLIC_ADSENSE_CLIENT가 없으면 자리표시만 보여줍니다.
-interface Props { slot?: string; label?: string }
-const { slot = '', label = '광고' } = Astro.props;
+interface Props { adSlot?: string; label?: string }
+const { adSlot: slot = '', label = '광고' } = Astro.props;
 const client = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 ---
 <aside class="ad" aria-label={label}>

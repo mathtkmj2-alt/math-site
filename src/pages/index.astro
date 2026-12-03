@@ -1,6 +1,7 @@
 ---
 import { u } from '../url';
 import Base from '../layouts/Base.astro';
+import AdSlot from '../components/AdSlot.astro';
 import { getCollection } from 'astro:content';
 import { LEVELS } from '../levels';
 const all = await getCollection('concepts');
@@ -17,4 +18,5 @@ const all = await getCollection('concepts');
       </a></li>
     ))}
   </ul>
+  <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_LIST} />
 </Base>

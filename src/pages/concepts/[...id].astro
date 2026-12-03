@@ -28,9 +28,9 @@ const related = all.filter(c => c.data.prerequisites.includes(entry.id));
     {prereqs.length > 0 && (
       <p class="meta">먼저 알면 좋은 개념: {prereqs.map((p, i) => <>{i > 0 && ', '}<a href={u(`/concepts/${p.id}`)}>{p.data.title}</a></>)}</p>
     )}
-    <AdSlot slot={import.meta.env.PUBLIC_AD_SLOT_TOP} />
+    <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_TOP} />
     <Content />
-    <AdSlot slot={import.meta.env.PUBLIC_AD_SLOT_BOTTOM} />
+    <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_BOTTOM} />
     {related.length > 0 && (
       <section><h2>이어서 볼 개념</h2>
         <ul class="card-list">{related.map(r => <li><a href={u(`/concepts/${r.id}`)}><strong>{r.data.title}</strong><div class="sub">{r.data.summary}</div></a></li>)}</ul>
