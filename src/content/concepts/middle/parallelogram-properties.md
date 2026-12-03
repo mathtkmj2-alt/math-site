@@ -4,7 +4,23 @@ level: middle
 grade: 중2
 category: 도형의 성질
 summary: 평행사변형은 두 쌍의 대변의 길이가 각각 같고, 두 쌍의 대각의 크기가 각각 같으며, 두 대각선이 서로를 이등분합니다. 엇각과 삼각형의 합동으로 정당화합니다.
-formula: '\overline{AB} = \overline{DC},\ \overline{AD} = \overline{BC}'
+formula: '\begin{aligned}&\overline{AB} = \overline{DC},\ \overline{AD} = \overline{BC} \\ &\angle A = \angle C,\ \angle B = \angle D \\ &\overline{OA} = \overline{OC},\ \overline{OB} = \overline{OD}\end{aligned}'
+formulas:
+  - name: 두 쌍의 대변의 길이가 각각 같음
+    tex: '\overline{AB} = \overline{DC},\ \overline{AD} = \overline{BC}'
+  - name: 두 쌍의 대각의 크기가 각각 같음
+    tex: '\angle A = \angle C,\ \angle B = \angle D'
+  - name: 두 대각선은 서로를 이등분
+    tex: '\overline{OA} = \overline{OC},\ \overline{OB} = \overline{OD}'
+    note: '$O$는 두 대각선의 교점'
+points:
+  - '**평행사변형**: 두 쌍의 대변이 각각 평행한 사각형 (정의)'
+  - '**평행사변형이 되는 조건**: 다음 중 하나를 만족하면 평행사변형'
+  - '두 쌍의 대변이 각각 평행'
+  - '두 쌍의 대변의 길이가 각각 같음'
+  - '두 쌍의 대각의 크기가 각각 같음'
+  - '두 대각선이 서로 다른 것을 이등분'
+  - '한 쌍의 대변이 평행하고 그 길이가 같음'
 order: 222
 prerequisites: [middle/parallel-lines, middle/triangle-congruence]
 ---

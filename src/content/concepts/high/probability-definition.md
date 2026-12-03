@@ -4,7 +4,19 @@ level: high
 grade: 확률과 통계
 category: 확률
 summary: 표본공간의 각 근원사건이 일어날 가능성이 같을 때의 확률이 수학적 확률 n(A)/n(S)이고, 시행을 많이 반복할 때 상대도수가 가까워지는 값이 통계적 확률입니다. 어느 쪽이든 확률은 0 이상 1 이하입니다.
-formula: '\mathrm{P}(A) = \dfrac{n(A)}{n(S)}'
+formula: '\begin{aligned}&\mathrm{P}(A) = \dfrac{n(A)}{n(S)} \\ &0 \le \mathrm{P}(A) \le 1 \\ &\mathrm{P}(S) = 1,\quad \mathrm{P}(\varnothing) = 0\end{aligned}'
+formulas:
+  - name: 수학적 확률
+    tex: '\mathrm{P}(A) = \dfrac{n(A)}{n(S)}'
+  - name: 확률의 범위
+    tex: '0 \le \mathrm{P}(A) \le 1'
+  - name: 전사건과 공사건의 확률
+    tex: '\mathrm{P}(S) = 1,\quad \mathrm{P}(\varnothing) = 0'
+points:
+  - '**시행**: 결과가 우연에 의해 정해지는 실험·관찰. **표본공간** $S$: 모든 결과의 집합. **사건**: $S$의 부분집합'
+  - '**수학적 확률**은 각 근원사건이 일어날 가능성이 모두 같을 때 사용'
+  - '**통계적 확률**: $n$번 반복해 $A$가 $r_n$번 일어날 때, $n$이 커지면 $\frac{r_n}{n}$이 가까워지는 값 $p$'
+  - '$\varnothing$은 공사건'
 order: 5008
 prerequisites: [middle/probability-basics, middle/relative-frequency, high/sets]
 ---

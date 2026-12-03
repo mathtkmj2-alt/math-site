@@ -4,7 +4,18 @@ level: high
 grade: 대수
 category: 삼각함수
 summary: 사인·코사인 함수는 주기가 2π이고 값이 -1과 1 사이를 오가는 물결 모양 그래프를 가집니다. 탄젠트 함수는 주기가 π이고 점근선이 있습니다.
-formula: 'y = a\sin bx\text{의 주기} = \frac{2\pi}{|b|}'
+formula: '\begin{aligned}&y = a\sin(bx + c) + d\text{의 주기} = \frac{2\pi}{|b|} \\ &y = a\tan(bx + c) + d\text{의 주기} = \frac{\pi}{|b|}\end{aligned}'
+formulas:
+  - name: 사인·코사인 꼴 함수의 주기
+    tex: 'y = a\sin(bx + c) + d\text{의 주기} = \frac{2\pi}{|b|}'
+  - name: 탄젠트 꼴 함수의 주기
+    tex: 'y = a\tan(bx + c) + d\text{의 주기} = \frac{\pi}{|b|}'
+points:
+  - '**주기함수**: $f(x + p) = f(x)$인 $0$이 아닌 상수 $p$가 있는 함수. 그런 $p$ 중 가장 작은 양수가 **주기**'
+  - '$y = \sin x$: 치역 $-1 \le y \le 1$, 주기 $2\pi$, 원점 대칭'
+  - '$y = \cos x$: 치역 $-1 \le y \le 1$, 주기 $2\pi$, $y$축 대칭. $\cos x = \sin\left(x + \frac{\pi}{2}\right)$'
+  - '$y = \tan x$: 치역 실수 전체, 주기 $\pi$, 원점 대칭. 점근선 $x = n\pi + \frac{\pi}{2}$'
+  - '$y = a\sin(bx + c) + d$의 최댓값 $|a| + d$, 최솟값 $-|a| + d$ (코사인도 같음)'
 order: 3020
 prerequisites: [high/trig-functions]
 ---

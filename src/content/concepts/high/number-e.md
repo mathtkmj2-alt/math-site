@@ -4,7 +4,19 @@ level: high
 grade: 미적분Ⅱ
 category: 미분법
 summary: (1 + x)^(1/x)은 x가 0에 가까워질 때 2.718…인 무리수 e에 가까워집니다. e를 밑으로 하는 로그를 자연로그 ln x라고 합니다.
-formula: 'e = \lim_{x\to 0}(1+x)^{\frac{1}{x}}'
+formula: '\begin{aligned}&e = \lim_{x\to 0}(1+x)^{\frac{1}{x}} \\ &e = \lim_{n\to\infty}\left(1+\frac{1}{n}\right)^n \\ &\ln x = \log_e x\end{aligned}'
+formulas:
+  - name: '$e$의 정의'
+    tex: 'e = \lim_{x\to 0}(1+x)^{\frac{1}{x}}'
+  - name: '$e$의 정의 (수열 꼴)'
+    tex: 'e = \lim_{n\to\infty}\left(1+\frac{1}{n}\right)^n'
+  - name: 자연로그
+    tex: '\ln x = \log_e x'
+points:
+  - '$e$는 무리수, $e = 2.718281828\cdots$'
+  - '**자연로그**: $e$를 밑으로 하는 로그 $\log_e x$를 $\ln x$로 씀 ($x > 0$)'
+  - '$\ln e = 1$, $\ln 1 = 0$. $y = e^x$와 $y = \ln x$는 역함수'
+  - '$e$의 정의를 쓸 때는 괄호 안의 더해지는 부분과 지수가 서로 역수가 되게 맞춤'
 order: 6006
 prerequisites: [high/function-limits, high/logarithm-definition, high/exponential-function]
 ---

@@ -4,7 +4,25 @@ level: high
 grade: 대수
 category: 지수함수와 로그함수
 summary: n제곱해서 a가 되는 수를 a의 n제곱근이라고 합니다. 실수 범위에서 몇 개가 있는지는 n이 짝수인지 홀수인지와 a의 부호로 정해집니다.
-formula: '(\sqrt[n]{a})^n = a,\quad \sqrt[n]{a}\sqrt[n]{b} = \sqrt[n]{ab}'
+formula: '\begin{aligned}&(\sqrt[n]{a})^n = a,\quad \sqrt[n]{a}\sqrt[n]{b} = \sqrt[n]{ab} \\ &\frac{\sqrt[n]{a}}{\sqrt[n]{b}} = \sqrt[n]{\frac{a}{b}},\quad (\sqrt[n]{a})^m = \sqrt[n]{a^m} \\ &\sqrt[m]{\sqrt[n]{a}} = \sqrt[mn]{a},\quad \sqrt[np]{a^{mp}} = \sqrt[n]{a^m}\end{aligned}'
+formulas:
+  - name: 거듭제곱근의 정의
+    tex: '(\sqrt[n]{a})^n = a'
+  - name: 거듭제곱근의 곱
+    tex: '\sqrt[n]{a}\sqrt[n]{b} = \sqrt[n]{ab}'
+  - name: 거듭제곱근의 몫
+    tex: '\frac{\sqrt[n]{a}}{\sqrt[n]{b}} = \sqrt[n]{\frac{a}{b}}'
+  - name: 거듭제곱근의 거듭제곱
+    tex: '(\sqrt[n]{a})^m = \sqrt[n]{a^m}'
+  - name: 거듭제곱근의 거듭제곱근
+    tex: '\sqrt[m]{\sqrt[n]{a}} = \sqrt[mn]{a}'
+  - name: 근호의 지수 약분
+    tex: '\sqrt[np]{a^{mp}} = \sqrt[n]{a^m}'
+points:
+  - '**$n$제곱근**: $x^n = a$를 만족하는 $x$ ($n \ge 2$인 자연수)'
+  - '실수인 $n$제곱근: $n$이 홀수이면 항상 하나 $\sqrt[n]{a}$'
+  - '$n$이 짝수이면 $a > 0$일 때 $\pm\sqrt[n]{a}$, $a = 0$일 때 $0$, $a < 0$일 때 없음'
+  - '성질은 $a > 0,\ b > 0$이고 $m, n$이 2 이상의 자연수, $p$는 자연수일 때'
 order: 3000
 prerequisites: [middle/square-roots, middle/exponent-laws]
 ---

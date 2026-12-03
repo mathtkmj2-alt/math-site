@@ -4,7 +4,15 @@ level: elementary
 grade: 초4
 category: 사각형
 summary: 두 직선이 만나서 직각을 이루면 서로 수직이고, 한 직선에 수직인 두 직선은 아무리 늘여도 만나지 않으므로 서로 평행합니다.
-formula: '\text{만나서 직각} \to \text{수직}'
+formula: '\text{(평행선 사이의 거리)} = \text{(수선의 길이)}'
+formulas:
+  - name: 평행선 사이의 거리
+    tex: '\text{(평행선 사이의 거리)} = \text{(수선의 길이)}'
+points:
+  - '**수직**: 두 직선이 만나서 이루는 각이 직각. 한 직선은 다른 직선의 **수선**'
+  - '**평행**: 아무리 늘여도 서로 만나지 않는 두 직선. 이 두 직선이 **평행선**'
+  - '한 직선에 수직인 두 직선은 서로 평행'
+  - '평행선 사이의 수선은 가장 짧고, 어디에서 그어도 길이가 **모두 같음**'
 order: 474
 term: 2
 prerequisites: [elementary/lines-and-angles, elementary/angle-measure]

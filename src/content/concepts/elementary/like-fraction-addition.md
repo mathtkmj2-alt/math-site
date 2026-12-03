@@ -4,7 +4,18 @@ level: elementary
 grade: 초4
 category: 분수의 덧셈과 뺄셈
 summary: 분모가 같은 분수는 같은 크기의 조각이므로 조각의 개수인 분자끼리만 더하거나 뺍니다. 분모는 조각의 크기라서 바뀌지 않습니다.
-formula: '\dfrac{2}{7} + \dfrac{3}{7} = \dfrac{5}{7}'
+formula: '\begin{aligned}&\dfrac{2}{7} + \dfrac{3}{7} = \dfrac{5}{7},\quad \dfrac{5}{6} - \dfrac{2}{6} = \dfrac{3}{6} \\ &\dfrac{3}{5} + \dfrac{4}{5} = \dfrac{7}{5} = 1\dfrac{2}{5}\end{aligned}'
+formulas:
+  - name: 분모가 같은 분수의 덧셈
+    tex: '\dfrac{2}{7} + \dfrac{3}{7} = \dfrac{5}{7}'
+  - name: 분모가 같은 분수의 뺄셈
+    tex: '\dfrac{5}{6} - \dfrac{2}{6} = \dfrac{3}{6}'
+  - name: 합이 가분수일 때
+    tex: '\dfrac{3}{5} + \dfrac{4}{5} = \dfrac{7}{5} = 1\dfrac{2}{5}'
+points:
+  - '분모는 그대로 두고 **분자끼리** 더하거나 뺌'
+  - '대분수는 자연수끼리, 분수끼리 계산. 분수 부분이 가분수가 되면 자연수로 1을 올림'
+  - '분수끼리 뺄 수 없으면 자연수 1을 $\frac{5}{5}$처럼 바꾸어 받아내림'
 order: 450
 term: 2
 prerequisites: [elementary/fraction-basics]

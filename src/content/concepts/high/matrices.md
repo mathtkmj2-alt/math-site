@@ -4,7 +4,16 @@ level: high
 grade: 공통수학1
 category: 행렬
 summary: 수나 문자를 직사각형 모양으로 배열한 것을 행렬이라 합니다. 같은 꼴의 행렬끼리는 같은 위치의 성분끼리 더하고 빼며, 행렬의 곱은 앞 행렬의 행과 뒤 행렬의 열의 성분을 차례로 곱해 더합니다.
-formula: '(AB)_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j}'
+formula: '\begin{aligned}&\begin{pmatrix} a & b \\ c & d \end{pmatrix}\begin{pmatrix} p & q \\ r & s \end{pmatrix} \\ &= \begin{pmatrix} ap+br & aq+bs \\ cp+dr & cq+ds \end{pmatrix}\end{aligned}'
+formulas:
+  - name: 행렬의 곱셈
+    tex: '\begin{aligned}&\begin{pmatrix} a & b \\ c & d \end{pmatrix}\begin{pmatrix} p & q \\ r & s \end{pmatrix} \\ &= \begin{pmatrix} ap+br & aq+bs \\ cp+dr & cq+ds \end{pmatrix}\end{aligned}'
+points:
+  - '**행렬**: 수나 문자를 직사각형 모양으로 배열해 괄호로 묶은 것. 각 수는 **성분**, $(i, j)$ 성분은 $a_{ij}$'
+  - '행이 $m$개, 열이 $n$개이면 $m \times n$ 행렬. 꼴과 대응하는 성분이 같으면 $A = B$'
+  - '덧셈·뺄셈은 꼴이 같을 때 같은 위치의 성분끼리, $kA$는 모든 성분에 $k$를 곱함'
+  - '$AB$는 $A$의 열의 개수 = $B$의 행의 개수일 때만 정의. $(m \times k)(k \times n) \to m \times n$'
+  - '$AB$의 $(i, j)$ 성분은 $A$의 제$i$행과 $B$의 제$j$열의 성분을 차례로 곱해 더한 값'
 order: 1036
 ---
 

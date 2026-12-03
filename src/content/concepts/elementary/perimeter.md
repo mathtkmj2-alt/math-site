@@ -4,7 +4,19 @@ level: elementary
 grade: 초5
 category: 다각형의 둘레와 넓이
 summary: 둘레는 도형의 가장자리를 한 바퀴 돈 길이로, 모든 변의 길이를 더해 구합니다. 같은 길이의 변이 여러 개 있으면 곱셈으로 빠르게 구할 수 있습니다.
-formula: '\begin{aligned}&\text{(직사각형의 둘레)} \\ &= \{\text{(가로)} + \text{(세로)}\} \times 2\end{aligned}'
+formula: '\begin{aligned}&\text{정다각형: (한 변)} \times \text{(변의 수)} \\ &\text{정사각형, 마름모: (한 변)} \times 4 \\ &\text{직사각형: } \{\text{(가로)} + \text{(세로)}\} \times 2 \\ &\text{평행사변형:} \\ &\quad \{\text{(한 변)} + \text{(다른 한 변)}\} \times 2\end{aligned}'
+formulas:
+  - name: 정다각형의 둘레
+    tex: '\text{(한 변)} \times \text{(변의 수)}'
+  - name: 정사각형, 마름모의 둘레
+    tex: '\text{(한 변)} \times 4'
+  - name: 직사각형의 둘레
+    tex: '\{\text{(가로)} + \text{(세로)}\} \times 2'
+  - name: 평행사변형의 둘레
+    tex: '\{\text{(한 변)} + \text{(다른 한 변)}\} \times 2'
+points:
+  - '**둘레**: 도형의 가장자리를 따라 한 바퀴 돈 길이 = 모든 변의 길이의 합'
+  - '둘레가 같아도 넓이는 다를 수 있음 (정사각형에 가까울수록 넓이가 큼)'
 order: 545
 term: 1
 prerequisites: [elementary/polygons, elementary/quadrilateral-types]

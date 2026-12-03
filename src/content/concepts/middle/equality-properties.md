@@ -4,7 +4,22 @@ level: middle
 grade: 중1
 category: 문자와 식
 summary: 등식의 양변에 같은 수를 더하거나 빼거나 곱하거나 0이 아닌 같은 수로 나누어도 등식은 성립합니다. 방정식을 푸는 모든 과정의 근거가 됩니다.
-formula: 'a = b \;\Rightarrow\; a + c = b + c'
+formula: '\begin{aligned}&a = b \Rightarrow a + c = b + c,\ a - c = b - c \\ &a = b \Rightarrow ac = bc,\ \dfrac{a}{c} = \dfrac{b}{c}\ (c \neq 0)\end{aligned}'
+formulas:
+  - name: 등식의 성질 1 (양변에 더하기)
+    tex: 'a = b \Rightarrow a + c = b + c'
+  - name: 등식의 성질 2 (양변에서 빼기)
+    tex: 'a = b \Rightarrow a - c = b - c'
+  - name: 등식의 성질 3 (양변에 곱하기)
+    tex: 'a = b \Rightarrow ac = bc'
+  - name: 등식의 성질 4 (양변을 나누기)
+    tex: 'a = b \Rightarrow \dfrac{a}{c} = \dfrac{b}{c}'
+    note: '$c \neq 0$'
+points:
+  - '**등식**: 등호로 두 수나 식이 같음을 나타낸 식 (좌변, 우변, 양변)'
+  - '**방정식**: $x$의 값에 따라 참·거짓이 달라지는 등식. 참이 되게 하는 값이 **해(근)**'
+  - '**항등식**: $x$에 어떤 값을 넣어도 항상 참인 등식'
+  - '**이항**: 한 변의 항을 부호를 바꾸어 다른 변으로 옮기는 것 (등식의 성질 1, 2)'
 order: 114
 prerequisites: [middle/linear-expressions]
 ---

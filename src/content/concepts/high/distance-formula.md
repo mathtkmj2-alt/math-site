@@ -4,7 +4,16 @@ level: high
 grade: 공통수학2
 category: 도형의 방정식
 summary: 좌표평면 위 두 점 사이의 거리는 두 점을 빗변의 양 끝으로 하는 직각삼각형을 만들어 피타고라스 정리로 구합니다.
-formula: '\overline{AB} = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}'
+formula: '\begin{aligned}&\overline{AB} = |x_2 - x_1| \\ &\overline{AB} = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\end{aligned}'
+formulas:
+  - name: 수직선 위의 두 점 사이의 거리
+    tex: '\overline{AB} = |x_2 - x_1|'
+    note: '$A(x_1)$, $B(x_2)$'
+  - name: 좌표평면 위의 두 점 사이의 거리
+    tex: '\overline{AB} = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}'
+    note: '$A(x_1, y_1)$, $B(x_2, y_2)$'
+points:
+  - '원점과 점 $A(x_1, y_1)$ 사이의 거리는 $\sqrt{x_1^2 + y_1^2}$'
 order: 2000
 prerequisites: [middle/pythagorean-theorem, middle/coordinate-plane, middle/absolute-value]
 ---

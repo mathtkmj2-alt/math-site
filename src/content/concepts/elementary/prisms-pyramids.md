@@ -4,7 +4,18 @@ level: elementary
 grade: 초6
 category: 각기둥과 각뿔
 summary: 두 밑면이 평행하고 합동인 다각형이고 옆면이 직사각형인 입체도형이 각기둥, 밑면이 다각형 하나이고 옆면이 삼각형인 입체도형이 각뿔입니다. 밑면의 모양에 따라 이름과 면, 모서리, 꼭짓점의 수가 정해집니다.
-formula: '\square\text{각기둥의 모서리 수} = \square \times 3'
+formula: '\begin{array}{c|ccc} & \text{면} & \text{모서리} & \text{꼭짓점} \\ \hline \square\text{각기둥} & \square + 2 & \square \times 3 & \square \times 2 \\ \square\text{각뿔} & \square + 1 & \square \times 2 & \square + 1 \end{array}'
+formulas:
+  - name: □각기둥의 면, 모서리, 꼭짓점의 수
+    tex: '\text{면 } \square + 2,\ \text{모서리 } \square \times 3,\ \text{꼭짓점 } \square \times 2'
+  - name: □각뿔의 면, 모서리, 꼭짓점의 수
+    tex: '\text{면 } \square + 1,\ \text{모서리 } \square \times 2,\ \text{꼭짓점 } \square + 1'
+points:
+  - '**각기둥**: 두 밑면이 평행하고 합동인 다각형, 옆면은 모두 **직사각형**'
+  - '**각뿔**: 밑면이 다각형 1개, 옆면은 모두 **삼각형**이고 한 점(각뿔의 꼭짓점)에서 만남'
+  - '높이: 각기둥은 두 밑면 사이의 거리, 각뿔은 꼭짓점에서 밑면에 수직으로 내린 선분의 길이'
+  - '밑면의 모양에 따라 삼각기둥, 사각기둥, …, 삼각뿔, 사각뿔, …'
+  - '각기둥의 전개도: 옆면의 세로 = 높이, 가로 = 밑면의 한 변의 길이'
 order: 608
 term: 1
 prerequisites: [elementary/cuboid, elementary/polygons]

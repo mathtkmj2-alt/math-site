@@ -4,7 +4,19 @@ level: elementary
 grade: 초4
 category: 큰 수
 summary: 1000이 10개이면 10000(만), 1000만이 10개이면 1억, 1000억이 10개이면 1조입니다. 큰 수는 오른쪽부터 네 자리씩 끊어 읽습니다.
-formula: '10000 = 1000 \times 10'
+formula: '\begin{aligned}&10000 = 1000 \times 10 \\ &1\text{억} = 1000\text{만} \times 10 \\ &1\text{조} = 1000\text{억} \times 10\end{aligned}'
+formulas:
+  - name: 만
+    tex: '10000 = 1000 \times 10'
+  - name: 억
+    tex: '1\text{억} = 1000\text{만} \times 10'
+  - name: 조
+    tex: '1\text{조} = 1000\text{억} \times 10'
+points:
+  - '1억 = 100000000 (0이 8개), 1조 = 1000000000000 (0이 12개)'
+  - '자리가 왼쪽으로 하나 옮겨 갈 때마다 **10배**'
+  - '오른쪽부터 **네 자리씩** 끊어 만, 억, 조를 붙여 읽음'
+  - '크기 비교: 자리 수가 많은 쪽이 크고, 같으면 높은 자리부터 비교'
 order: 400
 term: 1
 prerequisites: [elementary/place-value]

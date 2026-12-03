@@ -4,7 +4,21 @@ level: middle
 grade: 중3
 category: 실수와 그 계산
 summary: 제곱해서 a가 되는 수를 a의 제곱근이라 합니다. 양수의 제곱근은 양수와 음수 두 개이고, 근호 √를 써서 나타냅니다.
-formula: '(\sqrt{a})^2 = a, \quad \sqrt{a^2} = |a|'
+formula: '\begin{aligned}&(\sqrt{a})^2 = (-\sqrt{a})^2 = a \quad (a > 0) \\ &\sqrt{a^2} = |a| \\ &a < b \iff \sqrt{a} < \sqrt{b} \quad (a, b > 0)\end{aligned}'
+formulas:
+  - name: 제곱근의 제곱
+    tex: '(\sqrt{a})^2 = (-\sqrt{a})^2 = a'
+    note: '$a > 0$'
+  - name: 제곱의 제곱근
+    tex: '\sqrt{a^2} = |a|'
+    note: '$a \ge 0$이면 $a$, $a < 0$이면 $-a$'
+  - name: 제곱근의 대소 관계
+    tex: 'a < b \iff \sqrt{a} < \sqrt{b}'
+    note: '$a > 0$, $b > 0$'
+points:
+  - '**제곱근**: $x^2 = a$일 때 $x$를 $a$의 제곱근이라 함'
+  - '양수 $a$의 제곱근은 $\pm\sqrt{a}$ 두 개(양의 제곱근 $\sqrt{a}$, 음의 제곱근 $-\sqrt{a}$)'
+  - '0의 제곱근은 0 하나뿐, 음수의 제곱근은 없음'
 order: 300
 prerequisites: [middle/exponent-laws]
 ---

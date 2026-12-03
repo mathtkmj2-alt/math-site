@@ -4,7 +4,26 @@ level: middle
 grade: 중1
 category: 평면도형의 성질
 summary: 한 원에서 부채꼴의 호의 길이와 넓이는 중심각의 크기에 정비례합니다. 그래서 원 전체의 둘레와 넓이에 (중심각)/360을 곱하면 됩니다.
-formula: 'l = 2\pi r \times \dfrac{x}{360},\quad S = \dfrac{1}{2}rl'
+formula: '\begin{aligned}&l = 2\pi r \times \dfrac{x}{360},\quad S = \pi r^2 \times \dfrac{x}{360} \\ &S = \dfrac{1}{2}rl\end{aligned}'
+formulas:
+  - name: 부채꼴의 호의 길이
+    tex: 'l = 2\pi r \times \dfrac{x}{360}'
+  - name: 부채꼴의 넓이
+    tex: 'S = \pi r^2 \times \dfrac{x}{360}'
+  - name: 호의 길이로 구하는 부채꼴의 넓이
+    tex: 'S = \dfrac{1}{2}rl'
+  - name: 원의 둘레
+    tex: '2\pi r'
+  - name: 원의 넓이
+    tex: '\pi r^2'
+points:
+  - '반지름 $r$, 중심각 $x^\circ$인 부채꼴의 호의 길이 $l$, 넓이 $S$'
+  - '**호** $\overset{\frown}{AB}$: 원 위의 두 점 사이의 원의 일부분'
+  - '**현**: 두 점을 이은 선분 (지름이 가장 긴 현)'
+  - '**부채꼴**: 두 반지름과 호로 이루어진 도형'
+  - '**중심각**: 두 반지름이 이루는 각'
+  - '**활꼴**: 현과 호로 이루어진 도형'
+  - '**원주율** $\pi = 3.14159\cdots$: 원의 지름에 대한 둘레의 비'
 order: 136
 prerequisites: [elementary/circumference, elementary/circle-area, middle/direct-inverse-proportion]
 ---

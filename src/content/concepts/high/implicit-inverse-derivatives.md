@@ -4,7 +4,19 @@ level: high
 grade: 미적분Ⅱ
 category: 미분법
 summary: 음함수는 y를 x의 함수로 보고 양변을 x로 미분해 dy/dx를 구합니다. 역함수의 도함수는 원래 함수의 도함수의 역수입니다.
-formula: '\frac{dy}{dx} = \frac{1}{\;\frac{dx}{dy}\;} \quad \left(\frac{dx}{dy} \neq 0\right)'
+formula: '\begin{aligned}&\frac{d}{dx}(y^n) = ny^{n-1}\frac{dy}{dx} \\ &g''(x) = \frac{1}{f''(g(x))}\ \ (f''(g(x)) \neq 0) \\ &\frac{dy}{dx} = \frac{1}{\;\frac{dx}{dy}\;}\end{aligned}'
+formulas:
+  - name: 음함수의 미분법
+    tex: '\frac{d}{dx}(y^n) = ny^{n-1}\frac{dy}{dx}'
+  - name: 역함수의 미분법
+    tex: 'g''(x) = \frac{1}{f''(g(x))}'
+    note: '$f''(g(x)) \neq 0$'
+  - name: '역함수의 미분법 ($x = f(y)$ 꼴)'
+    tex: '\frac{dy}{dx} = \frac{1}{\;\frac{dx}{dy}\;}'
+points:
+  - '**음함수의 미분법**: $y$를 $x$의 함수로 보고 양변을 $x$로 미분한 뒤 $\frac{dy}{dx}$에 대해 풂'
+  - '$g(x)$는 미분가능한 $f(x)$의 역함수'
+  - '$y = f(x)$ 위의 점 $(a, b)$에서 접선의 기울기가 $m \neq 0$이면 역함수 위의 점 $(b, a)$에서는 $\frac{1}{m}$'
 order: 6022
 prerequisites: [high/chain-rule, high/inverse-functions]
 ---

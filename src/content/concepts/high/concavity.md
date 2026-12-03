@@ -4,7 +4,17 @@ level: high
 grade: 미적분Ⅱ
 category: 미분법
 summary: 도함수를 한 번 더 미분한 이계도함수의 부호로 곡선이 아래로 볼록한지 위로 볼록한지 판정합니다. 볼록한 방향이 바뀌는 점이 변곡점입니다.
-formula: 'f''''(x) > 0 \Rightarrow \text{아래로 볼록}'
+formula: '\begin{aligned}&f''''(x) > 0 \Rightarrow \text{아래로 볼록} \\ &f''''(x) < 0 \Rightarrow \text{위로 볼록}\end{aligned}'
+formulas:
+  - name: 아래로 볼록 판정
+    tex: 'f''''(x) > 0 \Rightarrow \text{아래로 볼록}'
+  - name: 위로 볼록 판정
+    tex: 'f''''(x) < 0 \Rightarrow \text{위로 볼록}'
+points:
+  - '**이계도함수** $f''''(x)$: 도함수 $f''(x)$의 도함수. $y''''$, $\frac{d^2y}{dx^2}$로도 씀'
+  - '**아래로 볼록**: 두 점을 이은 선분이 곡선보다 위 (그릇 모양). **위로 볼록**은 반대'
+  - '**변곡점**: 볼록한 방향이 바뀌는 점'
+  - '$f''''(a) = 0$이고 $x = a$의 좌우에서 $f''''(x)$의 부호가 바뀌면 $(a, f(a))$는 변곡점'
 order: 6024
 prerequisites: [high/increasing-extrema, high/curve-sketching]
 ---

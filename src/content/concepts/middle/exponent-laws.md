@@ -4,7 +4,23 @@ level: middle
 grade: 중2
 category: 수와 식
 summary: 같은 수를 여러 번 곱한 거듭제곱끼리 곱하거나 나눌 때 지수를 더하고 빼는 규칙입니다. 곱해진 개수를 세어 보면 모두 설명됩니다.
-formula: 'a^m \times a^n = a^{m+n}, \quad (a^m)^n = a^{mn}'
+formula: '\begin{aligned}&a^m \times a^n = a^{m+n}, \quad (a^m)^n = a^{mn} \\ &a^m \div a^n = \begin{cases} a^{m-n} & (m > n) \\ 1 & (m = n) \\ \dfrac{1}{a^{n-m}} & (m < n) \end{cases} \\ &(ab)^n = a^n b^n,\ \left(\dfrac{a}{b}\right)^n = \dfrac{a^n}{b^n}\end{aligned}'
+formulas:
+  - name: 거듭제곱의 곱셈
+    tex: 'a^m \times a^n = a^{m+n}'
+  - name: 거듭제곱의 거듭제곱
+    tex: '(a^m)^n = a^{mn}'
+  - name: 거듭제곱의 나눗셈
+    tex: 'a^m \div a^n = \begin{cases} a^{m-n} & (m > n) \\ 1 & (m = n) \\ \dfrac{1}{a^{n-m}} & (m < n) \end{cases}'
+    note: '$a \neq 0$'
+  - name: 곱의 거듭제곱
+    tex: '(ab)^n = a^n b^n'
+  - name: 분수의 거듭제곱
+    tex: '\left(\dfrac{a}{b}\right)^n = \dfrac{a^n}{b^n}'
+    note: '$b \neq 0$'
+points:
+  - '**거듭제곱** $a^m$: $a$를 $m$번 곱한 수. $a$는 **밑**, $m$은 **지수**'
+  - '모든 공식에서 $m$, $n$은 자연수'
 order: 202
 prerequisites: [middle/prime-factorization]
 ---

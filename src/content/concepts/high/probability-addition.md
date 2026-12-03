@@ -4,7 +4,16 @@ level: high
 grade: 확률과 통계
 category: 확률
 summary: A 또는 B가 일어날 확률은 P(A)+P(B)에서 둘이 겹치는 P(A∩B)를 한 번 빼서 구합니다. A가 일어나지 않을 확률은 1−P(A)입니다.
-formula: '\mathrm{P}(A \cup B) = \mathrm{P}(A) + \mathrm{P}(B) - \mathrm{P}(A \cap B)'
+formula: '\begin{aligned}&\mathrm{P}(A \cup B) = \mathrm{P}(A) + \mathrm{P}(B) - \mathrm{P}(A \cap B) \\ &\mathrm{P}(A^C) = 1 - \mathrm{P}(A)\end{aligned}'
+formulas:
+  - name: 확률의 덧셈정리
+    tex: '\mathrm{P}(A \cup B) = \mathrm{P}(A) + \mathrm{P}(B) - \mathrm{P}(A \cap B)'
+  - name: 여사건의 확률
+    tex: '\mathrm{P}(A^C) = 1 - \mathrm{P}(A)'
+points:
+  - '**배반사건**($A \cap B = \varnothing$)이면 $\mathrm{P}(A \cup B) = \mathrm{P}(A) + \mathrm{P}(B)$'
+  - '**합사건** $A \cup B$: $A$ 또는 $B$가 일어남. **곱사건** $A \cap B$: 동시에 일어남'
+  - '**여사건** $A^C$: $A$가 일어나지 않는 사건'
 order: 5010
 prerequisites: [high/probability-definition, high/set-operations]
 ---

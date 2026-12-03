@@ -4,7 +4,18 @@ level: high
 grade: 확률과 통계
 category: 통계
 summary: 정규분포 N(m, σ²)는 평균 m을 중심으로 좌우 대칭인 종 모양 분포입니다. Z=(X−m)/σ로 바꾸면 표준정규분포 N(0, 1)이 되어 하나의 표로 확률을 구할 수 있고, n이 큰 이항분포는 정규분포 N(np, npq)에 가깝습니다.
-formula: 'Z = \dfrac{X - m}{\sigma}'
+formula: '\begin{aligned}&Z = \dfrac{X - m}{\sigma} \\ &\mathrm{P}(a \le X \le b) \\ &= \mathrm{P}\left(\dfrac{a - m}{\sigma} \le Z \le \dfrac{b - m}{\sigma}\right)\end{aligned}'
+formulas:
+  - name: 표준화
+    tex: 'Z = \dfrac{X - m}{\sigma}'
+  - name: 표준화를 이용한 확률 계산
+    tex: '\begin{aligned}&\mathrm{P}(a \le X \le b) \\ &= \mathrm{P}\left(\dfrac{a - m}{\sigma} \le Z \le \dfrac{b - m}{\sigma}\right)\end{aligned}'
+points:
+  - '$X$가 정규분포 $\mathrm{N}(m, \sigma^2)$을 따르면 $Z$는 **표준정규분포** $\mathrm{N}(0, 1)$을 따름 (**표준화**)'
+  - '정규분포곡선은 $x = m$에 대하여 대칭, 전체 넓이 $1$. $\sigma$가 클수록 낮고 넓게 퍼짐'
+  - '$\mathrm{P}(Z \ge 0) = 0.5$, $\mathrm{P}(-z \le Z \le 0) = \mathrm{P}(0 \le Z \le z)$'
+  - '$\mathrm{P}(m - \sigma \le X \le m + \sigma) = 0.6826$, $2\sigma$이면 $0.9544$, $3\sigma$이면 $0.9974$'
+  - '$X$가 $\mathrm{B}(n, p)$를 따르고 $n$이 충분히 크면 근사적으로 $\mathrm{N}(np, npq)$ ($q = 1 - p$)'
 order: 5024
 prerequisites: [high/continuous-random-variable, high/binomial-distribution]
 ---

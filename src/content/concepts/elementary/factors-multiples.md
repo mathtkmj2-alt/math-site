@@ -4,7 +4,17 @@ level: elementary
 grade: 초5
 category: 약수와 배수
 summary: 어떤 수를 나누어떨어지게 하는 수가 약수, 어떤 수를 몇 배 한 수가 배수입니다. 두 수의 공통인 약수와 배수를 나열해서 최대공약수와 최소공배수를 찾습니다.
-formula: '12 = 3 \times 4 \;\Rightarrow\; \text{3, 4는 12의 약수}'
+formula: '12 = 1 \times 12 = 2 \times 6 = 3 \times 4'
+formulas:
+  - name: 곱셈식으로 약수 찾기
+    tex: '12 = 1 \times 12 = 2 \times 6 = 3 \times 4'
+points:
+  - '**약수**: 어떤 수를 나누어떨어지게 하는 수 (12의 약수: 1, 2, 3, 4, 6, 12)'
+  - '**배수**: 어떤 수를 1배, 2배, 3배, … 한 수 (끝없이 있음)'
+  - '$12 = 3 \times 4$이면 3과 4는 12의 약수, 12는 3과 4의 배수'
+  - '**공약수**: 두 수의 공통인 약수, 그중 가장 큰 수가 **최대공약수**'
+  - '**공배수**: 두 수의 공통인 배수, 그중 가장 작은 수가 **최소공배수**'
+  - '공약수는 최대공약수의 약수, 공배수는 최소공배수의 배수'
 order: 508
 term: 1
 prerequisites: [elementary/multiplication-table, elementary/division]

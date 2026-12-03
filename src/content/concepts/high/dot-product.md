@@ -4,7 +4,22 @@ level: high
 grade: 기하
 category: 벡터
 summary: 두 벡터의 내적은 크기의 곱에 사잇각의 코사인을 곱한 실수입니다. 코사인법칙으로 성분을 이용한 계산 공식을 얻고, 내적이 0이면 두 벡터는 수직입니다.
-formula: '\vec{a} \cdot \vec{b} = |\vec{a}||\vec{b}|\cos\theta'
+formula: '\begin{aligned}&\vec{a} \cdot \vec{b} = |\vec{a}||\vec{b}|\cos\theta \\ &\vec{a} \cdot \vec{b} = a_1b_1 + a_2b_2 + a_3b_3 \\ &\cos\theta = \frac{\vec{a} \cdot \vec{b}}{|\vec{a}||\vec{b}|} \\ &\vec{a} \perp \vec{b} \iff \vec{a} \cdot \vec{b} = 0\end{aligned}'
+formulas:
+  - name: 내적의 정의
+    tex: '\vec{a} \cdot \vec{b} = |\vec{a}||\vec{b}|\cos\theta'
+  - name: 성분으로 나타낸 내적
+    tex: '\vec{a} \cdot \vec{b} = a_1b_1 + a_2b_2 + a_3b_3'
+  - name: 두 벡터가 이루는 각
+    tex: '\cos\theta = \frac{\vec{a} \cdot \vec{b}}{|\vec{a}||\vec{b}|}'
+  - name: 두 벡터의 수직 조건
+    tex: '\vec{a} \perp \vec{b} \iff \vec{a} \cdot \vec{b} = 0'
+points:
+  - '$\theta$ ($0 \le \theta \le \pi$)는 두 벡터가 이루는 각. 영벡터와의 내적은 $0$'
+  - '내적의 결과는 **실수**. $\vec{a} \cdot \vec{a} = |\vec{a}|^2$'
+  - '평면벡터는 $\vec{a} \cdot \vec{b} = a_1b_1 + a_2b_2$'
+  - '$\vec{a} \parallel \vec{b} \iff \vec{a} \cdot \vec{b} = \pm|\vec{a}||\vec{b}|$ (영벡터가 아닐 때)'
+  - '교환법칙, 분배법칙, $(k\vec{a}) \cdot \vec{b} = k(\vec{a} \cdot \vec{b})$가 성립'
 order: 7022
 prerequisites: [high/position-vectors, high/law-of-cosines]
 ---

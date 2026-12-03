@@ -5,6 +5,13 @@ grade: 초4
 category: 소수의 덧셈과 뺄셈
 summary: 소수의 덧셈과 뺄셈은 소수점을 세로로 맞추어 같은 자리끼리 계산합니다. 자연수의 덧셈, 뺄셈과 원리가 같고, 답에도 소수점을 그대로 내려 찍습니다.
 formula: '2.47 + 1.85 = 4.32'
+formulas:
+  - name: 소수의 덧셈 (예)
+    tex: '2.47 + 1.85 = 4.32'
+points:
+  - '**소수점끼리 세로로 맞추어** 쓰고, 오른쪽 끝 자리부터 자연수처럼 계산'
+  - '10개가 모이면 윗자리로 받아올림, 뺄 수 없으면 윗자리에서 받아내림'
+  - '자리 수가 다르면 끝에 0을 붙여 맞춤 ($5.3 = 5.30$)'
 order: 466
 term: 2
 prerequisites: [elementary/decimal-basics, elementary/three-digit-addition]

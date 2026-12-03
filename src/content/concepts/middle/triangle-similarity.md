@@ -4,7 +4,14 @@ level: middle
 grade: 중2
 category: 도형의 닮음
 summary: 두 삼각형은 세 쌍의 변의 비가 같거나(SSS), 두 쌍의 변의 비와 끼인각이 같거나(SAS), 두 쌍의 각이 같으면(AA) 닮음입니다. 합동 조건으로 정당화합니다.
-formula: '\angle A = \angle D,\ \angle B = \angle E \Rightarrow \text{닮음}'
+formula: '\triangle ABC \backsim \triangle DEF'
+formulas:
+  - name: 닮음의 기호
+    tex: '\triangle ABC \backsim \triangle DEF'
+points:
+  - '**SSS 닮음**: 세 쌍의 대응변의 길이의 비가 같음'
+  - '**SAS 닮음**: 두 쌍의 대응변의 길이의 비가 같고, 그 끼인각의 크기가 같음'
+  - '**AA 닮음**: 두 쌍의 대응각의 크기가 각각 같음'
 order: 228
 prerequisites: [middle/similarity, middle/triangle-congruence]
 ---

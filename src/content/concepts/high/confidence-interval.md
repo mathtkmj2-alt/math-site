@@ -4,7 +4,18 @@ level: high
 grade: 확률과 통계
 category: 통계
 summary: 정규분포를 따르는 모집단에서 크기 n인 표본의 평균이 x̄이면, 모평균 m에 대한 신뢰도 95%의 신뢰구간은 x̄±1.96σ/√n, 신뢰도 99%의 신뢰구간은 x̄±2.58σ/√n입니다.
-formula: '\bar{x} - 1.96\dfrac{\sigma}{\sqrt{n}} \le m \le \bar{x} + 1.96\dfrac{\sigma}{\sqrt{n}}'
+formula: '\begin{aligned}&\bar{x} - 1.96\dfrac{\sigma}{\sqrt{n}} \le m \le \bar{x} + 1.96\dfrac{\sigma}{\sqrt{n}} \\ &\bar{x} - 2.58\dfrac{\sigma}{\sqrt{n}} \le m \le \bar{x} + 2.58\dfrac{\sigma}{\sqrt{n}}\end{aligned}'
+formulas:
+  - name: 모평균의 신뢰구간 (신뢰도 95%)
+    tex: '\bar{x} - 1.96\dfrac{\sigma}{\sqrt{n}} \le m \le \bar{x} + 1.96\dfrac{\sigma}{\sqrt{n}}'
+  - name: 모평균의 신뢰구간 (신뢰도 99%)
+    tex: '\bar{x} - 2.58\dfrac{\sigma}{\sqrt{n}} \le m \le \bar{x} + 2.58\dfrac{\sigma}{\sqrt{n}}'
+points:
+  - '$m$: 모평균, $\bar{x}$: 표본평균, $n$: 표본의 크기'
+  - '모집단은 정규분포 $\mathrm{N}(m, \sigma^2)$. $\sigma$를 모르면 $n$이 클 때 표본표준편차 $s$를 대신 씀'
+  - '신뢰구간의 길이: $2 \times 1.96\frac{\sigma}{\sqrt{n}}$(95%), $2 \times 2.58\frac{\sigma}{\sqrt{n}}$(99%)'
+  - '$n$이 클수록 구간이 짧아지고, 신뢰도를 높이면 길어짐'
+  - '95%는 같은 방법으로 만든 구간 중 약 95%가 $m$을 포함한다는 뜻'
 order: 5028
 prerequisites: [high/sampling-distribution, high/normal-distribution]
 ---

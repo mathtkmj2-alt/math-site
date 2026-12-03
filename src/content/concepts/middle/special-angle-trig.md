@@ -4,7 +4,13 @@ level: middle
 grade: 중3
 category: 삼각비
 summary: 30°, 45°, 60°의 삼각비는 직각이등변삼각형과 정삼각형을 반으로 자른 삼각형에서 정확한 값으로 구할 수 있습니다.
-formula: '\sin 30^\circ = \tfrac{1}{2},\ \cos 45^\circ = \tfrac{\sqrt{2}}{2},\ \tan 60^\circ = \sqrt{3}'
+formula: '\begin{array}{c|ccc} & 30^\circ & 45^\circ & 60^\circ \\ \hline \sin & \dfrac{1}{2} & \dfrac{\sqrt{2}}{2} & \dfrac{\sqrt{3}}{2} \\[6pt] \cos & \dfrac{\sqrt{3}}{2} & \dfrac{\sqrt{2}}{2} & \dfrac{1}{2} \\[6pt] \tan & \dfrac{\sqrt{3}}{3} & 1 & \sqrt{3} \end{array}'
+formulas:
+  - name: 30°, 45°, 60°의 삼각비
+    tex: '\begin{array}{c|ccc} & 30^\circ & 45^\circ & 60^\circ \\ \hline \sin & \dfrac{1}{2} & \dfrac{\sqrt{2}}{2} & \dfrac{\sqrt{3}}{2} \\[6pt] \cos & \dfrac{\sqrt{3}}{2} & \dfrac{\sqrt{2}}{2} & \dfrac{1}{2} \\[6pt] \tan & \dfrac{\sqrt{3}}{3} & 1 & \sqrt{3} \end{array}'
+points:
+  - '$\sin$은 분자의 근호 안이 1, 2, 3으로 커지고 ($\frac{1}{2} = \frac{\sqrt{1}}{2}$), $\cos$은 그 거꾸로'
+  - '$\tan$은 $\frac{\sqrt{3}}{3}$, $1$, $\sqrt{3}$으로 커짐'
 order: 320
 prerequisites: [middle/trig-ratios, middle/pythagorean-theorem, middle/radical-operations]
 ---

@@ -4,7 +4,22 @@ level: middle
 grade: 중3
 category: 이차방정식
 summary: 이차방정식은 인수분해하거나 완전제곱식으로 고쳐서 풉니다. 핵심은 "두 수의 곱이 0이면 둘 중 하나는 0"이라는 성질입니다.
-formula: 'AB = 0 \iff A = 0 \text{ 또는 } B = 0'
+formula: '\begin{aligned}&ax^2 + bx + c = 0 \quad (a \ne 0) \\ &AB = 0 \iff A = 0 \text{ 또는 } B = 0 \\ &(x - p)^2 = k\ (k \ge 0) \Rightarrow x = p \pm \sqrt{k}\end{aligned}'
+formulas:
+  - name: 이차방정식의 꼴
+    tex: 'ax^2 + bx + c = 0'
+    note: '$a \ne 0$'
+  - name: 곱이 0인 두 수의 성질
+    tex: 'AB = 0 \iff A = 0 \text{ 또는 } B = 0'
+  - name: 제곱근을 이용한 풀이
+    tex: '(x - p)^2 = k \Rightarrow x = p \pm \sqrt{k}'
+    note: '$k \ge 0$'
+points:
+  - '**이차방정식**: 모든 항을 좌변으로 옮겨 정리하면 $ax^2 + bx + c = 0$ ($a \ne 0$) 꼴인 방정식'
+  - '**해(근)**: 방정식을 참이 되게 하는 $x$의 값'
+  - '인수분해: $(x-\alpha)(x-\beta) = 0$이면 $x = \alpha$ 또는 $x = \beta$'
+  - '**중근**: 좌변이 완전제곱식일 때 두 해가 겹친 근'
+  - '제곱근 이용은 $k < 0$이면 실수인 해가 없음. 인수분해가 안 되면 완전제곱식 $(x-p)^2 = k$ 꼴로'
 order: 310
 prerequisites: [middle/factorization, middle/square-roots]
 ---

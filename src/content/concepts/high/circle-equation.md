@@ -4,7 +4,17 @@ level: high
 grade: 공통수학2
 category: 도형의 방정식
 summary: 원은 중심에서 거리가 일정한 점들의 모임이므로, 두 점 사이의 거리 공식으로 원의 방정식을 세웁니다.
-formula: '(x - a)^2 + (y - b)^2 = r^2'
+formula: '\begin{aligned}&(x - a)^2 + (y - b)^2 = r^2 \\ &x^2 + y^2 + Ax + By + C = 0\end{aligned}'
+formulas:
+  - name: 원의 방정식 (표준형)
+    tex: '(x - a)^2 + (y - b)^2 = r^2'
+    note: '중심 $(a, b)$, 반지름 $r$ ($r > 0$)'
+  - name: 원의 방정식 (일반형)
+    tex: 'x^2 + y^2 + Ax + By + C = 0'
+    note: '$A^2 + B^2 - 4C > 0$일 때 원'
+points:
+  - '중심이 원점이면 $x^2 + y^2 = r^2$'
+  - '일반형의 중심은 $\left(-\frac{A}{2}, -\frac{B}{2}\right)$, 반지름은 $\frac{\sqrt{A^2 + B^2 - 4C}}{2}$'
 order: 2010
 prerequisites: [high/distance-formula, high/section-formula]
 ---

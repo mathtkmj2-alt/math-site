@@ -4,7 +4,17 @@ level: middle
 grade: 중2
 category: 일차부등식
 summary: 이항하여 정리했을 때 (일차식) < 0 꼴이 되는 부등식입니다. 일차방정식처럼 풀되, 음수로 나눌 때 부등호 방향을 바꿉니다.
-formula: 'ax + b > 0 \quad (a \neq 0)'
+formula: '\begin{aligned}&ax + b > 0,\quad ax + b < 0 \\ &ax + b \ge 0,\quad ax + b \le 0 \quad (a \neq 0)\end{aligned}'
+formulas:
+  - name: 일차부등식의 꼴
+    tex: '\begin{aligned}&ax + b > 0,\quad ax + b < 0 \\ &ax + b \ge 0,\quad ax + b \le 0\end{aligned}'
+    note: '$a \neq 0$'
+points:
+  - '**일차부등식**: 모든 항을 좌변으로 이항해 정리하면 위 꼴 중 하나가 되는 부등식'
+  - '**해**: 부등식을 참이 되게 하는 $x$의 값. 일차부등식의 해는 $x < 4$처럼 **범위**'
+  - '풀이: 괄호 풀기 → 계수를 정수로(양수를 곱함) → 이항 → $ax > b$ 꼴 → 양변을 $a$로 나누기'
+  - '$a < 0$으로 나누면 **부등호 방향을 바꿈**'
+  - '수직선: $<$, $>$는 경계에 빈 동그라미(○), $\le$, $\ge$는 색칠한 동그라미(●)'
 order: 208
 prerequisites: [middle/inequality-properties, middle/linear-equation]
 ---

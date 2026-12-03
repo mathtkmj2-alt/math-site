@@ -4,7 +4,27 @@ level: high
 grade: 미적분Ⅱ
 category: 미분법
 summary: 분수 꼴 함수 f/g의 도함수는 (f′g − fg′)/g²입니다. 먼저 1/g의 도함수를 정의로 구한 뒤 곱의 미분법을 쓰면 얻어집니다.
-formula: '\left(\frac{f}{g}\right)'' = \frac{f''g - fg''}{g^2}'
+formula: '\begin{aligned}&\left(\frac{1}{g}\right)'' = -\frac{g''}{g^2} \\ &\left(\frac{f}{g}\right)'' = \frac{f''g - fg''}{g^2} \\ &(x^n)'' = nx^{n-1}\ (n\text{은 음의 정수}) \\ &(\tan x)'' = \sec^2 x,\quad (\cot x)'' = -\csc^2 x \\ &(\sec x)'' = \sec x\tan x \\ &(\csc x)'' = -\csc x\cot x\end{aligned}'
+formulas:
+  - name: 역수의 미분법
+    tex: '\left(\frac{1}{g}\right)'' = -\frac{g''}{g^2}'
+  - name: 몫의 미분법
+    tex: '\left(\frac{f}{g}\right)'' = \frac{f''g - fg''}{g^2}'
+  - name: 음의 정수 지수의 미분
+    tex: '(x^n)'' = nx^{n-1}'
+    note: '$n$은 음의 정수'
+  - name: 탄젠트함수의 도함수
+    tex: '(\tan x)'' = \sec^2 x'
+  - name: 코탄젠트함수의 도함수
+    tex: '(\cot x)'' = -\csc^2 x'
+  - name: 시컨트함수의 도함수
+    tex: '(\sec x)'' = \sec x\tan x'
+  - name: 코시컨트함수의 도함수
+    tex: '(\csc x)'' = -\csc x\cot x'
+points:
+  - '$f(x)$, $g(x)$가 미분가능하고 $g(x) \neq 0$일 때'
+  - '분자 순서: (분자를 미분한 것) × 분모 − 분자 × (분모를 미분한 것)'
+  - '$\sec x = \frac{1}{\cos x}$, $\csc x = \frac{1}{\sin x}$, $\cot x = \frac{1}{\tan x}$'
 order: 6016
 prerequisites: [high/product-rule, high/derivative-definition, high/differentiability]
 ---

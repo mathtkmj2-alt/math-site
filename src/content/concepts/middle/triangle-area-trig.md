@@ -4,7 +4,19 @@ level: middle
 grade: 중3
 category: 삼각비
 summary: 두 변의 길이와 그 끼인각의 크기를 알면, 높이를 삼각비로 구하여 삼각형의 넓이를 계산할 수 있습니다.
-formula: 'S = \frac{1}{2}ab\sin C \quad (0^\circ < C \le 90^\circ)'
+formula: '\begin{aligned}&S = \frac{1}{2}ab\sin C \quad (0^\circ < C \le 90^\circ) \\ &S = \frac{1}{2}ab\sin(180^\circ - C) \quad (C > 90^\circ) \\ &(\text{평행사변형}) = ab\sin x\end{aligned}'
+formulas:
+  - name: 삼각형의 넓이
+    tex: 'S = \frac{1}{2}ab\sin C'
+    note: '$0^\circ < C \le 90^\circ$'
+  - name: 삼각형의 넓이 (둔각)
+    tex: 'S = \frac{1}{2}ab\sin(180^\circ - C)'
+    note: '$C > 90^\circ$'
+  - name: 평행사변형의 넓이
+    tex: '(\text{평행사변형}) = ab\sin x'
+points:
+  - '$a$, $b$: 두 변의 길이, $\angle C$: 그 끼인각'
+  - '평행사변형은 이웃한 두 변 $a$, $b$와 끼인각 $x$. $x$가 둔각이면 $\sin(180^\circ - x)$'
 order: 322
 prerequisites: [middle/trig-ratios, middle/special-angle-trig, elementary/triangle-area]
 ---

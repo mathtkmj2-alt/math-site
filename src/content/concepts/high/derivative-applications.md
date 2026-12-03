@@ -4,7 +4,17 @@ level: high
 grade: 미적분Ⅰ
 category: 미분
 summary: 방정식 f(x)=k의 실근의 개수는 y=f(x)의 그래프와 직선 y=k의 교점의 개수와 같습니다. 부등식 f(x)≥0은 f(x)의 최솟값이 0 이상임을 보여 증명합니다.
-formula: 'f(x) \ge 0 \iff (\text{최솟값}) \ge 0'
+formula: '\begin{aligned}&(\text{극댓값})(\text{극솟값}) < 0 \iff \text{세 실근} \\ &f(x) \ge 0 \iff (\text{최솟값}) \ge 0\end{aligned}'
+formulas:
+  - name: 삼차방정식이 세 실근을 가질 조건
+    tex: '(\text{극댓값})(\text{극솟값}) < 0 \iff \text{세 실근}'
+  - name: 부등식이 항상 성립할 조건
+    tex: 'f(x) \ge 0 \iff (\text{최솟값}) \ge 0'
+points:
+  - '$f(x) = k$의 실근의 개수 = 곡선 $y = f(x)$와 직선 $y = k$의 교점의 개수'
+  - '$f(x) = g(x)$의 실근의 개수 = 두 곡선의 교점의 개수'
+  - '극값을 가지는 삼차함수: (극댓값)×(극솟값) $= 0$이면 중근과 다른 한 근, $> 0$이면 한 실근과 두 허근'
+  - '$f(x) \ge g(x)$를 보이려면 $h(x) = f(x) - g(x)$의 최솟값이 $0$ 이상임을 보임'
 order: 4022
 prerequisites: [high/curve-sketching]
 ---

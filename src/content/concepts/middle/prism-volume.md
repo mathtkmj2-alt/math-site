@@ -4,7 +4,19 @@ level: middle
 grade: 중1
 category: 입체도형의 성질
 summary: 각기둥과 원기둥의 부피는 (밑넓이)×(높이)이고, 겉넓이는 두 밑면의 넓이와 옆면의 넓이를 더한 것입니다. 전개도에서 옆면은 가로가 밑면의 둘레인 직사각형입니다.
-formula: 'V = Sh'
+formula: '\begin{aligned}&V = Sh \\ &(\text{겉넓이}) = (\text{밑넓이}) \times 2 + (\text{옆넓이}) \\ &\text{원기둥: } V = \pi r^2 h \\ &\quad (\text{겉넓이}) = 2\pi r^2 + 2\pi r h\end{aligned}'
+formulas:
+  - name: 기둥의 부피
+    tex: 'V = Sh'
+  - name: 기둥의 겉넓이
+    tex: '(\text{겉넓이}) = (\text{밑넓이}) \times 2 + (\text{옆넓이})'
+  - name: 원기둥의 부피
+    tex: 'V = \pi r^2 h'
+  - name: 원기둥의 겉넓이
+    tex: '(\text{겉넓이}) = 2\pi r^2 + 2\pi r h'
+points:
+  - '$S$: 밑넓이(한 밑면의 넓이), $h$: 높이. 각기둥·원기둥 모두 부피 = 밑넓이 × 높이'
+  - '옆면을 펼치면 직사각형: (옆넓이) = (밑면의 둘레) × $h$'
 order: 140
 prerequisites: [elementary/cuboid-volume, elementary/circle-area, middle/polyhedra-solids-of-revolution]
 ---

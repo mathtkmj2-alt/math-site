@@ -4,7 +4,28 @@ level: high
 grade: 미적분Ⅱ
 category: 적분법
 summary: 미분 공식을 거꾸로 읽으면 xⁿ(n은 실수), 지수함수, 삼각함수의 부정적분을 얻습니다. 특히 1/x의 부정적분은 ln|x| + C입니다.
-formula: '\int \frac{1}{x}\,dx = \ln|x| + C'
+formula: '\begin{aligned}&\int x^n\,dx = \frac{1}{n+1}x^{n+1} + C\ \ (n \neq -1) \\ &\int \frac{1}{x}\,dx = \ln|x| + C \\ &\int e^x\,dx = e^x + C,\ \int a^x\,dx = \frac{a^x}{\ln a} + C \\ &\int \sin x\,dx = -\cos x + C \\ &\int \cos x\,dx = \sin x + C \\ &\int \sec^2 x\,dx = \tan x + C \\ &\int \csc^2 x\,dx = -\cot x + C\end{aligned}'
+formulas:
+  - name: '$x^n$의 부정적분'
+    tex: '\int x^n\,dx = \frac{1}{n+1}x^{n+1} + C'
+    note: '$n$은 $-1$이 아닌 실수'
+  - name: '$1/x$의 부정적분'
+    tex: '\int \frac{1}{x}\,dx = \ln|x| + C'
+  - name: '지수함수의 부정적분 (밑이 $e$)'
+    tex: '\int e^x\,dx = e^x + C'
+  - name: 지수함수의 부정적분
+    tex: '\int a^x\,dx = \frac{a^x}{\ln a} + C'
+    note: '$a > 0$, $a \neq 1$'
+  - name: 사인함수의 부정적분
+    tex: '\int \sin x\,dx = -\cos x + C'
+  - name: 코사인함수의 부정적분
+    tex: '\int \cos x\,dx = \sin x + C'
+  - name: 시컨트 제곱의 부정적분
+    tex: '\int \sec^2 x\,dx = \tan x + C'
+  - name: 코시컨트 제곱의 부정적분
+    tex: '\int \csc^2 x\,dx = -\cot x + C'
+points:
+  - '$C$는 적분상수'
 order: 6026
 prerequisites: [high/indefinite-integral, high/fundamental-theorem, high/exp-log-derivatives, high/trig-derivatives, high/chain-rule]
 ---

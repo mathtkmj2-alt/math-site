@@ -5,6 +5,14 @@ grade: 초4
 category: 규칙 찾기
 summary: 수나 모양이 변하는 규칙을 찾아 수와 식으로 나타내고, 계산식의 배열에서 규칙을 찾아 다음 결과를 추측합니다. 등호(=)는 양쪽의 크기가 같다는 뜻입니다.
 formula: '23 + 18 = 25 + 16'
+formulas:
+  - name: 크기가 같은 두 식
+    tex: '23 + 18 = 25 + 16'
+points:
+  - '표에서 이웃한 수의 변화를 보고 규칙을 찾아 다음 수를 구함'
+  - '계산식의 배열에서 규칙을 찾아 다음 식을 추측하고 확인함'
+  - '**등호(=)**: 등호 양쪽의 크기가 같다는 표시 (양팔 저울의 수평)'
+  - '한 수가 커진 만큼 다른 수가 작아지면 합은 그대로'
 order: 440
 term: 1
 prerequisites: [elementary/patterns, elementary/multi-digit-multiplication]

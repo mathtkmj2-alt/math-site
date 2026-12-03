@@ -4,7 +4,16 @@ level: middle
 grade: 중1
 category: 기본 도형
 summary: 두 삼각형은 세 변, 두 변과 그 끼인각, 한 변과 그 양 끝 각 중 하나만 각각 같으면 합동입니다. 이 세 조건은 삼각형을 하나로 정하는 작도 조건과 같습니다.
-formula: '\text{SSS},\quad \text{SAS},\quad \text{ASA}'
+formula: '\triangle ABC \equiv \triangle DEF'
+formulas:
+  - name: 합동의 기호
+    tex: '\triangle ABC \equiv \triangle DEF'
+points:
+  - '**합동**: 한 도형을 옮겨 다른 도형과 완전히 포갤 수 있는 관계. 대응하는 꼭짓점의 순서대로 씀'
+  - '합동인 두 도형은 대응변의 길이와 대응각의 크기가 각각 같음'
+  - '**SSS 합동**: 대응하는 세 변의 길이가 각각 같음'
+  - '**SAS 합동**: 대응하는 두 변의 길이가 각각 같고, 그 **끼인각**의 크기가 같음'
+  - '**ASA 합동**: 대응하는 한 변의 길이가 같고, 그 **양 끝 각**의 크기가 각각 같음'
 order: 130
 prerequisites: [middle/constructions, elementary/congruence-symmetry]
 ---

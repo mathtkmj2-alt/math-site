@@ -4,7 +4,23 @@ level: high
 grade: 미적분Ⅰ
 category: 함수의 극한과 연속
 summary: x가 a에 한없이 가까워질 때 f(x)가 일정한 값에 한없이 가까워지면 그 값을 극한값이라고 합니다. 극한의 성질과 0/0 꼴을 처리하는 방법을 익힙니다.
-formula: '\lim_{x \to a} f(x) = L'
+formula: '\begin{aligned}&\lim_{x \to a} f(x) = L \\ &\iff \lim_{x \to a+} f(x) = \lim_{x \to a-} f(x) = L \\ &\lim_{x \to a} \{f(x) \pm g(x)\} = \alpha \pm \beta \\ &\lim_{x \to a} f(x)g(x) = \alpha\beta \\ &\lim_{x \to a} \frac{f(x)}{g(x)} = \frac{\alpha}{\beta}\ \ (\beta \neq 0)\end{aligned}'
+formulas:
+  - name: 극한값이 존재할 조건
+    tex: '\begin{aligned}&\lim_{x \to a} f(x) = L \\ &\iff \lim_{x \to a+} f(x) = \lim_{x \to a-} f(x) = L\end{aligned}'
+  - name: 합과 차의 극한
+    tex: '\lim_{x \to a} \{f(x) \pm g(x)\} = \alpha \pm \beta'
+  - name: 곱의 극한
+    tex: '\lim_{x \to a} f(x)g(x) = \alpha\beta'
+  - name: 몫의 극한
+    tex: '\lim_{x \to a} \frac{f(x)}{g(x)} = \frac{\alpha}{\beta}'
+    note: '$\beta \neq 0$'
+points:
+  - '$x \to a$는 $x$가 $a$가 아닌 값으로 $a$에 가까워진다는 뜻. $f(a)$가 없어도 극한값은 있을 수 있음'
+  - '어떤 실수에도 수렴하지 않으면 **발산** ($\infty$, $-\infty$ 포함)'
+  - '극한의 성질은 $\lim f(x) = \alpha$, $\lim g(x) = \beta$가 **모두 실수로 존재할 때만** 사용'
+  - '$f(x) \le h(x) \le g(x)$이고 $\lim f(x) = \lim g(x) = L$이면 $\lim h(x) = L$'
+  - '$\frac{0}{0}$ 꼴은 인수분해·유리화, $\frac{\infty}{\infty}$ 꼴은 분모의 최고차항으로 나눔'
 order: 4000
 prerequisites: [high/functions, high/rational-functions, high/irrational-functions]
 ---

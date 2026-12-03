@@ -4,7 +4,19 @@ level: high
 grade: 공통수학1
 category: 경우의 수
 summary: 서로 다른 n개에서 r개를 택해 순서 있게 나열하는 것을 순열이라 하고, 그 수는 nPr = n(n−1)···(n−r+1)입니다. 자리를 하나씩 채우며 곱의 법칙을 쓰면 얻을 수 있습니다.
-formula: '{}_n\mathrm{P}_r = \frac{n!}{(n-r)!}'
+formula: '\begin{aligned}&{}_n\mathrm{P}_r = n(n-1)\cdots(n-r+1) \\ &{}_n\mathrm{P}_r = \frac{n!}{(n-r)!},\quad {}_n\mathrm{P}_n = n! \\ &0! = 1,\quad {}_n\mathrm{P}_0 = 1\end{aligned}'
+formulas:
+  - name: 순열의 수
+    tex: '{}_n\mathrm{P}_r = n(n-1)\cdots(n-r+1)'
+  - name: 순열의 수 (계승으로 나타내기)
+    tex: '{}_n\mathrm{P}_r = \frac{n!}{(n-r)!}'
+  - name: 모두 나열하는 경우의 수
+    tex: '{}_n\mathrm{P}_n = n!'
+  - name: '$0!$과 ${}_n\mathrm{P}_0$의 약속'
+    tex: '0! = 1,\quad {}_n\mathrm{P}_0 = 1'
+points:
+  - '**순열**: 서로 다른 $n$개에서 $r$개($0 < r \le n$)를 택하여 일렬로 나열하는 것'
+  - '**계승** $n! = n \times (n-1) \times \cdots \times 2 \times 1$'
 order: 1032
 prerequisites: [high/sum-product-rule]
 ---

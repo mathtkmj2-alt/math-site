@@ -4,7 +4,15 @@ level: high
 grade: 대수
 category: 수열
 summary: n = 1일 때 참이고, n = k일 때 참이면 n = k + 1일 때도 참임을 보이면, 모든 자연수 n에 대하여 명제가 참이 됩니다. 도미노가 차례로 넘어지는 원리입니다.
-formula: 'p(1),\ \ p(k) \Rightarrow p(k+1)'
+formula: '\begin{aligned}&p(1) \\ &p(k) \Rightarrow p(k+1)\end{aligned}'
+formulas:
+  - name: '1단계: $n = 1$일 때 참'
+    tex: 'p(1)'
+  - name: '2단계: $n = k$일 때 참이면 $n = k + 1$일 때도 참'
+    tex: 'p(k) \Rightarrow p(k+1)'
+points:
+  - '**수학적 귀납법**: 위 두 단계를 보여 모든 자연수 $n$에 대하여 $p(n)$이 참임을 증명하는 방법'
+  - '2단계에서는 $n = k$일 때 참이라고 **가정하고** $n = k + 1$일 때 참임을 보임'
 order: 3046
 prerequisites: [high/recursive-sequences, high/propositions]
 ---

@@ -4,7 +4,18 @@ level: high
 grade: 대수
 category: 수열
 summary: 앞의 항에 일정한 수 r을 곱해 가며 만든 수열이 등비수열입니다. 제n항은 첫째항에 r을 (n-1)번 곱한 ar^(n-1)입니다.
-formula: 'a_n = ar^{n-1}'
+formula: '\begin{aligned}&a_{n+1} = r\,a_n \\ &a_n = ar^{n-1} \\ &b^2 = ac\ (\text{등비중항})\end{aligned}'
+formulas:
+  - name: 등비수열의 정의
+    tex: 'a_{n+1} = r\,a_n'
+  - name: 등비수열의 일반항
+    tex: 'a_n = ar^{n-1}'
+    note: '$a$는 첫째항, $r$는 공비'
+  - name: 등비중항
+    tex: 'b^2 = ac'
+points:
+  - '**등비수열**: 첫째항부터 차례로 일정한 수를 곱한 수열. 곱하는 수 $r$이 **공비** ($a \neq 0,\ r \neq 0$)'
+  - '**등비중항**: $0$이 아닌 세 수 $a, b, c$가 이 순서로 등비수열일 때의 $b$'
 order: 3032
 prerequisites: [high/arithmetic-sequence, high/exponent-extension]
 ---

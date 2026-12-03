@@ -4,7 +4,19 @@ level: high
 grade: 대수
 category: 지수함수와 로그함수
 summary: y = log_a x는 지수함수 y = a^x의 역함수입니다. 그래서 두 그래프는 직선 y = x에 대하여 대칭이고, 로그함수의 그래프는 항상 점 (1, 0)을 지납니다.
-formula: 'y = \log_a x \iff x = a^y'
+formula: '\begin{aligned}&y = \log_a x \iff x = a^y \\ &a > 1\text{일 때 } 0 < x_1 < x_2 \\ &\iff \log_a x_1 < \log_a x_2\end{aligned}'
+formulas:
+  - name: 로그함수 (지수함수의 역함수)
+    tex: 'y = \log_a x \iff x = a^y'
+  - name: 밑이 1보다 클 때의 대소 관계
+    tex: '0 < x_1 < x_2 \iff \log_a x_1 < \log_a x_2'
+    note: '$a > 1$'
+points:
+  - '$y = a^x$ ($a > 0,\ a \neq 1$)의 역함수. 정의역은 양의 실수 전체, 치역은 실수 전체'
+  - '그래프는 점 $(1, 0)$과 $(a, 1)$을 지나고, 점근선은 $y$축($x = 0$)'
+  - '$a > 1$이면 증가, $0 < a < 1$이면 감소'
+  - '$y = a^x$의 그래프와 직선 $y = x$에 대하여 대칭'
+  - '$y = \log_a(x - m) + n$의 점근선은 $x = m$. $y = \log_{\frac{1}{a}} x = -\log_a x$는 $x$축 대칭'
 order: 3012
 prerequisites: [high/exponential-function, high/logarithm-definition, high/inverse-functions]
 ---

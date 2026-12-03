@@ -4,7 +4,15 @@ level: high
 grade: 공통수학2
 category: 도형의 방정식
 summary: 점을 평행이동하면 좌표에 이동한 양을 더하고, 도형의 방정식을 평행이동하면 x 대신 x-a, y 대신 y-b를 넣습니다.
-formula: 'f(x, y) = 0 \ \to \ f(x - a,\ y - b) = 0'
+formula: '\begin{aligned}&(x, y) \to (x + a,\ y + b) \\ &f(x, y) = 0 \ \to \ f(x - a,\ y - b) = 0\end{aligned}'
+formulas:
+  - name: 점의 평행이동
+    tex: '(x, y) \to (x + a,\ y + b)'
+  - name: 도형의 평행이동
+    tex: 'f(x, y) = 0 \ \to \ f(x - a,\ y - b) = 0'
+points:
+  - '$x$축 방향으로 $a$만큼, $y$축 방향으로 $b$만큼 평행이동'
+  - '도형은 $x$ 대신 $x - a$, $y$ 대신 $y - b$를 넣음 (점과 부호가 반대)'
 order: 2014
 prerequisites: [high/circle-equation, middle/quadratic-function-vertex]
 ---

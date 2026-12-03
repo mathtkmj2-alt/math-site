@@ -4,7 +4,21 @@ level: elementary
 grade: 초6
 category: 분수의 나눗셈
 summary: 분수로 나눌 때는 나누는 분수의 분모와 분자를 바꾸어 곱합니다. 통분해서 나누어 보거나 "1에 몇 번 들어가나"를 생각하면 왜 그런지 알 수 있습니다.
-formula: '\dfrac{3}{4} \div \dfrac{2}{5} = \dfrac{3}{4} \times \dfrac{5}{2} = \dfrac{15}{8}'
+formula: '\begin{aligned}&3 \div 4 = \dfrac{3}{4} \\ &\dfrac{3}{5} \div 2 = \dfrac{3}{5} \times \dfrac{1}{2} = \dfrac{3}{10} \\ &6 \div \dfrac{3}{4} = 6 \times \dfrac{4}{3} = 8 \\ &\dfrac{3}{4} \div \dfrac{2}{5} = \dfrac{3}{4} \times \dfrac{5}{2} = \dfrac{15}{8}\end{aligned}'
+formulas:
+  - name: (자연수) ÷ (자연수)
+    tex: '3 \div 4 = \dfrac{3}{4}'
+  - name: (분수) ÷ (자연수)
+    tex: '\dfrac{3}{5} \div 2 = \dfrac{3}{5} \times \dfrac{1}{2} = \dfrac{3}{10}'
+  - name: (자연수) ÷ (분수)
+    tex: '6 \div \dfrac{3}{4} = 6 \times \dfrac{4}{3} = 8'
+  - name: (분수) ÷ (분수)
+    tex: '\dfrac{3}{4} \div \dfrac{2}{5} = \dfrac{3}{4} \times \dfrac{5}{2} = \dfrac{15}{8}'
+points:
+  - '(자연수) ÷ (자연수): 나누어지는 수가 분자, 나누는 수가 분모'
+  - '(분수) ÷ (자연수): 자연수를 $\frac{1}{\text{자연수}}$로 바꾸어 곱함'
+  - '분수로 나눌 때: **나누는 분수의 분모와 분자를 바꾸어 곱함**'
+  - '분모가 같으면 분자끼리 나눔. 대분수는 먼저 가분수로 바꿈'
 order: 650
 term: 2
 also: [{grade: 초6, term: 1, category: 분수의 나눗셈, order: 607}]

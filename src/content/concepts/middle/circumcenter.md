@@ -4,7 +4,18 @@ level: middle
 grade: 중2
 category: 도형의 성질
 summary: 삼각형의 세 변의 수직이등분선은 한 점에서 만나고, 이 점(외심)에서 세 꼭짓점까지의 거리는 모두 같습니다. 외심은 외접원의 중심입니다.
-formula: '\overline{OA} = \overline{OB} = \overline{OC}'
+formula: '\begin{aligned}&\overline{OA} = \overline{OB} = \overline{OC} \\ &\angle BOC = 2\angle A\end{aligned}'
+formulas:
+  - name: 외심에서 세 꼭짓점까지의 거리
+    tex: '\overline{OA} = \overline{OB} = \overline{OC}'
+  - name: 외심과 중심각
+    tex: '\angle BOC = 2\angle A'
+    note: '외심이 삼각형의 내부에 있을 때'
+points:
+  - '**외심** $O$: 외접원의 중심 = 세 변의 수직이등분선의 교점'
+  - '외심에서 세 꼭짓점까지의 거리는 같음 (외접원의 반지름)'
+  - '위치: 예각삼각형은 **내부**, 직각삼각형은 **빗변의 중점**, 둔각삼각형은 **외부**'
+  - '직각삼각형의 외접원의 반지름은 빗변의 길이의 절반'
 order: 218
 prerequisites: [middle/triangle-congruence, middle/isosceles-triangle]
 ---

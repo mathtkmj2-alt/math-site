@@ -5,6 +5,13 @@ grade: 공통수학2
 category: 도형의 방정식
 summary: 점에서 직선에 내린 수선의 길이가 점과 직선 사이의 거리입니다. 직선의 식에 점의 좌표를 넣은 값의 절댓값을 계수의 크기로 나누어 구합니다.
 formula: 'd = \frac{|ax_1 + by_1 + c|}{\sqrt{a^2 + b^2}}'
+formulas:
+  - name: 점과 직선 사이의 거리
+    tex: 'd = \frac{|ax_1 + by_1 + c|}{\sqrt{a^2 + b^2}}'
+    note: '점 $(x_1, y_1)$과 직선 $ax + by + c = 0$'
+points:
+  - '점 $P(x_1, y_1)$과 직선 $ax + by + c = 0$ 사이의 거리 = $P$에서 내린 수선의 길이(가장 짧은 거리)'
+  - '원점과 직선 사이의 거리는 $\frac{|c|}{\sqrt{a^2 + b^2}}$'
 order: 2008
 prerequisites: [high/parallel-perpendicular-lines, high/distance-formula]
 ---

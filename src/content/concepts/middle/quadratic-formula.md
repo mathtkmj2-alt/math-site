@@ -4,7 +4,15 @@ level: middle
 grade: 중3
 category: 이차방정식
 summary: 이차방정식 ax²+bx+c=0의 해는 근의 공식으로 한 번에 구할 수 있습니다. 완전제곱식을 만드는 과정에서 나옵니다.
-formula: 'x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}'
+formula: 'x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}\ \ (b^2 - 4ac \ge 0)'
+formulas:
+  - name: '이차방정식 $ax^2 + bx + c = 0$의 근의 공식'
+    tex: 'x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}'
+    note: '$a \neq 0$, $b^2 - 4ac \ge 0$'
+points:
+  - '$b^2 - 4ac > 0$이면 서로 다른 두 근'
+  - '$b^2 - 4ac = 0$이면 중근'
+  - '$b^2 - 4ac < 0$이면 실수인 근이 없음'
 order: 312
 prerequisites: [middle/quadratic-equation]
 ---

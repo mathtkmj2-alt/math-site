@@ -4,7 +4,17 @@ level: high
 grade: 공통수학1
 category: 경우의 수
 summary: 서로 다른 n개에서 순서를 생각하지 않고 r개를 택하는 것을 조합이라 합니다. 조합 하나를 나열하는 방법이 r!가지이므로 nCr = nPr / r!입니다.
-formula: '{}_n\mathrm{C}_r = \frac{{}_n\mathrm{P}_r}{r!} = \frac{n!}{r!(n-r)!}'
+formula: '\begin{aligned}&{}_n\mathrm{C}_r = \frac{{}_n\mathrm{P}_r}{r!} = \frac{n!}{r!(n-r)!} \\ &{}_n\mathrm{C}_r = {}_n\mathrm{C}_{n-r}\end{aligned}'
+formulas:
+  - name: 조합의 수
+    tex: '{}_n\mathrm{C}_r = \frac{{}_n\mathrm{P}_r}{r!} = \frac{n!}{r!(n-r)!}'
+  - name: 조합의 성질
+    tex: '{}_n\mathrm{C}_r = {}_n\mathrm{C}_{n-r}'
+    note: '$0 \le r \le n$'
+points:
+  - '**조합**: 서로 다른 $n$개에서 순서를 생각하지 않고 $r$개($0 < r \le n$)를 택하는 것'
+  - '순열은 뽑은 뒤 줄을 세움, 조합은 뽑기만 함'
+  - '${}_n\mathrm{C}_0 = 1$로 정함'
 order: 1034
 prerequisites: [high/permutations]
 ---

@@ -5,6 +5,12 @@ grade: 초5
 category: 다각형의 둘레와 넓이
 summary: 사다리꼴의 넓이는 (윗변 + 아랫변) × 높이 ÷ 2입니다. 똑같은 사다리꼴 두 개를 붙이면 평행사변형이 되기 때문입니다.
 formula: '\begin{aligned} &\text{(사다리꼴의 넓이)} \\ &= \{\text{(윗변)} + \text{(아랫변)}\} \times \text{(높이)} \div 2 \end{aligned}'
+formulas:
+  - name: 사다리꼴의 넓이
+    tex: '\begin{aligned} &\text{(사다리꼴의 넓이)} \\ &= \{\text{(윗변)} + \text{(아랫변)}\} \times \text{(높이)} \div 2 \end{aligned}'
+points:
+  - '**윗변, 아랫변**: 사다리꼴에서 평행한 두 변'
+  - '**높이**: 평행한 두 변 사이의 거리. 비스듬한 옆변의 길이는 높이가 아님'
 order: 543
 term: 1
 prerequisites: [elementary/parallelogram-area, elementary/triangle-area]

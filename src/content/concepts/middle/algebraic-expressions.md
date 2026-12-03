@@ -4,7 +4,20 @@ level: middle
 grade: 중1
 category: 문자와 식
 summary: 문자를 사용하면 여러 상황에서 수량 사이의 관계를 간단한 식으로 나타낼 수 있습니다. 곱셈·나눗셈 기호를 생략하는 규칙과 식의 값을 구하는 방법을 배웁니다.
-formula: 'a \times b = ab,\quad a \div b = \dfrac{a}{b}'
+formula: '\begin{aligned}&a \times b = ab,\quad a \div b = \dfrac{a}{b} \\ &a \times 3 = 3a,\quad a \times a \times b = a^2 b\end{aligned}'
+formulas:
+  - name: 곱셈 기호의 생략
+    tex: 'a \times b = ab,\quad a \times a \times b = a^2 b'
+  - name: 수와 문자의 곱
+    tex: 'a \times 3 = 3a'
+  - name: 나눗셈 기호의 생략
+    tex: 'a \div b = \dfrac{a}{b}'
+points:
+  - '곱셈 기호 생략: 수는 문자 앞에, 문자는 알파벳 순, 같은 문자의 곱은 거듭제곱'
+  - '1, $-1$과 문자의 곱은 1을 생략: $1 \times a = a$, $(-1) \times a = -a$ (단, $0.1a$)'
+  - '나눗셈 기호는 분수 꼴로: $a \div 3 = \frac{a}{3}$ (역수의 곱셈 $\frac{1}{3}a$)'
+  - '**대입**: 문자에 수를 바꾸어 넣는 것. 대입해 계산한 결과가 **식의 값**'
+  - '대입할 때는 생략된 $\times$를 살리고, 음수는 반드시 괄호를 씌움'
 order: 110
 prerequisites: [middle/signed-number-operations]
 ---

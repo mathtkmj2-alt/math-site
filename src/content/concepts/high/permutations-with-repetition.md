@@ -5,6 +5,12 @@ grade: 확률과 통계
 category: 경우의 수
 summary: 서로 다른 n개에서 중복을 허락하여 r개를 택해 일렬로 나열하는 경우의 수는 n을 r번 곱한 n^r입니다. 자리마다 n가지 선택이 그대로 남기 때문입니다.
 formula: '{}_n\Pi_r = n^r'
+formulas:
+  - name: 중복순열의 수
+    tex: '{}_n\Pi_r = n^r'
+points:
+  - '**중복순열**: 서로 다른 $n$개에서 중복을 허락하여 $r$개를 택해 일렬로 나열하는 것'
+  - '같은 것을 여러 번 쓸 수 있으므로 $r > n$이어도 됨'
 order: 5000
 prerequisites: [high/permutations, middle/counting-basics]
 ---

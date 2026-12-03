@@ -4,7 +4,22 @@ level: high
 grade: 확률과 통계
 category: 통계
 summary: 이산확률변수의 평균(기댓값)은 각 값에 그 확률을 곱해 더한 E(X)이고, 분산은 편차의 제곱의 평균입니다. 분산은 V(X)=E(X²)−{E(X)}²로 계산하면 편리합니다.
-formula: '\mathrm{V}(X) = \mathrm{E}(X^2) - \{\mathrm{E}(X)\}^2'
+formula: '\begin{aligned}&\mathrm{E}(X) = x_1p_1 + x_2p_2 + \cdots + x_np_n \\ &\mathrm{V}(X) = \mathrm{E}(X^2) - \{\mathrm{E}(X)\}^2 \\ &\mathrm{E}(aX + b) = a\,\mathrm{E}(X) + b \\ &\mathrm{V}(aX + b) = a^2\,\mathrm{V}(X) \\ &\sigma(aX + b) = |a|\,\sigma(X)\end{aligned}'
+formulas:
+  - name: 평균(기댓값)
+    tex: '\mathrm{E}(X) = x_1p_1 + x_2p_2 + \cdots + x_np_n'
+  - name: 분산
+    tex: '\mathrm{V}(X) = \mathrm{E}(X^2) - \{\mathrm{E}(X)\}^2'
+  - name: '$aX+b$의 평균'
+    tex: '\mathrm{E}(aX + b) = a\,\mathrm{E}(X) + b'
+  - name: '$aX+b$의 분산'
+    tex: '\mathrm{V}(aX + b) = a^2\,\mathrm{V}(X)'
+  - name: '$aX+b$의 표준편차'
+    tex: '\sigma(aX + b) = |a|\,\sigma(X)'
+points:
+  - '**이산확률변수**: 가질 수 있는 값이 유한개이거나 셀 수 있는 확률변수'
+  - '$\mathrm{P}(X = x_i) = p_i$이면 $0 \le p_i \le 1$, $p_1 + p_2 + \cdots + p_n = 1$'
+  - '$\mathrm{E}(X) = m$일 때 분산 $\mathrm{V}(X) = \mathrm{E}((X - m)^2)$, 표준편차 $\sigma(X) = \sqrt{\mathrm{V}(X)}$'
 order: 5018
 prerequisites: [high/probability-definition, middle/variance-std]
 ---

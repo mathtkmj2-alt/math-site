@@ -4,7 +4,17 @@ level: elementary
 grade: 초6
 category: 원의 넓이
 summary: 원의 둘레를 원주라고 합니다. 원주를 지름으로 나눈 값은 어떤 원이든 약 3.14로 일정하며, 이 값을 원주율이라고 합니다.
-formula: '\text{(원주)} = \text{(지름)} \times \text{(원주율)}'
+formula: '\begin{aligned}\text{(원주율)} &= \text{(원주)} \div \text{(지름)} \\ \text{(원주)} &= \text{(지름)} \times \text{(원주율)} \\ \text{(지름)} &= \text{(원주)} \div \text{(원주율)}\end{aligned}'
+formulas:
+  - name: 원주율
+    tex: '\text{(원주율)} = \text{(원주)} \div \text{(지름)}'
+  - name: 원주 구하기
+    tex: '\text{(원주)} = \text{(지름)} \times \text{(원주율)}'
+  - name: 지름 구하기
+    tex: '\text{(지름)} = \text{(원주)} \div \text{(원주율)}'
+points:
+  - '**원주**: 원의 둘레의 길이'
+  - '**원주율**: 원의 크기와 상관없이 항상 같은 값 $3.1415926535\cdots$, 보통 3.14를 씀'
 order: 682
 term: 2
 prerequisites: [elementary/circle-basics, elementary/decimal-division]

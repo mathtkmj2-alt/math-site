@@ -4,7 +4,22 @@ level: middle
 grade: 중1
 category: 문자와 식
 summary: 다항식의 항, 계수, 차수를 알고 일차식의 덧셈과 뺄셈을 합니다. 핵심은 분배법칙으로 괄호를 풀고 동류항끼리 모으는 것입니다.
-formula: 'a(b + c) = ab + ac'
+formula: '\begin{aligned}&a(b + c) = ab + ac \\ &2x + 5x = (2 + 5)x = 7x\end{aligned}'
+formulas:
+  - name: 분배법칙
+    tex: 'a(b + c) = ab + ac'
+  - name: 예
+    tex: '2x + 5x = (2 + 5)x = 7x'
+points:
+  - '**항**: 수 또는 문자의 곱으로 된 식(부호 포함)'
+  - '**상수항**: 수만으로 된 항'
+  - '**계수**: 문자에 곱해진 수'
+  - '**다항식**: 하나 이상의 항의 합'
+  - '**단항식**: 항이 하나뿐인 다항식'
+  - '**차수**: 항에서 문자가 곱해진 개수'
+  - '**일차식**: 차수가 1인 다항식 ($\frac{1}{x}$은 아님)'
+  - '**동류항**: 문자와 차수가 같은 항. 동류항끼리 계수를 계산'
+  - '괄호 앞이 $-$이면 괄호 안 모든 항의 부호를 바꿈. 수로 나눌 때는 역수를 곱함'
 order: 112
 prerequisites: [middle/algebraic-expressions]
 ---

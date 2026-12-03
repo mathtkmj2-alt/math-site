@@ -4,7 +4,19 @@ level: high
 grade: 미적분Ⅱ
 category: 적분법
 summary: 곡선으로 둘러싸인 넓이는 두 함수의 차를 적분해서 구하고, 입체도형의 부피는 단면의 넓이 S(x)를 적분해서 구합니다.
-formula: 'V = \int_a^b S(x)\,dx'
+formula: '\begin{aligned}&S = \int_a^b |f(x) - g(x)|\,dx \\ &S = \int_c^d |g(y)|\,dy \\ &V = \int_a^b S(x)\,dx\end{aligned}'
+formulas:
+  - name: 두 곡선 사이의 넓이
+    tex: 'S = \int_a^b |f(x) - g(x)|\,dx'
+  - name: '$y$축 방향으로 구하는 넓이'
+    tex: 'S = \int_c^d |g(y)|\,dy'
+    note: '곡선 $x = g(y)$와 $y$축 사이'
+  - name: 입체의 부피
+    tex: 'V = \int_a^b S(x)\,dx'
+    note: '$S(x)$는 $x$축에 수직인 평면으로 자른 단면의 넓이'
+points:
+  - '넓이: $f(x)$, $g(x)$가 $[a, b]$에서 연속. 곡선 $x = g(y)$이면 $y$에 대해 적분'
+  - '부피: $x$축에 수직인 평면으로 자른 단면의 넓이가 $S(x)$이고 $[a, b]$에서 연속일 때'
 order: 6034
 prerequisites: [high/riemann-sums, high/area-between-curves, high/integrals-of-functions]
 ---

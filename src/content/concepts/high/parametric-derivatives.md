@@ -5,6 +5,13 @@ grade: 미적분Ⅱ
 category: 미분법
 summary: x와 y가 모두 t의 식으로 주어지면 dy/dx는 dy/dt를 dx/dt로 나누어 구합니다. x, y를 각각 t로 미분하면 됩니다.
 formula: '\frac{dy}{dx} = \frac{dy/dt}{dx/dt} \quad \left(\frac{dx}{dt} \neq 0\right)'
+formulas:
+  - name: 매개변수로 나타낸 함수의 미분법
+    tex: '\frac{dy}{dx} = \frac{dy/dt}{dx/dt}'
+    note: '$\frac{dx}{dt} \neq 0$'
+points:
+  - '$x = f(t)$, $y = g(t)$일 때 $t$를 **매개변수**라 함'
+  - '$f(t)$, $g(t)$가 미분가능하고 $f''(t) \neq 0$이면 $\frac{dy}{dx} = \frac{g''(t)}{f''(t)}$'
 order: 6020
 prerequisites: [high/chain-rule]
 ---

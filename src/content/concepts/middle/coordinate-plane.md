@@ -4,7 +4,20 @@ level: middle
 grade: 중1
 category: 좌표평면과 그래프
 summary: 두 수직선을 원점에서 수직으로 만나게 하여 평면 위의 점을 순서쌍으로 나타냅니다. 두 양 사이의 관계를 좌표평면 위의 그래프로 나타내고 해석합니다.
-formula: '\text{점 } P(a,\ b)'
+formula: '\begin{aligned}&\text{점 } P(a,\ b)\text{와 대칭인 점} \\ &x\text{축}: (a, -b),\ \ y\text{축}: (-a, b) \\ &\text{원점}: (-a, -b)\end{aligned}'
+formulas:
+  - name: '$x$축에 대칭인 점'
+    tex: 'P(a,\ b) \to (a,\ -b)'
+  - name: '$y$축에 대칭인 점'
+    tex: 'P(a,\ b) \to (-a,\ b)'
+  - name: 원점에 대칭인 점
+    tex: 'P(a,\ b) \to (-a,\ -b)'
+points:
+  - '**좌표평면**: $x$축과 $y$축(좌표축)이 원점 O에서 수직으로 만나는 평면'
+  - '$P(a, b)$에서 $a$는 **$x$좌표**, $b$는 **$y$좌표**. 순서가 다르면 다른 점'
+  - '$x$축 위의 점은 $y$좌표가 0, $y$축 위의 점은 $x$좌표가 0, 원점은 $O(0, 0)$'
+  - '제1사분면 $(+,+)$, 제2 $(-,+)$, 제3 $(-,-)$, 제4 $(+,-)$. 좌표축 위의 점은 어느 사분면도 아님'
+  - '**그래프**: 두 변수의 관계를 만족하는 순서쌍 $(x, y)$를 좌표평면에 나타낸 것'
 order: 118
 prerequisites: [middle/integers-rationals]
 ---

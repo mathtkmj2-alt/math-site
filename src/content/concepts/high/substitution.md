@@ -4,7 +4,17 @@ level: high
 grade: 미적분Ⅱ
 category: 적분법
 summary: 피적분함수의 일부를 t로 바꾸어 적분을 간단하게 만드는 방법입니다. 합성함수의 미분법(연쇄법칙)을 거꾸로 쓴 것입니다.
-formula: '\int f(g(x))g''(x)\,dx = \int f(t)\,dt'
+formula: '\begin{aligned}&\int f(g(x))g''(x)\,dx = \int f(t)\,dt \\ &\int_a^b f(g(x))g''(x)\,dx = \int_{g(a)}^{g(b)} f(t)\,dt \\ &\int\frac{f''(x)}{f(x)}\,dx = \ln|f(x)| + C\end{aligned}'
+formulas:
+  - name: 치환적분법
+    tex: '\int f(g(x))g''(x)\,dx = \int f(t)\,dt'
+  - name: 정적분의 치환적분법
+    tex: '\int_a^b f(g(x))g''(x)\,dx = \int_{g(a)}^{g(b)} f(t)\,dt'
+  - name: 분자가 분모의 도함수인 꼴
+    tex: '\int\frac{f''(x)}{f(x)}\,dx = \ln|f(x)| + C'
+points:
+  - '$t = g(x)$는 미분가능한 함수'
+  - '정적분에서는 적분 구간도 $g(a)$, $g(b)$로 바꿈'
 order: 6028
 prerequisites: [high/chain-rule, high/integrals-of-functions]
 ---

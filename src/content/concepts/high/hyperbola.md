@@ -4,7 +4,18 @@ level: high
 grade: 기하
 category: 이차곡선
 summary: 쌍곡선은 두 초점까지의 거리의 차가 일정한 점들의 모임입니다. 거리의 차가 2a, 초점이 (±c, 0)이면 b² = c² - a²으로 두어 x²/a² - y²/b² = 1을 얻고, 점근선은 y = ±(b/a)x입니다.
-formula: '\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1 \quad (c^2 = a^2 + b^2)'
+formula: '\begin{aligned}&\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1 \quad (c^2 = a^2 + b^2) \\ &\text{점근선: } y = \pm\frac{b}{a}x\end{aligned}'
+formulas:
+  - name: 쌍곡선의 방정식
+    tex: '\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1'
+    note: '$c^2 = a^2 + b^2$'
+  - name: 쌍곡선의 점근선
+    tex: 'y = \pm\frac{b}{a}x'
+points:
+  - '**쌍곡선**: 두 점(초점) $F$, $F''$까지의 거리의 차가 일정한 점들의 모임'
+  - '초점 $(\pm c, 0)$, 거리의 차 $2a$ ($c > a > 0$). 꼭짓점 $(\pm a, 0)$, 주축의 길이 $2a$'
+  - '$\frac{x^2}{a^2} - \frac{y^2}{b^2} = -1$: 초점 $(0, \pm\sqrt{a^2 + b^2})$, 꼭짓점 $(0, \pm b)$, 점근선은 같음'
+  - '점근선은 우변의 1을 0으로 바꾼 식 $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 0$'
 order: 7004
 prerequisites: [high/ellipse, high/distance-formula]
 ---

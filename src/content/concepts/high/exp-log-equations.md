@@ -4,7 +4,18 @@ level: high
 grade: 대수
 category: 지수함수와 로그함수
 summary: 지수·로그 방정식과 부등식은 밑을 같게 맞춘 뒤 지수끼리, 진수끼리 비교해 풉니다. 부등식에서는 밑이 1보다 작으면 부등호 방향이 바뀝니다.
-formula: 'a^{f(x)} = a^{g(x)} \iff f(x) = g(x)'
+formula: '\begin{aligned}&a^{f(x)} = a^{g(x)} \iff f(x) = g(x) \\ &\log_a f(x) = \log_a g(x) \iff f(x) = g(x)\end{aligned}'
+formulas:
+  - name: 지수방정식의 풀이
+    tex: 'a^{f(x)} = a^{g(x)} \iff f(x) = g(x)'
+  - name: 로그방정식의 풀이
+    tex: '\log_a f(x) = \log_a g(x) \iff f(x) = g(x)'
+    note: '$f(x) > 0$, $g(x) > 0$'
+points:
+  - '$a > 0,\ a \neq 1$'
+  - '부등식: $a > 1$이면 부등호 방향 그대로, $0 < a < 1$이면 반대'
+  - '로그부등식은 진수 조건 포함: $a > 1$이면 $0 < f(x) < g(x)$'
+  - '푸는 순서: 진수·밑 조건 확인 → 밑을 같게(필요하면 치환) → 비교 → 조건에 맞는 해만 남김'
 order: 3014
 prerequisites: [high/exponential-function, high/logarithmic-function]
 ---

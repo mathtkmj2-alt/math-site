@@ -4,7 +4,23 @@ level: high
 grade: 공통수학1
 category: 방정식과 부등식
 summary: 제곱해서 −1이 되는 수 i를 도입하면 a+bi 꼴의 복소수를 만들 수 있습니다. 복소수의 사칙연산은 i를 문자처럼 계산하고 i²=−1로 바꾸며, 나눗셈은 켤레복소수를 곱해 분모를 실수로 만듭니다.
-formula: 'i^2 = -1, \quad z = a + bi'
+formula: '\begin{aligned}&i^2 = -1,\quad \sqrt{-a} = \sqrt{a}\,i\ (a > 0) \\ &z = a + bi,\quad \overline{z} = a - bi \\ &a + bi = c + di \iff a = c,\ b = d\end{aligned}'
+formulas:
+  - name: 허수단위
+    tex: 'i^2 = -1'
+  - name: 음수의 제곱근
+    tex: '\sqrt{-a} = \sqrt{a}\,i'
+    note: '$a > 0$'
+  - name: 켤레복소수
+    tex: 'z = a + bi,\quad \overline{z} = a - bi'
+  - name: 복소수가 서로 같을 조건
+    tex: 'a + bi = c + di \iff a = c,\ b = d'
+    note: '$a, b, c, d$는 실수'
+points:
+  - '**복소수** $a + bi$ ($a, b$는 실수): $a$는 실수부분, $b$는 허수부분'
+  - '$b = 0$이면 실수, $b \neq 0$이면 **허수**'
+  - '$\overline{z}$는 $z$의 **켤레복소수**. 나눗셈은 분모의 켤레복소수를 분모·분자에 곱함'
+  - '계산은 $i$를 문자처럼 다루고 $i^2$을 $-1$로 바꿈'
 order: 1010
 prerequisites: [middle/square-roots, high/polynomial-arithmetic]
 ---

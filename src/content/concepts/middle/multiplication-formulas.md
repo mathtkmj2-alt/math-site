@@ -4,7 +4,19 @@ level: middle
 grade: 중3
 category: 다항식의 곱셈과 인수분해
 summary: 자주 나오는 다항식의 곱을 공식으로 정리해 두면 전개가 빨라집니다. 모든 공식은 분배법칙으로 직접 전개해서 얻습니다.
-formula: '(a+b)^2 = a^2 + 2ab + b^2'
+formula: '\begin{aligned}&(a \pm b)^2 = a^2 \pm 2ab + b^2 \\ &(a+b)(a-b) = a^2 - b^2 \\ &(x+a)(x+b) = x^2 + (a+b)x + ab \\ &(ax+b)(cx+d) \\ &\quad = acx^2 + (ad+bc)x + bd\end{aligned}'
+formulas:
+  - name: 합·차의 제곱
+    tex: '(a \pm b)^2 = a^2 \pm 2ab + b^2'
+  - name: 합과 차의 곱
+    tex: '(a+b)(a-b) = a^2 - b^2'
+  - name: x의 계수가 1인 두 일차식의 곱
+    tex: '(x+a)(x+b) = x^2 + (a+b)x + ab'
+  - name: x의 계수가 1이 아닌 두 일차식의 곱
+    tex: '\begin{aligned}&(ax+b)(cx+d) \\ &\quad = acx^2 + (ad+bc)x + bd\end{aligned}'
+points:
+  - '**전개**: 다항식의 곱을 하나의 다항식으로 풀어 쓰는 것'
+  - '모든 공식은 분배법칙으로 각 항을 빠짐없이 곱한 결과'
 order: 306
 prerequisites: [middle/polynomial-operations]
 ---

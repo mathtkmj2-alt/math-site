@@ -4,7 +4,17 @@ level: high
 grade: 미적분Ⅰ
 category: 함수의 극한과 연속
 summary: 함수가 x=a에서 연속이라는 것은 극한값과 함숫값이 같다는 뜻입니다. 그래프로 보면 그 점에서 끊어지지 않고 이어져 있습니다.
-formula: '\lim_{x \to a} f(x) = f(a)'
+formula: '\begin{aligned}&\lim_{x \to a} f(x) = f(a) \\ &cf(x),\ f(x) \pm g(x),\ f(x)g(x), \\ &\frac{f(x)}{g(x)}\ (g(a) \neq 0)\text{도 연속}\end{aligned}'
+formulas:
+  - name: 연속의 정의
+    tex: '\lim_{x \to a} f(x) = f(a)'
+  - name: 연속함수의 성질
+    tex: 'cf(x),\ f(x) \pm g(x),\ f(x)g(x),\ \frac{f(x)}{g(x)}'
+    note: '$f(x)$, $g(x)$가 $x = a$에서 연속이면 모두 $x = a$에서 연속 (나눗셈은 $g(a) \neq 0$)'
+points:
+  - '$x = a$에서 **연속**: $f(a)$가 있고, 극한값이 존재하고, 둘이 같음'
+  - '하나라도 만족하지 않으면 **불연속**'
+  - '구간의 모든 점에서 연속이면 **연속함수**. $[a, b]$에서는 양 끝에서 우극한·좌극한이 함숫값과 같음'
 order: 4002
 prerequisites: [high/function-limits]
 ---

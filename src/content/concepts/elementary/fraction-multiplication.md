@@ -4,7 +4,19 @@ level: elementary
 grade: 초5
 category: 분수의 곱셈
 summary: 분수끼리 곱할 때는 분자는 분자끼리, 분모는 분모끼리 곱합니다. 모눈종이 넓이 모델로 보면 그 이유를 알 수 있습니다.
-formula: '\dfrac{2}{3} \times \dfrac{4}{5} = \dfrac{2 \times 4}{3 \times 5} = \dfrac{8}{15}'
+formula: '\begin{aligned}&\dfrac{2}{5} \times 3 = \dfrac{2 \times 3}{5} = \dfrac{6}{5} \\ &6 \times \dfrac{2}{3} = \dfrac{6 \times 2}{3} = 4 \\ &\dfrac{2}{3} \times \dfrac{4}{5} = \dfrac{2 \times 4}{3 \times 5} = \dfrac{8}{15}\end{aligned}'
+formulas:
+  - name: (분수) × (자연수)
+    tex: '\dfrac{2}{5} \times 3 = \dfrac{2 \times 3}{5} = \dfrac{6}{5}'
+  - name: (자연수) × (분수)
+    tex: '6 \times \dfrac{2}{3} = \dfrac{6 \times 2}{3} = 4'
+  - name: (분수) × (분수)
+    tex: '\dfrac{2}{3} \times \dfrac{4}{5} = \dfrac{2 \times 4}{3 \times 5} = \dfrac{8}{15}'
+points:
+  - '(분수) × (자연수), (자연수) × (분수): 자연수와 분자를 곱하고 분모는 그대로'
+  - '(분수) × (분수): 분자끼리, 분모끼리 곱함'
+  - '대분수는 가분수로 바꾼 뒤 곱하고, 곱하기 전에 약분하면 편리'
+  - '1보다 작은 분수를 곱하면 결과는 처음 수보다 작아짐'
 order: 558
 term: 2
 prerequisites: [elementary/fraction-basics, elementary/reduce-common-denominator]

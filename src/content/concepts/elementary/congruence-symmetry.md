@@ -4,7 +4,17 @@ level: elementary
 grade: 초5
 category: 합동과 대칭
 summary: 모양과 크기가 같아 완전히 포개어지는 두 도형을 합동이라고 합니다. 한 직선을 따라 접거나 한 점을 중심으로 180° 돌렸을 때 완전히 겹치는 도형이 선대칭도형, 점대칭도형입니다.
-formula: '\text{합동} \Rightarrow \text{대응변, 대응각의 크기가 같음}'
+formula: '\begin{aligned}&\text{선대칭도형: 접어서 완전히 겹침} \\ &\text{점대칭도형: } 180^\circ \text{ 돌려서 겹침}\end{aligned}'
+formulas:
+  - name: 선대칭도형
+    tex: '\text{접어서 완전히 겹침}'
+  - name: 점대칭도형
+    tex: '180^\circ \text{ 돌려서 겹침}'
+points:
+  - '**합동**: 모양과 크기가 같아 포개면 완전히 겹치는 두 도형'
+  - '합동인 도형, 선대칭·점대칭도형은 대응변의 길이와 대응각의 크기가 같음'
+  - '선대칭: 대응점을 이은 선분은 **대칭축과 수직**, 대칭축이 둘로 똑같이 나눔'
+  - '점대칭: 대응점을 이은 선분은 **대칭의 중심을 지나고**, 중심이 둘로 똑같이 나눔'
 order: 566
 term: 2
 prerequisites: [elementary/transformations, elementary/polygons]

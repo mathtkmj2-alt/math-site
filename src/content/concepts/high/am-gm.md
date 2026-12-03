@@ -4,7 +4,19 @@ level: high
 grade: 공통수학2
 category: 집합과 명제
 summary: 문자에 어떤 실수를 넣어도 항상 성립하는 부등식이 절대부등식입니다. 대표적인 예인 산술평균과 기하평균의 관계를 증명하고 등호 조건을 확인합니다.
-formula: '\frac{a + b}{2} \ge \sqrt{ab} \ \ (a > 0,\ b > 0)'
+formula: '\begin{aligned}&\frac{a + b}{2} \ge \sqrt{ab} \ \ (a > 0,\ b > 0) \\ &a^2 + b^2 \ge 2ab\end{aligned}'
+formulas:
+  - name: 산술평균과 기하평균의 관계
+    tex: '\frac{a + b}{2} \ge \sqrt{ab}'
+    note: '$a > 0$, $b > 0$ (등호는 $a = b$일 때)'
+  - name: 제곱의 합과 곱의 관계
+    tex: 'a^2 + b^2 \ge 2ab'
+    note: '$a$, $b$는 실수 (등호는 $a = b$일 때)'
+points:
+  - '**절대부등식**: 문자에 어떤 실수를 대입해도 항상 성립하는 부등식'
+  - '**산술평균**: $\frac{a+b}{2}$, **기하평균**: $\sqrt{ab}$'
+  - '증명에 쓰는 사실: $A - B > 0 \iff A > B$, 실수 $a$에 대하여 $a^2 \ge 0$'
+  - '$A > 0,\ B > 0$일 때 $A^2 > B^2 \iff A > B$'
 order: 2028
 prerequisites: [high/proof-methods, middle/square-roots, middle/multiplication-formulas]
 ---

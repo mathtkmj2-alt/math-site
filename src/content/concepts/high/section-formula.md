@@ -4,7 +4,15 @@ level: high
 grade: 공통수학2
 category: 도형의 방정식
 summary: 선분을 m:n으로 내분하는 점의 좌표는 양 끝점의 좌표에 비의 반대쪽 수를 곱해 더한 뒤 m+n으로 나누어 구합니다.
-formula: 'P\left(\frac{mx_2 + nx_1}{m+n},\ \frac{my_2 + ny_1}{m+n}\right)'
+formula: '\begin{aligned}&P\left(\frac{mx_2 + nx_1}{m+n},\ \frac{my_2 + ny_1}{m+n}\right) \\ &\text{중점: } \left(\frac{x_1 + x_2}{2},\ \frac{y_1 + y_2}{2}\right)\end{aligned}'
+formulas:
+  - name: 내분점의 좌표
+    tex: 'P\left(\frac{mx_2 + nx_1}{m+n},\ \frac{my_2 + ny_1}{m+n}\right)'
+  - name: 중점의 좌표
+    tex: '\left(\frac{x_1 + x_2}{2},\ \frac{y_1 + y_2}{2}\right)'
+points:
+  - '선분 $AB$를 $m : n$ ($m > 0,\ n > 0$)으로 **내분**하는 점 $P$. $m$은 $A$ 쪽, $n$은 $B$ 쪽'
+  - '수직선 위에서는 $P\left(\frac{mx_2 + nx_1}{m+n}\right)$'
 order: 2002
 prerequisites: [high/distance-formula, middle/triangle-similarity]
 ---

@@ -4,7 +4,16 @@ level: high
 grade: 미적분Ⅰ
 category: 미분
 summary: 수직선 위를 움직이는 점의 위치를 시각 t에 대해 미분하면 속도, 속도를 미분하면 가속도입니다. 속도의 부호는 운동 방향을 나타냅니다.
-formula: 'v = \frac{dx}{dt}, \quad a = \frac{dv}{dt}'
+formula: '\begin{aligned}&v = \frac{dx}{dt} = f''(t) \\ &a = \frac{dv}{dt}\end{aligned}'
+formulas:
+  - name: 속도
+    tex: 'v = \frac{dx}{dt} = f''(t)'
+  - name: 가속도
+    tex: 'a = \frac{dv}{dt}'
+points:
+  - '수직선 위를 움직이는 점의 시각 $t$에서의 위치가 $x = f(t)$'
+  - '$v > 0$이면 양의 방향, $v < 0$이면 음의 방향으로 움직임. $|v|$는 **속력**'
+  - '$v = 0$인 시각 전후로 $v$의 부호가 바뀌면 운동 방향이 바뀜'
 order: 4024
 prerequisites: [high/polynomial-derivatives]
 ---

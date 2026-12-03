@@ -4,7 +4,15 @@ level: middle
 grade: 중1
 category: 평면도형의 성질
 summary: n각형의 한 꼭짓점에서 그을 수 있는 대각선은 (n−3)개이고, 대각선은 모두 n(n−3)/2개입니다. 한 대각선을 양 끝에서 두 번 세었기 때문에 2로 나눕니다.
-formula: '\dfrac{n(n-3)}{2}'
+formula: '\begin{aligned}&\text{한 꼭짓점에서: } n - 3 \\ &\text{대각선의 총개수: } \dfrac{n(n-3)}{2}\end{aligned}'
+formulas:
+  - name: 한 꼭짓점에서 그은 대각선의 개수
+    tex: 'n - 3'
+  - name: 대각선의 총개수
+    tex: '\dfrac{n(n-3)}{2}'
+points:
+  - '**대각선**: 다각형에서 서로 이웃하지 않는 두 꼭짓점을 이은 선분 ($n$각형, $n \ge 3$)'
+  - '한 꼭짓점에서 자기 자신과 이웃한 두 꼭짓점을 빼면 $n - 3$개, 대각선마다 두 번 세므로 2로 나눔'
 order: 132
 prerequisites: [elementary/polygons]
 ---

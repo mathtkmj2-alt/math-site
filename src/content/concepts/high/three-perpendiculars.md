@@ -4,7 +4,17 @@ level: high
 grade: 기하
 category: 공간도형과 공간좌표
 summary: 평면 밖의 점에서 평면에 내린 수선과 평면 위 직선에 내린 수선 사이의 관계입니다. 수직 세 개 중 두 개가 성립하면 나머지 하나도 성립합니다.
-formula: '\overline{PO} \perp \alpha,\ \overline{OH} \perp l \Rightarrow \overline{PH} \perp l'
+formula: '\begin{aligned}&\overline{PO} \perp \alpha,\ \overline{OH} \perp l \Rightarrow \overline{PH} \perp l \\ &\overline{PO} \perp \alpha,\ \overline{PH} \perp l \Rightarrow \overline{OH} \perp l \\ &\overline{PH} \perp l,\ \overline{OH} \perp l,\ \overline{PO} \perp \overline{OH} \\ &\Rightarrow \overline{PO} \perp \alpha\end{aligned}'
+formulas:
+  - name: 삼수선의 정리 1
+    tex: '\overline{PO} \perp \alpha,\ \overline{OH} \perp l \Rightarrow \overline{PH} \perp l'
+  - name: 삼수선의 정리 2
+    tex: '\overline{PO} \perp \alpha,\ \overline{PH} \perp l \Rightarrow \overline{OH} \perp l'
+  - name: 삼수선의 정리 3
+    tex: '\begin{aligned}&\overline{PH} \perp l,\ \overline{OH} \perp l,\ \overline{PO} \perp \overline{OH} \\ &\Rightarrow \overline{PO} \perp \alpha\end{aligned}'
+points:
+  - '점 $P$는 평면 $\alpha$ 밖의 점, $O$는 $\alpha$ 위의 점, $l$은 $O$를 지나지 않는 $\alpha$ 위의 직선, $H$는 $l$ 위의 점'
+  - '점과 직선 사이의 거리: $\overline{PH}^2 = \overline{PO}^2 + \overline{OH}^2$로 구함'
 order: 7010
 prerequisites: [high/lines-planes-space, middle/pythagorean-theorem]
 ---

@@ -5,6 +5,14 @@ grade: 중1
 category: 자료의 정리와 해석
 summary: 도수분포표를 직사각형으로 나타낸 그래프가 히스토그램이고, 각 직사각형 윗변의 중앙을 이은 그래프가 도수분포다각형입니다. 두 그래프의 넓이는 같습니다.
 formula: '\begin{aligned} &(\text{히스토그램의 넓이}) \\ &= (\text{계급의 크기}) \times (\text{도수의 총합}) \end{aligned}'
+formulas:
+  - name: 히스토그램의 넓이
+    tex: '\begin{aligned} &(\text{히스토그램의 넓이}) \\ &= (\text{계급의 크기}) \times (\text{도수의 총합}) \end{aligned}'
+points:
+  - '**히스토그램**: 가로축에 계급, 세로축에 도수를 잡아 직사각형을 빈틈없이 이어 그린 그래프'
+  - '직사각형의 넓이는 도수에 **정비례**'
+  - '**도수분포다각형**: 각 직사각형 윗변의 중앙과 양 끝 도수 0인 계급의 중앙을 이은 꺾은선'
+  - '(도수분포다각형과 가로축으로 둘러싸인 넓이) = (히스토그램의 넓이)'
 order: 150
 prerequisites: [middle/frequency-table, middle/coordinate-plane]
 ---

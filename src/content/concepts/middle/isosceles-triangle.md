@@ -4,7 +4,18 @@ level: middle
 grade: 중2
 category: 도형의 성질
 summary: 이등변삼각형의 두 밑각의 크기는 같고, 꼭지각의 이등분선은 밑변을 수직이등분합니다. 삼각형의 합동으로 정당화할 수 있습니다.
-formula: '\overline{AB} = \overline{AC} \Rightarrow \angle B = \angle C'
+formula: '\overline{AB} = \overline{AC} \iff \angle B = \angle C'
+formulas:
+  - name: 이등변삼각형의 두 밑각
+    tex: '\overline{AB} = \overline{AC} \iff \angle B = \angle C'
+points:
+  - '**꼭지각**: 길이가 같은 두 변이 만드는 각'
+  - '**밑변**: 꼭지각의 대변'
+  - '**밑각**: 밑변의 양 끝 각'
+  - '두 밑각의 크기는 같고, 역으로 두 내각의 크기가 같으면 이등변삼각형'
+  - '꼭지각의 이등분선은 밑변을 **수직이등분**'
+  - '**RHA 합동**: 빗변의 길이와 한 예각의 크기가 각각 같은 두 직각삼각형'
+  - '**RHS 합동**: 빗변의 길이와 다른 한 변의 길이가 각각 같은 두 직각삼각형'
 order: 216
 prerequisites: [middle/triangle-congruence, elementary/triangle-types]
 ---

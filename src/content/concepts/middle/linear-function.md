@@ -4,7 +4,24 @@ level: middle
 grade: 중2
 category: 일차함수
 summary: y = ax + b 꼴의 일차함수의 그래프는 직선입니다. x의 값이 변할 때 y의 값의 변화 비율은 항상 a로 일정하며, 이를 기울기라고 합니다.
-formula: '\dfrac{(y\text{의 증가량})}{(x\text{의 증가량})} = a'
+formula: '\begin{aligned}&y = ax + b \quad (a \neq 0) \\ &\dfrac{(y\text{의 증가량})}{(x\text{의 증가량})} = a \\ &y\text{절편}: b,\quad x\text{절편}: -\dfrac{b}{a}\end{aligned}'
+formulas:
+  - name: 일차함수
+    tex: 'y = ax + b'
+    note: '$a \neq 0$'
+  - name: 기울기
+    tex: '\dfrac{(y\text{의 증가량})}{(x\text{의 증가량})} = a'
+  - name: y절편
+    tex: 'b'
+  - name: x절편
+    tex: '-\dfrac{b}{a}'
+points:
+  - '**일차함수**: $y$가 $x$에 대한 일차식 $y = ax + b$ ($a \neq 0$)로 나타내어지는 함수'
+  - '$y = ax + b$의 그래프는 $y = ax$의 그래프를 $y$축 방향으로 $b$만큼 평행이동한 직선'
+  - '**$y$절편**: $y$축과 만나는 점의 $y$좌표'
+  - '**$x$절편**: $x$축과 만나는 점의 $x$좌표'
+  - '$a > 0$이면 오른쪽 위로(증가), $a < 0$이면 오른쪽 아래로(감소). $|a|$가 클수록 $y$축에 가까움'
+  - '기울기가 같고 $y$절편이 다르면 **평행**, 둘 다 같으면 **일치**'
 order: 212
 prerequisites: [middle/direct-inverse-proportion, middle/coordinate-plane]
 ---

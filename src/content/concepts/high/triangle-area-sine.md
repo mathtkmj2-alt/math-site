@@ -4,7 +4,16 @@ level: high
 grade: 대수
 category: 삼각함수
 summary: 두 변의 길이와 그 끼인각을 알면 삼각형의 넓이는 ½ab sin C입니다. 끼인각이 둔각이어도 그대로 성립합니다.
-formula: 'S = \frac{1}{2}ab\sin C'
+formula: '\begin{aligned}&S = \frac{1}{2}ab\sin C = \frac{1}{2}bc\sin A \\ &\phantom{S} = \frac{1}{2}ca\sin B = \frac{abc}{4R}\end{aligned}'
+formulas:
+  - name: 삼각형의 넓이 (두 변과 끼인각)
+    tex: '\begin{aligned}&S = \frac{1}{2}ab\sin C = \frac{1}{2}bc\sin A \\ &\phantom{S} = \frac{1}{2}ca\sin B\end{aligned}'
+  - name: 삼각형의 넓이 (외접원의 반지름)
+    tex: 'S = \frac{abc}{4R}'
+points:
+  - '두 변의 길이와 그 **끼인각**을 알 때. $R$은 외접원의 반지름'
+  - '세 변을 알면 코사인법칙으로 $\cos C$, $\sin C = \sqrt{1 - \cos^2 C}$를 구해 넣음'
+  - '평행사변형(이웃한 두 변 $a, b$, 끼인각 $\theta$)의 넓이는 $ab\sin\theta$'
 order: 3026
 prerequisites: [high/law-of-sines, high/law-of-cosines, middle/triangle-area-trig]
 ---

@@ -4,7 +4,16 @@ level: high
 grade: 기하
 category: 공간도형과 공간좌표
 summary: 도형의 각 점에서 평면에 수선을 내려 생기는 그림자가 정사영입니다. 선분의 길이와 도형의 넓이는 이루는 각 θ에 대하여 cos θ배가 됩니다.
-formula: 'S'' = S\cos\theta \quad (0^\circ \le \theta \le 90^\circ)'
+formula: '\begin{aligned}&\overline{A''B''} = \overline{AB}\cos\theta \\ &S'' = S\cos\theta\end{aligned}'
+formulas:
+  - name: 정사영의 길이
+    tex: '\overline{A''B''} = \overline{AB}\cos\theta'
+  - name: 정사영의 넓이
+    tex: 'S'' = S\cos\theta'
+points:
+  - '**정사영**: 점 $P$에서 평면 $\alpha$에 내린 수선의 발 $P''$. 도형의 각 점의 정사영 전체가 도형의 정사영'
+  - '**직선과 평면이 이루는 각**: 직선과 그 정사영이 이루는 각'
+  - '$\theta$ ($0^\circ \le \theta \le 90^\circ$)는 선분 또는 도형이 있는 평면과 $\alpha$가 이루는 각'
 order: 7012
 prerequisites: [high/three-perpendiculars, middle/trig-ratios]
 ---

@@ -4,7 +4,17 @@ level: high
 grade: 공통수학1
 category: 방정식과 부등식
 summary: 간단한 삼차방정식과 사차방정식은 좌변을 일차식과 이차식의 곱으로 인수분해해서 풉니다. 인수분해 공식, 인수정리와 조립제법, 치환을 이용합니다.
-formula: 'ABC = 0 \Leftrightarrow A, B, C\text{ 중 적어도 하나는 }0'
+formula: '\begin{aligned}&ABC = 0 \Leftrightarrow A, B, C\text{ 중} \\ &\text{적어도 하나는 }0 \\ &P(k) = 0 \Rightarrow P(x) = (x - k)Q(x)\end{aligned}'
+formulas:
+  - name: 곱이 0일 조건
+    tex: '\begin{aligned}&ABC = 0 \Leftrightarrow A, B, C\text{ 중} \\ &\text{적어도 하나는 }0\end{aligned}'
+  - name: 인수정리
+    tex: 'P(k) = 0 \Rightarrow P(x) = (x - k)Q(x)'
+points:
+  - '좌변을 일차식·이차식의 곱으로 인수분해한 뒤 각 인수를 $0$으로 놓고 풂 (근은 복소수 범위)'
+  - '인수분해 공식: $a^3 \pm b^3$, $(a \pm b)^3$ 꼴'
+  - '인수정리·조립제법: $P(k) = 0$인 $k$를 찾음. 정수근은 상수항의 약수 중에 있음'
+  - '$x^4 + ax^2 + b$ 꼴은 $x^2 = t$로 치환'
 order: 1022
 prerequisites: [high/factoring-formulas, high/synthetic-division, high/discriminant]
 ---

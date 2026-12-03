@@ -4,7 +4,18 @@ level: high
 grade: 기하
 category: 이차곡선
 summary: 타원은 두 초점까지의 거리의 합이 일정한 점들의 모임입니다. 거리의 합이 2a, 초점이 (±c, 0)이면 b² = a² - c²으로 두어 x²/a² + y²/b² = 1을 얻습니다.
-formula: '\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1 \quad (b^2 = a^2 - c^2)'
+formula: '\begin{aligned}&\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1 \quad (b^2 = a^2 - c^2) \\ &\overline{PF} + \overline{PF''} = 2a\end{aligned}'
+formulas:
+  - name: 타원의 방정식
+    tex: '\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1'
+    note: '$b^2 = a^2 - c^2$'
+  - name: 타원의 정의
+    tex: '\overline{PF} + \overline{PF''} = 2a'
+points:
+  - '**타원**: 두 점(초점) $F$, $F''$까지의 거리의 합이 일정한 점들의 모임'
+  - '초점 $F(c, 0)$, $F''(-c, 0)$, 거리의 합 $2a$ ($a > c > 0$)'
+  - '꼭짓점 $(\pm a, 0)$, $(0, \pm b)$. 장축의 길이 $2a$, 단축의 길이 $2b$'
+  - '$b > a > 0$이면 초점은 $(0, \pm\sqrt{b^2 - a^2})$, 장축의 길이 $2b$'
 order: 7002
 prerequisites: [high/parabola, high/distance-formula]
 ---

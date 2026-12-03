@@ -4,7 +4,20 @@ level: elementary
 grade: 초3
 category: 길이와 시간
 summary: 1cm는 10mm, 1km는 1000m, 1L는 1000mL, 1kg은 1000g, 1t은 1000kg, 1분은 60초입니다. 같은 단위끼리 계산하고, 넘치면 큰 단위로 바꿉니다.
-formula: '1\,\text{km} = 1000\,\text{m}'
+formula: '\begin{aligned}&1\,\text{cm} = 10\,\text{mm},\ 1\,\text{km} = 1000\,\text{m} \\ &1\,\text{L} = 1000\,\text{mL} \\ &1\,\text{kg} = 1000\,\text{g},\ 1\,\text{t} = 1000\,\text{kg} \\ &1\,\text{분} = 60\,\text{초}\end{aligned}'
+formulas:
+  - name: 길이의 단위
+    tex: '1\,\text{cm} = 10\,\text{mm},\ 1\,\text{km} = 1000\,\text{m}'
+  - name: 들이의 단위
+    tex: '1\,\text{L} = 1000\,\text{mL}'
+  - name: 무게의 단위
+    tex: '1\,\text{kg} = 1000\,\text{g},\ 1\,\text{t} = 1000\,\text{kg}'
+  - name: 시간의 단위
+    tex: '1\,\text{분} = 60\,\text{초}'
+points:
+  - '**k(킬로)**가 붙으면 1000배, **m(밀리)**가 붙으면 1000으로 나눈 것 중 하나'
+  - '**들이**: 그릇 안에 담을 수 있는 양 (L, mL)'
+  - '단위가 있는 덧셈·뺄셈은 **같은 단위끼리** 계산하고, 넘치면 큰 단위로 받아올림'
 order: 332
 term: 1
 also: [{grade: 초3, term: 2, category: 들이와 무게, order: 389}]

@@ -4,7 +4,21 @@ level: high
 grade: 공통수학2
 category: 함수와 그래프
 summary: 함수 f의 결과를 다시 함수 g에 넣는 것이 합성함수 g∘f입니다. 일반적으로 순서를 바꾸면 결과가 달라지지만, 결합법칙은 성립합니다.
-formula: '(g \circ f)(x) = g(f(x))'
+formula: '\begin{aligned}&(g \circ f)(x) = g(f(x)) \\ &g \circ f \neq f \circ g\ (\text{일반적으로}) \\ &h \circ (g \circ f) = (h \circ g) \circ f \\ &f \circ I = I \circ f = f\end{aligned}'
+formulas:
+  - name: 합성함수
+    tex: '(g \circ f)(x) = g(f(x))'
+  - name: 교환법칙은 성립하지 않음
+    tex: 'g \circ f \neq f \circ g'
+    note: '일반적으로'
+  - name: 결합법칙
+    tex: 'h \circ (g \circ f) = (h \circ g) \circ f'
+  - name: 항등함수와의 합성
+    tex: 'f \circ I = I \circ f = f'
+    note: '$I$는 항등함수'
+points:
+  - '$f : X \to Y$, $g : Y \to Z$일 때 합성함수 $g \circ f$는 **$f$를 먼저** 적용'
+  - '$f$의 치역이 $g$의 정의역에 포함되어야 합성할 수 있음'
 order: 2032
 prerequisites: [high/functions]
 ---

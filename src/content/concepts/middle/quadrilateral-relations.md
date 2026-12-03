@@ -4,7 +4,17 @@ level: middle
 grade: 중2
 category: 도형의 성질
 summary: 사다리꼴, 평행사변형, 직사각형, 마름모, 정사각형은 조건이 하나씩 더해지며 포함 관계를 이룹니다. 각 사각형의 대각선 성질도 함께 정리합니다.
-formula: '\text{정사각형} \Rightarrow \text{직사각형} \Rightarrow \text{평행사변형}'
+formula: '\begin{aligned}&\text{정사각형} \Rightarrow \text{직사각형} \Rightarrow \text{평행사변형} \\ &\text{정사각형} \Rightarrow \text{마름모} \Rightarrow \text{평행사변형} \\ &\text{평행사변형} \Rightarrow \text{사다리꼴}\end{aligned}'
+formulas:
+  - name: 사각형 사이의 관계
+    tex: '\begin{aligned}&\text{정사각형} \Rightarrow \text{직사각형} \Rightarrow \text{평행사변형} \\ &\text{정사각형} \Rightarrow \text{마름모} \Rightarrow \text{평행사변형} \\ &\text{평행사변형} \Rightarrow \text{사다리꼴}\end{aligned}'
+points:
+  - '정의: 사다리꼴(한 쌍의 대변이 평행), 직사각형(네 내각이 같음), 마름모(네 변이 같음)'
+  - '**등변사다리꼴**: 아랫변의 양 끝 각의 크기가 같은 사다리꼴'
+  - '평행사변형 + (한 내각이 직각 또는 두 대각선의 길이가 같음) → 직사각형'
+  - '평행사변형 + (이웃한 두 변의 길이가 같음 또는 두 대각선이 수직) → 마름모'
+  - '대각선: 평행사변형은 서로 이등분, 직사각형은 서로 이등분 + 길이가 같음'
+  - '마름모는 서로 수직이등분, 정사각형은 수직이등분 + 길이가 같음, 등변사다리꼴은 길이가 같음'
 order: 224
 prerequisites: [middle/parallelogram-properties, elementary/quadrilateral-types]
 ---

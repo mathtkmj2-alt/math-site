@@ -4,7 +4,18 @@ level: high
 grade: 공통수학2
 category: 함수와 그래프
 summary: 근호 안에 문자가 있는 무리함수의 그래프는 y=√(ax)를 평행이동하여 그립니다. 근호 안이 0 이상이어야 하므로 정의역과 시작점을 먼저 찾습니다.
-formula: 'y = \sqrt{a(x - p)} + q \ \ (a \neq 0)'
+formula: '\begin{aligned}&y = \sqrt{a(x - p)} + q \ \ (a \neq 0) \\ &\sqrt{ax + b} = \sqrt{a\left(x + \frac{b}{a}\right)}\end{aligned}'
+formulas:
+  - name: 무리함수의 표준형
+    tex: 'y = \sqrt{a(x - p)} + q'
+    note: '$a \neq 0$'
+  - name: 표준형으로 고치기
+    tex: '\sqrt{ax + b} = \sqrt{a\left(x + \frac{b}{a}\right)}'
+points:
+  - '정의역이 없으면 **근호 안이 0 이상**이 되는 실수 전체'
+  - '$y = \sqrt{ax}$: $a > 0$이면 정의역 $x \ge 0$, $a < 0$이면 $x \le 0$. 치역은 $y \ge 0$'
+  - '$y = \sqrt{a(x-p)} + q$는 $y = \sqrt{ax}$를 $x$축 방향 $p$, $y$축 방향 $q$만큼 평행이동. 시작점 $(p, q)$'
+  - '$y = \sqrt{ax}$ ($a > 0$)는 $y = \frac{1}{a}x^2$ ($x \ge 0$)의 역함수'
 order: 2038
 prerequisites: [high/inverse-functions, high/translation, middle/square-roots]
 ---

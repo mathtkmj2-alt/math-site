@@ -4,7 +4,17 @@ level: high
 grade: 미적분Ⅰ
 category: 미분
 summary: 미분가능한 함수는 반드시 연속입니다. 하지만 연속이라고 해서 미분가능한 것은 아니며, y=|x|가 대표적인 예입니다.
-formula: '\text{미분가능} \Rightarrow \text{연속}'
+formula: '\begin{aligned}&\text{미분가능} \Rightarrow \text{연속} \\ &\text{연속} \nRightarrow \text{미분가능}\end{aligned}'
+formulas:
+  - name: 미분가능성과 연속성
+    tex: '\text{미분가능} \Rightarrow \text{연속}'
+  - name: 역은 성립하지 않음
+    tex: '\text{연속} \nRightarrow \text{미분가능}'
+points:
+  - '$x = a$에서 **미분가능**: $f''(a) = \lim_{h \to 0} \frac{f(a+h) - f(a)}{h}$가 존재'
+  - '미분가능하려면 $h \to 0-$, $h \to 0+$일 때의 극한이 같아야 함'
+  - '그래프로는 끊어지지 않고 뾰족하지 않게 이어짐. 다항함수는 모든 실수에서 미분가능'
+  - '반례: $y = |x|$는 $x = 0$에서 연속이지만 미분가능하지 않음'
 order: 4008
 prerequisites: [high/derivative-definition, high/continuity]
 ---

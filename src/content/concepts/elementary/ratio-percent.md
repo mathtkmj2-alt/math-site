@@ -4,7 +4,17 @@ level: elementary
 grade: 초6
 category: 비와 비율
 summary: 두 양을 나눗셈으로 비교할 때 기호 :을 써서 나타낸 것이 비이고, 비교하는 양을 기준량으로 나눈 값이 비율입니다. 기준량을 100으로 볼 때의 비율이 백분율입니다.
-formula: '\text{(비율)} = \dfrac{\text{(비교하는 양)}}{\text{(기준량)}}'
+formula: '\begin{aligned}&\text{(비율)} = \dfrac{\text{(비교하는 양)}}{\text{(기준량)}} \\ &\text{(백분율)} = \text{(비율)} \times 100\end{aligned}'
+formulas:
+  - name: 비율
+    tex: '\text{(비율)} = \dfrac{\text{(비교하는 양)}}{\text{(기준량)}}'
+  - name: 백분율
+    tex: '\text{(백분율)} = \text{(비율)} \times 100'
+points:
+  - '**비**: 두 수를 나눗셈으로 비교하기 위해 기호 : 을 써서 나타낸 것'
+  - '3 : 2에서 오른쪽 2가 **기준량**, 왼쪽 3이 **비교하는 양** (3 : 2와 2 : 3은 다름)'
+  - '**비율**: (비교하는 양) ÷ (기준량). 분수나 소수로 나타냄'
+  - '**백분율**: 기준량을 100으로 할 때의 비율, 기호 %'
 order: 624
 term: 1
 prerequisites: [elementary/fraction-decimal, elementary/division]

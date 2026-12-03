@@ -4,7 +4,21 @@ level: high
 grade: 대수
 category: 지수함수와 로그함수
 summary: 지수법칙이 계속 성립하도록 0, 음의 정수, 유리수, 실수 지수의 뜻을 차례로 정합니다. 유리수 이상으로 넓힐 때는 밑이 양수여야 합니다.
-formula: 'a^0 = 1,\ a^{-n} = \frac{1}{a^n},\ a^{\frac{m}{n}} = \sqrt[n]{a^m}'
+formula: '\begin{aligned}&a^0 = 1,\quad a^{-n} = \frac{1}{a^n}\ (a \neq 0) \\ &a^{\frac{m}{n}} = \sqrt[n]{a^m}\ (a > 0) \\ &a^x a^y = a^{x+y},\quad a^x \div a^y = a^{x-y} \\ &(a^x)^y = a^{xy},\quad (ab)^x = a^x b^x\end{aligned}'
+formulas:
+  - name: 0과 음의 정수 지수
+    tex: 'a^0 = 1,\quad a^{-n} = \frac{1}{a^n}'
+    note: '$a \neq 0$'
+  - name: 유리수 지수
+    tex: 'a^{\frac{m}{n}} = \sqrt[n]{a^m}'
+    note: '$a > 0$, $m$은 정수, $n \ge 2$인 자연수'
+  - name: 지수법칙 (곱과 나눗셈)
+    tex: 'a^x a^y = a^{x+y},\quad a^x \div a^y = a^{x-y}'
+  - name: 지수법칙 (거듭제곱)
+    tex: '(a^x)^y = a^{xy},\quad (ab)^x = a^x b^x'
+points:
+  - '원래의 지수법칙이 그대로 성립하도록 $0$, 음의 정수, 유리수, 실수 지수의 뜻을 정함. 실수 지수는 $a > 0$'
+  - '지수법칙은 $a > 0,\ b > 0$이고 $x, y$가 실수일 때 성립'
 order: 3002
 prerequisites: [middle/exponent-laws, high/nth-roots]
 ---

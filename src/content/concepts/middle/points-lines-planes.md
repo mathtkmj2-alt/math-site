@@ -4,7 +4,20 @@ level: middle
 grade: 중1
 category: 기본 도형
 summary: 도형의 기본 요소인 점, 선, 면과 직선·반직선·선분, 각의 뜻을 정리합니다. 두 직선이 만날 때 생기는 맞꼭지각의 크기가 서로 같은 이유를 설명합니다.
-formula: '\angle a = \angle c\ \ (\text{맞꼭지각})'
+formula: '\begin{aligned}&\angle a = \angle c\ \ (\text{맞꼭지각}) \\ &\overline{AB} = \overline{BA},\ \ \overrightarrow{AB} \neq \overrightarrow{BA}\end{aligned}'
+formulas:
+  - name: 맞꼭지각
+    tex: '\angle a = \angle c'
+  - name: 선분과 반직선
+    tex: '\overline{AB} = \overline{BA},\ \ \overrightarrow{AB} \neq \overrightarrow{BA}'
+points:
+  - '**교점**: 선과 선, 선과 면이 만나는 점'
+  - '**교선**: 면과 면이 만나는 선'
+  - '직선 $\overleftrightarrow{AB}$, 반직선 $\overrightarrow{AB}$(A에서 B 쪽으로), 선분 $\overline{AB}$. 두 점을 지나는 직선은 하나뿐'
+  - '**두 점 사이의 거리**: $\overline{AB}$의 길이. **중점** M: $\overline{AM} = \overline{MB} = \frac{1}{2}\overline{AB}$'
+  - '**평각** $180^\circ$, **직각** $90^\circ$, **예각** $0^\circ$~$90^\circ$, **둔각** $90^\circ$~$180^\circ$'
+  - '**맞꼭지각**: 두 직선이 만날 때 서로 마주 보는 두 각. 크기가 같음'
+  - '**수직이등분선**: 중점을 지나고 수직인 직선. **수선의 발** H까지의 $\overline{PH}$가 점과 직선 사이의 거리'
 order: 122
 prerequisites: [elementary/lines-and-angles, elementary/angle-measure]
 ---

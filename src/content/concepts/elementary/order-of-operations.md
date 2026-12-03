@@ -4,7 +4,13 @@ level: elementary
 grade: 초5
 category: 자연수의 혼합 계산
 summary: 덧셈, 뺄셈, 곱셈, 나눗셈이 섞인 식은 괄호 안, 곱셈과 나눗셈, 덧셈과 뺄셈 순서로 계산합니다. 순서를 지켜야 누가 계산해도 답이 하나로 정해집니다.
-formula: '\text{괄호} \rightarrow \times, \div \rightarrow +, -'
+formula: '\begin{aligned}&\text{괄호} \rightarrow \times, \div \rightarrow +, - \\ &\text{같은 단계는 앞에서부터}\end{aligned}'
+formulas:
+  - name: 혼합 계산의 순서
+    tex: '\text{괄호} \rightarrow \times, \div \rightarrow +, -'
+points:
+  - '**혼합 계산식**: 여러 가지 계산이 섞여 있는 식'
+  - '같은 단계(곱셈·나눗셈끼리, 덧셈·뺄셈끼리)는 **앞에서부터** 차례로'
 order: 500
 term: 1
 prerequisites: [elementary/multi-digit-multiplication, elementary/division]

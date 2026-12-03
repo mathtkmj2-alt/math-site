@@ -4,7 +4,18 @@ level: middle
 grade: 중3
 category: 통계
 summary: 자료가 평균 주위에 얼마나 흩어져 있는지를 나타내는 값이 산포도입니다. 편차를 제곱해 평균 낸 것이 분산, 분산의 양의 제곱근이 표준편차입니다.
-formula: '\text{(분산)} = \frac{\text{(편차)}^2\text{의 총합}}{\text{(변량의 개수)}}'
+formula: '\begin{aligned}&\text{(편차)} = \text{(변량)} - \text{(평균)} \\ &\text{(분산)} = \frac{\text{(편차)}^2\text{의 총합}}{\text{(변량의 개수)}} \\ &\text{(표준편차)} = \sqrt{\text{(분산)}}\end{aligned}'
+formulas:
+  - name: 편차
+    tex: '\text{(편차)} = \text{(변량)} - \text{(평균)}'
+  - name: 분산
+    tex: '\text{(분산)} = \frac{\text{(편차)}^2\text{의 총합}}{\text{(변량의 개수)}}'
+  - name: 표준편차
+    tex: '\text{(표준편차)} = \sqrt{\text{(분산)}}'
+points:
+  - '**산포도**: 자료가 대푯값 주위에 흩어져 있는 정도를 나타내는 수 (분산, 표준편차)'
+  - '편차의 총합은 항상 0'
+  - '분산·표준편차가 클수록 자료가 평균에서 멀리 흩어져 있음'
 order: 330
 prerequisites: [middle/averages, middle/square-roots]
 ---

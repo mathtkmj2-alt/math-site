@@ -4,7 +4,19 @@ level: high
 grade: 공통수학1
 category: 다항식
 summary: 문자에 어떤 값을 넣어도 항상 성립하는 등식을 항등식이라고 합니다. 항등식은 양변의 같은 차수 항의 계수가 서로 같으므로, 이를 이용해 모르는 계수를 구할 수 있습니다(미정계수법).
-formula: '\begin{aligned}&ax^2+bx+c=0\ (\text{항등식}) \\ &\iff a=b=c=0\end{aligned}'
+formula: '\begin{aligned}&ax^2+bx+c=0\ (\text{항등식}) \\ &\iff a=b=c=0 \\ &ax^2+bx+c=a''x^2+b''x+c''\ (\text{항등식}) \\ &\iff a=a'',\ b=b'',\ c=c''\end{aligned}'
+formulas:
+  - name: 항등식의 성질 (계수가 모두 0)
+    tex: 'ax^2+bx+c=0 \iff a=b=c=0'
+    note: '$x$에 대한 항등식일 때'
+  - name: 항등식의 성질 (계수비교)
+    tex: '\begin{aligned}&ax^2+bx+c=a''x^2+b''x+c'' \\ &\iff a=a'',\ b=b'',\ c=c''\end{aligned}'
+    note: '$x$에 대한 항등식일 때'
+points:
+  - '**항등식**: 문자에 어떤 값을 넣어도 항상 성립하는 등식. 특정 값에서만 성립하면 **방정식**'
+  - '"모든 $x$에 대하여", "$x$의 값에 관계없이"는 항등식이라는 뜻'
+  - '항등식에서는 양변의 같은 차수 항의 계수가 같음'
+  - '**미정계수법**: 계수비교법(전개해서 비교), 수치대입법(편한 값을 대입)'
 order: 1002
 prerequisites: [high/polynomial-arithmetic]
 ---

@@ -4,7 +4,23 @@ level: middle
 grade: 중3
 category: 삼각비
 summary: 직각삼각형에서 한 예각의 크기가 정해지면 두 변의 길이의 비가 일정합니다. 이 비를 사인, 코사인, 탄젠트라고 합니다.
-formula: '\sin A = \frac{a}{c},\ \cos A = \frac{b}{c},\ \tan A = \frac{a}{b}'
+formula: '\begin{aligned}&\sin A = \frac{a}{c},\ \cos A = \frac{b}{c},\ \tan A = \frac{a}{b} \\ &\sin 0^\circ = 0,\ \cos 0^\circ = 1,\ \tan 0^\circ = 0 \\ &\sin 90^\circ = 1,\ \cos 90^\circ = 0\end{aligned}'
+formulas:
+  - name: 사인
+    tex: '\sin A = \frac{a}{c}'
+  - name: 코사인
+    tex: '\cos A = \frac{b}{c}'
+  - name: 탄젠트
+    tex: '\tan A = \frac{a}{b}'
+  - name: 0°의 삼각비
+    tex: '\sin 0^\circ = 0,\ \cos 0^\circ = 1,\ \tan 0^\circ = 0'
+  - name: 90°의 삼각비
+    tex: '\sin 90^\circ = 1,\ \cos 90^\circ = 0'
+    note: '$\tan 90^\circ$는 정할 수 없음'
+points:
+  - '$\angle C = 90^\circ$인 직각삼각형에서 $a$: $\angle A$의 대변(높이), $b$: 밑변, $c$: 빗변'
+  - '사인 = $\frac{\text{높이}}{\text{빗변}}$, 코사인 = $\frac{\text{밑변}}{\text{빗변}}$, 탄젠트 = $\frac{\text{높이}}{\text{밑변}}$'
+  - '삼각비는 삼각형의 크기와 관계없이 **각의 크기만으로** 정해짐 (AA 닮음)'
 order: 318
 prerequisites: [middle/triangle-similarity, middle/pythagorean-theorem]
 ---

@@ -4,7 +4,16 @@ level: high
 grade: 대수
 category: 수열
 summary: 1부터 n까지 자연수의 합, 제곱의 합, 세제곱의 합 공식입니다. (k+1)³ - k³처럼 한 차수 높은 식의 차를 더하면 가운데 항이 지워져 유도됩니다.
-formula: '\sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}'
+formula: '\begin{aligned}&\sum_{k=1}^{n} k = \frac{n(n+1)}{2} \\ &\sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6} \\ &\sum_{k=1}^{n} k^3 = \left\{\frac{n(n+1)}{2}\right\}^2\end{aligned}'
+formulas:
+  - name: 자연수의 합
+    tex: '\sum_{k=1}^{n} k = \frac{n(n+1)}{2}'
+  - name: 자연수의 제곱의 합
+    tex: '\sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}'
+  - name: 자연수의 세제곱의 합
+    tex: '\sum_{k=1}^{n} k^3 = \left\{\frac{n(n+1)}{2}\right\}^2'
+points:
+  - '자연수의 합은 첫째항 $1$, 공차 $1$인 등차수열의 합'
 order: 3040
 prerequisites: [high/sigma-notation, high/arithmetic-series-sum]
 ---

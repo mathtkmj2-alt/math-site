@@ -4,7 +4,18 @@ level: middle
 grade: 중1
 category: 자료의 정리와 해석
 summary: 각 계급의 도수가 전체에서 차지하는 비율을 상대도수라고 합니다. 상대도수의 총합은 항상 1이므로 전체 크기가 다른 두 자료를 공정하게 비교할 수 있습니다.
-formula: '(\text{상대도수}) = \dfrac{(\text{그 계급의 도수})}{(\text{도수의 총합})}'
+formula: '\begin{aligned}&(\text{상대도수}) = \dfrac{(\text{그 계급의 도수})}{(\text{도수의 총합})} \\ &(\text{상대도수의 총합}) = 1\end{aligned}'
+formulas:
+  - name: 상대도수
+    tex: '(\text{상대도수}) = \dfrac{(\text{그 계급의 도수})}{(\text{도수의 총합})}'
+  - name: 상대도수의 총합
+    tex: '(\text{상대도수의 총합}) = 1'
+  - name: 상대도수로 도수 구하기
+    tex: '(\text{도수}) = (\text{상대도수}) \times (\text{도수의 총합})'
+points:
+  - '상대도수는 0 이상 1 이하. 100을 곱하면 백분율(%)'
+  - '전체 크기가 다른 두 자료를 비교할 때 사용'
+  - '상대도수 그래프의 넓이의 합 = (계급의 크기)'
 order: 152
 prerequisites: [middle/histogram, elementary/ratio-percent]
 ---

@@ -4,7 +4,16 @@ level: middle
 grade: 중3
 category: 원의 성질
 summary: 한 호에 대한 원주각의 크기는 그 호에 대한 중심각의 크기의 절반입니다. 그래서 같은 호에 대한 원주각은 모두 같고, 반원에 대한 원주각은 직각입니다.
-formula: '\angle\text{APB} = \frac{1}{2}\angle\text{AOB}'
+formula: '\begin{aligned}&\angle\text{APB} = \frac{1}{2}\angle\text{AOB} \\ &(\text{반원에 대한 원주각}) = 90^\circ\end{aligned}'
+formulas:
+  - name: 원주각과 중심각의 관계
+    tex: '\angle\text{APB} = \frac{1}{2}\angle\text{AOB}'
+  - name: 반원에 대한 원주각
+    tex: '(\text{반원에 대한 원주각}) = 90^\circ'
+points:
+  - '**원주각**: 호 AB 위에 있지 않은 원 위의 점 P에 대한 $\angle\text{APB}$'
+  - '**중심각**: $\angle\text{AOB}$'
+  - '한 호에 대한 원주각의 크기는 점 P의 위치와 관계없이 모두 같음'
 order: 328
 prerequisites: [middle/isosceles-triangle, middle/polygon-angle-sum, middle/sector]
 ---

@@ -4,7 +4,21 @@ level: high
 grade: 확률과 통계
 category: 통계
 summary: 모집단에서 임의추출한 크기 n인 표본의 평균은 뽑을 때마다 달라지는 확률변수이고, 그 평균은 모평균 m, 분산은 σ²/n입니다. 모집단이 정규분포이면 표본평균은 N(m, σ²/n)을 따르고, 표본비율은 n이 클 때 근사적으로 N(p, pq/n)을 따릅니다.
-formula: '\overline{X} \sim \mathrm{N}\left(m, \dfrac{\sigma^2}{n}\right)'
+formula: '\begin{aligned}&\mathrm{E}(\overline{X}) = m,\quad \mathrm{V}(\overline{X}) = \dfrac{\sigma^2}{n} \\ &\sigma(\overline{X}) = \dfrac{\sigma}{\sqrt{n}} \\ &\overline{X} \sim \mathrm{N}\left(m, \dfrac{\sigma^2}{n}\right) \\ &\mathrm{E}(\hat{p}) = p,\quad \mathrm{V}(\hat{p}) = \dfrac{pq}{n}\end{aligned}'
+formulas:
+  - name: 표본평균의 평균과 분산
+    tex: '\mathrm{E}(\overline{X}) = m,\quad \mathrm{V}(\overline{X}) = \dfrac{\sigma^2}{n}'
+  - name: 표본평균의 표준편차
+    tex: '\sigma(\overline{X}) = \dfrac{\sigma}{\sqrt{n}}'
+  - name: 표본평균의 분포
+    tex: '\overline{X} \sim \mathrm{N}\left(m, \dfrac{\sigma^2}{n}\right)'
+  - name: 표본비율의 평균과 분산
+    tex: '\mathrm{E}(\hat{p}) = p,\quad \mathrm{V}(\hat{p}) = \dfrac{pq}{n}'
+points:
+  - '모평균 $m$, 모분산 $\sigma^2$인 모집단에서 크기 $n$인 표본을 임의추출할 때'
+  - '**표본평균** $\overline{X} = \frac{1}{n}(X_1 + \cdots + X_n)$, **표본분산** $S^2 = \frac{1}{n-1}\sum(X_i - \overline{X})^2$'
+  - '모집단이 정규분포이면 $\overline{X}$는 $\mathrm{N}\left(m, \frac{\sigma^2}{n}\right)$을 따르고, 아니어도 $n$이 크면 근사적으로 따름'
+  - '표본비율 $\hat{p} = \frac{X}{n}$ ($p$: 모비율, $q = 1 - p$). $n$이 크면 근사적으로 $\mathrm{N}\left(p, \frac{pq}{n}\right)$'
 order: 5026
 prerequisites: [high/normal-distribution, high/binomial-distribution]
 ---

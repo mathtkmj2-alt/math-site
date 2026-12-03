@@ -4,7 +4,14 @@ level: high
 grade: 확률과 통계
 category: 확률
 summary: 사건 A가 일어났다는 조건 아래에서 사건 B가 일어날 확률 P(B|A)는 표본공간을 A로 좁혀서 구한 확률이며, P(A∩B)를 P(A)로 나눈 값입니다.
-formula: '\mathrm{P}(B \mid A) = \dfrac{\mathrm{P}(A \cap B)}{\mathrm{P}(A)}'
+formula: '\mathrm{P}(B \mid A) = \dfrac{\mathrm{P}(A \cap B)}{\mathrm{P}(A)}\ \ (\mathrm{P}(A) > 0)'
+formulas:
+  - name: 조건부확률
+    tex: '\mathrm{P}(B \mid A) = \dfrac{\mathrm{P}(A \cap B)}{\mathrm{P}(A)}'
+    note: '$\mathrm{P}(A) > 0$'
+points:
+  - '**조건부확률** $\mathrm{P}(B \mid A)$: 사건 $A$가 일어났을 때 사건 $B$가 일어날 확률'
+  - '표본공간을 $A$로 좁힌 것과 같으므로 $\mathrm{P}(B \mid A) = \frac{n(A \cap B)}{n(A)}$'
 order: 5012
 prerequisites: [high/probability-addition]
 ---

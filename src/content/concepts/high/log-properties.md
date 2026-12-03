@@ -5,6 +5,19 @@ grade: 대수
 category: 지수함수와 로그함수
 summary: 곱의 로그는 로그의 합, 몫의 로그는 로그의 차가 됩니다. 모두 지수법칙에서 바로 나옵니다.
 formula: '\begin{aligned}&\log_a MN = \log_a M + \log_a N \\ &\log_a \frac{M}{N} = \log_a M - \log_a N \\ &\log_a M^k = k\log_a M \\ &\log_a b = \frac{\log_c b}{\log_c a}\end{aligned}'
+formulas:
+  - name: 곱의 로그
+    tex: '\log_a MN = \log_a M + \log_a N'
+  - name: 몫의 로그
+    tex: '\log_a \frac{M}{N} = \log_a M - \log_a N'
+  - name: 거듭제곱의 로그
+    tex: '\log_a M^k = k\log_a M'
+    note: '$k$는 실수'
+  - name: 밑변환 공식
+    tex: '\log_a b = \frac{\log_c b}{\log_c a}'
+    note: '$b > 0$, $c > 0$, $c \neq 1$'
+points:
+  - '모든 공식은 $a > 0$, $a \neq 1$, $M > 0$, $N > 0$일 때 성립'
 order: 3006
 prerequisites: [high/logarithm-definition]
 ---

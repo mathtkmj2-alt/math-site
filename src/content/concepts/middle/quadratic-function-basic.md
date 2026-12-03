@@ -4,7 +4,21 @@ level: middle
 grade: 중3
 category: 이차함수
 summary: y = ax²의 그래프는 원점을 꼭짓점으로 하고 y축에 대칭인 포물선입니다. a의 부호가 볼록한 방향을, a의 절댓값이 폭을 정합니다.
-formula: 'y = ax^2 \quad (a \ne 0)'
+formula: '\begin{aligned}&y = ax^2 \quad (a \ne 0) \\ &\text{꼭짓점 } (0, 0),\quad \text{축 } x = 0\end{aligned}'
+formulas:
+  - name: '이차함수 $y = ax^2$'
+    tex: 'y = ax^2'
+    note: '$a \ne 0$'
+  - name: 꼭짓점
+    tex: '(0, 0)'
+  - name: 축의 방정식
+    tex: 'x = 0'
+points:
+  - '**이차함수**: $y = ax^2 + bx + c$ ($a \ne 0$)로 나타내어지는 함수'
+  - '그래프는 **포물선**. 대칭인 직선이 **축**, 포물선과 축의 교점이 **꼭짓점**'
+  - '$a > 0$이면 아래로 볼록, $a < 0$이면 위로 볼록'
+  - '$|a|$가 클수록 폭이 좁아짐'
+  - '$y = ax^2$과 $y = -ax^2$의 그래프는 $x$축에 대칭'
 order: 314
 prerequisites: [middle/linear-function, middle/coordinate-plane]
 ---

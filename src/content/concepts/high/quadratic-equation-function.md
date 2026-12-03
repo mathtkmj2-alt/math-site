@@ -5,6 +5,14 @@ grade: 공통수학1
 category: 방정식과 부등식
 summary: 이차함수 y=ax²+bx+c의 그래프가 x축과 만나는 점의 x좌표는 이차방정식 ax²+bx+c=0의 실근입니다. 그래서 판별식의 부호로 그래프와 x축의 위치 관계를 알 수 있습니다.
 formula: 'ax^2 + bx + c = 0 \;\leftrightarrow\; y = ax^2 + bx + c'
+formulas:
+  - name: 이차방정식과 이차함수의 관계
+    tex: 'ax^2 + bx + c = 0 \;\leftrightarrow\; y = ax^2 + bx + c'
+points:
+  - '이차함수의 그래프와 $x$축의 교점의 $x$좌표는 $ax^2 + bx + c = 0$의 실근'
+  - '$D = b^2 - 4ac > 0$: 서로 다른 두 실근, 서로 다른 두 점에서 만남'
+  - '$D = 0$: 중근, 한 점에서 만남(접함)'
+  - '$D < 0$: 서로 다른 두 허근, 만나지 않음'
 order: 1016
 prerequisites: [middle/quadratic-function-vertex, high/discriminant]
 ---

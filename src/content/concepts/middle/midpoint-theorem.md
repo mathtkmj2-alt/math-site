@@ -4,7 +4,13 @@ level: middle
 grade: 중2
 category: 도형의 닮음
 summary: 삼각형의 두 변의 중점을 연결한 선분은 나머지 한 변과 평행하고, 길이는 그 변의 절반입니다. SAS 닮음으로 정당화합니다.
-formula: '\overline{MN} \parallel \overline{BC}, \quad \overline{MN} = \dfrac{1}{2}\overline{BC}'
+formula: '\begin{aligned}&\overline{AM} = \overline{MB},\ \overline{AN} = \overline{NC} \\ &\Rightarrow \overline{MN} \parallel \overline{BC},\quad \overline{MN} = \dfrac{1}{2}\overline{BC}\end{aligned}'
+formulas:
+  - name: 삼각형의 중점연결정리
+    tex: '\begin{aligned}&\overline{AM} = \overline{MB},\ \overline{AN} = \overline{NC} \\ &\Rightarrow \overline{MN} \parallel \overline{BC},\quad \overline{MN} = \dfrac{1}{2}\overline{BC}\end{aligned}'
+points:
+  - '역: $\overline{AB}$의 중점 $M$을 지나 $\overline{BC}$에 평행한 직선은 $\overline{AC}$의 중점을 지남'
+  - '어떤 사각형이든 네 변의 중점을 차례로 이으면 **평행사변형**'
 order: 232
 prerequisites: [middle/triangle-proportionality, middle/triangle-similarity]
 ---

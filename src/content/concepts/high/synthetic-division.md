@@ -4,7 +4,17 @@ level: high
 grade: 공통수학1
 category: 다항식
 summary: 다항식을 일차식 x−k로 나눌 때 계수만 늘어놓고 '곱해서 더하기'를 반복해 몫과 나머지를 빠르게 구하는 방법입니다. 계수비교로 왜 그렇게 되는지 확인할 수 있습니다.
-formula: 'P(x) = (x-k)Q(x) + R'
+formula: '\begin{aligned}&P(x) = (x-k)Q(x) + R \\ &P(x) = (ax + b) \cdot \frac{Q(x)}{a} + R\end{aligned}'
+formulas:
+  - name: '$x - k$로 나눌 때'
+    tex: 'P(x) = (x-k)Q(x) + R'
+  - name: '$ax + b$로 나눌 때'
+    tex: 'P(x) = (ax + b) \cdot \frac{Q(x)}{a} + R'
+    note: '$Q(x)$는 $x + \frac{b}{a}$로 나눈 몫'
+points:
+  - '**조립제법**: $x - k$로 나눌 때 계수만으로 몫과 나머지를 구하는 방법. 빠진 차수는 $0$으로 채움'
+  - '맨 아래 줄의 마지막 수가 나머지, 그 앞의 수들이 몫의 계수'
+  - '$ax + b$로 나눌 때: $x + \frac{b}{a}$로 조립제법을 한 뒤 몫은 $a$로 나누고 나머지는 그대로'
 order: 1006
 prerequisites: [high/remainder-theorem]
 ---

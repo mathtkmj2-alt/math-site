@@ -4,7 +4,17 @@ level: high
 grade: 대수
 category: 지수함수와 로그함수
 summary: a를 몇 제곱해야 N이 되는지를 나타내는 수가 로그입니다. 밑은 1이 아닌 양수, 진수는 양수여야 합니다.
-formula: 'a^x = N \iff x = \log_a N'
+formula: '\begin{aligned}&a^x = N \iff x = \log_a N \\ &\log_a 1 = 0,\quad \log_a a = 1 \\ &a^{\log_a N} = N\end{aligned}'
+formulas:
+  - name: 로그의 정의
+    tex: 'a^x = N \iff x = \log_a N'
+  - name: 로그의 기본 성질
+    tex: '\log_a 1 = 0,\quad \log_a a = 1'
+  - name: 지수에 로그가 있을 때
+    tex: 'a^{\log_a N} = N'
+points:
+  - '조건: 밑 $a > 0,\ a \neq 1$, 진수 $N > 0$'
+  - '$\log_a N$은 "$a$를 몇 제곱하면 $N$이 되는가"의 답. $a$는 **밑**, $N$은 **진수**'
 order: 3004
 prerequisites: [high/exponent-extension]
 ---

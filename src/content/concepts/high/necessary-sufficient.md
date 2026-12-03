@@ -4,7 +4,16 @@ level: high
 grade: 공통수학2
 category: 집합과 명제
 summary: p⇒q일 때 p는 q이기 위한 충분조건, q는 p이기 위한 필요조건입니다. 진리집합으로 보면 작은 쪽이 충분조건, 큰 쪽이 필요조건입니다.
-formula: 'p \Rightarrow q \iff P \subset Q'
+formula: '\begin{aligned}&p \Rightarrow q \iff P \subset Q\end{aligned}'
+formulas:
+  - name: 조건과 진리집합의 관계
+    tex: 'p \Rightarrow q \iff P \subset Q'
+    note: '$P$, $Q$는 조건 $p$, $q$의 진리집합'
+points:
+  - '명제 $p \to q$가 참이면 $p \Rightarrow q$로 씀'
+  - '$p \Rightarrow q$일 때 $p$는 $q$이기 위한 **충분조건**, $q$는 $p$이기 위한 **필요조건**'
+  - '$p \Rightarrow q$이고 $q \Rightarrow p$이면 $p \Leftrightarrow q$, $p$는 $q$이기 위한 **필요충분조건**'
+  - '진리집합으로 보면 작은 쪽($P$)이 충분조건, 큰 쪽($Q$)이 필요조건'
 order: 2024
 prerequisites: [high/propositions]
 ---

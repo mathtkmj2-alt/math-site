@@ -4,7 +4,18 @@ level: middle
 grade: 중2
 category: 확률
 summary: 각 경우가 일어날 가능성이 같을 때, 사건 A의 확률은 (A가 일어나는 경우의 수)÷(모든 경우의 수)입니다. 확률은 0 이상 1 이하이고, A가 일어나지 않을 확률은 1−p입니다.
-formula: 'p = \dfrac{(\text{사건 A가 일어나는 경우의 수})}{(\text{모든 경우의 수})}'
+formula: '\begin{aligned}&p = \dfrac{(\text{사건 A가 일어나는 경우의 수})}{(\text{모든 경우의 수})} \\ &0 \le p \le 1\end{aligned}'
+formulas:
+  - name: 확률
+    tex: 'p = \dfrac{(\text{사건 A가 일어나는 경우의 수})}{(\text{모든 경우의 수})}'
+  - name: 확률의 범위
+    tex: '0 \le p \le 1'
+  - name: 사건이 일어나지 않을 확률
+    tex: '1 - p'
+points:
+  - '**확률**: 같은 조건에서 여러 번 반복할 때 사건의 상대도수가 가까워지는 일정한 값'
+  - '경우의 수로 구할 때는 모든 경우가 **일어날 가능성이 같아야** 함'
+  - '반드시 일어나는 사건의 확률은 1, 절대로 일어나지 않는 사건의 확률은 0'
 order: 240
 prerequisites: [middle/counting-basics, middle/relative-frequency]
 ---

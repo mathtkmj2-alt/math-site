@@ -4,7 +4,14 @@ level: high
 grade: 확률과 통계
 category: 통계
 summary: 표본의 크기 n이 충분히 클 때, 표본비율 p̂으로 모비율 p를 추정합니다. 신뢰도 95%의 신뢰구간은 p̂±1.96√(p̂q̂/n), 신뢰도 99%는 1.96 대신 2.58을 씁니다.
-formula: '\hat{p} - 1.96\sqrt{\dfrac{\hat{p}\hat{q}}{n}} \le p \le \hat{p} + 1.96\sqrt{\dfrac{\hat{p}\hat{q}}{n}}'
+formula: '\begin{aligned}&\hat{p} - 1.96\sqrt{\dfrac{\hat{p}\hat{q}}{n}} \le p \le \hat{p} + 1.96\sqrt{\dfrac{\hat{p}\hat{q}}{n}} \\ &\hat{p} - 2.58\sqrt{\dfrac{\hat{p}\hat{q}}{n}} \le p \le \hat{p} + 2.58\sqrt{\dfrac{\hat{p}\hat{q}}{n}}\end{aligned}'
+formulas:
+  - name: 모비율의 신뢰구간 (신뢰도 95%)
+    tex: '\hat{p} - 1.96\sqrt{\dfrac{\hat{p}\hat{q}}{n}} \le p \le \hat{p} + 1.96\sqrt{\dfrac{\hat{p}\hat{q}}{n}}'
+  - name: 모비율의 신뢰구간 (신뢰도 99%)
+    tex: '\hat{p} - 2.58\sqrt{\dfrac{\hat{p}\hat{q}}{n}} \le p \le \hat{p} + 2.58\sqrt{\dfrac{\hat{p}\hat{q}}{n}}'
+points:
+  - '$p$는 모비율, $\hat{p}$은 표본비율, $\hat{q} = 1 - \hat{p}$. 표본의 크기 $n$이 충분히 클 때'
 order: 5030
 prerequisites: [high/sampling-distribution, high/confidence-interval]
 ---

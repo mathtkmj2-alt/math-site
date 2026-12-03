@@ -4,7 +4,16 @@ level: elementary
 grade: 초5
 category: 소수의 곱셈
 summary: 소수의 곱셈은 자연수처럼 곱한 뒤, 두 수의 소수점 아래 자리 수를 더한 만큼 소수점을 찍습니다. 소수를 분수로 바꾸어 보면 그 이유를 알 수 있습니다.
-formula: '2.3 \times 1.4 = \dfrac{23 \times 14}{100} = 3.22'
+formula: '\begin{aligned}&2.3 \times 1.4 = \dfrac{23 \times 14}{100} = 3.22 \\ &3.7 \times 10 = 37,\ 3.7 \times 0.1 = 0.37\end{aligned}'
+formulas:
+  - name: (소수) × (소수)
+    tex: '2.3 \times 1.4 = \dfrac{23 \times 14}{100} = 3.22'
+  - name: 10, 0.1을 곱할 때
+    tex: '3.7 \times 10 = 37,\ 3.7 \times 0.1 = 0.37'
+points:
+  - '자연수처럼 곱한 뒤, 두 수의 **소수점 아래 자리 수의 합**만큼 끝에서 세어 소수점을 찍음'
+  - '10, 100을 곱하면 소수점이 오른쪽으로 1, 2칸 이동'
+  - '0.1, 0.01을 곱하면 소수점이 왼쪽으로 1, 2칸 이동'
 order: 574
 term: 2
 prerequisites: [elementary/decimal-basics, elementary/fraction-multiplication]

@@ -4,7 +4,17 @@ level: high
 grade: 공통수학2
 category: 집합과 명제
 summary: 집합은 대상이 분명하게 정해지는 모임입니다. 원소를 나열하거나 조건으로 나타내고, 한 집합의 원소가 모두 다른 집합에 속하면 부분집합이라고 합니다.
-formula: 'A \subset B \iff (x \in A \Rightarrow x \in B)'
+formula: '\begin{aligned}&A \subset B \iff (x \in A \Rightarrow x \in B) \\ &\varnothing \subset A,\quad A \subset A\end{aligned}'
+formulas:
+  - name: 부분집합의 정의
+    tex: 'A \subset B \iff (x \in A \Rightarrow x \in B)'
+  - name: 부분집합의 성질
+    tex: '\varnothing \subset A,\quad A \subset A'
+points:
+  - '**집합**: 기준에 따라 대상을 분명하게 정할 수 있는 것들의 모임. $a \in A$, $a \notin A$'
+  - '원소의 개수 $n(A)$. 원소가 없으면 **공집합** $\varnothing$'
+  - '$A \subset B$이고 $B \subset A$이면 $A = B$. $A \subset B$, $A \neq B$이면 **진부분집합**'
+  - '원소가 $n$개인 집합의 부분집합은 $2^n$개, 진부분집합은 $2^n - 1$개'
 order: 2018
 prerequisites: [high/sum-product-rule]
 ---

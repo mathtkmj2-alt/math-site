@@ -4,7 +4,24 @@ level: middle
 grade: 중3
 category: 실수와 그 계산
 summary: 제곱근끼리의 곱셈·나눗셈은 근호 안끼리 계산하고, 덧셈·뺄셈은 근호 안이 같은 것끼리 묶습니다. 분모에 근호가 있으면 유리화하여 정리합니다.
-formula: '\sqrt{a}\sqrt{b} = \sqrt{ab}, \quad \frac{1}{\sqrt{a}} = \frac{\sqrt{a}}{a}'
+formula: '\begin{aligned}&\sqrt{a}\sqrt{b} = \sqrt{ab}, \quad \frac{\sqrt{a}}{\sqrt{b}} = \sqrt{\frac{a}{b}} \\ &\sqrt{a^2 b} = a\sqrt{b}, \quad \frac{1}{\sqrt{a}} = \frac{\sqrt{a}}{a} \\ &m\sqrt{a} + n\sqrt{a} = (m+n)\sqrt{a} \\ &(a > 0,\ b > 0)\end{aligned}'
+formulas:
+  - name: 제곱근의 곱셈
+    tex: '\sqrt{a}\sqrt{b} = \sqrt{ab}'
+  - name: 제곱근의 나눗셈
+    tex: '\frac{\sqrt{a}}{\sqrt{b}} = \sqrt{\frac{a}{b}}'
+  - name: 근호 밖으로 꺼내기
+    tex: '\sqrt{a^2 b} = a\sqrt{b}'
+  - name: 분모의 유리화
+    tex: '\frac{1}{\sqrt{a}} = \frac{\sqrt{a}}{a}'
+  - name: 제곱근의 덧셈
+    tex: 'm\sqrt{a} + n\sqrt{a} = (m+n)\sqrt{a}'
+    note: '$m$, $n$은 유리수'
+points:
+  - '모든 공식은 $a > 0$, $b > 0$일 때 성립'
+  - '덧셈·뺄셈은 근호 안의 수가 같은 것끼리만'
+  - '**분모의 유리화**: 분모와 분자에 같은 수를 곱해 분모를 유리수로 바꾸는 것'
+  - '$\frac{b}{\sqrt{a}} = \frac{b\sqrt{a}}{a}$. 분모가 $c\sqrt{a}$ 꼴이면 $\sqrt{a}$만 곱함'
 order: 304
 prerequisites: [middle/square-roots, middle/irrational-numbers]
 ---

@@ -4,7 +4,18 @@ level: high
 grade: 미적분Ⅰ
 category: 함수의 극한과 연속
 summary: 닫힌구간에서 연속인 함수는 반드시 최댓값과 최솟값을 가지고, 양 끝 함숫값 사이의 모든 값을 지나갑니다. 방정식의 실근이 있는지 확인할 때 씁니다.
-formula: 'f(a)f(b) < 0 \Rightarrow f(c) = 0,\ a < c < b'
+formula: '\begin{aligned}&f(c) = k \\ &f(a)f(b) < 0 \Rightarrow f(c) = 0\end{aligned}'
+formulas:
+  - name: 사잇값 정리
+    tex: 'f(c) = k'
+    note: '$f(a)$와 $f(b)$ 사이의 값 $k$에 대해 $c$가 $(a, b)$에 적어도 하나 있음'
+  - name: 사잇값 정리의 활용 (실근의 존재)
+    tex: 'f(a)f(b) < 0 \Rightarrow f(c) = 0'
+    note: '$f(c) = 0$인 $c$가 $(a, b)$에 적어도 하나 있음'
+points:
+  - '**최대·최소 정리**: $f(x)$가 $[a, b]$에서 연속이면 최댓값과 최솟값을 가짐'
+  - '**사잇값 정리**: $[a, b]$에서 연속이고 $f(a) \neq f(b)$이면, 그 사이의 값 $k$에 대해 $f(c) = k$인 $c$가 $(a, b)$에 적어도 하나 있음'
+  - '$f(a)$, $f(b)$의 부호가 다르면 $f(x) = 0$은 $(a, b)$에서 적어도 하나의 실근을 가짐'
 order: 4004
 prerequisites: [high/continuity]
 ---

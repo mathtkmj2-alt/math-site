@@ -5,6 +5,20 @@ grade: 중1
 category: 좌표평면과 그래프
 summary: x가 2배, 3배가 될 때 y도 2배, 3배가 되면 정비례, y가 1/2배, 1/3배가 되면 반비례입니다. 정비례는 y/x가, 반비례는 xy가 일정합니다.
 formula: 'y = ax,\quad y = \dfrac{a}{x}\quad (a \neq 0)'
+formulas:
+  - name: 정비례
+    tex: 'y = ax'
+    note: '$a \neq 0$'
+  - name: 반비례
+    tex: 'y = \dfrac{a}{x}'
+    note: '$a \neq 0$'
+points:
+  - '**정비례**: $x$가 2배, 3배, …가 되면 $y$도 2배, 3배, … → $\frac{y}{x} = a$로 일정'
+  - '**반비례**: $x$가 2배, 3배, …가 되면 $y$는 $\frac{1}{2}$배, $\frac{1}{3}$배, … → $xy = a$로 일정'
+  - '$y = ax$의 그래프: 원점을 지나는 직선. $a > 0$이면 제1, 3사분면, $a < 0$이면 제2, 4사분면'
+  - '$y = \frac{a}{x}$의 그래프: 원점에 대칭인 한 쌍의 곡선, 좌표축과 만나지 않음 ($x \neq 0$)'
+  - '$y = \frac{a}{x}$는 $a > 0$이면 제1, 3사분면, $a < 0$이면 제2, 4사분면'
+  - '$|a|$가 클수록 $y = ax$는 $y$축에 가깝고, $y = \frac{a}{x}$는 원점에서 멂'
 order: 120
 prerequisites: [middle/coordinate-plane, elementary/proportion, elementary/correspondence]
 ---

@@ -4,7 +4,18 @@ level: elementary
 grade: 초4
 category: 각도
 summary: 직각을 똑같이 90으로 나눈 한 칸의 크기를 1도(1°)라고 합니다. 각도기로 각을 재고, 각도도 자연수처럼 더하고 뺄 수 있습니다.
-formula: '\text{직각} = 90^\circ'
+formula: '\begin{aligned}&\text{직각} = 90^\circ \\ &0^\circ < \text{예각} < 90^\circ \\ &90^\circ < \text{둔각} < 180^\circ\end{aligned}'
+formulas:
+  - name: 직각
+    tex: '\text{직각} = 90^\circ'
+  - name: 예각
+    tex: '0^\circ < \text{예각} < 90^\circ'
+  - name: 둔각
+    tex: '90^\circ < \text{둔각} < 180^\circ'
+points:
+  - '**1°**: 직각을 똑같이 90으로 나눈 것 중 하나. 일직선은 $180^\circ$'
+  - '각도기: 중심을 꼭짓점에, 밑금을 한 변에 맞추고 **0에서 시작하는 눈금**을 읽음'
+  - '각도의 합과 차는 자연수처럼 계산하고 단위 °를 붙임'
 order: 408
 term: 1
 prerequisites: [elementary/lines-and-angles]

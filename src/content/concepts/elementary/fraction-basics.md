@@ -4,7 +4,20 @@ level: elementary
 grade: 초3
 category: 분수
 summary: 전체를 똑같이 나눈 것 중의 몇을 분수로 나타냅니다. 분자가 1인 단위분수, 분자가 분모보다 작은 진분수, 분자가 분모와 같거나 큰 가분수, 자연수와 진분수로 된 대분수를 알아봅니다.
-formula: '\dfrac{7}{4} = 1\dfrac{3}{4}'
+formula: '\begin{aligned}&\dfrac{7}{4} = 1\dfrac{3}{4},\quad 2\dfrac{1}{3} = \dfrac{7}{3} \\ &\dfrac{2}{5} < \dfrac{4}{5},\quad \dfrac{1}{2} > \dfrac{1}{4}\end{aligned}'
+formulas:
+  - name: 가분수와 대분수 바꾸기
+    tex: '\dfrac{7}{4} = 1\dfrac{3}{4},\quad 2\dfrac{1}{3} = \dfrac{7}{3}'
+  - name: 분수의 크기 비교
+    tex: '\dfrac{2}{5} < \dfrac{4}{5},\quad \dfrac{1}{2} > \dfrac{1}{4}'
+points:
+  - '**분모**: 전체를 **똑같이** 나눈 수'
+  - '**분자**: 그중 가리키는 수'
+  - '**단위분수**: 분자가 1인 분수'
+  - '**진분수**: 분자가 분모보다 작은 분수 (1보다 작음)'
+  - '**가분수**: 분자가 분모와 같거나 큰 분수'
+  - '**대분수**: 자연수와 진분수로 된 분수'
+  - '분모가 같으면 분자가 클수록 크고, 단위분수는 분모가 클수록 작음'
 order: 374
 term: 2
 also: [{grade: 초3, term: 1, category: 분수와 소수, order: 339}]

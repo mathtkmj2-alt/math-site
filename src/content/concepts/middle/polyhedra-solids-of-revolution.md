@@ -4,7 +4,17 @@ level: middle
 grade: 중1
 category: 입체도형의 성질
 summary: 다각형인 면으로만 둘러싸인 입체도형을 다면체, 평면도형을 한 직선을 축으로 회전시켜 만든 입체도형을 회전체라고 합니다. 정다면체는 다섯 가지뿐입니다.
-formula: '\text{정다면체는 5가지뿐}'
+formula: '\begin{array}{c|ccc} & \text{면} & \text{모서리} & \text{꼭짓점} \\ \hline n\text{각기둥} & n+2 & 3n & 2n \\ n\text{각뿔} & n+1 & 2n & n+1 \\ n\text{각뿔대} & n+2 & 3n & 2n \end{array}'
+formulas:
+  - name: 면·모서리·꼭짓점의 개수
+    tex: '\begin{array}{c|ccc} & \text{면} & \text{모서리} & \text{꼭짓점} \\ \hline n\text{각기둥} & n+2 & 3n & 2n \\ n\text{각뿔} & n+1 & 2n & n+1 \\ n\text{각뿔대} & n+2 & 3n & 2n \end{array}'
+points:
+  - '**다면체**: 다각형인 면으로만 둘러싸인 입체도형'
+  - '**각뿔대**: 각뿔을 밑면에 평행한 평면으로 자른 것 중 각뿔이 아닌 쪽. 옆면은 모두 사다리꼴'
+  - '**정다면체**: 모든 면이 합동인 정다각형이고 각 꼭짓점에 모인 면의 개수가 같은 다면체'
+  - '정다면체는 정사면체, 정육면체, 정팔면체, 정십이면체, 정이십면체 **5가지뿐**'
+  - '**회전체**: 평면도형을 한 직선(회전축)을 축으로 1회전시킨 입체도형'
+  - '회전축에 수직인 단면은 **원**, 회전축을 포함하는 단면은 회전축에 대한 **선대칭도형**'
 order: 138
 prerequisites: [elementary/prisms-pyramids, elementary/cylinder-cone-sphere, middle/polygon-angle-sum]
 ---

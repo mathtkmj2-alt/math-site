@@ -4,7 +4,17 @@ level: elementary
 grade: 초4
 category: 다각형
 summary: 선분으로만 둘러싸인 도형이 다각형이고, 변의 길이와 각의 크기가 모두 같은 다각형이 정다각형입니다. 서로 이웃하지 않는 두 꼭짓점을 이은 선분을 대각선이라고 합니다.
-formula: '\text{사각형의 대각선} = 2\text{개}'
+formula: '\begin{array}{c|cccc} \text{변의 수} & 3 & 4 & 5 & 6 \\ \hline \text{대각선의 수} & 0 & 2 & 5 & 9 \end{array}'
+formulas:
+  - name: 다각형의 대각선의 수
+    tex: '\begin{array}{c|cccc} \text{변의 수} & 3 & 4 & 5 & 6 \\ \hline \text{대각선의 수} & 0 & 2 & 5 & 9 \end{array}'
+points:
+  - '**다각형**: 선분으로만 둘러싸인 도형. 변·꼭짓점·각의 수가 모두 같음'
+  - '**정다각형**: 변의 길이가 모두 같고, 각의 크기도 모두 같은 다각형'
+  - '**대각선**: 다각형에서 서로 이웃하지 않는 두 꼭짓점을 이은 선분'
+  - '두 대각선의 길이가 같음: 직사각형, 정사각형'
+  - '서로 수직: 마름모, 정사각형'
+  - '평행사변형·마름모·직사각형·정사각형은 한 대각선이 다른 대각선을 똑같이 둘로 나눔'
 order: 490
 term: 2
 prerequisites: [elementary/quadrilateral-types, elementary/triangle-types]

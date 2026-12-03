@@ -4,7 +4,19 @@ level: elementary
 grade: 초3
 category: 나눗셈
 summary: 나눗셈은 똑같이 나누어 주거나, 같은 수씩 몇 번 덜어 낼 수 있는지 구하는 계산입니다. 똑같이 나누고 남는 수가 나머지이며, 나머지는 나누는 수보다 항상 작습니다.
-formula: '17 \div 5 = 3 \cdots 2'
+formula: '\begin{aligned}&17 \div 5 = 3 \cdots 2 \\ &\text{검산: } 5 \times 3 + 2 = 17 \\ &4 \times 3 = 12 \;\to\; 12 \div 3 = 4,\ 12 \div 4 = 3\end{aligned}'
+formulas:
+  - name: 나머지가 있는 나눗셈
+    tex: '17 \div 5 = 3 \cdots 2'
+  - name: 나눗셈의 검산
+    tex: '5 \times 3 + 2 = 17'
+  - name: 곱셈과 나눗셈의 관계
+    tex: '4 \times 3 = 12 \;\to\; 12 \div 3 = 4,\ 12 \div 4 = 3'
+points:
+  - '**나눗셈의 두 뜻**: 똑같이 나누기(한 명의 몫), 같은 수씩 덜어 내기(몇 번)'
+  - '나눗셈의 결과가 **몫**, 남는 수가 **나머지**. 나머지는 나누는 수보다 작음'
+  - '몫은 곱셈구구로 찾고, 큰 수는 **높은 자리부터** 나눔'
+  - '(나누는 수) × (몫) + (나머지) = (나누어지는 수)로 검산'
 order: 358
 term: 2
 also: [{grade: 초3, term: 1, category: 나눗셈, order: 323}, {grade: 초4, term: 1, category: 곱셈과 나눗셈, order: 423}]

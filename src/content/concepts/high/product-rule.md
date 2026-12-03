@@ -4,7 +4,17 @@ level: high
 grade: 미적분Ⅰ
 category: 미분
 summary: 두 함수의 곱을 미분하면 '앞을 미분한 것×뒤'와 '앞×뒤를 미분한 것'의 합이 됩니다. 각각 미분해서 곱하면 안 됩니다.
-formula: '\{f(x)g(x)\}'' = f''(x)g(x) + f(x)g''(x)'
+formula: '\begin{aligned}&\{f(x)g(x)\}'' = f''(x)g(x) + f(x)g''(x) \\ &(fgh)'' = f''gh + fg''h + fgh'' \\ &[\{f(x)\}^n]'' = n\{f(x)\}^{n-1}f''(x)\end{aligned}'
+formulas:
+  - name: 곱의 미분법
+    tex: '\{f(x)g(x)\}'' = f''(x)g(x) + f(x)g''(x)'
+  - name: 세 함수의 곱의 미분법
+    tex: '(fgh)'' = f''gh + fg''h + fgh'''
+  - name: 거듭제곱 꼴의 미분
+    tex: '[\{f(x)\}^n]'' = n\{f(x)\}^{n-1}f''(x)'
+    note: '$n$은 양의 정수'
+points:
+  - '$f(x)$, $g(x)$가 미분가능할 때'
 order: 4012
 prerequisites: [high/polynomial-derivatives, high/differentiability]
 ---

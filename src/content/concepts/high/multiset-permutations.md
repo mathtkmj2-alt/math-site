@@ -4,7 +4,13 @@ level: high
 grade: 확률과 통계
 category: 경우의 수
 summary: n개 중 같은 것이 각각 p개, q개, …, r개 있을 때 이들을 일렬로 나열하는 경우의 수는 n!을 p!q!…r!로 나눈 값입니다. 같은 것끼리 자리를 바꾼 배열을 한 번만 세기 위해서입니다.
-formula: '\dfrac{n!}{p!\,q!\,\cdots\,r!}'
+formula: '\dfrac{n!}{p!\,q!\,\cdots\,r!}\ \ (p + q + \cdots + r = n)'
+formulas:
+  - name: 같은 것이 있는 순열
+    tex: '\dfrac{n!}{p!\,q!\,\cdots\,r!}'
+    note: '$p + q + \cdots + r = n$'
+points:
+  - '$n$개 중 같은 것이 각각 $p$개, $q$개, …, $r$개씩 있을 때 모두 일렬로 나열하는 경우의 수'
 order: 5002
 prerequisites: [high/permutations]
 ---

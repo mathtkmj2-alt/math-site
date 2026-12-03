@@ -5,6 +5,16 @@ grade: 중2
 category: 연립일차방정식
 summary: 미지수가 2개인 일차방정식 두 개를 동시에 만족하는 해를 구합니다. 한 미지수를 없애 일차방정식으로 바꾸는 가감법과 대입법이 핵심입니다.
 formula: '\begin{cases} x + y = 5 \\ 2x - y = 4 \end{cases} \Rightarrow x = 3,\ y = 2'
+formulas:
+  - name: 예
+    tex: '\begin{cases} x + y = 5 \\ 2x - y = 4 \end{cases} \Rightarrow x = 3,\ y = 2'
+points:
+  - '**미지수가 2개인 일차방정식**: 미지수가 2개이고 차수가 모두 1인 방정식 (해가 여러 개)'
+  - '**연립일차방정식**: 이런 방정식 두 개를 한 쌍으로 묶은 것. 두 식을 **동시에** 만족하는 값이 해'
+  - '풀이 원리: 한 미지수를 없애 미지수가 1개인 일차방정식으로 바꿈'
+  - '**가감법**: 없앨 미지수의 계수의 절댓값을 같게 한 뒤 변끼리 더하거나 뺌'
+  - '**대입법**: 한 식을 $y = (x\text{의 식})$ 꼴로 정리해 다른 식에 대입'
+  - '두 식이 같아지면 해가 무수히 많고, 좌변이 같고 우변이 다르면 해가 없음'
 order: 210
 prerequisites: [middle/linear-equation, middle/equality-properties]
 ---

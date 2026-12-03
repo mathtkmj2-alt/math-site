@@ -5,6 +5,13 @@ grade: 대수
 category: 수열
 summary: 등차수열의 첫째항부터 제n항까지의 합은 (항의 개수) × (첫째항 + 끝항) ÷ 2입니다. 순서를 뒤집어 더하면 바로 보입니다.
 formula: 'S_n = \frac{n(a_1 + a_n)}{2} = \frac{n\{2a_1 + (n-1)d\}}{2}'
+formulas:
+  - name: 등차수열의 합 (첫째항과 끝항을 알 때)
+    tex: 'S_n = \frac{n(a_1 + a_n)}{2}'
+  - name: 등차수열의 합 (첫째항과 공차를 알 때)
+    tex: 'S_n = \frac{n\{2a_1 + (n-1)d\}}{2}'
+points:
+  - '$a_1$은 첫째항, $a_n$은 제$n$항(끝항), $d$는 공차'
 order: 3030
 prerequisites: [high/arithmetic-sequence]
 ---

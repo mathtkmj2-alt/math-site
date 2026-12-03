@@ -5,6 +5,13 @@ grade: 공통수학1
 category: 방정식과 부등식
 summary: 포물선 y=ax²+bx+c와 직선 y=mx+n의 교점의 x좌표는 두 식을 같게 놓은 이차방정식의 실근입니다. 이 방정식의 판별식으로 두 점에서 만나는지, 접하는지, 만나지 않는지 판단합니다.
 formula: 'ax^2 + (b-m)x + (c-n) = 0'
+formulas:
+  - name: 이차함수와 직선의 교점을 구하는 이차방정식
+    tex: 'ax^2 + (b-m)x + (c-n) = 0'
+points:
+  - '$y = ax^2 + bx + c$와 직선 $y = mx + n$의 위치 관계는 위 이차방정식의 판별식 $D$로 판단'
+  - '$D > 0$: 서로 다른 두 점에서 만남, $D = 0$: 한 점에서 만남(접함), $D < 0$: 만나지 않음'
+  - '$D = 0$일 때 직선은 포물선의 **접선**, 만나는 점은 **접점**'
 order: 1018
 prerequisites: [high/quadratic-equation-function, high/discriminant]
 ---

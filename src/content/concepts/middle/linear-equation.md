@@ -5,6 +5,15 @@ grade: 중1
 category: 문자와 식
 summary: 모든 항을 좌변으로 이항하여 정리했을 때 (일차식) = 0 꼴이 되는 방정식을 일차방정식이라고 합니다. 등식의 성질을 이용해 x = (수) 꼴로 만들어 풉니다.
 formula: 'ax + b = 0\ (a \neq 0) \Rightarrow x = -\dfrac{b}{a}'
+formulas:
+  - name: 일차방정식의 해
+    tex: 'ax + b = 0 \Rightarrow x = -\dfrac{b}{a}'
+    note: '$a \neq 0$'
+points:
+  - '**일차방정식**: 모든 항을 좌변으로 이항해 정리하면 $ax + b = 0$ ($a \neq 0$) 꼴인 방정식'
+  - '풀이: 괄호 풀기 → 계수를 정수로 → 이항 → $ax = (\text{수})$ → 양변을 $a$로 나누기 → 검산'
+  - '계수가 분수면 분모의 최소공배수, 소수면 10, 100, …을 **모든 항**에 곱함'
+  - '활용: $x$ 정하기 → 방정식 세우기 → 풀기 → 해가 문제의 뜻에 맞는지 확인'
 order: 116
 prerequisites: [middle/equality-properties, middle/linear-expressions]
 ---

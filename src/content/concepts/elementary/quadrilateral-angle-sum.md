@@ -4,7 +4,13 @@ level: elementary
 grade: 초4
 category: 각도
 summary: 어떤 사각형이든 네 각의 크기를 더하면 360°입니다. 사각형은 선분 하나로 삼각형 2개로 나눌 수 있고, 삼각형 한 개의 세 각의 합이 180°이기 때문입니다.
-formula: '180^\circ \times 2 = 360^\circ'
+formula: '\begin{aligned}&\text{(사각형의 네 각의 합)} \\ &= 180^\circ \times 2 = 360^\circ\end{aligned}'
+formulas:
+  - name: 사각형의 네 각의 합
+    tex: '\begin{aligned}&\text{(사각형의 네 각의 합)} \\ &= 180^\circ \times 2 = 360^\circ\end{aligned}'
+points:
+  - '사각형은 모양과 상관없이 네 각의 합이 항상 $360^\circ$ (직각 4개, 한 바퀴)'
+  - '대각선으로 나누면 삼각형 2개 → 삼각형 세 각의 합 $180^\circ$의 2배'
 order: 410
 term: 1
 prerequisites: [elementary/triangle-angle-sum]

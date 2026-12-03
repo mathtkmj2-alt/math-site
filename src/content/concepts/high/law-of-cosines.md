@@ -4,7 +4,17 @@ level: high
 grade: 대수
 category: 삼각함수
 summary: 두 변과 그 끼인각을 알면 나머지 한 변을, 세 변을 알면 각을 구할 수 있습니다. 피타고라스 정리를 모든 삼각형으로 넓힌 식입니다.
-formula: 'c^2 = a^2 + b^2 - 2ab\cos C'
+formula: '\begin{aligned}&a^2 = b^2 + c^2 - 2bc\cos A \\ &c^2 = a^2 + b^2 - 2ab\cos C \\ &\cos C = \frac{a^2 + b^2 - c^2}{2ab}\end{aligned}'
+formulas:
+  - name: 코사인법칙
+    tex: '\begin{aligned}&a^2 = b^2 + c^2 - 2bc\cos A \\ &c^2 = a^2 + b^2 - 2ab\cos C\end{aligned}'
+  - name: 코사인법칙의 변형 (각 구하기)
+    tex: '\cos C = \frac{a^2 + b^2 - c^2}{2ab}'
+points:
+  - '$A, B, C$는 세 각, $a, b, c$는 각각의 대변의 길이. $b^2$도 같은 꼴'
+  - '$c^2 < a^2 + b^2 \iff C$는 예각'
+  - '$c^2 = a^2 + b^2 \iff C = 90^\circ$'
+  - '$c^2 > a^2 + b^2 \iff C$는 둔각'
 order: 3024
 prerequisites: [high/trig-functions, high/distance-formula, middle/pythagorean-theorem]
 ---

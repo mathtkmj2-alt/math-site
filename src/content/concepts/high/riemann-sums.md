@@ -4,7 +4,17 @@ level: high
 grade: 미적분Ⅱ
 category: 적분법
 summary: 넓이를 잘게 나눈 직사각형 넓이의 합으로 근사하고 그 극한을 구하면 정적분이 됩니다. 반대로 어떤 급수의 극한은 정적분으로 계산할 수 있습니다.
-formula: '\lim_{n\to\infty}\sum_{k=1}^{n} f(x_k)\Delta x = \int_a^b f(x)\,dx'
+formula: '\begin{aligned}&\Delta x = \frac{b-a}{n},\quad x_k = a + k\Delta x \\ &\lim_{n\to\infty}\sum_{k=1}^{n} f(x_k)\Delta x = \int_a^b f(x)\,dx \\ &\lim_{n\to\infty}\frac1n\sum_{k=1}^{n} f\!\left(\frac kn\right) = \int_0^1 f(x)\,dx\end{aligned}'
+formulas:
+  - name: 구간의 분할
+    tex: '\Delta x = \frac{b-a}{n},\quad x_k = a + k\Delta x'
+  - name: 정적분과 급수의 관계
+    tex: '\lim_{n\to\infty}\sum_{k=1}^{n} f(x_k)\Delta x = \int_a^b f(x)\,dx'
+  - name: 정적분과 급수의 관계 (구간이 0부터 1까지)
+    tex: '\lim_{n\to\infty}\frac1n\sum_{k=1}^{n} f\!\left(\frac kn\right) = \int_0^1 f(x)\,dx'
+points:
+  - '**구분구적법**: 잘게 나눈 기본 도형의 합의 극한으로 넓이(부피)를 구하는 방법'
+  - '$f(x)$는 $[a, b]$에서 연속, 구간을 $n$등분'
 order: 6032
 prerequisites: [high/definite-integral, high/fundamental-theorem, high/sigma-notation, high/power-sums]
 ---

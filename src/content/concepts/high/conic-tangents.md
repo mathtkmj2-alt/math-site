@@ -4,7 +4,28 @@ level: high
 grade: 기하
 category: 이차곡선
 summary: 직선의 식을 이차곡선의 방정식에 대입하여 얻은 이차방정식의 판별식이 0이 되는 조건으로 접선을 구합니다. 기울기가 주어진 접선과 곡선 위의 점에서의 접선 공식을 정리합니다.
-formula: '\frac{x_1x}{a^2} + \frac{y_1y}{b^2} = 1'
+formula: '\begin{aligned}&y_1y = 2p(x + x_1)\ (\text{포물선}) \\ &\frac{x_1x}{a^2} + \frac{y_1y}{b^2} = 1\ (\text{타원}) \\ &\frac{x_1x}{a^2} - \frac{y_1y}{b^2} = 1\ (\text{쌍곡선}) \\ &y = mx + \frac{p}{m}\ (\text{포물선}) \\ &y = mx \pm \sqrt{a^2m^2 + b^2}\ (\text{타원}) \\ &y = mx \pm \sqrt{a^2m^2 - b^2}\ (\text{쌍곡선})\end{aligned}'
+formulas:
+  - name: 포물선 위의 점에서의 접선
+    tex: 'y_1y = 2p(x + x_1)'
+    note: '포물선 $y^2 = 4px$ 위의 점 $(x_1, y_1)$'
+  - name: 타원 위의 점에서의 접선
+    tex: '\frac{x_1x}{a^2} + \frac{y_1y}{b^2} = 1'
+    note: '타원 $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$ 위의 점 $(x_1, y_1)$'
+  - name: 쌍곡선 위의 점에서의 접선
+    tex: '\frac{x_1x}{a^2} - \frac{y_1y}{b^2} = 1'
+    note: '쌍곡선 $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$ 위의 점 $(x_1, y_1)$'
+  - name: '기울기가 $m$인 포물선의 접선'
+    tex: 'y = mx + \frac{p}{m}'
+    note: '$m \neq 0$'
+  - name: '기울기가 $m$인 타원의 접선'
+    tex: 'y = mx \pm \sqrt{a^2m^2 + b^2}'
+  - name: '기울기가 $m$인 쌍곡선의 접선'
+    tex: 'y = mx \pm \sqrt{a^2m^2 - b^2}'
+    note: '$a^2m^2 > b^2$'
+points:
+  - '점에서의 접선: $x^2 \to x_1x$, $y^2 \to y_1y$, $x \to \frac{x + x_1}{2}$로 바꿈'
+  - '직선을 대입한 이차방정식의 판별식 $D = 0$이 접할 조건'
 order: 7006
 prerequisites: [high/parabola, high/ellipse, high/hyperbola, high/discriminant, high/circle-line]
 ---

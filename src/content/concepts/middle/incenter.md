@@ -4,7 +4,17 @@ level: middle
 grade: 중2
 category: 도형의 성질
 summary: 삼각형의 세 내각의 이등분선은 한 점에서 만나고, 이 점(내심)에서 세 변까지의 거리는 모두 같습니다. 내심은 내접원의 중심입니다.
-formula: '\angle BIC = 90^\circ + \dfrac{1}{2}\angle A'
+formula: '\begin{aligned}&\angle BIC = 90^\circ + \dfrac{1}{2}\angle A \\ &\triangle ABC = \dfrac{1}{2}r(a + b + c)\end{aligned}'
+formulas:
+  - name: 내심과 각의 크기
+    tex: '\angle BIC = 90^\circ + \dfrac{1}{2}\angle A'
+  - name: 내접원의 반지름과 삼각형의 넓이
+    tex: '\triangle ABC = \dfrac{1}{2}r(a + b + c)'
+    note: '$r$: 내접원의 반지름, $a$, $b$, $c$: 세 변의 길이'
+points:
+  - '**내심** $I$: 내접원의 중심 = 세 내각의 이등분선의 교점'
+  - '내심에서 세 변까지의 거리는 같음 (내접원의 반지름 $r$)'
+  - '내심은 삼각형의 모양과 상관없이 항상 **내부**에 있음'
 order: 220
 prerequisites: [middle/triangle-congruence, middle/isosceles-triangle]
 ---

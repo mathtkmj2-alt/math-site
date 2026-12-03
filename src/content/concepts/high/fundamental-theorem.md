@@ -4,7 +4,16 @@ level: high
 grade: 미적분Ⅰ
 category: 적분
 summary: 넓이 함수 ∫ₐˣf(t)dt를 미분하면 f(x)가 됩니다. 그래서 정적분은 부정적분 F(x)로 F(b)−F(a)와 같이 계산할 수 있습니다.
-formula: '\int_a^b f(x)\,dx = F(b) - F(a)'
+formula: '\begin{aligned}&\frac{d}{dx}\int_a^x f(t)\,dt = f(x) \\ &\int_a^b f(x)\,dx = F(b) - F(a)\end{aligned}'
+formulas:
+  - name: 정적분으로 정의된 함수의 미분
+    tex: '\frac{d}{dx}\int_a^x f(t)\,dt = f(x)'
+  - name: 미적분의 기본정리 (정적분의 계산)
+    tex: '\int_a^b f(x)\,dx = F(b) - F(a)'
+points:
+  - '$f(x)$는 $[a, b]$에서 연속, $a < x < b$. $F(x)$는 $f(x)$의 부정적분 중 하나'
+  - '넓이 함수를 미분하면 원래 함수, 정적분은 부정적분의 차'
+  - '어떤 부정적분을 골라도 결과가 같으므로 적분상수는 쓰지 않음'
 order: 4030
 prerequisites: [high/definite-integral, high/indefinite-integral]
 ---

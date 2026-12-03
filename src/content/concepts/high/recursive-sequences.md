@@ -4,7 +4,15 @@ level: high
 grade: 대수
 category: 수열
 summary: 첫째항과, 앞의 항으로 다음 항을 정하는 관계식을 함께 주어 수열을 정하는 방법입니다. 관계식을 차례로 적용하면 모든 항을 구할 수 있습니다.
-formula: 'a_1 = 1,\quad a_{n+1} = 2a_n + 1'
+formula: '\begin{aligned}&a_{n+1} = a_n + d,\quad 2a_{n+1} = a_n + a_{n+2} \\ &a_{n+1} = r\,a_n,\quad a_{n+1}^{\,2} = a_n a_{n+2}\end{aligned}'
+formulas:
+  - name: 등차수열의 귀납적 정의
+    tex: 'a_{n+1} = a_n + d,\quad 2a_{n+1} = a_n + a_{n+2}'
+  - name: 등비수열의 귀납적 정의
+    tex: 'a_{n+1} = r\,a_n,\quad a_{n+1}^{\,2} = a_n a_{n+2}'
+points:
+  - '**귀납적 정의**: 첫째항과 이웃한 항 사이의 관계식으로 수열을 정하는 것'
+  - '첫째항이 없으면 관계식만으로는 수열이 정해지지 않음'
 order: 3044
 prerequisites: [high/arithmetic-sequence, high/geometric-sequence]
 ---

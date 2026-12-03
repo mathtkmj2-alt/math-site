@@ -4,7 +4,17 @@ level: high
 grade: 미적분Ⅰ
 category: 미분
 summary: 도함수의 부호가 양이면 함수는 증가하고 음이면 감소합니다. 도함수의 부호가 양에서 음으로 바뀌는 점에서 극대, 음에서 양으로 바뀌는 점에서 극소가 됩니다.
-formula: 'f''(x) > 0 \Rightarrow f(x)\text{는 증가}'
+formula: '\begin{aligned}&f''(x) > 0 \Rightarrow f(x)\text{는 증가} \\ &f''(x) < 0 \Rightarrow f(x)\text{는 감소}\end{aligned}'
+formulas:
+  - name: 증가 판정
+    tex: 'f''(x) > 0 \Rightarrow f(x)\text{는 증가}'
+  - name: 감소 판정
+    tex: 'f''(x) < 0 \Rightarrow f(x)\text{는 감소}'
+points:
+  - '**증가**: $x_1 < x_2$일 때 $f(x_1) < f(x_2)$. **감소**는 $f(x_1) > f(x_2)$'
+  - '**극대**: $x = a$ 근처에서 $f(x) \le f(a)$, $f(a)$는 극댓값. **극소**는 $f(x) \ge f(a)$'
+  - '$f''(a) = 0$이고 좌우에서 $f''(x)$의 부호가 양 → 음이면 극대, 음 → 양이면 극소'
+  - '미분가능한 함수가 $x = a$에서 극값을 가지면 $f''(a) = 0$'
 order: 4018
 prerequisites: [high/mean-value-theorem]
 ---

@@ -4,7 +4,20 @@ level: middle
 grade: 중1
 category: 입체도형의 성질
 summary: 각뿔과 원뿔의 부피는 밑넓이와 높이가 같은 기둥의 부피의 1/3입니다. 정육면체를 합동인 사각뿔 3개로 나누어 1/3이 나오는 이유를 설명합니다.
-formula: 'V = \dfrac{1}{3}Sh'
+formula: '\begin{aligned}&V = \dfrac{1}{3}Sh,\quad (\text{원뿔}) = \dfrac{1}{3}\pi r^2 h \\ &(\text{원뿔의 겉넓이}) = \pi r^2 + \pi r l\end{aligned}'
+formulas:
+  - name: 뿔의 부피
+    tex: 'V = \dfrac{1}{3}Sh'
+  - name: 원뿔의 부피
+    tex: 'V = \dfrac{1}{3}\pi r^2 h'
+  - name: 원뿔의 겉넓이
+    tex: '(\text{겉넓이}) = \pi r^2 + \pi r l'
+    note: '$l$: 모선의 길이'
+points:
+  - '뿔의 **높이**: 꼭짓점에서 밑면에 내린 수선의 길이'
+  - '뿔의 부피는 밑넓이와 높이가 같은 기둥의 부피의 $\frac{1}{3}$'
+  - '원뿔의 옆면은 반지름이 모선 $l$, 호의 길이가 $2\pi r$인 부채꼴 → 옆넓이 $\pi r l$'
+  - '각뿔의 겉넓이 = 밑넓이 + 옆면인 삼각형들의 넓이'
 order: 142
 prerequisites: [middle/prism-volume, middle/sector]
 ---

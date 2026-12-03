@@ -4,7 +4,17 @@ level: elementary
 grade: 초5
 category: 약분과 통분
 summary: 분모와 분자에 같은 수를 곱하거나 같은 수로 나누면 크기가 같은 분수가 됩니다. 이를 이용해 분수를 간단히 하는 것이 약분, 분모를 같게 만드는 것이 통분입니다.
-formula: '\dfrac{18}{24} = \dfrac{18 \div 6}{24 \div 6} = \dfrac{3}{4}'
+formula: '\begin{aligned}&\dfrac{2}{3} = \dfrac{2 \times 4}{3 \times 4} = \dfrac{8}{12} \\ &\dfrac{18}{24} = \dfrac{18 \div 6}{24 \div 6} = \dfrac{3}{4}\end{aligned}'
+formulas:
+  - name: 크기가 같은 분수 만들기
+    tex: '\dfrac{2}{3} = \dfrac{2 \times 4}{3 \times 4} = \dfrac{8}{12}'
+  - name: 약분
+    tex: '\dfrac{18}{24} = \dfrac{18 \div 6}{24 \div 6} = \dfrac{3}{4}'
+points:
+  - '분모와 분자에 0이 아닌 같은 수를 곱하거나 나누면 **크기가 같은 분수**'
+  - '**약분**: 분모와 분자를 공약수로 나누어 간단히 하는 것. 최대공약수로 나누면 한 번에 끝남'
+  - '**기약분수**: 분모와 분자의 공약수가 1뿐인 분수'
+  - '**통분**: 분모를 같게 만드는 것. **공통분모**는 두 분모의 곱이나 최소공배수'
 order: 524
 term: 1
 prerequisites: [elementary/fraction-basics, elementary/factors-multiples]

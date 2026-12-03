@@ -4,7 +4,17 @@ level: high
 grade: 미적분Ⅱ
 category: 미분법
 summary: 각의 크기를 라디안으로 잴 때 x가 0에 가까워지면 sin x / x는 1에 가까워집니다. 단위원 위의 삼각형과 부채꼴의 넓이를 비교해서 증명합니다.
-formula: '\lim_{x\to0}\frac{\sin x}{x} = 1'
+formula: '\begin{aligned}&\lim_{x\to0}\frac{\sin x}{x} = 1 \\ &\lim_{x\to0}\frac{\tan x}{x} = 1 \\ &\lim_{x\to0}\frac{1-\cos x}{x} = 0\end{aligned}'
+formulas:
+  - name: 사인함수의 극한
+    tex: '\lim_{x\to0}\frac{\sin x}{x} = 1'
+  - name: 탄젠트함수의 극한
+    tex: '\lim_{x\to0}\frac{\tan x}{x} = 1'
+  - name: 코사인함수의 극한
+    tex: '\lim_{x\to0}\frac{1-\cos x}{x} = 0'
+points:
+  - '$x$의 단위는 **라디안**'
+  - '증명: $\sin x < x < \tan x$ ($0 < x < \frac{\pi}{2}$)에서 $\cos x < \frac{\sin x}{x} < 1$'
 order: 6012
 prerequisites: [high/radian, high/function-limits]
 ---

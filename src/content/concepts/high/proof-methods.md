@@ -5,6 +5,13 @@ grade: 공통수학2
 category: 집합과 명제
 summary: 명제를 직접 증명하기 어려울 때는 참·거짓이 같은 대우를 증명하거나, 결론을 부정하면 모순이 생긴다는 것을 보이는 귀류법을 씁니다.
 formula: '(\sim q \Rightarrow \sim p) \iff (p \Rightarrow q)'
+formulas:
+  - name: 명제와 대우의 관계
+    tex: '(\sim q \Rightarrow \sim p) \iff (p \Rightarrow q)'
+points:
+  - '**정의**: 용어의 뜻을 정한 문장. **정리**: 참임이 증명된 기본 명제'
+  - '**대우를 이용한 증명**: 명제와 대우는 참·거짓이 같으므로 대우가 참임을 보임'
+  - '**귀류법**: 결론을 부정하여 가정한 뒤 모순이 나옴을 보여 원래 명제가 참임을 증명'
 order: 2026
 prerequisites: [high/propositions, middle/irrational-numbers]
 ---

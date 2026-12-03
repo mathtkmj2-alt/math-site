@@ -4,7 +4,19 @@ level: middle
 grade: 중3
 category: 이차함수
 summary: y = a(x−p)² + q의 그래프는 y = ax²의 그래프를 x축 방향으로 p만큼, y축 방향으로 q만큼 평행이동한 것이고, 꼭짓점은 (p, q)입니다.
-formula: 'y = a(x-p)^2 + q'
+formula: '\begin{aligned}&y = a(x-p)^2 + q \\ &\text{꼭짓점 } (p, q),\ \ \text{축 } x = p\end{aligned}'
+formulas:
+  - name: '이차함수 $y = a(x-p)^2 + q$'
+    tex: 'y = a(x-p)^2 + q'
+  - name: 꼭짓점
+    tex: '(p, q)'
+  - name: 축의 방정식
+    tex: 'x = p'
+points:
+  - '$y = ax^2$의 그래프를 $x$축 방향으로 $p$만큼, $y$축 방향으로 $q$만큼 평행이동한 포물선'
+  - '볼록한 방향과 폭은 $y = ax^2$과 같음'
+  - '$a > 0$이면 $x = p$일 때 최솟값 $q$, $a < 0$이면 $x = p$일 때 최댓값 $q$'
+  - '$y = ax^2 + bx + c$는 완전제곱식을 만들어 $y = a(x-p)^2 + q$ 꼴로 바꿈'
 order: 316
 prerequisites: [middle/quadratic-function-basic, middle/multiplication-formulas]
 ---

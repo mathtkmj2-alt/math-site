@@ -5,6 +5,13 @@ grade: 중2
 category: 피타고라스 정리
 summary: 직각삼각형에서 빗변 길이의 제곱은 나머지 두 변 길이의 제곱의 합과 같습니다.
 formula: 'a^2 + b^2 = c^2 \quad (c\text{는 빗변})'
+formulas:
+  - name: 피타고라스 정리
+    tex: 'a^2 + b^2 = c^2'
+    note: '$c$는 빗변의 길이'
+points:
+  - '$a$, $b$: 직각을 낀 두 변의 길이, $c$: 직각과 마주 보는 변(빗변)의 길이'
+  - '**역**: 세 변이 $a^2 + b^2 = c^2$을 만족하면 $c$를 빗변으로 하는 직각삼각형'
 order: 236
 prerequisites: [elementary/triangle-area]
 ---

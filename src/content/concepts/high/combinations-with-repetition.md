@@ -5,6 +5,12 @@ grade: 확률과 통계
 category: 경우의 수
 summary: 서로 다른 n개에서 중복을 허락하여 순서 없이 r개를 택하는 경우의 수 nHr은 공 r개와 칸막이 n−1개를 나열하는 방법의 수와 같아서 (n+r−1)Cr입니다.
 formula: '{}_n\mathrm{H}_r = {}_{n+r-1}\mathrm{C}_r'
+formulas:
+  - name: 중복조합의 수
+    tex: '{}_n\mathrm{H}_r = {}_{n+r-1}\mathrm{C}_r'
+points:
+  - '**중복조합**: 서로 다른 $n$개에서 중복을 허락하여, 순서 없이 $r$개를 택하는 것'
+  - '중복을 허락하므로 $r > n$이어도 됨'
 order: 5004
 prerequisites: [high/combinations, high/multiset-permutations]
 ---

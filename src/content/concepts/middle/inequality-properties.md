@@ -4,7 +4,19 @@ level: middle
 grade: 중2
 category: 일차부등식
 summary: 부등식의 양변에 같은 수를 더하거나 빼도, 양수를 곱하거나 나누어도 부등호 방향은 그대로입니다. 단, 음수를 곱하거나 나누면 부등호 방향이 바뀝니다.
-formula: 'a < b,\ c < 0 \Rightarrow ac > bc'
+formula: '\begin{aligned}&a < b \Rightarrow a + c < b + c,\ a - c < b - c \\ &a < b,\ c > 0 \Rightarrow ac < bc,\ \dfrac{a}{c} < \dfrac{b}{c} \\ &a < b,\ c < 0 \Rightarrow ac > bc,\ \dfrac{a}{c} > \dfrac{b}{c}\end{aligned}'
+formulas:
+  - name: 부등식의 성질 1 (더하기·빼기)
+    tex: 'a < b \Rightarrow a + c < b + c,\ a - c < b - c'
+  - name: 부등식의 성질 2 (양수를 곱하거나 나누기)
+    tex: 'a < b,\ c > 0 \Rightarrow ac < bc,\ \dfrac{a}{c} < \dfrac{b}{c}'
+  - name: 부등식의 성질 3 (음수를 곱하거나 나누기)
+    tex: 'a < b,\ c < 0 \Rightarrow ac > bc,\ \dfrac{a}{c} > \dfrac{b}{c}'
+    note: '부등호의 방향이 바뀜'
+points:
+  - '**부등식**: $<$, $>$, $\le$, $\ge$로 수나 식의 대소 관계를 나타낸 식'
+  - '음수를 곱하거나 음수로 나누면 **부등호의 방향이 바뀜**'
+  - '$\le$, $\ge$에서도 똑같이 성립'
 order: 206
 prerequisites: [middle/equality-properties, middle/signed-number-operations]
 ---

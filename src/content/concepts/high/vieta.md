@@ -4,7 +4,15 @@ level: high
 grade: 공통수학1
 category: 방정식과 부등식
 summary: 이차방정식 ax²+bx+c=0의 두 근의 합은 −b/a, 곱은 c/a입니다. 근을 직접 구하지 않고도 두 근의 합과 곱, 그리고 이를 이용한 식의 값을 알 수 있습니다.
-formula: '\alpha + \beta = -\frac{b}{a}, \quad \alpha\beta = \frac{c}{a}'
+formula: '\begin{aligned}&\alpha + \beta = -\frac{b}{a}, \quad \alpha\beta = \frac{c}{a} \\ &x^2 - (\alpha + \beta)x + \alpha\beta = 0\end{aligned}'
+formulas:
+  - name: 근과 계수의 관계
+    tex: '\alpha + \beta = -\frac{b}{a}, \quad \alpha\beta = \frac{c}{a}'
+  - name: 두 수를 근으로 하는 이차방정식
+    tex: 'x^2 - (\alpha + \beta)x + \alpha\beta = 0'
+points:
+  - '이차방정식 $ax^2 + bx + c = 0$ ($a \neq 0$)의 두 근 $\alpha$, $\beta$. 실근이든 허근이든 성립'
+  - '두 수를 근으로 하는 이차방정식은 $\alpha$, $\beta$를 근으로 하고 $x^2$의 계수가 $1$인 이차방정식'
 order: 1014
 prerequisites: [high/discriminant, middle/quadratic-formula]
 ---

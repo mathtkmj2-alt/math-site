@@ -4,7 +4,20 @@ level: elementary
 grade: 초6
 category: 원기둥, 원뿔, 구
 summary: 직사각형, 직각삼각형, 반원을 한 직선을 중심으로 돌리면 원기둥, 원뿔, 구가 됩니다. 원기둥의 전개도에서 옆면은 가로가 밑면의 둘레, 세로가 높이인 직사각형입니다.
-formula: '\begin{aligned} &\text{(옆면의 가로)} \\ &= \text{(밑면의 지름)} \times \text{(원주율)} \end{aligned}'
+formula: '\begin{aligned}&\text{원기둥의 전개도: 원 2개 + 직사각형} \\ &\text{(옆면의 가로)} = \text{(밑면의 원주)} \\ &= \text{(밑면의 지름)} \times \text{(원주율)} \\ &\text{(옆면의 세로)} = \text{(높이)}\end{aligned}'
+formulas:
+  - name: 원기둥의 전개도
+    tex: '\text{원 2개} + \text{직사각형}'
+  - name: 전개도에서 옆면의 가로
+    tex: '\begin{aligned}&\text{(옆면의 가로)} = \text{(밑면의 원주)} \\ &= \text{(밑면의 지름)} \times \text{(원주율)}\end{aligned}'
+  - name: 전개도에서 옆면의 세로
+    tex: '\text{(옆면의 세로)} = \text{(높이)}'
+points:
+  - '**원기둥**: 평행하고 합동인 두 원(밑면)과 굽은 옆면. 모서리·꼭짓점 없음'
+  - '**원뿔**: 원인 밑면, 굽은 옆면, 꼭짓점. **모선**(꼭짓점~밑면 둘레)은 길이가 모두 같음'
+  - '원뿔의 **높이**: 꼭짓점에서 밑면에 수직으로 내린 선분의 길이 (모선보다 짧음)'
+  - '**구**: 공처럼 둥근 입체도형. 중심에서 겉면까지의 반지름이 모두 같음'
+  - '회전축으로 돌리기: 직사각형 → 원기둥, 직각삼각형 → 원뿔, 반원 → 구'
 order: 690
 term: 2
 prerequisites: [elementary/prisms-pyramids, elementary/circumference]

@@ -4,7 +4,23 @@ level: high
 grade: 기하
 category: 벡터
 summary: 벡터는 크기와 방향을 함께 가진 양입니다. 화살표로 나타내어 덧셈, 뺄셈, 실수배를 하며, 평면과 공간에서 같은 규칙이 성립합니다.
-formula: '\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}'
+formula: '\begin{aligned}&\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC} \\ &\overrightarrow{OB} - \overrightarrow{OA} = \overrightarrow{AB} \\ &|k\vec{a}| = |k||\vec{a}| \\ &\vec{a} \parallel \vec{b} \iff \vec{b} = k\vec{a}\ (k \neq 0)\end{aligned}'
+formulas:
+  - name: 벡터의 덧셈
+    tex: '\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}'
+  - name: 벡터의 뺄셈
+    tex: '\overrightarrow{OB} - \overrightarrow{OA} = \overrightarrow{AB}'
+  - name: 실수배의 크기
+    tex: '|k\vec{a}| = |k||\vec{a}|'
+  - name: 두 벡터의 평행 조건
+    tex: '\vec{a} \parallel \vec{b} \iff \vec{b} = k\vec{a}'
+    note: '$k \neq 0$'
+points:
+  - '**벡터**: 크기와 방향을 함께 가진 양. 크기 $|\vec{a}|$, 크기가 1이면 **단위벡터**'
+  - '크기와 방향이 같으면 위치가 달라도 같은 벡터. $\overrightarrow{BA} = -\overrightarrow{AB}$'
+  - '$k\vec{a}$: 크기 $|k||\vec{a}|$, $k > 0$이면 같은 방향, $k < 0$이면 반대 방향'
+  - '세 점 $A, B, C$가 한 직선 위 $\iff \overrightarrow{AC} = k\overrightarrow{AB}$'
+  - '교환법칙, 결합법칙, 분배법칙이 성립'
 order: 7018
 prerequisites: []
 ---

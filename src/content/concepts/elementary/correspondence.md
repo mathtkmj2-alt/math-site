@@ -5,6 +5,14 @@ grade: 초5
 category: 규칙과 대응
 summary: 한 양이 변할 때 다른 양이 그에 따라 일정하게 변하는 관계를 대응 관계라고 합니다. 표에서 규칙을 찾아 □, △ 같은 기호를 사용한 식으로 나타냅니다.
 formula: '\triangle = \square \times 3'
+formulas:
+  - name: 대응 관계를 나타낸 식 (예)
+    tex: '\triangle = \square \times 3'
+  - name: 같은 관계를 거꾸로 나타낸 식
+    tex: '\square = \triangle \div 3'
+points:
+  - '**대응 관계**: 한 양이 변할 때 다른 양이 그에 따라 정해지는 관계'
+  - '표로 정리 → 두 양을 **함께** 보며 규칙 찾기 → □, △를 써서 식으로 나타내기'
 order: 516
 term: 1
 prerequisites: [elementary/patterns-and-equality, elementary/multiplication-table]

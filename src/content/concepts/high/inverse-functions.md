@@ -4,7 +4,18 @@ level: high
 grade: 공통수학2
 category: 함수와 그래프
 summary: 일대일대응인 함수의 대응을 거꾸로 하면 역함수가 됩니다. 함수와 역함수의 그래프는 직선 y=x에 대하여 대칭입니다.
-formula: 'y = f(x) \iff x = f^{-1}(y)'
+formula: '\begin{aligned}&y = f(x) \iff x = f^{-1}(y) \\ &(f^{-1} \circ f)(x) = x,\quad (f^{-1})^{-1} = f \\ &(g \circ f)^{-1} = f^{-1} \circ g^{-1}\end{aligned}'
+formulas:
+  - name: 역함수의 정의
+    tex: 'y = f(x) \iff x = f^{-1}(y)'
+  - name: 역함수의 성질
+    tex: '(f^{-1} \circ f)(x) = x,\quad (f^{-1})^{-1} = f'
+  - name: 합성함수의 역함수
+    tex: '(g \circ f)^{-1} = f^{-1} \circ g^{-1}'
+points:
+  - '$f : X \to Y$가 **일대일대응**일 때만 역함수 $f^{-1} : Y \to X$가 존재'
+  - '구하는 법: $y = f(x)$를 $x$에 대해 푼 뒤 $x$와 $y$를 바꿈. 역함수의 정의역은 원래 함수의 치역'
+  - '$y = f(x)$와 $y = f^{-1}(x)$의 그래프는 직선 $y = x$에 대하여 대칭'
 order: 2034
 prerequisites: [high/functions, high/composite-functions, high/reflection]
 ---

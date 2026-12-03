@@ -4,7 +4,22 @@ level: high
 grade: 공통수학2
 category: 도형의 방정식
 summary: 두 직선은 기울기가 같고 y절편이 다르면 평행하고, 기울기의 곱이 -1이면 수직입니다. 수직 조건은 피타고라스 정리로 이끌어 냅니다.
-formula: '\text{평행: } m = m'',\ n \neq n'' \quad \text{수직: } mm'' = -1'
+formula: '\begin{aligned}&\text{평행: } m = m'',\ n \neq n'' \\ &\text{수직: } mm'' = -1 \\ &\text{평행: } \frac{a}{a''} = \frac{b}{b''} \neq \frac{c}{c''} \\ &\text{수직: } aa'' + bb'' = 0\end{aligned}'
+formulas:
+  - name: 두 직선의 평행 조건
+    tex: 'm = m'',\ n \neq n'''
+    note: '$y = mx + n$, $y = m''x + n''$'
+  - name: 두 직선의 수직 조건
+    tex: 'mm'' = -1'
+    note: '$y = mx + n$, $y = m''x + n''$'
+  - name: 두 직선의 평행 조건 (일반형)
+    tex: '\frac{a}{a''} = \frac{b}{b''} \neq \frac{c}{c''}'
+    note: '$ax + by + c = 0$, $a''x + b''y + c'' = 0$ (분모가 0이 아닐 때)'
+  - name: 두 직선의 수직 조건 (일반형)
+    tex: 'aa'' + bb'' = 0'
+    note: '$ax + by + c = 0$, $a''x + b''y + c'' = 0$'
+points:
+  - '$m = m''$, $n = n''$이면 두 직선은 **일치**'
 order: 2006
 prerequisites: [high/line-equation, high/distance-formula, middle/pythagorean-theorem]
 ---

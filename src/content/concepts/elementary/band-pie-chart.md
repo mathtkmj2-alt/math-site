@@ -5,6 +5,14 @@ grade: 초6
 category: 여러 가지 그래프
 summary: 전체에 대한 각 부분의 비율을 띠 모양으로 나타낸 그래프가 띠그래프, 원 모양으로 나타낸 그래프가 원그래프입니다. 각 항목의 백분율을 구해 그립니다.
 formula: '\text{(백분율)} = \dfrac{\text{(항목의 수)}}{\text{(전체 수)}} \times 100'
+formulas:
+  - name: 항목의 백분율
+    tex: '\text{(백분율)} = \dfrac{\text{(항목의 수)}}{\text{(전체 수)}} \times 100'
+points:
+  - '**띠그래프**: 전체에 대한 각 부분의 비율을 띠 모양에 나타낸 그래프'
+  - '**원그래프**: 전체에 대한 각 부분의 비율을 원 모양에 나타낸 그래프'
+  - '백분율의 합계는 **100%**. 100칸으로 나눈 띠·원에 백분율만큼 나눔'
+  - '수량 비교는 막대그래프, 전체 중 차지하는 비율은 띠·원그래프'
 order: 632
 term: 1
 prerequisites: [elementary/ratio-percent, elementary/bar-line-graph]

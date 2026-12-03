@@ -4,7 +4,19 @@ level: high
 grade: 공통수학1
 category: 방정식과 부등식
 summary: 연립일차부등식은 각 부등식의 해를 수직선에 나타내 공통 범위를 찾습니다. 절댓값이 있는 일차부등식은 절댓값의 뜻(거리)을 이용하거나, 절댓값 안의 부호에 따라 범위를 나누어 풉니다.
-formula: '|x| < a \iff -a < x < a \quad (a > 0)'
+formula: '\begin{aligned}&A < B < C \iff A < B,\ B < C \\ &|x| < a \iff -a < x < a \\ &|x| > a \iff x < -a\text{ 또는 } x > a\end{aligned}'
+formulas:
+  - name: '$A < B < C$ 꼴의 부등식'
+    tex: 'A < B < C \iff A < B,\ B < C'
+  - name: 절댓값 부등식 (작다)
+    tex: '|x| < a \iff -a < x < a'
+    note: '$a > 0$'
+  - name: 절댓값 부등식 (크다)
+    tex: '|x| > a \iff x < -a\text{ 또는 } x > a'
+    note: '$a > 0$'
+points:
+  - '**연립부등식**의 해는 각 부등식의 해의 공통부분'
+  - '절댓값은 $|A| = A$ ($A \ge 0$), $|A| = -A$ ($A < 0$)로 범위를 나눠 풀 수 있음'
 order: 1026
 prerequisites: [middle/linear-inequality, middle/absolute-value]
 ---

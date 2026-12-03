@@ -4,7 +4,19 @@ level: high
 grade: 공통수학2
 category: 도형의 방정식
 summary: x축, y축, 원점, 직선 y=x에 대한 대칭이동은 좌표의 부호를 바꾸거나 x와 y를 서로 바꾸는 것입니다.
-formula: '\begin{aligned}&(x, y) \to (x, -y),\ (-x, y) \\ &(x, y) \to (-x, -y),\ (y, x)\end{aligned}'
+formula: '\begin{aligned}&x\text{축: } (x, -y),\ f(x, -y) = 0 \\ &y\text{축: } (-x, y),\ f(-x, y) = 0 \\ &\text{원점: } (-x, -y),\ f(-x, -y) = 0 \\ &y = x\text{: } (y, x),\ f(y, x) = 0\end{aligned}'
+formulas:
+  - name: '$x$축에 대한 대칭이동'
+    tex: '(x, -y),\ f(x, -y) = 0'
+  - name: '$y$축에 대한 대칭이동'
+    tex: '(-x, y),\ f(-x, y) = 0'
+  - name: 원점에 대한 대칭이동
+    tex: '(-x, -y),\ f(-x, -y) = 0'
+  - name: '직선 $y = x$에 대한 대칭이동'
+    tex: '(y, x),\ f(y, x) = 0'
+points:
+  - '각 식은 점 $(x, y)$를 옮긴 점과 도형 $f(x, y) = 0$을 옮긴 도형'
+  - '$x$축 대칭은 $y$ 대신 $-y$, $y$축 대칭은 $x$ 대신 $-x$, $y = x$ 대칭은 $x$와 $y$를 바꿈'
 order: 2016
 prerequisites: [high/translation, high/parallel-perpendicular-lines, high/section-formula]
 ---

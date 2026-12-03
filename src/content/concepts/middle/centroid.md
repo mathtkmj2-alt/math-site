@@ -4,7 +4,15 @@ level: middle
 grade: 중2
 category: 도형의 닮음
 summary: '삼각형의 세 중선은 한 점(무게중심)에서 만나고, 무게중심은 각 중선을 꼭짓점으로부터 2 : 1로 나눕니다. 중점을 연결한 선분의 성질과 닮음으로 정당화합니다.'
-formula: '\overline{AG} : \overline{GD} = 2 : 1'
+formula: '\begin{aligned}&\overline{AG} : \overline{GD} = \overline{BG} : \overline{GE} \\ &= \overline{CG} : \overline{GF} = 2 : 1\end{aligned}'
+formulas:
+  - name: '무게중심은 중선을 2 : 1로 나눔'
+    tex: '\begin{aligned}&\overline{AG} : \overline{GD} = \overline{BG} : \overline{GE} \\ &= \overline{CG} : \overline{GF} = 2 : 1\end{aligned}'
+    note: '''$D$, $E$, $F$는 각 변의 중점'''
+points:
+  - '**중선**: 삼각형의 한 꼭짓점과 그 대변의 중점을 이은 선분'
+  - '**무게중심** $G$: 세 중선의 교점. 각 중선을 꼭짓점으로부터 $2 : 1$로 나눔'
+  - '세 중선이 나눈 6개의 삼각형의 넓이는 모두 $\frac{1}{6}\triangle ABC$'
 order: 234
 prerequisites: [middle/midpoint-theorem, middle/triangle-similarity]
 ---

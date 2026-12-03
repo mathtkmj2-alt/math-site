@@ -4,7 +4,15 @@ level: high
 grade: 미적분Ⅰ
 category: 적분
 summary: 넓이는 항상 양수이므로 절댓값을 씌워 적분합니다. 곡선이 x축 아래로 내려가는 구간은 나누어 계산하고, 두 곡선 사이는 위 곡선에서 아래 곡선을 뺀 함수를 적분합니다.
-formula: 'S = \int_a^b |f(x) - g(x)|\,dx'
+formula: '\begin{aligned}&S = \int_a^b |f(x)|\,dx \\ &S = \int_a^b |f(x) - g(x)|\,dx\end{aligned}'
+formulas:
+  - name: '곡선과 $x$축 사이의 넓이'
+    tex: 'S = \int_a^b |f(x)|\,dx'
+  - name: 두 곡선 사이의 넓이
+    tex: 'S = \int_a^b |f(x) - g(x)|\,dx'
+points:
+  - '두 직선 $x = a$, $x = b$ ($a < b$) 사이에서 곡선과 $x$축(또는 두 곡선)으로 둘러싸인 넓이'
+  - '부호가 바뀌는 점(교점)에서 구간을 나누고, 각 구간에서 **(위) − (아래)**를 적분'
 order: 4032
 prerequisites: [high/fundamental-theorem]
 ---

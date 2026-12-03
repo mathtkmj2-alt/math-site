@@ -4,7 +4,20 @@ level: middle
 grade: 중3
 category: 원의 성질
 summary: 원의 접선은 접점을 지나는 반지름과 수직이고, 원 밖의 한 점에서 그은 두 접선의 길이는 같습니다.
-formula: '\overline{\text{PA}} = \overline{\text{PB}}'
+formula: '\begin{aligned}&\overline{\text{OA}} \perp (\text{접선}),\quad \overline{\text{PA}} = \overline{\text{PB}} \\ &\overline{\text{AB}} + \overline{\text{CD}} = \overline{\text{AD}} + \overline{\text{BC}}\end{aligned}'
+formulas:
+  - name: 접선과 반지름은 수직
+    tex: '\overline{\text{OA}} \perp (\text{접선})'
+    note: '접점 A를 지나는 반지름 OA'
+  - name: 두 접선의 길이는 같음
+    tex: '\overline{\text{PA}} = \overline{\text{PB}}'
+    note: '원 밖의 점 P에서 그은 두 접선의 접점이 A, B일 때'
+  - name: 원에 외접하는 사각형
+    tex: '\overline{\text{AB}} + \overline{\text{CD}} = \overline{\text{AD}} + \overline{\text{BC}}'
+    note: '사각형 ABCD가 원에 외접할 때 (대변의 길이의 합이 같음)'
+points:
+  - '**접선**: 원과 한 점에서만 만나는 직선. 만나는 점이 **접점**'
+  - '**접선의 길이**: 원 밖의 점 P에서 접점 A까지의 선분 PA의 길이'
 order: 326
 prerequisites: [middle/chord-properties, middle/triangle-congruence, middle/pythagorean-theorem]
 ---

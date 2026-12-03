@@ -4,7 +4,19 @@ level: middle
 grade: 중2
 category: 도형의 닮음
 summary: 한 도형을 일정한 비율로 확대하거나 축소한 도형은 처음 도형과 닮음입니다. 닮은 도형은 대응변의 길이의 비가 일정하고 대응각의 크기가 같습니다.
-formula: '\triangle ABC \backsim \triangle DEF'
+formula: '\begin{aligned}&\triangle ABC \backsim \triangle DEF \\ &\overline{AB} : \overline{DE} = \overline{BC} : \overline{EF} = \overline{CA} : \overline{FD} \\ &\angle A = \angle D,\ \angle B = \angle E,\ \angle C = \angle F\end{aligned}'
+formulas:
+  - name: 닮음의 기호
+    tex: '\triangle ABC \backsim \triangle DEF'
+  - name: 대응변의 길이의 비는 일정
+    tex: '\overline{AB} : \overline{DE} = \overline{BC} : \overline{EF} = \overline{CA} : \overline{FD}'
+  - name: 대응각의 크기는 같음
+    tex: '\angle A = \angle D,\ \angle B = \angle E,\ \angle C = \angle F'
+points:
+  - '**닮음**: 한 도형을 일정한 비율로 확대·축소한 것이 다른 도형과 합동인 관계 (기호 $\backsim$)'
+  - '대응하는 꼭짓점의 순서대로 씀. **닮음비**: 대응변의 길이의 비'
+  - '변의 수가 같은 정다각형끼리, 두 원, 두 구는 항상 닮은 도형'
+  - '닮은 입체도형: 대응하는 모서리의 길이의 비가 일정하고, 대응하는 면은 닮은 도형'
 order: 226
 prerequisites: [elementary/congruence-symmetry, elementary/proportion]
 ---

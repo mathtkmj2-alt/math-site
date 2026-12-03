@@ -4,7 +4,19 @@ level: high
 grade: 기하
 category: 이차곡선
 summary: 포물선은 한 점(초점)과 한 직선(준선)에서 같은 거리에 있는 점들의 모임입니다. 초점이 (p, 0), 준선이 x = -p이면 방정식은 y² = 4px입니다.
-formula: 'y^2 = 4px \quad (\text{초점 } (p,0),\ \text{준선 } x=-p)'
+formula: '\begin{aligned}&y^2 = 4px\ (\text{초점 } (p,0),\ \text{준선 } x=-p) \\ &x^2 = 4py\ (\text{초점 } (0,p),\ \text{준선 } y=-p)\end{aligned}'
+formulas:
+  - name: '초점이 $x$축 위에 있는 포물선'
+    tex: 'y^2 = 4px'
+    note: '초점 $(p, 0)$, 준선 $x = -p$'
+  - name: '초점이 $y$축 위에 있는 포물선'
+    tex: 'x^2 = 4py'
+    note: '초점 $(0, p)$, 준선 $y = -p$'
+points:
+  - '**포물선**: 한 점 $F$(**초점**)까지의 거리와 직선 $l$(**준선**)까지의 거리가 같은 점들의 모임'
+  - '꼭짓점은 원점, $p \neq 0$. 초점과 준선의 한가운데에 꼭짓점이 있음'
+  - '$y^2 = 4px$는 $p > 0$이면 오른쪽, $p < 0$이면 왼쪽으로, $x^2 = 4py$는 위/아래로 열림'
+  - '$(y-n)^2 = 4p(x-m)$: 꼭짓점 $(m, n)$, 초점 $(m+p, n)$, 준선 $x = m - p$'
 order: 7000
 prerequisites: [high/distance-formula, high/translation]
 ---

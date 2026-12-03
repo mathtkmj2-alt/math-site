@@ -4,7 +4,22 @@ level: high
 grade: 공통수학1
 category: 다항식
 summary: 다항식의 덧셈·뺄셈은 동류항끼리 계산하고, 곱셈은 분배법칙으로 전개하며, 나눗셈은 A = BQ + R 꼴로 나타냅니다. 고등학교에서는 세제곱 꼴의 곱셈 공식이 추가됩니다.
-formula: 'A = BQ + R'
+formula: '\begin{aligned}&A = BQ + R \\ &(a+b+c)^2 \\ &= a^2 + b^2 + c^2 + 2ab + 2bc + 2ca \\ &(a \pm b)^3 = a^3 \pm 3a^2b + 3ab^2 \pm b^3 \\ &(a \pm b)(a^2 \mp ab + b^2) = a^3 \pm b^3\end{aligned}'
+formulas:
+  - name: 다항식의 나눗셈
+    tex: 'A = BQ + R'
+  - name: 세 항의 완전제곱식
+    tex: '\begin{aligned}&(a+b+c)^2 \\ &= a^2 + b^2 + c^2 + 2ab + 2bc + 2ca\end{aligned}'
+  - name: 완전세제곱식
+    tex: '(a \pm b)^3 = a^3 \pm 3a^2b + 3ab^2 \pm b^3'
+    note: '복부호는 같은 순서'
+  - name: 세제곱의 합과 차
+    tex: '(a \pm b)(a^2 \mp ab + b^2) = a^3 \pm b^3'
+    note: '복부호는 같은 순서'
+points:
+  - '다항식은 보통 **내림차순**으로 정리. 덧셈·뺄셈은 동류항끼리'
+  - '$A$를 $B$로 나눈 몫 $Q$, 나머지 $R$: $R$의 차수는 $B$의 차수보다 낮음. $R = 0$이면 나누어떨어짐'
+  - '나눗셈은 최고차항끼리 나누어 몫의 항을 정하는 일을 반복. 빠진 차수는 0으로 자리를 맞춤'
 order: 1000
 prerequisites: [middle/polynomial-operations, middle/multiplication-formulas]
 ---

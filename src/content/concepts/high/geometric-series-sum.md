@@ -4,7 +4,17 @@ level: high
 grade: 대수
 category: 수열
 summary: 등비수열의 합은 원래 합에서 공비를 곱한 합을 빼서 구합니다. 가운데 항들이 모두 지워지기 때문입니다.
-formula: 'S_n = \frac{a(r^n - 1)}{r - 1} \quad (r \neq 1)'
+formula: '\begin{aligned}&S_n = \frac{a(r^n - 1)}{r - 1} = \frac{a(1 - r^n)}{1 - r}\ \ (r \neq 1) \\ &S_n = na\ \ (r = 1)\end{aligned}'
+formulas:
+  - name: 등비수열의 합
+    tex: 'S_n = \frac{a(r^n - 1)}{r - 1} = \frac{a(1 - r^n)}{1 - r}'
+    note: '$r \neq 1$'
+  - name: 등비수열의 합 (공비가 1일 때)
+    tex: 'S_n = na'
+    note: '$r = 1$'
+points:
+  - '첫째항 $a$, 공비 $r$인 등비수열의 첫째항부터 제$n$항까지의 합'
+  - '$r > 1$이면 앞의 식, $r < 1$이면 뒤의 식이 계산하기 편함'
 order: 3034
 prerequisites: [high/geometric-sequence]
 ---

@@ -4,7 +4,21 @@ level: elementary
 grade: 초6
 category: 직육면체의 겉넓이와 부피
 summary: 직육면체의 부피는 가로 × 세로 × 높이이고, 겉넓이는 여섯 면의 넓이를 모두 더한 값입니다. 쌓기나무와 전개도로 그 이유를 알 수 있습니다.
-formula: '\text{(부피)} = \text{(가로)} \times \text{(세로)} \times \text{(높이)}'
+formula: '\begin{aligned}&\text{(직육면체의 부피)} \\ &= \text{(가로)} \times \text{(세로)} \times \text{(높이)} \\ &\text{(정육면체의 부피)} \\ &= \text{(한 모서리)} \times \text{(한 모서리)} \\ &\quad \times \text{(한 모서리)} \\ &\text{(직육면체의 겉넓이)} \\ &= \{\text{(가로)} \times \text{(세로)} + \text{(세로)} \times \text{(높이)} \\ &\quad + \text{(가로)} \times \text{(높이)}\} \times 2\end{aligned}'
+formulas:
+  - name: 직육면체의 부피
+    tex: '\begin{aligned}&\text{(직육면체의 부피)} \\ &= \text{(가로)} \times \text{(세로)} \times \text{(높이)}\end{aligned}'
+  - name: 밑면을 이용한 직육면체의 부피
+    tex: '\begin{aligned}&\text{(직육면체의 부피)} \\ &= \text{(밑면의 넓이)} \times \text{(높이)}\end{aligned}'
+  - name: 정육면체의 부피
+    tex: '\begin{aligned}&\text{(정육면체의 부피)} \\ &= \text{(한 모서리)} \times \text{(한 모서리)} \\ &\quad \times \text{(한 모서리)}\end{aligned}'
+  - name: 직육면체의 겉넓이
+    tex: '\begin{aligned}&\text{(직육면체의 겉넓이)} \\ &= \{\text{(가로)} \times \text{(세로)} + \text{(세로)} \times \text{(높이)} \\ &\quad + \text{(가로)} \times \text{(높이)}\} \times 2\end{aligned}'
+  - name: 정육면체의 겉넓이
+    tex: '\begin{aligned}&\text{(정육면체의 겉넓이)} \\ &= \text{(한 면의 넓이)} \times 6\end{aligned}'
+points:
+  - '**부피**: 입체도형이 공간에서 차지하는 크기 (단위: 1 cm³)'
+  - '**겉넓이**: 입체도형의 겉면 전체의 넓이'
 order: 640
 term: 1
 prerequisites: [elementary/cuboid, elementary/area-volume-units]

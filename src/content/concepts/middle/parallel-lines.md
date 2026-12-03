@@ -5,6 +5,15 @@ grade: 중1
 category: 기본 도형
 summary: 두 직선이 다른 한 직선과 만날 때 생기는 동위각과 엇각을 알아봅니다. 두 직선이 평행하면 동위각과 엇각의 크기가 각각 같고, 그 역도 성립합니다.
 formula: 'l \parallel m \Leftrightarrow \text{동위각(엇각)의 크기가 같다}'
+formulas:
+  - name: 평행선의 성질
+    tex: 'l \parallel m \Leftrightarrow \text{동위각(엇각)의 크기가 같다}'
+  - name: 삼각형의 세 내각의 합
+    tex: '\angle A + \angle B + \angle C = 180^\circ'
+points:
+  - '**동위각**: 두 직선이 다른 한 직선과 만날 때 같은 위치에 있는 두 각'
+  - '**엇각**: 두 직선 사이에 있으면서 다른 한 직선의 서로 반대쪽에 있는 두 각'
+  - '두 직선이 평행하면 동위각, 엇각의 크기가 각각 같고, 역으로 같으면 평행'
 order: 126
 prerequisites: [middle/points-lines-planes, elementary/perpendicular-parallel]
 ---

@@ -4,7 +4,20 @@ level: high
 grade: 대수
 category: 수열
 summary: 수열의 합 a_1 + a_2 + … + a_n을 기호 Σ를 써서 짧게 나타냅니다. 합과 상수배는 Σ 밖으로 나눌 수 있지만 곱은 나눌 수 없습니다.
-formula: '\sum_{k=1}^{n} a_k = a_1 + a_2 + \cdots + a_n'
+formula: '\begin{aligned}&\sum_{k=1}^{n} a_k = a_1 + a_2 + \cdots + a_n \\ &\sum_{k=1}^{n} (a_k \pm b_k) = \sum_{k=1}^{n} a_k \pm \sum_{k=1}^{n} b_k \\ &\sum_{k=1}^{n} c\,a_k = c\sum_{k=1}^{n} a_k \\ &\sum_{k=1}^{n} c = cn\end{aligned}'
+formulas:
+  - name: '합의 기호 $\Sigma$의 뜻'
+    tex: '\sum_{k=1}^{n} a_k = a_1 + a_2 + \cdots + a_n'
+  - name: '$\Sigma$의 성질 (합과 차)'
+    tex: '\sum_{k=1}^{n} (a_k \pm b_k) = \sum_{k=1}^{n} a_k \pm \sum_{k=1}^{n} b_k'
+  - name: '$\Sigma$의 성질 (상수배)'
+    tex: '\sum_{k=1}^{n} c\,a_k = c\sum_{k=1}^{n} a_k'
+  - name: '$\Sigma$의 성질 (상수의 합)'
+    tex: '\sum_{k=1}^{n} c = cn'
+points:
+  - '$c$는 상수. $k$ 대신 다른 문자를 써도 값은 같음'
+  - '항의 개수는 (끝 번호) − (시작 번호) + 1'
+  - '$\sum a_k b_k \neq \left(\sum a_k\right)\left(\sum b_k\right)$: 곱과 몫은 Σ 밖으로 나눌 수 없음'
 order: 3038
 prerequisites: [high/arithmetic-series-sum]
 ---

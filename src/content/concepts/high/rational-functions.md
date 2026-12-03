@@ -4,7 +4,17 @@ level: high
 grade: 공통수학2
 category: 함수와 그래프
 summary: 유리함수 y=k/(x-p)+q의 그래프는 y=k/x를 평행이동한 것으로, 점근선은 x=p와 y=q입니다. y=(ax+b)/(cx+d)는 분자를 분모로 나누어 이 꼴로 바꿉니다.
-formula: 'y = \frac{k}{x - p} + q \ \ (k \neq 0)'
+formula: '\begin{aligned}&y = \frac{k}{x - p} + q \ \ (k \neq 0)\end{aligned}'
+formulas:
+  - name: 유리함수의 표준형
+    tex: 'y = \frac{k}{x - p} + q'
+    note: '$k \neq 0$'
+points:
+  - '**유리함수**: $f(x)$가 유리식인 함수. 정의역이 없으면 분모를 0으로 만들지 않는 실수 전체'
+  - '$y = \frac{k}{x}$: $k > 0$이면 제1, 3사분면, $k < 0$이면 제2, 4사분면. 점근선은 $x$축, $y$축'
+  - '$y = \frac{k}{x-p} + q$는 $y = \frac{k}{x}$를 $x$축 방향 $p$, $y$축 방향 $q$만큼 평행이동'
+  - '점근선 $x = p$, $y = q$, 정의역 $x \neq p$, 치역 $y \neq q$, 점 $(p, q)$에 대하여 대칭'
+  - '$y = \frac{ax + b}{cx + d}$는 분자를 분모로 나눠 위 꼴로 바꿈'
 order: 2036
 prerequisites: [high/translation, middle/direct-inverse-proportion, high/functions]
 ---

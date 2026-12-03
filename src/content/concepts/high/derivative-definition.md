@@ -4,7 +4,19 @@ level: high
 grade: 미적분Ⅰ
 category: 미분
 summary: 평균변화율에서 구간의 길이를 0으로 보낸 극한이 미분계수입니다. 미분계수는 그 점에서 그은 접선의 기울기와 같습니다.
-formula: 'f''(a) = \lim_{h \to 0} \frac{f(a+h) - f(a)}{h}'
+formula: '\begin{aligned}&\frac{\Delta y}{\Delta x} = \frac{f(b) - f(a)}{b - a} \\ &f''(a) = \lim_{h \to 0} \frac{f(a+h) - f(a)}{h} \\ &f''(a) = \lim_{x \to a} \frac{f(x) - f(a)}{x - a}\end{aligned}'
+formulas:
+  - name: 평균변화율
+    tex: '\frac{\Delta y}{\Delta x} = \frac{f(b) - f(a)}{b - a}'
+  - name: 미분계수
+    tex: 'f''(a) = \lim_{h \to 0} \frac{f(a+h) - f(a)}{h}'
+  - name: 미분계수 (다른 꼴)
+    tex: 'f''(a) = \lim_{x \to a} \frac{f(x) - f(a)}{x - a}'
+points:
+  - '**평균변화율**: $x$가 $a$에서 $b$까지 변할 때 $\frac{\Delta y}{\Delta x}$'
+  - '**미분계수**(순간변화율) $f''(a)$: 평균변화율에서 $\Delta x \to 0$일 때의 극한값'
+  - '이 극한값이 존재하면 $x = a$에서 **미분가능**'
+  - '$f''(a)$는 곡선 $y = f(x)$ 위의 점 $(a, f(a))$에서의 **접선의 기울기**'
 order: 4006
 prerequisites: [high/function-limits, middle/linear-function]
 ---

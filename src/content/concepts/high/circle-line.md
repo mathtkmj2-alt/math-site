@@ -4,7 +4,23 @@ level: high
 grade: 공통수학2
 category: 도형의 방정식
 summary: 원과 직선의 위치 관계는 연립한 이차방정식의 판별식으로, 또는 원의 중심과 직선 사이의 거리를 반지름과 비교하여 판단합니다.
-formula: 'd < r \iff D > 0, \quad d = r \iff D = 0'
+formula: '\begin{aligned}&d < r \iff D > 0\ (\text{두 점}) \\ &d = r \iff D = 0\ (\text{접함}) \\ &d > r \iff D < 0\ (\text{만나지 않음}) \\ &\text{접선: } x_1x + y_1y = r^2 \\ &\text{접선: } y = mx \pm r\sqrt{m^2 + 1}\end{aligned}'
+formulas:
+  - name: 서로 다른 두 점에서 만날 조건
+    tex: 'd < r \iff D > 0'
+  - name: 접할 조건
+    tex: 'd = r \iff D = 0'
+  - name: 만나지 않을 조건
+    tex: 'd > r \iff D < 0'
+  - name: 원 위의 점에서의 접선
+    tex: 'x_1x + y_1y = r^2'
+    note: '원 $x^2 + y^2 = r^2$ 위의 점 $(x_1, y_1)$에서의 접선'
+  - name: 기울기가 주어진 접선
+    tex: 'y = mx \pm r\sqrt{m^2 + 1}'
+    note: '원 $x^2 + y^2 = r^2$에 접하고 기울기가 $m$인 접선'
+points:
+  - '$d$: 원의 중심과 직선 사이의 거리, $r$: 반지름, $D$: $y$를 없앤 이차방정식의 판별식'
+  - '원 밖의 점에서 그은 접선: 기울기를 $m$으로 두고 중심과의 거리가 $r$인 $m$을 구함 (보통 2개)'
 order: 2012
 prerequisites: [high/circle-equation, high/point-line-distance, high/discriminant, middle/tangent-properties]
 ---

@@ -4,7 +4,17 @@ level: elementary
 grade: 초4
 category: 삼각형
 summary: 삼각형은 변의 길이에 따라 이등변삼각형과 정삼각형으로, 각의 크기에 따라 예각삼각형, 직각삼각형, 둔각삼각형으로 나눌 수 있습니다.
-formula: '\text{정삼각형의 한 각} = 60^\circ'
+formula: '\text{(정삼각형의 한 각)} = 180^\circ \div 3 = 60^\circ'
+formulas:
+  - name: 정삼각형의 한 각
+    tex: '\text{(정삼각형의 한 각)} = 180^\circ \div 3 = 60^\circ'
+points:
+  - '**이등변삼각형**: 두 변의 길이가 같은 삼각형. 길이가 같은 두 변에 붙은 두 각의 크기가 같음'
+  - '**정삼각형**: 세 변의 길이가 모두 같은 삼각형. 세 각의 크기가 모두 같음'
+  - '**예각삼각형**: 세 각이 모두 예각'
+  - '**직각삼각형**: 한 각이 직각'
+  - '**둔각삼각형**: 한 각이 둔각'
+  - '모든 삼각형에는 예각이 적어도 2개 있음'
 order: 458
 term: 2
 prerequisites: [elementary/triangle-angle-sum, elementary/lines-and-angles]

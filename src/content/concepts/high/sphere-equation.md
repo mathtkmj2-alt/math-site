@@ -4,7 +4,19 @@ level: high
 grade: 기하
 category: 공간도형과 공간좌표
 summary: 구는 한 점(중심)에서 일정한 거리(반지름)에 있는 공간의 점들의 모임입니다. 두 점 사이의 거리 공식으로 (x-a)² + (y-b)² + (z-c)² = r²을 얻습니다.
-formula: '(x-a)^2 + (y-b)^2 + (z-c)^2 = r^2'
+formula: '\begin{aligned}&(x-a)^2 + (y-b)^2 + (z-c)^2 = r^2 \\ &x^2 + y^2 + z^2 + Ax + By + Cz + D = 0 \\ &(A^2 + B^2 + C^2 - 4D > 0) \\ &|\vec{p} - \vec{c}| = r\end{aligned}'
+formulas:
+  - name: 구의 방정식 (표준형)
+    tex: '(x-a)^2 + (y-b)^2 + (z-c)^2 = r^2'
+    note: '중심 $(a, b, c)$, 반지름 $r$'
+  - name: 구의 방정식 (일반형)
+    tex: 'x^2 + y^2 + z^2 + Ax + By + Cz + D = 0'
+    note: '$A^2 + B^2 + C^2 - 4D > 0$일 때 구'
+  - name: 구의 방정식 (벡터)
+    tex: '|\vec{p} - \vec{c}| = r'
+points:
+  - '**구**: 한 점 $C$(중심)에서 일정한 거리 $r$ ($r > 0$, 반지름)에 있는 점들의 모임'
+  - '중심이 원점이면 $x^2 + y^2 + z^2 = r^2$'
 order: 7016
 prerequisites: [high/space-coordinates, high/circle-equation]
 ---

@@ -4,7 +4,14 @@ level: high
 grade: 공통수학1
 category: 방정식과 부등식
 summary: x의 값의 범위가 α ≤ x ≤ β로 제한된 이차함수의 최댓값과 최솟값은 꼭짓점과 양 끝점에서의 함숫값 중에서 나옵니다. 꼭짓점의 x좌표가 범위 안에 있는지 먼저 확인합니다.
-formula: 'y = a(x-p)^2 + q \quad (\alpha \le x \le \beta)'
+formula: '\begin{aligned}&f(x) = a(x-p)^2 + q \quad (\alpha \le x \le \beta)\end{aligned}'
+formulas:
+  - name: 범위가 주어진 이차함수
+    tex: 'f(x) = a(x-p)^2 + q'
+    note: '$\alpha \le x \le \beta$'
+points:
+  - '꼭짓점 $(p, q)$. $\alpha \le p \le \beta$이면 $f(\alpha)$, $f(p)$, $f(\beta)$ 중 가장 큰 값이 최댓값, 가장 작은 값이 최솟값'
+  - '$p$가 범위 밖이면 $f(\alpha)$, $f(\beta)$ 중 큰 값이 최댓값, 작은 값이 최솟값'
 order: 1020
 prerequisites: [middle/quadratic-function-vertex, high/quadratic-equation-function]
 ---

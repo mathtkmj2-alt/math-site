@@ -5,6 +5,13 @@ grade: 초5
 category: 약분과 통분
 summary: 분수는 분모를 10, 100, 1000으로 바꾸거나 분자를 분모로 나누어 소수로 나타낼 수 있고, 소수는 분모가 10, 100, 1000인 분수로 나타낼 수 있습니다. 둘을 같은 모양으로 바꾸면 크기를 비교할 수 있습니다.
 formula: '\dfrac{3}{4} = \dfrac{75}{100} = 0.75'
+formulas:
+  - name: 분수를 소수로 나타내기
+    tex: '\dfrac{3}{4} = \dfrac{75}{100} = 0.75'
+points:
+  - '소수 → 분수: 분모가 10, 100, 1000인 분수로 바꾼 뒤 약분'
+  - '분수 → 소수: 분모를 10, 100, 1000으로 만들거나 (분자) ÷ (분모)'
+  - '분수와 소수의 크기 비교는 한 가지 모양으로 통일한 뒤 비교'
 order: 525
 term: 1
 prerequisites: [elementary/decimal-basics, elementary/reduce-common-denominator, elementary/fraction-division]

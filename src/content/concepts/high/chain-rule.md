@@ -4,7 +4,26 @@ level: high
 grade: 미적분Ⅱ
 category: 미분법
 summary: 합성함수 f(g(x))의 도함수는 바깥 함수의 도함수에 안쪽 함수의 도함수를 곱한 f′(g(x))g′(x)입니다. 변화율의 곱으로 이해할 수 있습니다.
-formula: '\{f(g(x))\}'' = f''(g(x))\,g''(x)'
+formula: '\begin{aligned}&\frac{dy}{dx} = \frac{dy}{du}\cdot\frac{du}{dx} \\ &\{f(g(x))\}'' = f''(g(x))\,g''(x) \\ &[\{f(x)\}^n]'' = n\{f(x)\}^{n-1}f''(x) \\ &\{e^{f(x)}\}'' = e^{f(x)}f''(x) \\ &\{\ln|f(x)|\}'' = \frac{f''(x)}{f(x)} \\ &(x^r)'' = rx^{r-1}\end{aligned}'
+formulas:
+  - name: 합성함수의 미분법
+    tex: '\frac{dy}{dx} = \frac{dy}{du}\cdot\frac{du}{dx}'
+  - name: 합성함수의 미분법 (함수 꼴)
+    tex: '\{f(g(x))\}'' = f''(g(x))\,g''(x)'
+  - name: 거듭제곱 꼴의 미분
+    tex: '[\{f(x)\}^n]'' = n\{f(x)\}^{n-1}f''(x)'
+  - name: 지수함수 꼴의 미분
+    tex: '\{e^{f(x)}\}'' = e^{f(x)}f''(x)'
+  - name: 로그함수 꼴의 미분
+    tex: '\{\ln|f(x)|\}'' = \frac{f''(x)}{f(x)}'
+    note: '$f(x) \neq 0$'
+  - name: 실수 지수 거듭제곱의 미분
+    tex: '(x^r)'' = rx^{r-1}'
+    note: '$x > 0$, $r$는 실수'
+points:
+  - '$y = f(u)$, $u = g(x)$가 미분가능하면 합성함수 $y = f(g(x))$도 미분가능'
+  - '바깥 함수를 미분하되 **안쪽은 그대로 두고**, 안쪽 함수의 도함수를 곱함'
+  - '특히 $x \neq 0$에서 $(\ln|x|)'' = \frac{1}{x}$'
 order: 6018
 prerequisites: [high/composite-functions, high/derivative-definition, high/differentiability]
 ---

@@ -4,7 +4,21 @@ level: high
 grade: 미적분Ⅰ
 category: 적분
 summary: 미분해서 f(x)가 되는 함수를 f(x)의 부정적분이라고 합니다. 부정적분은 상수 차이만큼 무수히 많으므로 적분상수 C를 붙여 나타냅니다.
-formula: '\int x^n\,dx = \frac{x^{n+1}}{n+1} + C'
+formula: '\begin{aligned}&\int x^n\,dx = \frac{1}{n+1}x^{n+1} + C \\ &\int k\,dx = kx + C \\ &\int kf(x)\,dx = k\int f(x)\,dx \\ &\int \{f(x) \pm g(x)\}\,dx \\ &\quad = \int f(x)\,dx \pm \int g(x)\,dx\end{aligned}'
+formulas:
+  - name: '$x^n$의 부정적분'
+    tex: '\int x^n\,dx = \frac{1}{n+1}x^{n+1} + C'
+    note: '$n$은 0 또는 양의 정수'
+  - name: 상수의 부정적분
+    tex: '\int k\,dx = kx + C'
+  - name: 상수배의 부정적분
+    tex: '\int kf(x)\,dx = k\int f(x)\,dx'
+  - name: 합과 차의 부정적분
+    tex: '\begin{aligned}&\int \{f(x) \pm g(x)\}\,dx \\ &\quad = \int f(x)\,dx \pm \int g(x)\,dx\end{aligned}'
+points:
+  - '**부정적분**: $F''(x) = f(x)$인 $F(x)$. 모든 부정적분은 $F(x) + C$ ($C$는 적분상수)'
+  - '$k$는 상수'
+  - '$\frac{d}{dx}\int f(x)\,dx = f(x)$, $\int \left\{\frac{d}{dx}f(x)\right\}dx = f(x) + C$'
 order: 4026
 prerequisites: [high/polynomial-derivatives, high/mean-value-theorem]
 ---

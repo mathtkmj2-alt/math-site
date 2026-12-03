@@ -5,6 +5,13 @@ grade: 미적분Ⅱ
 category: 미분법
 summary: 사인함수를 미분하면 코사인함수, 코사인함수를 미분하면 마이너스 사인함수가 됩니다. 덧셈정리와 sin x / x의 극한으로 유도합니다.
 formula: '(\sin x)'' = \cos x, \quad (\cos x)'' = -\sin x'
+formulas:
+  - name: 사인함수의 도함수
+    tex: '(\sin x)'' = \cos x'
+  - name: 코사인함수의 도함수
+    tex: '(\cos x)'' = -\sin x'
+points:
+  - '$x$의 단위는 라디안'
 order: 6014
 prerequisites: [high/trig-addition-formulas, high/sinx-over-x, high/derivative-definition]
 ---

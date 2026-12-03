@@ -4,7 +4,22 @@ level: high
 grade: 미적분Ⅱ
 category: 미분법
 summary: e의 정의에서 두 극한 ln(1+x)/x → 1, (eˣ-1)/x → 1을 얻고, 이를 이용해 (eˣ)' = eˣ, (ln x)' = 1/x를 유도합니다.
-formula: '(e^x)'' = e^x, \quad (\ln x)'' = \frac{1}{x}'
+formula: '\begin{aligned}&(e^x)'' = e^x,\quad (a^x)'' = a^x \ln a \\ &(\ln x)'' = \frac{1}{x},\quad (\log_a x)'' = \frac{1}{x\ln a} \\ &\lim_{x\to0}\frac{\ln(1+x)}{x} = 1,\quad \lim_{x\to0}\frac{e^x-1}{x} = 1\end{aligned}'
+formulas:
+  - name: '지수함수의 도함수 (밑이 $e$)'
+    tex: '(e^x)'' = e^x'
+  - name: 지수함수의 도함수
+    tex: '(a^x)'' = a^x \ln a'
+  - name: 자연로그의 도함수
+    tex: '(\ln x)'' = \frac{1}{x}'
+  - name: 로그함수의 도함수
+    tex: '(\log_a x)'' = \frac{1}{x\ln a}'
+  - name: 로그함수의 극한
+    tex: '\lim_{x\to0}\frac{\ln(1+x)}{x} = 1'
+  - name: 지수함수의 극한
+    tex: '\lim_{x\to0}\frac{e^x-1}{x} = 1'
+points:
+  - '$a > 0,\ a \neq 1$. 로그함수의 도함수는 $x > 0$에서 성립'
 order: 6008
 prerequisites: [high/number-e, high/derivative-definition]
 ---

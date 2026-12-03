@@ -4,7 +4,19 @@ level: elementary
 grade: 초3
 category: 분수와 소수
 summary: 1을 똑같이 10으로 나눈 것 중의 하나를 0.1이라고 씁니다. 소수점 오른쪽으로 한 자리 갈 때마다 자릿값이 바로 앞 자리의 10분의 1이 됩니다.
-formula: '0.1 = \dfrac{1}{10}'
+formula: '\begin{aligned}&0.1 = \dfrac{1}{10},\ 0.01 = \dfrac{1}{100} \\ &0.001 = \dfrac{1}{1000}\end{aligned}'
+formulas:
+  - name: 소수 한 자리 수
+    tex: '0.1 = \dfrac{1}{10}'
+  - name: 소수 두 자리 수
+    tex: '0.01 = \dfrac{1}{100}'
+  - name: 소수 세 자리 수
+    tex: '0.001 = \dfrac{1}{1000}'
+points:
+  - '**소수**: 0.1, 2.5처럼 나타낸 수. 가운데 점 ''.''은 **소수점**'
+  - '소수점 오른쪽으로 한 자리 갈 때마다 자릿값은 앞 자리의 $\frac{1}{10}$'
+  - '크기 비교: 자연수 부분 → 소수 첫째 자리 → 둘째 자리 순서로'
+  - '소수 끝의 0은 생략 가능 ($0.6 = 0.60$), 중간의 0은 생략 불가'
 order: 340
 term: 1
 prerequisites: [elementary/fraction-basics, elementary/place-value]

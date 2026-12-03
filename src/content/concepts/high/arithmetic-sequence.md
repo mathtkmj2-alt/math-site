@@ -4,7 +4,20 @@ level: high
 grade: 대수
 category: 수열
 summary: 앞의 항에 일정한 수 d를 더해 가며 만든 수열이 등차수열입니다. 제n항은 첫째항에 d를 (n-1)번 더한 a + (n-1)d입니다.
-formula: 'a_n = a + (n-1)d'
+formula: '\begin{aligned}&a_{n+1} - a_n = d \\ &a_n = a + (n-1)d \\ &2b = a + c\ (\text{등차중항})\end{aligned}'
+formulas:
+  - name: 등차수열의 정의
+    tex: 'a_{n+1} - a_n = d'
+  - name: 등차수열의 일반항
+    tex: 'a_n = a + (n-1)d'
+    note: '$a$는 첫째항, $d$는 공차'
+  - name: 등차중항
+    tex: '2b = a + c'
+points:
+  - '**수열**: 차례로 나열된 수의 열. 제$n$항 $a_n$을 $n$의 식으로 나타낸 것이 **일반항**'
+  - '**등차수열**: 첫째항부터 차례로 일정한 수를 더한 수열. 더하는 수 $d$가 **공차**'
+  - '**등차중항**: 세 수 $a, b, c$가 이 순서로 등차수열일 때의 $b$, 즉 $b = \frac{a + c}{2}$'
+  - '일반항이 $a_n = pn + q$ 꼴이면 공차가 $p$인 등차수열'
 order: 3028
 prerequisites: [high/functions]
 ---

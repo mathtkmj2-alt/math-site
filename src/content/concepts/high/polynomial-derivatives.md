@@ -4,7 +4,19 @@ level: high
 grade: 미적분Ⅰ
 category: 미분
 summary: 각 x에 미분계수 f'(x)를 대응시킨 함수가 도함수입니다. xⁿ의 도함수는 nxⁿ⁻¹이고, 실수배·합·차의 미분법과 함께 쓰면 모든 다항함수를 미분할 수 있습니다.
-formula: '(x^n)'' = nx^{n-1}'
+formula: '\begin{aligned}&f''(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h} \\ &(x^n)'' = nx^{n-1},\quad (c)'' = 0 \\ &\{cf(x)\}'' = cf''(x) \\ &\{f(x) \pm g(x)\}'' = f''(x) \pm g''(x)\end{aligned}'
+formulas:
+  - name: 도함수의 정의
+    tex: 'f''(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}'
+  - name: 거듭제곱과 상수의 미분
+    tex: '(x^n)'' = nx^{n-1},\quad (c)'' = 0'
+    note: '$n$은 양의 정수, $c$는 상수'
+  - name: 상수배의 미분
+    tex: '\{cf(x)\}'' = cf''(x)'
+  - name: 합과 차의 미분
+    tex: '\{f(x) \pm g(x)\}'' = f''(x) \pm g''(x)'
+points:
+  - '**도함수**: 각 $x$에 미분계수 $f''(x)$를 대응시킨 함수. $y''$, $\frac{dy}{dx}$, $\frac{d}{dx}f(x)$로도 씀'
 order: 4010
 prerequisites: [high/derivative-definition, high/polynomial-arithmetic]
 ---

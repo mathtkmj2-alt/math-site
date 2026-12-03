@@ -4,7 +4,21 @@ level: high
 grade: 미적분Ⅱ
 category: 수열의 극한
 summary: n이 한없이 커질 때 수열의 항이 한 값에 가까워지면 수렴, 그렇지 않으면 발산이라고 합니다. 수렴하는 수열끼리는 사칙계산을 한 뒤 극한을 구해도 됩니다.
-formula: '\lim_{n \to \infty} a_n = \alpha'
+formula: '\begin{aligned}&\lim_{n\to\infty} (a_n \pm b_n) = \alpha \pm \beta \\ &\lim_{n\to\infty} a_n b_n = \alpha\beta \\ &\lim_{n\to\infty} \frac{a_n}{b_n} = \frac{\alpha}{\beta}\ \ (b_n \neq 0,\ \beta \neq 0)\end{aligned}'
+formulas:
+  - name: 합과 차의 극한
+    tex: '\lim_{n\to\infty} (a_n \pm b_n) = \alpha \pm \beta'
+  - name: 곱의 극한
+    tex: '\lim_{n\to\infty} a_n b_n = \alpha\beta'
+  - name: 몫의 극한
+    tex: '\lim_{n\to\infty} \frac{a_n}{b_n} = \frac{\alpha}{\beta}'
+    note: '$b_n \neq 0$, $\beta \neq 0$'
+points:
+  - '**수렴**: $n$이 한없이 커질 때 $a_n$이 일정한 값 $\alpha$에 가까워짐. 수렴하지 않으면 **발산**($\infty$, $-\infty$, 진동)'
+  - '성질은 $\lim a_n = \alpha$, $\lim b_n = \beta$가 **모두 수렴할 때만** 사용. $\lim c\,a_n = c\alpha$'
+  - '모든 $n$에 대해 $a_n \le b_n$이면 $\alpha \le \beta$'
+  - '$a_n \le c_n \le b_n$이고 $\lim a_n = \lim b_n = \alpha$이면 $\lim c_n = \alpha$'
+  - '$\frac{\infty}{\infty}$ 꼴은 분모의 최고차항으로 나누고, $\infty - \infty$ 꼴은 유리화'
 order: 6000
 prerequisites: [high/function-limits]
 ---

@@ -4,7 +4,20 @@ level: high
 grade: 확률과 통계
 category: 통계
 summary: 확률이 p인 독립시행을 n번 할 때 사건이 일어나는 횟수 X는 이항분포 B(n, p)를 따르고, 평균은 np, 분산은 npq(q=1−p)입니다.
-formula: '\mathrm{E}(X) = np,\quad \mathrm{V}(X) = npq'
+formula: '\begin{aligned}&\mathrm{P}(X = r) = {}_n\mathrm{C}_r\, p^r q^{n-r} \\ &\mathrm{E}(X) = np,\quad \mathrm{V}(X) = npq \\ &\sigma(X) = \sqrt{npq}\ \ (q = 1 - p)\end{aligned}'
+formulas:
+  - name: 이항분포의 확률
+    tex: '\mathrm{P}(X = r) = {}_n\mathrm{C}_r\, p^r q^{n-r}'
+    note: '$q = 1 - p$, $r = 0, 1, \cdots, n$'
+  - name: 이항분포의 평균
+    tex: '\mathrm{E}(X) = np'
+  - name: 이항분포의 분산
+    tex: '\mathrm{V}(X) = npq'
+  - name: 이항분포의 표준편차
+    tex: '\sigma(X) = \sqrt{npq}'
+points:
+  - '**이항분포** $\mathrm{B}(n, p)$: 한 번의 시행에서 사건 $A$가 일어날 확률이 $p$일 때, $n$번의 독립시행에서 $A$가 일어나는 횟수 $X$의 분포'
+  - '**큰 수의 법칙**: $n$이 커지면 상대도수 $\frac{X}{n}$이 $p$에 가까워짐 ($\mathrm{E}(\frac{X}{n}) = p$, $\mathrm{V}(\frac{X}{n}) = \frac{pq}{n}$)'
 order: 5020
 prerequisites: [high/independent-trials, high/discrete-random-variable, high/binomial-theorem]
 ---

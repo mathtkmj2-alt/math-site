@@ -4,7 +4,17 @@ level: high
 grade: 대수
 category: 삼각함수
 summary: 삼각형에서 각 변의 길이를 마주 보는 각의 사인 값으로 나눈 값은 모두 같고, 그 값은 외접원의 지름과 같습니다.
-formula: '\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C} = 2R'
+formula: '\begin{aligned}&\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C} = 2R \\ &a = 2R\sin A,\quad \sin A = \frac{a}{2R} \\ &a : b : c = \sin A : \sin B : \sin C\end{aligned}'
+formulas:
+  - name: 사인법칙
+    tex: '\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C} = 2R'
+  - name: 사인법칙의 변형
+    tex: 'a = 2R\sin A,\quad \sin A = \frac{a}{2R}'
+  - name: 세 변의 길이의 비
+    tex: 'a : b : c = \sin A : \sin B : \sin C'
+points:
+  - '$A, B, C$는 세 각, $a, b, c$는 각각의 대변의 길이, $R$은 외접원의 반지름'
+  - '한 변과 두 각을 알 때, 두 변과 끼인각이 아닌 한 각을 알 때, 외접원의 반지름이 나올 때 씀'
 order: 3022
 prerequisites: [high/trig-functions, middle/inscribed-angle, middle/circumcenter]
 ---

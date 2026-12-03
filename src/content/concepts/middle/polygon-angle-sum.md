@@ -4,7 +4,21 @@ level: middle
 grade: 중1
 category: 평면도형의 성질
 summary: n각형의 내각의 크기의 합은 180°×(n−2)이고, 외각의 크기의 합은 n에 관계없이 항상 360°입니다. 다각형을 삼각형으로 나누어 설명합니다.
-formula: '180^\circ \times (n-2),\quad 360^\circ'
+formula: '\begin{aligned}&\text{내각의 합: } 180^\circ \times (n-2) \\ &\text{외각의 합: } 360^\circ \\ &\text{정}n\text{각형의 한 내각: } \dfrac{180^\circ \times (n-2)}{n} \\ &\text{정}n\text{각형의 한 외각: } \dfrac{360^\circ}{n}\end{aligned}'
+formulas:
+  - name: 다각형의 내각의 합
+    tex: '180^\circ \times (n-2)'
+  - name: 다각형의 외각의 합
+    tex: '360^\circ'
+  - name: '정$n$각형의 한 내각의 크기'
+    tex: '\dfrac{180^\circ \times (n-2)}{n}'
+  - name: '정$n$각형의 한 외각의 크기'
+    tex: '\dfrac{360^\circ}{n}'
+points:
+  - '**내각**: 이웃한 두 변이 이루는 안쪽의 각'
+  - '**외각**: 한 변과 이웃한 변의 연장선이 이루는 각'
+  - '한 꼭짓점에서 (내각) + (외각) $= 180^\circ$'
+  - '삼각형의 한 외각의 크기는 그와 이웃하지 않는 두 내각의 크기의 합'
 order: 134
 prerequisites: [middle/diagonal-count, middle/parallel-lines, elementary/triangle-angle-sum]
 ---

@@ -4,7 +4,20 @@ level: high
 grade: 확률과 통계
 category: 경우의 수
 summary: (a+b)^n을 전개하면 a^(n−r)b^r의 계수는 n개의 인수 중 b를 고를 r개를 정하는 경우의 수 nCr입니다. 이 계수들을 삼각형 모양으로 늘어놓은 것이 파스칼의 삼각형입니다.
-formula: '(a+b)^n = \sum_{r=0}^{n} {}_n\mathrm{C}_r\, a^{n-r} b^r'
+formula: '\begin{aligned}&(a+b)^n = \sum_{r=0}^{n} {}_n\mathrm{C}_r\, a^{n-r} b^r \\ &{}_{n-1}\mathrm{C}_{r-1} + {}_{n-1}\mathrm{C}_r = {}_n\mathrm{C}_r \\ &{}_n\mathrm{C}_0 + {}_n\mathrm{C}_1 + \cdots + {}_n\mathrm{C}_n = 2^n \\ &{}_n\mathrm{C}_0 - {}_n\mathrm{C}_1 + \cdots + (-1)^n\,{}_n\mathrm{C}_n = 0\end{aligned}'
+formulas:
+  - name: 이항정리
+    tex: '(a+b)^n = \sum_{r=0}^{n} {}_n\mathrm{C}_r\, a^{n-r} b^r'
+  - name: 파스칼의 삼각형의 성질
+    tex: '{}_{n-1}\mathrm{C}_{r-1} + {}_{n-1}\mathrm{C}_r = {}_n\mathrm{C}_r'
+  - name: 이항계수의 합
+    tex: '{}_n\mathrm{C}_0 + {}_n\mathrm{C}_1 + \cdots + {}_n\mathrm{C}_n = 2^n'
+  - name: 이항계수의 교대합
+    tex: '{}_n\mathrm{C}_0 - {}_n\mathrm{C}_1 + \cdots + (-1)^n\,{}_n\mathrm{C}_n = 0'
+points:
+  - '$n$은 자연수. ${}_n\mathrm{C}_r\, a^{n-r}b^r$을 **일반항**, ${}_n\mathrm{C}_r$를 **이항계수**라 함'
+  - '각 항에서 $a$와 $b$의 지수의 합은 항상 $n$'
+  - '**파스칼의 삼각형**: 이항계수를 늘어놓은 배열. 이웃한 두 수의 합이 바로 아래의 수'
 order: 5006
 prerequisites: [high/combinations, middle/multiplication-formulas]
 ---

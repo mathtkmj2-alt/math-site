@@ -4,7 +4,16 @@ level: high
 grade: 공통수학1
 category: 경우의 수
 summary: 동시에 일어나지 않는 두 사건 중 하나가 일어나는 경우의 수는 더하고(합의 법칙), 두 사건이 잇달아 함께 일어나는 경우의 수는 곱합니다(곱의 법칙).
-formula: 'm + n \quad / \quad m \times n'
+formula: '\begin{aligned}&m + n \\ &m \times n\end{aligned}'
+formulas:
+  - name: 합의 법칙
+    tex: 'm + n'
+  - name: 곱의 법칙
+    tex: 'm \times n'
+points:
+  - '**합의 법칙**: $A$, $B$가 **동시에 일어나지 않을 때**, $A$ 또는 $B$가 일어나는 경우의 수는 $m + n$'
+  - '**곱의 법칙**: $A$가 일어나는 $m$가지 **각각에 대하여** $B$가 $n$가지이면 함께 일어나는 경우의 수는 $m \times n$'
+  - '세 개 이상의 사건에도 같은 방식으로 적용'
 order: 1030
 prerequisites: [middle/counting-basics]
 ---

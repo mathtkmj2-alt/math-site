@@ -4,7 +4,18 @@ level: high
 grade: 공통수학1
 category: 방정식과 부등식
 summary: 계수가 실수인 이차방정식은 근의 공식의 근호 안 b²−4ac의 부호만 보고 근이 서로 다른 두 실근인지, 중근인지, 서로 다른 두 허근인지 판별할 수 있습니다.
-formula: 'D = b^2 - 4ac'
+formula: '\begin{aligned}&D = b^2 - 4ac \\ &\frac{D}{4} = b''^2 - ac\ \ (b = 2b'')\end{aligned}'
+formulas:
+  - name: 판별식
+    tex: 'D = b^2 - 4ac'
+  - name: '짝수 판별식 ($b$가 짝수일 때)'
+    tex: '\frac{D}{4} = b''^2 - ac'
+    note: '$b = 2b''$'
+points:
+  - '$D > 0$: 서로 다른 두 실근'
+  - '$D = 0$: 중근(서로 같은 두 실근)'
+  - '$D < 0$: 서로 다른 두 허근'
+  - '계수가 실수인 이차방정식 $ax^2 + bx + c = 0$ ($a \neq 0$)에서. 복소수 범위에서는 항상 근이 있음'
 order: 1012
 prerequisites: [middle/quadratic-formula, high/complex-numbers]
 ---

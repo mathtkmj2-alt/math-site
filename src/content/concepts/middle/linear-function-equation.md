@@ -4,7 +4,19 @@ level: middle
 grade: 중2
 category: 일차함수
 summary: 미지수가 2개인 일차방정식의 해를 좌표평면에 나타내면 직선이 되고, 연립일차방정식의 해는 두 직선의 교점의 좌표입니다.
-formula: 'ax + by + c = 0 \ (b \neq 0) \Leftrightarrow y = -\dfrac{a}{b}x - \dfrac{c}{b}'
+formula: '\begin{aligned}&ax + by + c = 0 \ (b \neq 0) \\ &\iff y = -\dfrac{a}{b}x - \dfrac{c}{b}\end{aligned}'
+formulas:
+  - name: 일차방정식과 일차함수
+    tex: '\begin{aligned}&ax + by + c = 0 \\ &\iff y = -\dfrac{a}{b}x - \dfrac{c}{b}\end{aligned}'
+    note: '$b \neq 0$'
+points:
+  - '일차방정식 $ax + by + c = 0$ ($a \neq 0$ 또는 $b \neq 0$)의 그래프는 항상 **직선**'
+  - '$y = q$: $x$축에 평행한 직선'
+  - '$x = p$: $y$축에 평행한 직선 (함수가 아님)'
+  - '연립방정식의 해 = 두 직선의 **교점**의 좌표'
+  - '한 점에서 만남(기울기 다름) → 해 한 쌍'
+  - '평행 → 해 없음'
+  - '일치 → 해가 무수히 많음'
 order: 214
 prerequisites: [middle/linear-function, middle/simultaneous-equations]
 ---

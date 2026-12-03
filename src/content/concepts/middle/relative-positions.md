@@ -4,7 +4,21 @@ level: middle
 grade: 중1
 category: 기본 도형
 summary: 평면과 공간에서 점, 직선, 평면이 서로 어떻게 놓일 수 있는지 분류합니다. 공간에서는 만나지도 평행하지도 않은 꼬인 위치가 생깁니다.
-formula: '\text{두 직선: 만남, 평행, 일치, 꼬인 위치}'
+formula: 'l \parallel m,\qquad l \perp P,\qquad P \parallel Q'
+formulas:
+  - name: 두 직선이 평행
+    tex: 'l \parallel m'
+  - name: 직선과 평면이 수직
+    tex: 'l \perp P'
+  - name: 두 평면이 평행
+    tex: 'P \parallel Q'
+points:
+  - '평면에서 두 직선: 한 점에서 만남, 평행, 일치'
+  - '공간에서 두 직선: 위 셋 + **꼬인 위치**(만나지도 평행하지도 않음, 한 평면 위에 있지 않음)'
+  - '직선과 평면: 한 점에서 만남, 직선이 평면에 포함됨, 평행'
+  - '두 평면: 한 직선(교선)에서 만남, 평행, 일치'
+  - '$l \perp P$: $l$이 $P$와 점 H에서 만나고 H를 지나는 $P$ 위의 모든 직선과 수직'
+  - '점 A와 평면 $P$ 사이의 거리: A에서 $P$에 내린 수선의 발 H까지의 길이 $\overline{AH}$'
 order: 124
 prerequisites: [middle/points-lines-planes, elementary/perpendicular-parallel]
 ---

@@ -4,7 +4,19 @@ level: high
 grade: 공통수학2
 category: 도형의 방정식
 summary: 한 점과 기울기, 또는 두 점이 주어지면 직선이 하나로 정해지고, 그 직선 위의 모든 점이 만족하는 등식을 세울 수 있습니다.
-formula: 'y - y_1 = m(x - x_1)'
+formula: '\begin{aligned}&y - y_1 = m(x - x_1) \\ &m = \frac{y_2 - y_1}{x_2 - x_1} \\ &ax + by + c = 0\end{aligned}'
+formulas:
+  - name: 한 점과 기울기가 주어진 직선
+    tex: 'y - y_1 = m(x - x_1)'
+    note: '점 $(x_1, y_1)$을 지나고 기울기가 $m$'
+  - name: 두 점을 지나는 직선의 기울기
+    tex: 'm = \frac{y_2 - y_1}{x_2 - x_1}'
+    note: '$x_1 \neq x_2$'
+  - name: 직선의 방정식의 일반형
+    tex: 'ax + by + c = 0'
+    note: '$a \neq 0$ 또는 $b \neq 0$이면 항상 직선'
+points:
+  - '두 점 $(x_1, y_1)$, $(x_2, y_2)$를 지나는 직선은 위 기울기 $m$으로 $y - y_1 = m(x - x_1)$. $x_1 = x_2$이면 $x = x_1$'
 order: 2004
 prerequisites: [middle/linear-function, middle/linear-function-equation]
 ---

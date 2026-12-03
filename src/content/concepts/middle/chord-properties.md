@@ -4,7 +4,17 @@ level: middle
 grade: 중3
 category: 원의 성질
 summary: 원의 중심에서 현에 내린 수선은 그 현을 이등분하고, 중심에서 같은 거리에 있는 두 현의 길이는 같습니다. 모두 반지름이 같다는 사실과 RHS 합동으로 설명됩니다.
-formula: '\overline{\text{OM}} \perp \overline{\text{AB}} \Rightarrow \overline{\text{AM}} = \overline{\text{BM}}'
+formula: '\begin{aligned}&\overline{\text{OM}} \perp \overline{\text{AB}} \Rightarrow \overline{\text{AM}} = \overline{\text{BM}} \\ &\overline{\text{OM}} = \overline{\text{ON}} \iff \overline{\text{AB}} = \overline{\text{CD}}\end{aligned}'
+formulas:
+  - name: 현의 수직이등분
+    tex: '\overline{\text{OM}} \perp \overline{\text{AB}} \Rightarrow \overline{\text{AM}} = \overline{\text{BM}}'
+  - name: 현의 길이와 중심까지의 거리
+    tex: '\overline{\text{OM}} = \overline{\text{ON}} \iff \overline{\text{AB}} = \overline{\text{CD}}'
+points:
+  - '**현**: 원 위의 두 점을 이은 선분'
+  - '원의 중심에서 현에 내린 수선은 그 현을 **이등분**'
+  - '현의 수직이등분선은 원의 **중심을 지남**'
+  - '중심에서 같은 거리에 있는 두 현의 길이는 같고, 길이가 같은 두 현은 중심에서 같은 거리'
 order: 324
 prerequisites: [middle/triangle-congruence, middle/isosceles-triangle, middle/pythagorean-theorem]
 ---

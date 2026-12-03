@@ -4,7 +4,21 @@ level: high
 grade: 대수
 category: 삼각함수
 summary: 동경이 돌아간 양으로 각을 나타내는 것이 일반각이고, 반지름과 호의 길이의 비로 각을 재는 방법이 호도법입니다. 180°는 π 라디안입니다.
-formula: '\pi\ \text{rad} = 180^\circ,\quad l = r\theta,\quad S = \tfrac{1}{2}r^2\theta'
+formula: '\begin{aligned}&\pi\ \text{rad} = 180^\circ \\ &l = r\theta,\quad S = \tfrac{1}{2}r^2\theta \\ &360^\circ \times n + \alpha^\circ\end{aligned}'
+formulas:
+  - name: 호도법과 육십분법의 관계
+    tex: '\pi\ \text{rad} = 180^\circ'
+  - name: 부채꼴의 호의 길이
+    tex: 'l = r\theta'
+  - name: 부채꼴의 넓이
+    tex: 'S = \tfrac{1}{2}r^2\theta'
+  - name: 일반각
+    tex: '360^\circ \times n + \alpha^\circ'
+points:
+  - '**호도법**: 반지름이 $r$인 원에서 길이가 $r$인 호에 대한 중심각이 **1라디안** ($\approx 57.3^\circ$)'
+  - '부채꼴은 반지름 $r$, 중심각 $\theta$(라디안)'
+  - '**일반각**: 동경 $OP$가 나타내는 각 전체 ($n$은 정수, 보통 $0^\circ \le \alpha < 360^\circ$)'
+  - '동경이 시계 반대 방향으로 돌면 양의 각, 시계 방향이면 음의 각'
 order: 3016
 prerequisites: [middle/sector]
 ---

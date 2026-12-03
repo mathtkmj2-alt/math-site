@@ -4,7 +4,14 @@ level: high
 grade: 미적분Ⅰ
 category: 미분
 summary: 도함수로 증감표를 만들면 다항함수의 그래프 개형을 그릴 수 있습니다. 닫힌구간에서의 최댓값·최솟값은 극값과 양 끝 함숫값을 비교해 구합니다.
-formula: '\text{최대·최소} = \text{극값과 끝값 비교}'
+formula: '\begin{aligned}&f''(x) = 0 \to \text{증감표} \to \text{극값}\end{aligned}'
+formulas:
+  - name: 극값 구하는 순서
+    tex: 'f''(x) = 0 \to \text{증감표} \to \text{극값}'
+points:
+  - '그리는 순서: $f''(x) = 0$인 $x$ → 증감표 → 극값 → $y$절편·$x$절편 → $x \to \pm\infty$일 때의 모양'
+  - '닫힌구간 $[a, b]$에서 연속이면 최댓값과 최솟값이 반드시 있음'
+  - '최댓값·최솟값은 구간 안의 **극값**과 **양 끝 값** $f(a)$, $f(b)$ 중에서 고름'
 order: 4020
 prerequisites: [high/increasing-extrema]
 ---

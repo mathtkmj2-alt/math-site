@@ -4,7 +4,24 @@ level: high
 grade: 대수
 category: 지수함수와 로그함수
 summary: y = a^x (a > 0, a ≠ 1) 꼴의 함수를 지수함수라고 합니다. 그래프는 항상 점 (0, 1)을 지나고, a > 1이면 증가, 0 < a < 1이면 감소합니다.
-formula: 'y = a^x \quad (a > 0,\ a \neq 1)'
+formula: '\begin{aligned}&y = a^x \quad (a > 0,\ a \neq 1) \\ &\text{점 } (0, 1)\text{을 지남, 점근선 } y = 0 \\ &a > 1\text{: } x_1 < x_2 \iff a^{x_1} < a^{x_2} \\ &0 < a < 1\text{: } x_1 < x_2 \iff a^{x_1} > a^{x_2}\end{aligned}'
+formulas:
+  - name: 지수함수
+    tex: 'y = a^x'
+    note: '$a > 0$, $a \neq 1$'
+  - name: 지나는 점과 점근선
+    tex: '\text{점 } (0, 1)\text{을 지남, 점근선 } y = 0'
+  - name: 밑이 1보다 클 때 (증가)
+    tex: 'x_1 < x_2 \iff a^{x_1} < a^{x_2}'
+    note: '$a > 1$'
+  - name: 밑이 0과 1 사이일 때 (감소)
+    tex: 'x_1 < x_2 \iff a^{x_1} > a^{x_2}'
+    note: '$0 < a < 1$'
+points:
+  - '정의역은 실수 전체, 치역은 양의 실수 전체'
+  - '그래프는 점 $(0, 1)$과 $(1, a)$를 지나고, 점근선은 $x$축'
+  - '일대일대응이라 역함수(로그함수)가 있음'
+  - '$y = a^{x - m} + n$: $x$축 방향 $m$, $y$축 방향 $n$만큼 평행이동. 점근선 $y = n$'
 order: 3010
 prerequisites: [high/exponent-extension, high/functions]
 ---

@@ -4,7 +4,16 @@ level: middle
 grade: 중1
 category: 입체도형의 성질
 summary: '반지름이 r인 구의 겉넓이는 4πr², 부피는 (4/3)πr³입니다. 아르키메데스가 발견한 원뿔·구·원기둥의 부피의 비 1 : 2 : 3으로 그 이유를 직관적으로 설명합니다.'
-formula: 'S = 4\pi r^2,\quad V = \dfrac{4}{3}\pi r^3'
+formula: 'S = 4\pi r^2,\qquad V = \dfrac{4}{3}\pi r^3'
+formulas:
+  - name: 구의 겉넓이
+    tex: 'S = 4\pi r^2'
+  - name: 구의 부피
+    tex: 'V = \dfrac{4}{3}\pi r^3'
+points:
+  - '반지름이 $r$인 구의 겉넓이 $S$, 부피 $V$'
+  - '구가 꼭 들어가는 원기둥(밑면의 반지름 $r$, 높이 $2r$)과 같은 밑면·높이의 원뿔에 대해'
+  - '부피의 비 (원뿔) : (구) : (원기둥) $= 1 : 2 : 3$'
 order: 144
 prerequisites: [middle/pyramid-volume, middle/prism-volume, middle/pythagorean-theorem]
 ---

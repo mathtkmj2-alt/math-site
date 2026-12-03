@@ -4,7 +4,16 @@ level: high
 grade: 대수
 category: 수열
 summary: 분수 꼴의 항을 두 분수의 차(부분분수)로 쪼개면, 이웃한 항끼리 지워지고 처음과 끝만 남아 합을 쉽게 구할 수 있습니다.
-formula: '\frac{1}{AB} = \frac{1}{B - A}\left(\frac{1}{A} - \frac{1}{B}\right)'
+formula: '\begin{aligned}&\frac{1}{AB} = \frac{1}{B - A}\left(\frac{1}{A} - \frac{1}{B}\right)\ (A \neq B) \\ &\frac{1}{k(k+1)} = \frac{1}{k} - \frac{1}{k+1}\end{aligned}'
+formulas:
+  - name: 부분분수로 나누기
+    tex: '\frac{1}{AB} = \frac{1}{B - A}\left(\frac{1}{A} - \frac{1}{B}\right)'
+    note: '$A \neq B$'
+  - name: 자주 쓰는 부분분수
+    tex: '\frac{1}{k(k+1)} = \frac{1}{k} - \frac{1}{k+1}'
+points:
+  - '분수를 두 분수의 차로 나누는 것(**부분분수**)으로 이웃한 항끼리 지워지게 함'
+  - '$A \neq B$, $A \neq 0$, $B \neq 0$일 때'
 order: 3042
 prerequisites: [high/sigma-notation]
 ---

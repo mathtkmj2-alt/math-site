@@ -4,7 +4,20 @@ level: middle
 grade: 중2
 category: 도형의 닮음
 summary: 삼각형의 한 변에 평행한 직선은 나머지 두 변을 같은 비로 나눕니다. 닮은 삼각형과 평행사변형을 이용해 정당화합니다.
-formula: '\overline{AD} : \overline{DB} = \overline{AE} : \overline{EC}'
+formula: '\begin{aligned}&\overline{BC} \parallel \overline{DE}\ \Rightarrow \\ &\overline{AD} : \overline{AB} = \overline{AE} : \overline{AC} = \overline{DE} : \overline{BC} \\ &\overline{AD} : \overline{DB} = \overline{AE} : \overline{EC}\end{aligned}'
+formulas:
+  - name: 삼각형과 평행선 (1)
+    tex: '\overline{AD} : \overline{AB} = \overline{AE} : \overline{AC} = \overline{DE} : \overline{BC}'
+    note: '$\overline{BC} \parallel \overline{DE}$일 때'
+  - name: 삼각형과 평행선 (2)
+    tex: '\overline{AD} : \overline{DB} = \overline{AE} : \overline{EC}'
+    note: '$\overline{BC} \parallel \overline{DE}$일 때'
+  - name: 평행선 사이의 선분의 길이의 비
+    tex: '\overline{AB} : \overline{BC} = \overline{A''B''} : \overline{B''C''}'
+    note: '세 평행선이 두 직선과 $A$, $B$, $C$와 $A''$, $B''$, $C''$에서 만날 때'
+points:
+  - '$D$, $E$는 각각 $\overline{AB}$, $\overline{AC}$ 위의 점'
+  - '**역**: $\overline{AD} : \overline{DB} = \overline{AE} : \overline{EC}$이면 $\overline{BC} \parallel \overline{DE}$'
 order: 230
 prerequisites: [middle/triangle-similarity, middle/parallel-lines, middle/parallelogram-properties]
 ---

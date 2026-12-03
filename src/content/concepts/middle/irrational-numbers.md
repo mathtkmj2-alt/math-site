@@ -5,6 +5,16 @@ grade: 중3
 category: 실수와 그 계산
 summary: 분수로 나타낼 수 없는 수를 무리수라 하고, 유리수와 무리수를 합쳐 실수라고 합니다. √2가 분수로 나타내어지지 않는 이유를 귀류법으로 확인합니다.
 formula: '\sqrt{2} \ne \frac{p}{q} \quad (p, q\text{는 정수})'
+formulas:
+  - name: '$\sqrt{2}$는 유리수가 아님'
+    tex: '\sqrt{2} \ne \frac{p}{q}'
+    note: '$p$, $q$는 정수'
+points:
+  - '**유리수**: $\frac{p}{q}$ ($p$, $q$는 정수, $q \ne 0$) 꼴의 수. 유한소수 또는 순환소수'
+  - '**무리수**: 유리수가 아닌 수 = 순환하지 않는 무한소수. 예) $\sqrt{2}$, $\sqrt{3}$, $\pi$'
+  - '**실수**: 유리수와 무리수를 통틀어 이르는 말'
+  - '근호 안이 유리수의 제곱이면 유리수: $\sqrt{9} = 3$, $\sqrt{\frac{1}{4}} = \frac{1}{2}$'
+  - '$\sqrt{2}$가 무리수임은 귀류법으로 증명 (기약분수 $\frac{p}{q}$의 $p$, $q$가 모두 짝수가 되는 모순)'
 order: 302
 prerequisites: [middle/square-roots, middle/repeating-decimals, middle/prime-factorization]
 ---

@@ -4,7 +4,20 @@ level: middle
 grade: 중2
 category: 수와 식
 summary: 분수를 소수로 바꾸면 유한소수 또는 순환소수가 됩니다. 반대로 순환소수는 10의 거듭제곱을 곱해 빼는 방법으로 분수로 바꿀 수 있습니다.
-formula: '0.\dot{1}\dot{2} = \dfrac{12}{99} = \dfrac{4}{33}'
+formula: '0.\dot{1}\dot{2} = \dfrac{12}{99} = \dfrac{4}{33},\qquad 0.1\dot{2} = \dfrac{11}{90}'
+formulas:
+  - name: 예
+    tex: '0.\dot{1}\dot{2} = \dfrac{12}{99} = \dfrac{4}{33}'
+  - name: 예
+    tex: '0.1\dot{2} = \dfrac{11}{90}'
+points:
+  - '**유한소수**: 소수점 아래 0이 아닌 숫자가 유한 개'
+  - '**무한소수**: 끝없이 이어지는 소수'
+  - '**순환소수**: 어떤 자리부터 같은 숫자의 배열(**순환마디**)이 한없이 되풀이되는 무한소수'
+  - '순환마디의 처음과 끝 숫자 위에 점을 찍어 나타냄: $0.121212\cdots = 0.\dot{1}\dot{2}$'
+  - '기약분수의 분모의 소인수가 **2나 5뿐**이면 유한소수, 다른 소인수가 있으면 순환소수'
+  - '분수로 바꾸기: $x$로 놓고 10의 거듭제곱을 곱한 두 식을 빼서 소수 부분을 없앰'
+  - '유한소수와 순환소수는 모두 **유리수**'
 order: 200
 prerequisites: [elementary/fraction-decimal, middle/prime-factorization, middle/integers-rationals]
 ---

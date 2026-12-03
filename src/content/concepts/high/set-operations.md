@@ -4,7 +4,20 @@ level: high
 grade: 공통수학2
 category: 집합과 명제
 summary: 합집합, 교집합, 여집합, 차집합의 뜻을 알고, 교환·결합·분배법칙과 드모르간의 법칙을 벤 다이어그램의 영역으로 확인합니다.
-formula: '(A \cup B)^C = A^C \cap B^C'
+formula: '\begin{aligned}&(A \cup B)^C = A^C \cap B^C \\ &(A \cap B)^C = A^C \cup B^C \\ &A \cap (B \cup C) = (A \cap B) \cup (A \cap C) \\ &A - B = A \cap B^C \\ &n(A \cup B) = n(A) + n(B) - n(A \cap B)\end{aligned}'
+formulas:
+  - name: 드모르간의 법칙
+    tex: '\begin{aligned}&(A \cup B)^C = A^C \cap B^C \\ &(A \cap B)^C = A^C \cup B^C\end{aligned}'
+  - name: 분배법칙
+    tex: 'A \cap (B \cup C) = (A \cap B) \cup (A \cap C)'
+  - name: 차집합의 성질
+    tex: 'A - B = A \cap B^C'
+  - name: 합집합의 원소의 개수
+    tex: 'n(A \cup B) = n(A) + n(B) - n(A \cap B)'
+points:
+  - '**합집합** $A \cup B$, **교집합** $A \cap B$, **여집합** $A^C$, **차집합** $A - B$'
+  - '$A \cap B = \varnothing$이면 $A$와 $B$는 **서로소**'
+  - '교환법칙, 결합법칙, 분배법칙, 드모르간의 법칙이 성립'
 order: 2020
 prerequisites: [high/sets]
 ---

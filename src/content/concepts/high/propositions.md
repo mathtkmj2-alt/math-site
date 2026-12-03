@@ -4,7 +4,16 @@ level: high
 grade: 공통수학2
 category: 집합과 명제
 summary: 참과 거짓을 판별할 수 있는 문장이 명제입니다. 명제 p→q의 참·거짓은 진리집합의 포함관계로 판단하고, 명제와 그 대우는 참·거짓이 항상 같습니다.
-formula: 'p \to q \text{ 참} \iff P \subset Q'
+formula: '\begin{aligned}&p \to q \text{ 참} \iff P \subset Q\end{aligned}'
+formulas:
+  - name: 명제의 참과 진리집합
+    tex: 'p \to q \text{ 참} \iff P \subset Q'
+points:
+  - '**명제**: 참·거짓을 분명하게 판별할 수 있는 문장이나 식. **조건**의 **진리집합**은 $P$'
+  - '**부정** $\sim p$의 진리집합은 $P^C$. ''$p$ 그리고 $q$''의 부정은 ''$\sim p$ 또는 $\sim q$'' (반대도 같음)'
+  - '''모든 $x$에 대하여 $p$''는 $P = U$일 때, ''어떤 $x$에 대하여 $p$''는 $P \neq \varnothing$일 때 참. 부정하면 ''모든''↔''어떤'''
+  - '**역** $q \to p$, **대우** $\sim q \to \sim p$. 명제와 대우는 참·거짓이 같고, 역은 보장 없음'
+  - '거짓임을 보이려면 **반례** 하나'
 order: 2022
 prerequisites: [high/set-operations]
 ---

@@ -4,7 +4,22 @@ level: high
 grade: 기하
 category: 벡터
 summary: 한 점과 방향벡터가 주어지면 직선 위의 점을 p = a + tu로 나타낼 수 있습니다. 성분으로 풀어 t를 없애면 평면과 공간에서의 직선의 방정식이 됩니다.
-formula: '\frac{x - x_1}{u_1} = \frac{y - y_1}{u_2} = \frac{z - z_1}{u_3}'
+formula: '\begin{aligned}&\vec{p} = \vec{a} + t\vec{u}\quad (t\text{는 실수}) \\ &\frac{x - x_1}{u_1} = \frac{y - y_1}{u_2} = \frac{z - z_1}{u_3} \\ &\cos\theta = \frac{|\vec{u} \cdot \vec{v}|}{|\vec{u}||\vec{v}|}\end{aligned}'
+formulas:
+  - name: 직선의 벡터방정식
+    tex: '\vec{p} = \vec{a} + t\vec{u}'
+    note: '$t$는 실수'
+  - name: 직선의 방정식 (좌표)
+    tex: '\frac{x - x_1}{u_1} = \frac{y - y_1}{u_2} = \frac{z - z_1}{u_3}'
+    note: '$u_1u_2u_3 \neq 0$'
+  - name: 두 직선이 이루는 각
+    tex: '\cos\theta = \frac{|\vec{u} \cdot \vec{v}|}{|\vec{u}||\vec{v}|}'
+    note: '$0 \le \theta \le \frac{\pi}{2}$'
+points:
+  - '**방향벡터** $\vec{u} = (u_1, u_2, u_3)$: 직선의 방향을 나타내는, 영벡터가 아닌 벡터. 직선은 점 $A(x_1, y_1, z_1)$을 지남'
+  - '평면에서는 $\frac{x - x_1}{u_1} = \frac{y - y_1}{u_2}$'
+  - '평면에서 법선벡터 $(a, b)$인 직선: $a(x - x_1) + b(y - y_1) = 0$'
+  - '$\vec{u} \cdot \vec{v} = 0$이면 두 직선은 수직, $\vec{v} = k\vec{u}$이면 평행'
 order: 7024
 prerequisites: [high/position-vectors, high/dot-product, high/line-equation]
 ---

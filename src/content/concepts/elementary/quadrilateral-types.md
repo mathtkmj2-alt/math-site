@@ -4,7 +4,17 @@ level: elementary
 grade: 초4
 category: 사각형
 summary: 평행한 변, 변의 길이, 각의 크기를 살펴 사다리꼴, 평행사변형, 마름모, 직사각형, 정사각형을 구별하고 각각의 간단한 성질을 알아봅니다.
-formula: '\begin{aligned}&\text{평행사변형:} \\ &\text{마주 보는 두 쌍의 변이 평행}\end{aligned}'
+formula: '\begin{aligned}&\text{(평행사변형의 이웃한 두 각의 합)} \\ &= 180^\circ\end{aligned}'
+formulas:
+  - name: 평행사변형의 이웃한 두 각
+    tex: '\begin{aligned}&\text{(평행사변형의 이웃한 두 각의 합)} \\ &= 180^\circ\end{aligned}'
+points:
+  - '**사다리꼴**: 평행한 변이 한 쌍이라도 있는 사각형'
+  - '**평행사변형**: 마주 보는 두 쌍의 변이 서로 평행한 사각형'
+  - '평행사변형은 마주 보는 두 변의 길이가 같고, 마주 보는 두 각의 크기가 같음'
+  - '**마름모**: 네 변의 길이가 모두 같은 사각형. 마주 보는 변끼리 평행, 마주 보는 각이 같음'
+  - '**직사각형**: 네 각이 모두 직각인 사각형. 마주 보는 두 변의 길이가 같음'
+  - '**정사각형**: 네 각이 모두 직각이고 네 변의 길이가 모두 같은 사각형'
 order: 475
 term: 2
 prerequisites: [elementary/perpendicular-parallel, elementary/quadrilateral-angle-sum]

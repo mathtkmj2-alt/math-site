@@ -5,6 +5,13 @@ grade: 초3
 category: 덧셈과 뺄셈
 summary: 세 자리 수도 일의 자리부터 같은 자리끼리 계산합니다. 10이 되면 윗자리로 받아올리고, 뺄 수 없으면 윗자리에서 10을 받아내립니다.
 formula: '456 + 278 = 734'
+formulas:
+  - name: 세 자리 수의 덧셈 (예)
+    tex: '456 + 278 = 734'
+points:
+  - '**자리를 맞추어** 같은 자리끼리 계산 (백은 백끼리, 십은 십끼리, 일은 일끼리)'
+  - '10이 넘으면 윗자리로 받아올림, 뺄 수 없으면 윗자리에서 받아내림'
+  - '뺄셈은 덧셈으로 검산, 계산 전에 어림해 보면 실수를 막음'
 order: 300
 term: 1
 prerequisites: [elementary/addition-subtraction, elementary/place-value]

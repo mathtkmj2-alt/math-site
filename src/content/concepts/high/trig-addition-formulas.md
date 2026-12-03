@@ -4,7 +4,17 @@ level: high
 grade: 미적분Ⅱ
 category: 미분법
 summary: 두 각의 합과 차에 대한 삼각함수 값을 각각의 사인, 코사인으로 나타내는 공식입니다. 단위원 위 두 점 사이의 거리를 두 가지로 계산해서 얻습니다.
-formula: '\cos(\alpha-\beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta'
+formula: '\begin{aligned}&\sin(\alpha\pm\beta) = \sin\alpha\cos\beta \pm \cos\alpha\sin\beta \\ &\cos(\alpha\pm\beta) = \cos\alpha\cos\beta \mp \sin\alpha\sin\beta \\ &\tan(\alpha\pm\beta) = \frac{\tan\alpha \pm \tan\beta}{1 \mp \tan\alpha\tan\beta}\end{aligned}'
+formulas:
+  - name: 사인함수의 덧셈정리
+    tex: '\sin(\alpha\pm\beta) = \sin\alpha\cos\beta \pm \cos\alpha\sin\beta'
+  - name: 코사인함수의 덧셈정리
+    tex: '\cos(\alpha\pm\beta) = \cos\alpha\cos\beta \mp \sin\alpha\sin\beta'
+  - name: 탄젠트함수의 덧셈정리
+    tex: '\tan(\alpha\pm\beta) = \frac{\tan\alpha \pm \tan\beta}{1 \mp \tan\alpha\tan\beta}'
+points:
+  - '복부호는 같은 순서(위는 위끼리, 아래는 아래끼리)'
+  - '탄젠트 공식은 분모가 0이 아니고 각 탄젠트 값이 정의될 때 성립'
 order: 6010
 prerequisites: [high/trig-functions, high/distance-formula]
 ---

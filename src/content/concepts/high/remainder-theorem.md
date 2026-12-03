@@ -4,7 +4,16 @@ level: high
 grade: 공통수학1
 category: 다항식
 summary: 다항식 P(x)를 x−a로 나눈 나머지는 P(a)입니다(나머지정리). 특히 P(a)=0이면 P(x)는 x−a로 나누어떨어집니다(인수정리). 직접 나누지 않고 값만 넣어 나머지를 구할 수 있습니다.
-formula: 'P(x) = (x-a)Q(x) + R \;\Rightarrow\; R = P(a)'
+formula: '\begin{aligned}&P(x) = (x-a)Q(x) + R \;\Rightarrow\; R = P(a) \\ &P(a) = 0 \iff x - a\text{로 나누어떨어짐}\end{aligned}'
+formulas:
+  - name: 나머지정리
+    tex: 'P(x) = (x-a)Q(x) + R \;\Rightarrow\; R = P(a)'
+  - name: 인수정리
+    tex: 'P(a) = 0 \iff x - a\text{로 나누어떨어짐}'
+points:
+  - '**나머지정리**: $P(x)$를 $x - a$로 나눈 나머지는 $P(a)$'
+  - '$ax + b$ ($a \neq 0$)로 나눈 나머지는 $P\left(-\frac{b}{a}\right)$'
+  - '**인수정리**: $P(a) = 0$이면 $x - a$는 $P(x)$의 **인수**'
 order: 1004
 prerequisites: [high/polynomial-arithmetic, high/identities]
 ---

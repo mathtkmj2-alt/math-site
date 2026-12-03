@@ -4,7 +4,25 @@ level: elementary
 grade: 초5
 category: 수의 범위와 어림하기
 summary: 이상, 이하, 초과, 미만으로 수의 범위를 나타내고, 올림, 버림, 반올림으로 어림값을 구합니다. 어떤 방법으로 어림할지는 상황에 따라 정합니다.
-formula: '2560 \xrightarrow{\text{반올림, 백의 자리}} 2600'
+formula: '\begin{aligned}&1234 \text{를 백의 자리까지} \\ &\text{올림 } 1300,\ \text{버림 } 1200,\ \text{반올림 } 1200\end{aligned}'
+formulas:
+  - name: 올림
+    tex: '1234 \to 1300'
+    note: '백의 자리까지'
+  - name: 버림
+    tex: '1234 \to 1200'
+    note: '백의 자리까지'
+  - name: 반올림
+    tex: '1234 \to 1200'
+    note: '백의 자리까지'
+points:
+  - '**이상**: 같거나 큰 수'
+  - '**이하**: 같거나 작은 수 → 기준 수 포함 (●)'
+  - '**초과**: 기준 수보다 큰 수 (기준 수 포함 안 함, ○)'
+  - '**미만**: 기준 수보다 작은 수 (기준 수 포함 안 함, ○)'
+  - '**올림**: 구하려는 자리 아래 수를 모두 올림'
+  - '**버림**: 구하려는 자리 아래 수를 모두 버림'
+  - '**반올림**: 바로 아래 자리 숫자가 0~4이면 버리고, 5~9이면 올림'
 order: 550
 term: 2
 prerequisites: [elementary/large-numbers, elementary/decimal-basics]

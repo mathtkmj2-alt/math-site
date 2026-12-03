@@ -5,6 +5,17 @@ grade: 중1
 category: 소인수분해
 summary: 소인수분해를 이용하면 최대공약수와 최소공배수를 빠르게 구할 수 있습니다. 공통인 소인수의 지수는 최대공약수에서는 작은 쪽, 최소공배수에서는 큰 쪽을 택합니다.
 formula: 'A \times B = G \times L'
+formulas:
+  - name: 최대공약수와 최소공배수의 관계
+    tex: 'A \times B = G \times L'
+    note: '$A$, $B$는 두 자연수'
+points:
+  - '**최대공약수** $G$: 공약수 중 가장 큰 수'
+  - '**최소공배수** $L$: 공배수 중 가장 작은 수'
+  - '**서로소**: 최대공약수가 1인 두 자연수'
+  - '공약수는 모두 $G$의 약수, 공배수는 모두 $L$의 배수'
+  - '소인수분해 이용: $G$는 공통인 소인수를 지수가 같거나 작은 쪽으로 곱함'
+  - '$L$은 모든 소인수를 지수가 같거나 큰 쪽으로 곱함'
 order: 102
 prerequisites: [middle/prime-factorization, elementary/factors-multiples]
 ---

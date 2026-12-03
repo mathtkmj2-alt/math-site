@@ -4,7 +4,18 @@ level: high
 grade: 대수
 category: 지수함수와 로그함수
 summary: 밑이 10인 로그를 상용로그라고 하고, 밑을 생략해 log N으로 씁니다. 큰 수의 자릿수나 아주 작은 수의 크기를 쉽게 알 수 있습니다.
-formula: '\log N = \log_{10} N'
+formula: '\begin{aligned}&\log N = \log_{10} N \\ &\log(a \times 10^n) = n + \log a \\ &(1 \le a < 10,\ 0 \le \log a < 1)\end{aligned}'
+formulas:
+  - name: 상용로그
+    tex: '\log N = \log_{10} N'
+  - name: 상용로그의 정수 부분과 소수 부분
+    tex: '\log(a \times 10^n) = n + \log a'
+    note: '$1 \le a < 10$이면 $0 \le \log a < 1$'
+points:
+  - '**상용로그**: 밑이 $10$인 로그. 밑을 생략하여 $\log N$으로 씀'
+  - '$\log 2 \approx 0.3010$, $\log 3 \approx 0.4771$'
+  - '$\log N$의 정수 부분이 $n$($N \ge 1$)이면 $N$은 $(n+1)$자리 수'
+  - '$0 < N < 1$이고 정수 부분이 $-n$이면 소수점 아래 $n$째 자리에서 처음으로 0이 아닌 숫자가 나타남'
 order: 3008
 prerequisites: [high/log-properties]
 ---

@@ -4,7 +4,19 @@ level: high
 grade: 기하
 category: 공간도형과 공간좌표
 summary: 평면좌표에 z축을 하나 더해 공간의 점을 (x, y, z)로 나타냅니다. 두 점 사이의 거리와 내분점은 평면의 공식에 z좌표 항을 더한 꼴입니다.
-formula: '\overline{OP} = \sqrt{a^2 + b^2 + c^2}'
+formula: '\begin{aligned}&\overline{AB}^2 = (x_2-x_1)^2 + (y_2-y_1)^2 \\ &\qquad + (z_2-z_1)^2 \\ &\overline{OP} = \sqrt{a^2 + b^2 + c^2} \\ &\text{내분점: } x = \frac{mx_2 + nx_1}{m+n}\ (y, z\text{도 같음})\end{aligned}'
+formulas:
+  - name: 두 점 사이의 거리
+    tex: '\begin{aligned}&\overline{AB}^2 = (x_2-x_1)^2 + (y_2-y_1)^2 \\ &\qquad + (z_2-z_1)^2\end{aligned}'
+  - name: 원점과 점 사이의 거리
+    tex: '\overline{OP} = \sqrt{a^2 + b^2 + c^2}'
+    note: '$P(a, b, c)$'
+  - name: 내분점의 좌표
+    tex: 'x = \frac{mx_2 + nx_1}{m+n}'
+    note: '$y$, $z$좌표도 같은 꼴'
+points:
+  - '$P(a, b, c)$에서 $xy$평면에 내린 수선의 발은 $(a, b, 0)$. $xy$평면의 방정식은 $z = 0$'
+  - '내분점은 $m : n$ ($m > 0,\ n > 0$)으로 내분하는 점'
 order: 7014
 prerequisites: [high/distance-formula, high/section-formula, middle/pythagorean-theorem]
 ---

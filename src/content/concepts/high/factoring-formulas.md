@@ -4,7 +4,19 @@ level: high
 grade: 공통수학1
 category: 다항식
 summary: 고등학교에서는 세 항의 완전제곱식, 완전세제곱식, 세제곱의 합과 차의 인수분해가 추가됩니다. 모두 곱셈 공식을 거꾸로 읽은 것입니다.
-formula: 'a^3 + b^3 = (a+b)(a^2 - ab + b^2)'
+formula: '\begin{aligned}&a^3 + b^3 = (a+b)(a^2 - ab + b^2) \\ &a^3 - b^3 = (a-b)(a^2 + ab + b^2) \\ &a^3 \pm 3a^2b + 3ab^2 \pm b^3 = (a \pm b)^3 \\ &a^2 + b^2 + c^2 + 2ab + 2bc + 2ca \\ &\quad = (a+b+c)^2\end{aligned}'
+formulas:
+  - name: 세제곱의 합
+    tex: 'a^3 + b^3 = (a+b)(a^2 - ab + b^2)'
+  - name: 세제곱의 차
+    tex: 'a^3 - b^3 = (a-b)(a^2 + ab + b^2)'
+  - name: 완전세제곱식
+    tex: 'a^3 \pm 3a^2b + 3ab^2 \pm b^3 = (a \pm b)^3'
+    note: '복부호는 같은 순서'
+  - name: 세 항의 완전제곱식
+    tex: '\begin{aligned}&a^2 + b^2 + c^2 + 2ab + 2bc + 2ca \\ &\quad = (a+b+c)^2\end{aligned}'
+points:
+  - '중학교 인수분해 공식에 더해지는 세 항의 완전제곱식, 완전세제곱식, 세제곱의 합과 차'
 order: 1008
 prerequisites: [middle/factorization, high/polynomial-arithmetic]
 ---

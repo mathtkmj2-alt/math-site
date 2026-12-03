@@ -4,7 +4,16 @@ level: high
 grade: 미적분Ⅱ
 category: 적분법
 summary: 두 함수의 곱을 적분할 때, 곱의 미분법을 거꾸로 써서 적분하기 쉬운 꼴로 바꾸는 방법입니다.
-formula: '\int f g''\,dx = fg - \int f'' g\,dx'
+formula: '\begin{aligned}&\int f g''\,dx = fg - \int f'' g\,dx \\ &\int_a^b f g''\,dx = \Big[fg\Big]_a^b - \int_a^b f'' g\,dx\end{aligned}'
+formulas:
+  - name: 부분적분법
+    tex: '\int f g''\,dx = fg - \int f'' g\,dx'
+  - name: 정적분의 부분적분법
+    tex: '\int_a^b f g''\,dx = \Big[fg\Big]_a^b - \int_a^b f'' g\,dx'
+points:
+  - '$f(x)$, $g(x)$가 미분가능하고 $f''(x)$, $g''(x)$가 연속일 때'
+  - '$f$는 미분해서 간단해지는 함수(다항함수, $\ln x$), $g''$은 적분하기 쉬운 함수($e^x$, $\sin x$, $\cos x$)'
+  - '로그함수 → 다항함수 → 삼각함수 → 지수함수 순서로 앞쪽을 $f$로 고름'
 order: 6030
 prerequisites: [high/product-rule, high/integrals-of-functions]
 ---

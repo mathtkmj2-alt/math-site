@@ -4,7 +4,20 @@ level: high
 grade: 기하
 category: 벡터
 summary: 시점을 원점 O로 고정한 벡터가 위치벡터입니다. 위치벡터로 내분점을 나타내고, 벡터를 좌표처럼 성분으로 써서 계산합니다.
-formula: '\vec{p} = \frac{m\vec{b} + n\vec{a}}{m+n}'
+formula: '\begin{aligned}&\overrightarrow{AB} = \vec{b} - \vec{a} \\ &\vec{p} = \frac{m\vec{b} + n\vec{a}}{m+n} \\ &|\vec{a}| = \sqrt{a_1^2 + a_2^2 + a_3^2}\end{aligned}'
+formulas:
+  - name: 위치벡터로 나타낸 벡터
+    tex: '\overrightarrow{AB} = \vec{b} - \vec{a}'
+  - name: 내분점의 위치벡터
+    tex: '\vec{p} = \frac{m\vec{b} + n\vec{a}}{m+n}'
+    note: '선분 $AB$를 $m : n$ ($m > 0,\ n > 0$)으로 내분하는 점'
+  - name: 벡터의 크기 (성분)
+    tex: '|\vec{a}| = \sqrt{a_1^2 + a_2^2 + a_3^2}'
+points:
+  - '**위치벡터**: 고정한 점 $O$에 대하여 $\vec{a} = \overrightarrow{OA}$'
+  - '중점의 위치벡터는 $\frac{\vec{a} + \vec{b}}{2}$'
+  - '성분: $\vec{a} = (a_1, a_2, a_3)$. 같을 조건, 합·차·실수배는 성분끼리 계산'
+  - '$A(a_1, a_2, a_3)$, $B(b_1, b_2, b_3)$이면 $\overrightarrow{AB} = (b_1 - a_1,\ b_2 - a_2,\ b_3 - a_3)$'
 order: 7020
 prerequisites: [high/vectors, high/space-coordinates]
 ---

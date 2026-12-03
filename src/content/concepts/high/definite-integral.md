@@ -4,7 +4,22 @@ level: high
 grade: 미적분Ⅰ
 category: 적분
 summary: 연속함수의 그래프와 x축 사이의 넓이에서 출발해 정적분을 정의합니다. x축 아래 부분은 음수로 세며, 구간을 나누어 더하는 등의 성질이 있습니다.
-formula: '\int_a^b f(x)\,dx'
+formula: '\begin{aligned}&\int_b^a f(x)\,dx = -\int_a^b f(x)\,dx \\ &\int_a^b kf(x)\,dx = k\int_a^b f(x)\,dx \\ &\int_a^b \{f(x) \pm g(x)\}\,dx \\ &\quad = \int_a^b f(x)\,dx \pm \int_a^b g(x)\,dx \\ &\int_a^c f(x)\,dx + \int_c^b f(x)\,dx = \int_a^b f(x)\,dx\end{aligned}'
+formulas:
+  - name: 위끝과 아래끝 바꾸기
+    tex: '\int_b^a f(x)\,dx = -\int_a^b f(x)\,dx'
+  - name: 상수배의 정적분
+    tex: '\int_a^b kf(x)\,dx = k\int_a^b f(x)\,dx'
+  - name: 합과 차의 정적분
+    tex: '\begin{aligned}&\int_a^b \{f(x) \pm g(x)\}\,dx \\ &\quad = \int_a^b f(x)\,dx \pm \int_a^b g(x)\,dx\end{aligned}'
+  - name: 적분 구간 나누기
+    tex: '\int_a^c f(x)\,dx + \int_c^b f(x)\,dx = \int_a^b f(x)\,dx'
+    note: '$a, b, c$의 크기 순서와 관계없이 성립'
+points:
+  - '$f(x) \ge 0$이면 $\int_a^b f(x)\,dx$는 곡선과 $x$축, $x = a$, $x = b$로 둘러싸인 넓이'
+  - '일반적으로 ($x$축 위쪽 넓이) − ($x$축 아래쪽 넓이)이므로 음수일 수도 있음'
+  - '$\int_a^a f(x)\,dx = 0$'
+  - '$[a, b]$에서 $m \le f(x) \le M$이면 $m(b-a) \le \int_a^b f(x)\,dx \le M(b-a)$'
 order: 4028
 prerequisites: [high/continuity, high/indefinite-integral]
 ---

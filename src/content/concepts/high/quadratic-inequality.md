@@ -4,7 +4,17 @@ level: high
 grade: 공통수학1
 category: 방정식과 부등식
 summary: 이차부등식의 해는 이차함수의 그래프가 x축보다 위 또는 아래에 있는 x의 범위입니다. 이차방정식의 두 근 α<β를 구하면, a>0일 때 (x−α)(x−β)<0의 해는 α<x<β, >0의 해는 x<α 또는 x>β입니다.
-formula: '(x-\alpha)(x-\beta) < 0 \iff \alpha < x < \beta'
+formula: '\begin{aligned}&(x-\alpha)(x-\beta) < 0 \iff \alpha < x < \beta \\ &(x-\alpha)(x-\beta) > 0 \\ &\iff x < \alpha\text{ 또는 } x > \beta\end{aligned}'
+formulas:
+  - name: 이차부등식의 해 (0보다 작을 때)
+    tex: '(x-\alpha)(x-\beta) < 0 \iff \alpha < x < \beta'
+  - name: 이차부등식의 해 (0보다 클 때)
+    tex: '\begin{aligned}&(x-\alpha)(x-\beta) > 0 \\ &\iff x < \alpha\text{ 또는 } x > \beta\end{aligned}'
+points:
+  - '$a > 0$, $D > 0$이고 두 근이 $\alpha < \beta$일 때. $\ge$, $\le$이면 등호 포함'
+  - '$D = 0$ (중근 $\alpha$): $f(x) > 0$의 해는 $x \neq \alpha$인 모든 실수, $f(x) < 0$은 해가 없음'
+  - '$D < 0$: $f(x) > 0$의 해는 모든 실수, $f(x) < 0$은 해가 없음'
+  - '$a < 0$이면 양변에 $-1$을 곱해 $a > 0$으로 바꾼 뒤(부등호 방향도 바뀜) 풂'
 order: 1028
 prerequisites: [high/quadratic-equation-function, high/linear-inequality-systems]
 ---

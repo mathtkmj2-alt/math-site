@@ -4,7 +4,21 @@ level: high
 grade: 기하
 category: 벡터
 summary: 한 점과 법선벡터가 주어지면 평면이 하나로 정해집니다. 평면 위의 모든 점 P에 대해 법선벡터와 AP의 내적이 0이라는 조건에서 ax + by + cz + d = 0을 얻습니다.
-formula: 'a(x-x_1) + b(y-y_1) + c(z-z_1) = 0'
+formula: '\begin{aligned}&\vec{n} \cdot (\vec{p} - \vec{a}) = 0 \\ &a(x-x_1) + b(y-y_1) + c(z-z_1) = 0 \\ &\cos\theta = \frac{|\vec{n_1} \cdot \vec{n_2}|}{|\vec{n_1}||\vec{n_2}|}\end{aligned}'
+formulas:
+  - name: 평면의 방정식 (벡터)
+    tex: '\vec{n} \cdot (\vec{p} - \vec{a}) = 0'
+  - name: 평면의 방정식 (좌표)
+    tex: 'a(x-x_1) + b(y-y_1) + c(z-z_1) = 0'
+    note: '점 $A(x_1, y_1, z_1)$을 지나고 법선벡터가 $(a, b, c)$'
+  - name: 두 평면이 이루는 각
+    tex: '\cos\theta = \frac{|\vec{n_1} \cdot \vec{n_2}|}{|\vec{n_1}||\vec{n_2}|}'
+    note: '$0 \le \theta \le \frac{\pi}{2}$'
+points:
+  - '**법선벡터** $\vec{n} = (a, b, c)$: 평면에 수직인, 영벡터가 아닌 벡터. 평면은 점 $A(x_1, y_1, z_1)$을 지남'
+  - '전개하면 $ax + by + cz + d = 0$. 이 꼴은 법선벡터가 $(a, b, c)$인 평면'
+  - '두 평면이 수직 $\iff \vec{n_1} \cdot \vec{n_2} = 0$, 평행 $\iff \vec{n_2} = k\vec{n_1}$'
+  - '점과 평면 사이의 거리: $\frac{|ax_1 + by_1 + cz_1 + d|}{\sqrt{a^2 + b^2 + c^2}}$'
 order: 7026
 prerequisites: [high/dot-product, high/vector-line-equation, high/lines-planes-space]
 ---

@@ -4,7 +4,19 @@ level: high
 grade: 확률과 통계
 category: 확률
 summary: 두 사건이 동시에 일어날 확률은 P(A)×P(B|A)입니다. 한 사건이 일어나는지가 다른 사건의 확률에 영향을 주지 않으면 두 사건은 독립이고, 이때 P(A∩B)=P(A)P(B)입니다.
-formula: '\mathrm{P}(A \cap B) = \mathrm{P}(A)\,\mathrm{P}(B \mid A)'
+formula: '\begin{aligned}&\mathrm{P}(A \cap B) = \mathrm{P}(A)\,\mathrm{P}(B \mid A) \\ &A,\ B\text{가 독립} \\ &\iff \mathrm{P}(A \cap B) = \mathrm{P}(A)\,\mathrm{P}(B) \\ &\text{독립이면 } \mathrm{P}(B \mid A) = \mathrm{P}(B)\end{aligned}'
+formulas:
+  - name: 확률의 곱셈정리
+    tex: '\mathrm{P}(A \cap B) = \mathrm{P}(A)\,\mathrm{P}(B \mid A)'
+    note: '$\mathrm{P}(A) > 0$'
+  - name: 두 사건이 독립일 조건
+    tex: '\mathrm{P}(A \cap B) = \mathrm{P}(A)\,\mathrm{P}(B)'
+    note: '$A$, $B$가 독립일 필요충분조건'
+  - name: 독립일 때의 조건부확률
+    tex: '\mathrm{P}(B \mid A) = \mathrm{P}(B)'
+points:
+  - '**독립**: $\mathrm{P}(B \mid A) = \mathrm{P}(B \mid A^C) = \mathrm{P}(B)$. 독립이 아니면 **종속**'
+  - '$A$, $B$가 독립이면 $A$와 $B^C$, $A^C$와 $B^C$도 각각 독립'
 order: 5014
 prerequisites: [high/conditional-probability]
 ---

@@ -4,7 +4,15 @@ level: elementary
 grade: 초5
 category: 다각형의 둘레와 넓이
 summary: 넓이는 한 변이 1 cm인 정사각형이 몇 개 들어가는지로 잽니다. 직사각형의 넓이는 가로 × 세로, 정사각형의 넓이는 한 변 × 한 변입니다.
-formula: '\text{(직사각형의 넓이)} = \text{(가로)} \times \text{(세로)}'
+formula: '\begin{aligned}&\text{(직사각형의 넓이)} = \text{(가로)} \times \text{(세로)} \\ &\text{(정사각형의 넓이)} = \text{(한 변)} \times \text{(한 변)}\end{aligned}'
+formulas:
+  - name: 직사각형의 넓이
+    tex: '\text{(직사각형의 넓이)} = \text{(가로)} \times \text{(세로)}'
+  - name: 정사각형의 넓이
+    tex: '\text{(정사각형의 넓이)} = \text{(한 변)} \times \text{(한 변)}'
+points:
+  - '**넓이**: 평면도형이 차지하는 자리의 크기'
+  - '**1 cm²**: 한 변이 1 cm인 정사각형의 넓이. 넓이는 1 cm²가 몇 개 들어가는지로 나타냄'
 order: 540
 term: 1
 prerequisites: [elementary/quadrilateral-types, elementary/multi-digit-multiplication]

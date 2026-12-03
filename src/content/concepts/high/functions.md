@@ -4,7 +4,18 @@ level: high
 grade: 공통수학2
 category: 함수와 그래프
 summary: 함수는 X의 각 원소에 Y의 원소가 오직 하나씩 대응하는 관계입니다. 서로 다른 원소에 서로 다른 값이 대응하면 일대일함수, 여기에 치역과 공역이 같으면 일대일대응입니다.
-formula: 'x_1 \neq x_2 \Rightarrow f(x_1) \neq f(x_2)'
+formula: '\begin{aligned}&f : X \to Y \\ &x_1 \neq x_2 \Rightarrow f(x_1) \neq f(x_2)\end{aligned}'
+formulas:
+  - name: 함수
+    tex: 'f : X \to Y'
+  - name: 일대일함수의 조건
+    tex: 'x_1 \neq x_2 \Rightarrow f(x_1) \neq f(x_2)'
+points:
+  - '**함수**: $X$의 각 원소에 $Y$의 원소가 오직 하나씩 대응'
+  - '$X$는 **정의역**, $Y$는 **공역**, 함숫값 전체의 집합은 **치역** (공역의 부분집합)'
+  - '**일대일함수**: 위의 일대일함수의 조건을 만족하는 함수. **일대일대응**: 일대일함수이면서 치역 = 공역'
+  - '**항등함수**: $f(x) = x$. **상수함수**: 모든 원소에 같은 값 하나가 대응'
+  - '정의역·공역이 같고 모든 $x$에서 $f(x) = g(x)$이면 $f = g$'
 order: 2030
 prerequisites: [high/sets, middle/linear-function]
 ---

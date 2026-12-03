@@ -4,7 +4,17 @@ level: elementary
 grade: 초2
 category: 길이 재기
 summary: 누구나 같은 길이로 알아들을 수 있도록 1cm, 1m 같은 약속된 단위로 길이를 잽니다. 100cm는 1m입니다.
-formula: '1\,\text{m} = 100\,\text{cm}'
+formula: '\begin{aligned}&1\,\text{m} = 100\,\text{cm} \\ &130\,\text{cm} = 1\,\text{m}\ 30\,\text{cm}\end{aligned}'
+formulas:
+  - name: m와 cm의 관계
+    tex: '1\,\text{m} = 100\,\text{cm}'
+  - name: 몇 m 몇 cm로 나타내기
+    tex: '130\,\text{cm} = 1\,\text{m}\ 30\,\text{cm}'
+points:
+  - '**1 cm**: 자의 큰 눈금 한 칸의 길이. 사람마다 같도록 약속한 단위'
+  - '자로 재기: 한쪽 끝을 **눈금 0**에 맞추고 다른 쪽 끝의 눈금을 읽음'
+  - '끝이 눈금 사이에 있으면 가까운 쪽 눈금을 읽고 **약**을 붙임'
+  - '길이의 덧셈·뺄셈: m는 m끼리, cm는 cm끼리 (100 cm = 1 m)'
 order: 266
 term: 2
 also: [{grade: 초2, term: 1, category: 길이 재기, order: 231}]

@@ -4,7 +4,19 @@ level: high
 grade: 미적분Ⅱ
 category: 수열의 극한
 summary: 등비수열 rⁿ은 -1 < r ≤ 1일 때만 수렴합니다. |r| < 1이면 0, r = 1이면 1로 수렴하고, 나머지는 발산합니다.
-formula: '\lim_{n\to\infty} r^n = 0 \quad (|r| < 1)'
+formula: '\begin{aligned}&\lim_{n\to\infty} r^n = 0 \quad (-1 < r < 1) \\ &\lim_{n\to\infty} r^n = 1 \quad (r = 1) \\ &r > 1\text{이면 } \infty\text{로 발산, } r \le -1\text{이면 진동}\end{aligned}'
+formulas:
+  - name: 0으로 수렴
+    tex: '\lim_{n\to\infty} r^n = 0'
+    note: '$-1 < r < 1$'
+  - name: 1로 수렴
+    tex: '\lim_{n\to\infty} r^n = 1'
+    note: '$r = 1$'
+  - name: 발산
+    tex: 'r > 1\text{이면 } \infty\text{로 발산, } r \le -1\text{이면 진동}'
+points:
+  - '$\{r^n\}$이 수렴하기 위한 필요충분조건은 $-1 < r \le 1$'
+  - '$\{ar^{n-1}\}$은 $a = 0$이면 0으로 수렴, $a \neq 0$이면 $-1 < r \le 1$일 때만 수렴'
 order: 6002
 prerequisites: [high/sequence-limits, high/geometric-sequence]
 ---

@@ -4,7 +4,19 @@ level: elementary
 grade: 초2
 category: 곱셈
 summary: 같은 수를 여러 번 더하는 것을 곱셈으로 간단히 나타냅니다. 곱셈구구는 한 자리 수끼리의 곱을 모아 놓은 것으로, 단마다 곱이 그 단의 수만큼 커집니다.
-formula: '4 + 4 + 4 = 4 \times 3 = 12'
+formula: '\begin{aligned}&4 + 4 + 4 = 4 \times 3 = 12 \\ &3 \times 4 = 4 \times 3 \\ &1 \times 6 = 6,\ \ 0 \times 5 = 0\end{aligned}'
+formulas:
+  - name: 곱셈의 뜻
+    tex: '4 + 4 + 4 = 4 \times 3 = 12'
+  - name: 곱하는 순서 바꾸기
+    tex: '3 \times 4 = 4 \times 3'
+  - name: 1과 0의 곱
+    tex: '1 \times 6 = 6,\ \ 0 \times 5 = 0'
+points:
+  - '**곱셈**: 같은 수를 여러 번 더한 것. $4 \times 3$은 4의 3배'
+  - '곱셈구구의 각 단은 곱이 그 단의 수만큼씩 커짐'
+  - '곱하는 순서를 바꾸어도 곱은 같음'
+  - '1과 어떤 수의 곱은 그 수, 0과 어떤 수의 곱은 0'
 order: 240
 term: 1
 also: [{grade: 초2, term: 2, category: 곱셈구구, order: 265}]

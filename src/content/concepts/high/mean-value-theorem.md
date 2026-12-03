@@ -4,7 +4,16 @@ level: high
 grade: 미적분Ⅰ
 category: 미분
 summary: 닫힌구간에서 연속이고 열린구간에서 미분가능한 함수는, 양 끝을 이은 직선의 기울기와 같은 접선의 기울기를 갖는 점이 구간 안에 반드시 있습니다.
-formula: '\frac{f(b) - f(a)}{b - a} = f''(c)'
+formula: '\begin{aligned}&f(a) = f(b) \Rightarrow f''(c) = 0 \\ &\frac{f(b) - f(a)}{b - a} = f''(c)\end{aligned}'
+formulas:
+  - name: 롤의 정리
+    tex: 'f(a) = f(b) \Rightarrow f''(c) = 0'
+  - name: 평균값 정리
+    tex: '\frac{f(b) - f(a)}{b - a} = f''(c)'
+points:
+  - '조건: $f(x)$가 $[a, b]$에서 연속, $(a, b)$에서 미분가능. 이때 $c$가 $(a, b)$에 적어도 하나 존재'
+  - '두 점을 이은 직선과 평행한 접선이 그 사이에 있다는 뜻'
+  - '열린구간에서 항상 $f''(x) = 0$이면 $f(x)$는 상수함수'
 order: 4016
 prerequisites: [high/ivt-evt, high/tangent-line]
 ---

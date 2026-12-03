@@ -4,7 +4,19 @@ level: elementary
 grade: 초4
 category: 평면도형의 이동
 summary: 도형을 밀면 위치만 바뀌고, 뒤집으면 왼쪽과 오른쪽 또는 위와 아래가 서로 바뀌며, 돌리면 돌린 방향과 각도에 따라 위쪽이 가리키는 방향이 바뀝니다. 어떻게 움직여도 모양과 크기는 그대로입니다.
-formula: '\text{시계 방향 } 90^\circ = \text{시계 반대 방향 } 270^\circ'
+formula: '\begin{aligned}&\text{시계 방향 } 90^\circ = \text{시계 반대 방향 } 270^\circ \\ &\text{시계 방향 } 180^\circ = \text{시계 반대 방향 } 180^\circ \\ &360^\circ\text{ 돌리기, 두 번 뒤집기} \to \text{처음 모양}\end{aligned}'
+formulas:
+  - name: 90° 돌리기와 270° 돌리기
+    tex: '\text{시계 방향 } 90^\circ = \text{시계 반대 방향 } 270^\circ'
+  - name: 180° 돌리기
+    tex: '\text{시계 방향 } 180^\circ = \text{시계 반대 방향 } 180^\circ'
+  - name: 처음 모양이 되는 움직임
+    tex: '360^\circ\text{ 돌리기, 두 번 뒤집기} \to \text{처음 모양}'
+points:
+  - '**밀기**: 위치만 바뀌고 모양과 방향은 그대로'
+  - '**뒤집기**: 왼쪽·오른쪽으로 뒤집으면 좌우가, 위쪽·아래쪽으로 뒤집으면 상하가 바뀜'
+  - '**돌리기**: 시계 방향으로 $90^\circ$ 돌리면 위쪽 부분이 오른쪽으로 감'
+  - '뒤집기와 돌리기는 결과가 다른 움직임'
 order: 424
 term: 1
 prerequisites: [elementary/angle-measure]

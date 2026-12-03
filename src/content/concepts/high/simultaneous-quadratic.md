@@ -4,7 +4,15 @@ level: high
 grade: 공통수학1
 category: 방정식과 부등식
 summary: 미지수가 2개인 연립이차방정식은 일차식을 한 문자에 대해 풀어 대입하거나, 인수분해되는 이차식을 두 개의 일차식으로 나누어 풉니다. 결국 한 문자에 대한 이차방정식으로 바꾸는 것이 핵심입니다.
-formula: '\begin{cases} x - y = 1 \\ x^2 + y^2 = 13 \end{cases}'
+formula: '\begin{cases} \text{일차} \\ \text{이차} \end{cases} \to \text{대입하여 이차방정식 하나로}'
+formulas:
+  - name: 일차방정식과 이차방정식의 연립 풀이
+    tex: '\begin{cases} \text{일차} \\ \text{이차} \end{cases} \to \text{대입하여 이차방정식 하나로}'
+points:
+  - '**연립이차방정식**: 미지수가 2개이고 가장 높은 차수가 이차인 연립방정식'
+  - '일차 + 이차: 일차방정식을 한 문자에 대해 풀어 이차방정식에 대입'
+  - '이차 + 이차: 인수분해되는 식을 (일차식)(일차식) = 0으로 바꾸고, 각 일차식을 다른 식과 연립'
+  - '목표는 문자 하나를 없애 한 문자에 대한 이차방정식으로 만드는 것'
 order: 1024
 prerequisites: [middle/simultaneous-equations, middle/factorization, high/discriminant]
 ---

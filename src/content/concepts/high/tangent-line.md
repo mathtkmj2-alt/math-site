@@ -5,6 +5,11 @@ grade: 미적분Ⅰ
 category: 미분
 summary: 곡선 y=f(x) 위의 점 (a, f(a))에서의 접선은 기울기가 f'(a)이고 그 점을 지나는 직선입니다. 접점을 모를 때는 접점을 (t, f(t))로 놓고 구합니다.
 formula: 'y - f(a) = f''(a)(x - a)'
+formulas:
+  - name: 접선의 방정식
+    tex: 'y - f(a) = f''(a)(x - a)'
+points:
+  - '곡선 $y = f(x)$ 위의 점 $(a, f(a))$에서의 접선. 기울기는 미분계수 $f''(a)$'
 order: 4014
 prerequisites: [high/polynomial-derivatives, high/line-equation]
 ---

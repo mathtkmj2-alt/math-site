@@ -4,7 +4,17 @@ level: high
 grade: 미적분Ⅰ
 category: 적분
 summary: 속도를 적분하면 위치의 변화량이 나옵니다. 실제로 움직인 거리는 방향이 바뀐 것까지 생각해야 하므로 속도의 절댓값을 적분합니다.
-formula: 's = \int_a^b |v(t)|\,dt'
+formula: '\begin{aligned}&x(t) = x(a) + \int_a^t v(s)\,ds \\ &x(b) - x(a) = \int_a^b v(t)\,dt \\ &s = \int_a^b |v(t)|\,dt\end{aligned}'
+formulas:
+  - name: '시각 $t$에서의 위치'
+    tex: 'x(t) = x(a) + \int_a^t v(s)\,ds'
+  - name: 위치의 변화량
+    tex: 'x(b) - x(a) = \int_a^b v(t)\,dt'
+  - name: 움직인 거리
+    tex: 's = \int_a^b |v(t)|\,dt'
+points:
+  - '속도가 $v(t)$인 점이 수직선 위를 움직일 때, 시각 $t$의 위치를 $x(t)$라 함'
+  - '위치의 변화량은 $v(t)$를 그대로, 움직인 거리 $s$는 $|v(t)|$를 적분'
 order: 4034
 prerequisites: [high/velocity-acceleration, high/fundamental-theorem]
 ---

@@ -5,6 +5,18 @@ grade: 중2
 category: 확률
 summary: 두 사건이 동시에 일어나지 않으면 경우의 수를 더하고(합의 법칙), 두 사건이 잇달아 함께 일어나면 경우의 수를 곱합니다(곱의 법칙).
 formula: '\text{합의 법칙: } m + n, \quad \text{곱의 법칙: } m \times n'
+formulas:
+  - name: 합의 법칙
+    tex: 'm + n'
+    note: '사건 $A$ 또는 $B$가 일어나는 경우의 수 ($A$, $B$가 동시에 일어나지 않을 때)'
+  - name: 곱의 법칙
+    tex: 'm \times n'
+    note: '사건 $A$와 $B$가 동시에 일어나는 경우의 수 ($A$의 각 경우마다 $B$가 $n$가지)'
+points:
+  - '**사건**: 반복할 수 있는 실험·관찰의 결과'
+  - '**경우의 수**: 사건이 일어나는 가짓수'
+  - '사건 $A$, $B$가 일어나는 경우의 수를 각각 $m$, $n$이라 함'
+  - '표, 순서쌍, 나뭇가지 그림으로 **빠짐없이, 중복 없이** 셈'
 order: 238
 prerequisites: [elementary/multiplication-table]
 ---

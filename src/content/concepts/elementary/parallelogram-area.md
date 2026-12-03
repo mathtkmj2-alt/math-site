@@ -5,6 +5,13 @@ grade: 초5
 category: 다각형의 둘레와 넓이
 summary: 평행사변형의 넓이는 밑변과 높이를 곱한 값입니다. 한쪽을 잘라 옮기면 직사각형이 되기 때문입니다.
 formula: '\text{(평행사변형의 넓이)} = \text{(밑변)} \times \text{(높이)}'
+formulas:
+  - name: 평행사변형의 넓이
+    tex: '\text{(평행사변형의 넓이)} = \text{(밑변)} \times \text{(높이)}'
+points:
+  - '**밑변**: 평행한 두 변 중 한 변'
+  - '**높이**: 평행한 두 변 사이의 거리. 기울어진 변의 길이는 높이가 아님'
+  - '잘라서 옮기면 가로 = 밑변, 세로 = 높이인 직사각형이 됨'
 order: 541
 term: 1
 prerequisites: [elementary/rectangle-area]

@@ -5,6 +5,15 @@ grade: 대수
 category: 수열
 summary: 첫째항부터 제n항까지의 합 S_n을 알면 a_n = S_n - S_(n-1)로 일반항을 구할 수 있습니다. 단, 이 식은 n ≥ 2에서만 쓸 수 있고 첫째항은 a_1 = S_1로 따로 구합니다.
 formula: 'a_1 = S_1,\quad a_n = S_n - S_{n-1}\ (n \ge 2)'
+formulas:
+  - name: 첫째항
+    tex: 'a_1 = S_1'
+  - name: 수열의 합과 일반항의 관계
+    tex: 'a_n = S_n - S_{n-1}'
+    note: '$n \ge 2$'
+points:
+  - '$S_n$은 첫째항부터 제$n$항까지의 합'
+  - '$a_1 = S_1$이 $S_n - S_{n-1}$에 $n = 1$을 넣은 값과 다를 수 있으니 따로 확인'
 order: 3036
 prerequisites: [high/arithmetic-series-sum, high/geometric-series-sum]
 ---

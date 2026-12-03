@@ -4,7 +4,19 @@ level: middle
 grade: 중3
 category: 통계
 summary: 두 변량의 순서쌍을 좌표평면에 점으로 찍은 그림이 산점도입니다. 점들이 놓인 모양을 보고 양의 상관관계, 음의 상관관계, 상관관계가 없음을 판단합니다.
-formula: '\text{오른쪽 위로 모임} \Rightarrow \text{양의 상관관계}'
+formula: '\text{양의 상관관계} \nearrow \qquad \text{음의 상관관계} \searrow'
+formulas:
+  - name: 양의 상관관계
+    tex: '\nearrow'
+  - name: 음의 상관관계
+    tex: '\searrow'
+points:
+  - '**산점도**: 두 변량의 순서쌍 $(x, y)$를 좌표평면 위에 점으로 나타낸 그림'
+  - '**상관관계**: 한 변량이 변할 때 다른 변량도 대체로 일정한 경향으로 변하는 관계'
+  - '**양의 상관관계**: $x$가 커지면 $y$도 대체로 커짐 (점들이 오른쪽 위로 향하는 직선 주변)'
+  - '**음의 상관관계**: $x$가 커지면 $y$는 대체로 작아짐 (점들이 오른쪽 아래로 향하는 직선 주변)'
+  - '**상관관계가 없음**: 뚜렷한 경향이 없음'
+  - '점들이 한 직선에 가까이 모일수록 상관관계가 **강하고**, 넓게 흩어질수록 **약함**'
 order: 334
 prerequisites: [middle/coordinate-plane, middle/linear-function]
 ---

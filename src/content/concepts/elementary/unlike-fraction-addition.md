@@ -5,6 +5,13 @@ grade: 초5
 category: 분수의 덧셈과 뺄셈
 summary: 분모가 다른 분수는 통분해서 조각의 크기를 같게 만든 다음, 분자끼리 더하거나 뺍니다.
 formula: '\dfrac{1}{2} + \dfrac{1}{3} = \dfrac{3}{6} + \dfrac{2}{6} = \dfrac{5}{6}'
+formulas:
+  - name: 분모가 다른 분수의 덧셈
+    tex: '\dfrac{1}{2} + \dfrac{1}{3} = \dfrac{3}{6} + \dfrac{2}{6} = \dfrac{5}{6}'
+points:
+  - '① 두 분수를 **통분**하여 분모를 같게 만듦'
+  - '② 분모는 그대로 두고 **분자끼리** 더하거나 뺌'
+  - '③ 약분할 수 있으면 약분하고, 가분수는 필요하면 대분수로'
 order: 532
 term: 1
 prerequisites: [elementary/like-fraction-addition, elementary/reduce-common-denominator]

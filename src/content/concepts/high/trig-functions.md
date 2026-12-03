@@ -4,7 +4,20 @@ level: high
 grade: 대수
 category: 삼각함수
 summary: 원 위의 점의 좌표로 사인, 코사인, 탄젠트를 모든 각에 대해 정의합니다. 피타고라스 정리에서 sin²θ + cos²θ = 1이 나옵니다.
-formula: '\sin^2\theta + \cos^2\theta = 1,\quad \tan\theta = \frac{\sin\theta}{\cos\theta}'
+formula: '\begin{aligned}&\sin\theta = \frac{y}{r},\ \cos\theta = \frac{x}{r},\ \tan\theta = \frac{y}{x} \\ &\sin^2\theta + \cos^2\theta = 1,\quad \tan\theta = \frac{\sin\theta}{\cos\theta}\end{aligned}'
+formulas:
+  - name: 삼각함수의 정의
+    tex: '\sin\theta = \frac{y}{r},\ \cos\theta = \frac{x}{r},\ \tan\theta = \frac{y}{x}'
+  - name: 사인과 코사인의 관계
+    tex: '\sin^2\theta + \cos^2\theta = 1'
+  - name: 탄젠트와 사인·코사인의 관계
+    tex: '\tan\theta = \frac{\sin\theta}{\cos\theta}'
+points:
+  - '$P(x, y)$는 반지름 $r$인 원과 각 $\theta$의 동경의 교점. $\tan\theta$는 $x \neq 0$일 때 정의'
+  - '부호: 제1사분면 모두 $+$, 제2사분면 $\sin$만 $+$, 제3사분면 $\tan$만 $+$, 제4사분면 $\cos$만 $+$'
+  - '$2n\pi + \theta$: 세 삼각함수 값이 모두 같음 ($n$은 정수)'
+  - '$\sin(-\theta) = -\sin\theta$, $\cos(-\theta) = \cos\theta$, $\tan(-\theta) = -\tan\theta$'
+  - '$\sin(\pi + \theta) = -\sin\theta$, $\cos(\pi + \theta) = -\cos\theta$, $\tan(\pi + \theta) = \tan\theta$'
 order: 3018
 prerequisites: [high/radian, middle/trig-ratios]
 ---

@@ -4,7 +4,18 @@ level: high
 grade: 확률과 통계
 category: 통계
 summary: 어떤 구간의 모든 실수 값을 가질 수 있는 확률변수를 연속확률변수라 합니다. 그 확률은 확률밀도함수의 그래프와 x축 사이의 넓이로 나타내고, 전체 넓이는 1입니다.
-formula: '\mathrm{P}(X = a) = 0,\ \text{전체 넓이} = 1'
+formula: '\begin{aligned}&f(x) \ge 0,\ \text{전체 넓이} = 1 \\ &\mathrm{P}(a \le X \le b) = (a\text{부터 } b\text{까지 넓이}) \\ &\mathrm{P}(X = a) = 0\end{aligned}'
+formulas:
+  - name: 확률밀도함수의 조건
+    tex: 'f(x) \ge 0,\ \text{전체 넓이} = 1'
+  - name: 구간의 확률
+    tex: '\mathrm{P}(a \le X \le b) = (a\text{부터 } b\text{까지 넓이})'
+  - name: 한 점의 확률
+    tex: '\mathrm{P}(X = a) = 0'
+points:
+  - '**연속확률변수**: 어떤 범위의 모든 실수 값을 가질 수 있는 확률변수'
+  - '**확률밀도함수** $f(x)$ ($\alpha \le x \le \beta$): 그래프와 $x$축 사이의 넓이로 확률을 나타내는 함수'
+  - '따라서 $\mathrm{P}(a \le X \le b) = \mathrm{P}(a < X < b)$'
 order: 5022
 prerequisites: [high/discrete-random-variable, middle/histogram]
 ---

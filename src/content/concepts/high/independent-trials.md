@@ -4,7 +4,14 @@ level: high
 grade: 확률과 통계
 category: 확률
 summary: 확률이 p인 사건이 매번 독립인 시행을 n번 반복할 때 그 사건이 정확히 r번 일어날 확률은 nCr p^r (1−p)^(n−r)입니다. 일어나는 자리를 고르는 방법 nCr가지가 모두 같은 확률을 갖기 때문입니다.
-formula: '{}_n\mathrm{C}_r\, p^r (1-p)^{n-r}'
+formula: '{}_n\mathrm{C}_r\, p^r q^{n-r}\ \ (q = 1 - p)'
+formulas:
+  - name: 독립시행의 확률
+    tex: '{}_n\mathrm{C}_r\, p^r q^{n-r}'
+    note: '$q = 1 - p$'
+points:
+  - '**독립시행**: 각 시행의 결과가 다른 시행의 결과에 영향을 주지 않는 반복 시행'
+  - '한 번에 사건 $A$가 일어날 확률이 $p$일 때, $n$번 중 **정확히 $r$번** 일어날 확률 ($r = 0, 1, \cdots, n$)'
 order: 5016
 prerequisites: [high/independence, high/combinations]
 ---

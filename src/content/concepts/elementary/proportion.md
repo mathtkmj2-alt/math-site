@@ -4,7 +4,20 @@ level: elementary
 grade: 초6
 category: 비례식과 비례배분
 summary: 비율이 같은 두 비를 등호로 나타낸 식을 비례식이라고 합니다. 비례식에서 외항의 곱과 내항의 곱은 같고, 전체를 주어진 비로 나누는 것을 비례배분이라고 합니다.
-formula: '2 : 3 = 4 : 6 \;\Rightarrow\; 2 \times 6 = 3 \times 4'
+formula: '\begin{aligned}&2 : 3 = 4 : 6 \\ &\text{(외항의 곱)} = \text{(내항의 곱)} \\ &\text{(가의 몫)} = \text{(전체)} \times \dfrac{\text{가}}{\text{가} + \text{나}}\end{aligned}'
+formulas:
+  - name: 비례식
+    tex: '2 : 3 = 4 : 6'
+  - name: 비례식의 성질
+    tex: '\text{(외항의 곱)} = \text{(내항의 곱)}'
+  - name: 비례배분
+    tex: '\text{(가의 몫)} = \text{(전체)} \times \dfrac{\text{가}}{\text{가} + \text{나}}'
+    note: '전체를 가 : 나로 나눌 때'
+points:
+  - '**비의 성질**: 전항과 후항에 0이 아닌 같은 수를 곱하거나 나누어도 비율은 같음'
+  - '**비례식**: 비율이 같은 두 비를 등호로 나타낸 식. 바깥쪽 두 항이 **외항**, 안쪽 두 항이 **내항**'
+  - '**비례배분**: 전체를 주어진 비로 나누는 것 (가 : 나로 나눔)'
+  - '소수·분수의 비는 10배, 100배나 분모의 공배수를 곱해 간단한 자연수의 비로'
 order: 674
 term: 2
 prerequisites: [elementary/ratio-percent, elementary/reduce-common-denominator]

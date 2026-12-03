@@ -4,7 +4,20 @@ level: high
 grade: 미적분Ⅱ
 category: 수열의 극한
 summary: 급수의 합은 부분합 Sₙ의 극한으로 정의합니다. 등비급수는 |r| < 1일 때만 수렴하고, 그 합은 a/(1-r)입니다.
-formula: '\sum_{n=1}^{\infty} ar^{n-1} = \frac{a}{1-r} \ (|r|<1)'
+formula: '\begin{aligned}&\sum_{n=1}^{\infty} ar^{n-1} = \frac{a}{1-r} \ (|r|<1) \\ &|r| \ge 1\text{이면 발산} \\ &\sum_{n=1}^{\infty} a_n\text{이 수렴} \Rightarrow \lim_{n\to\infty} a_n = 0\end{aligned}'
+formulas:
+  - name: 등비급수의 합
+    tex: '\sum_{n=1}^{\infty} ar^{n-1} = \frac{a}{1-r}'
+    note: '$|r| < 1$'
+  - name: 등비급수의 발산
+    tex: '|r| \ge 1\text{이면 발산}'
+  - name: 급수와 일반항의 관계
+    tex: '\sum_{n=1}^{\infty} a_n\text{이 수렴} \Rightarrow \lim_{n\to\infty} a_n = 0'
+points:
+  - '**급수**: 수열의 각 항을 덧셈 기호로 연결한 식. 급수의 합은 부분합 $S_n$의 극한'
+  - '$\lim S_n = S$ (실수)이면 **수렴**, 수열 $\{S_n\}$이 발산하면 **발산**'
+  - '등비급수는 첫째항 $a \neq 0$일 때'
+  - '$\lim a_n \neq 0$이면 급수는 발산. 단, $a_n \to 0$이어도 수렴한다는 보장은 없음'
 order: 6004
 prerequisites: [high/geometric-sequence-limit, high/geometric-series-sum]
 ---
