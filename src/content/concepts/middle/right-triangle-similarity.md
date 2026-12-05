@@ -21,7 +21,16 @@ points:
   - '세 삼각형은 모두 **AA 닮음** (직각 + 공통인 한 각)'
   - '외우는 요령: "변의 제곱 = 그 변에 붙은 빗변 조각 × 빗변 전체", "수선의 제곱 = 빗변 두 조각의 곱"'
   - '처음 두 식을 더하면 피타고라스 정리 $\overline{AB}^2 + \overline{AC}^2 = \overline{BC}^2$이 나옴'
-order: 229
+order: 237
+figure: |
+  point A 3.2 4.66 n
+  point B 0 0
+  point C 10 0
+  point H 3.2 0 s
+  poly A-B-C
+  seg A-H
+  right B A C
+  right A H C
 prerequisites: [middle/triangle-similarity]
 ---
 
@@ -67,6 +76,31 @@ $$
 
 **1단계. $\triangle ABC \backsim \triangle HBA$**
 
+```figure
+caption 위: △ABC, 아래: △HBA — ∠B 공통
+size 260 290
+point A 3.2 4.66 n
+point B 0 0 sw
+point C 10 0 se
+point H 3.2 0 s
+point A2 3.2 -2.74 n "A"
+point B2 0 -7.4 sw "B"
+point C2 10 -7.4 se "C"
+point H2 3.2 -7.4 s "H"
+fill A-B-C 1
+fill H2-B2-A2 2
+poly A-B-C
+seg A-H
+poly A2-B2-C2
+seg A2-H2
+right B A C
+right A H C
+right B2 A2 C2
+right A2 H2 C2
+angle C B A 1
+angle C2 B2 A2 1
+```
+
 $\angle BAC = \angle BHA = 90^\circ$이고 $\angle B$는 공통이므로 **AA 닮음**입니다. 대응하는 꼭짓점은 $A \leftrightarrow H$, $B \leftrightarrow B$, $C \leftrightarrow A$이므로
 
 $$
@@ -76,6 +110,31 @@ $$
 외항의 곱과 내항의 곱이 같으므로 $\overline{AB}^2 = \overline{BH} \cdot \overline{BC}$입니다.
 
 **2단계. $\triangle ABC \backsim \triangle HAC$**
+
+```figure
+caption 위: △ABC, 아래: △HAC — ∠C 공통
+size 260 290
+point A 3.2 4.66 n
+point B 0 0 sw
+point C 10 0 se
+point H 3.2 0 s
+point A2 3.2 -2.74 n "A"
+point B2 0 -7.4 sw "B"
+point C2 10 -7.4 se "C"
+point H2 3.2 -7.4 s "H"
+fill A-B-C 1
+fill H2-A2-C2 2
+poly A-B-C
+seg A-H
+poly A2-B2-C2
+seg A2-H2
+right B A C
+right A H C
+right B2 A2 C2
+right A2 H2 C2
+angle A C B 2
+angle A2 C2 B2 2
+```
 
 $\angle BAC = \angle AHC = 90^\circ$이고 $\angle C$는 공통이므로 **AA 닮음**입니다. 대응은 $A \leftrightarrow H$, $B \leftrightarrow A$, $C \leftrightarrow C$이므로
 
@@ -87,6 +146,31 @@ $$
 
 **3단계. $\triangle HBA \backsim \triangle HAC$**
 
+```figure
+caption 위: △HBA, 아래: △HAC — ∠BAH = ∠C
+size 260 290
+point A 3.2 4.66 n
+point B 0 0 sw
+point C 10 0 se
+point H 3.2 0 s
+point A2 3.2 -2.74 n "A"
+point B2 0 -7.4 sw "B"
+point C2 10 -7.4 se "C"
+point H2 3.2 -7.4 s "H"
+fill H-B-A 1
+fill H2-A2-C2 2
+poly A-B-C
+seg A-H
+poly A2-B2-C2
+seg A2-H2
+right B A C
+right A H C
+right B2 A2 C2
+right A2 H2 C2
+angle B A H 2
+angle A2 C2 B2 2
+```
+
 1, 2단계에서 두 삼각형이 모두 $\triangle ABC$와 닮음이므로 서로 닮음입니다. 각으로 직접 확인하면, $\angle BAH = 90^\circ - \angle B = \angle C$입니다. 대응은 $H \leftrightarrow H$, $B \leftrightarrow A$, $A \leftrightarrow C$이므로
 
 $$
@@ -96,6 +180,20 @@ $$
 따라서 $\overline{AH}^2 = \overline{BH} \cdot \overline{CH}$입니다.
 
 **4단계. 넓이로 구하는 수선의 길이**
+
+```figure
+caption 밑변 AB와 높이 AC, 또는 밑변 BC와 높이 AH
+size 260 150
+point A 3.2 4.66 n
+point B 0 0 sw
+point C 10 0 se
+point H 3.2 0 s
+fill A-B-C 3
+poly A-B-C
+thick A-H
+right B A C
+right A H C
+```
 
 $\triangle ABC$의 넓이를 두 가지로 구합니다. 밑변을 $\overline{AB}$로 보면 높이는 $\overline{AC}$이고, 밑변을 $\overline{BC}$로 보면 높이는 $\overline{AH}$이므로
 
@@ -117,28 +215,3 @@ $$
 $$
 
 이것은 피타고라스 정리를 닮음으로 증명하는 방법이기도 합니다.
-
-## 예시
-
-**예 1.** $\overline{BH} = 4$, $\overline{CH} = 9$일 때
-
-$$
-\begin{aligned}
-\overline{AH}^2 &= 4 \times 9 = 36 &\Rightarrow\ \overline{AH} &= 6 \\
-\overline{AB}^2 &= 4 \times 13 = 52 &\Rightarrow\ \overline{AB} &= 2\sqrt{13} \\
-\overline{AC}^2 &= 9 \times 13 = 117 &\Rightarrow\ \overline{AC} &= 3\sqrt{13}
-\end{aligned}
-$$
-
-**예 2.** $\overline{AB} = 6$, $\overline{AC} = 8$일 때, 피타고라스 정리로 $\overline{BC} = 10$이고
-
-$$
-\overline{AH} = \frac{\overline{AB} \cdot \overline{AC}}{\overline{BC}} = \frac{6 \times 8}{10} = \frac{24}{5}
-$$
-
-또 $\overline{BH} = \dfrac{\overline{AB}^2}{\overline{BC}} = \dfrac{36}{10} = \dfrac{18}{5}$입니다.
-
-## 자주 하는 실수
-
-- 빗변 조각을 반대로 짝짓기: $\overline{AB}^2$에는 $\overline{AB}$에 **붙어 있는** 조각 $\overline{BH}$를 씁니다. $\overline{AB}^2 = \overline{CH} \cdot \overline{BC}$가 아닙니다.
-- 대응하는 꼭짓점을 순서 없이 쓰기: 닮음 기호를 쓸 때는 같은 각끼리 순서를 맞춥니다. $\triangle ABC \backsim \triangle HBA$이지, $\triangle ABC \backsim \triangle BHA$가 아닙니다.

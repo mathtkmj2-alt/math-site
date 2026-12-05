@@ -15,7 +15,7 @@ points:
   - '**곱의 법칙**: $A$가 일어나는 $m$가지 **각각에 대하여** $B$가 $n$가지이면 함께 일어나는 경우의 수는 $m \times n$'
   - '세 개 이상의 사건에도 같은 방식으로 적용'
 order: 1030
-prerequisites: [middle/counting-basics]
+prerequisites: [middle/counting-sum-rule, middle/counting-product-rule]
 ---
 
 ## 개념

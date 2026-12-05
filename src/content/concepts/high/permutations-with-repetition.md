@@ -12,7 +12,7 @@ points:
   - '**중복순열**: 서로 다른 $n$개에서 중복을 허락하여 $r$개를 택해 일렬로 나열하는 것'
   - '같은 것을 여러 번 쓸 수 있으므로 $r > n$이어도 됨'
 order: 5000
-prerequisites: [high/permutations, middle/counting-basics]
+prerequisites: [high/permutations, middle/counting-product-rule]
 ---
 
 ## 개념

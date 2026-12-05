@@ -31,7 +31,12 @@ h2 { margin-top: 2em; padding-bottom: .3em; border-bottom: 1px solid var(--line)
 .level-card.middle { border-left-color: var(--middle) !important; }
 .level-card.high { border-left-color: var(--high) !important; }
 .term-title { font-size: 1.45rem; }
-.concept-group h3 { margin: 1.4em 0 .6em; font-size: 1.05rem; color: var(--muted); }
+.concept-group summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: .8em 2px; }
+.concept-group summary::-webkit-details-marker { display: none; }
+.concept-group summary::after { content: ''; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; margin-right: 6px; }
+.concept-group[open] summary::after { transform: rotate(-135deg); }
+.concept-group h3 { margin: 0; font-size: 1.05rem; color: var(--fg); }
+.concept-group[open] > .card-list { margin-bottom: 1em; }
 .meta { color: var(--muted); font-size: .9rem; }
 .key-points { margin: 8px 0 0; padding-left: 1.2em; line-height: 1.75; }
 .key-points li + li { margin-top: 2px; }

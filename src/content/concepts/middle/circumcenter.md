@@ -2,101 +2,158 @@
 title: 삼각형의 외심
 level: middle
 grade: 중2
-category: 도형의 성질
-summary: 삼각형의 세 변의 수직이등분선은 한 점에서 만나고, 이 점(외심)에서 세 꼭짓점까지의 거리는 모두 같습니다. 외심은 외접원의 중심입니다.
-formula: '\begin{aligned}&\overline{OA} = \overline{OB} = \overline{OC} \\ &\angle BOC = 2\angle A\end{aligned}'
+category: 삼각형의 성질
+summary: 삼각형의 세 꼭짓점을 지나는 원이 외접원이고, 그 중심이 외심입니다. 외심은 세 변의 수직이등분선의 교점이며, 세 꼭짓점까지의 거리가 모두 같습니다.
+formula: '\begin{aligned}&\overline{OA} = \overline{OB} = \overline{OC} \\ &R = \frac{1}{2} \times (\text{빗변의 길이})\end{aligned}'
 formulas:
   - name: 외심에서 세 꼭짓점까지의 거리
     tex: '\overline{OA} = \overline{OB} = \overline{OC}'
-  - name: 외심과 중심각
-    tex: '\angle BOC = 2\angle A'
-    note: '외심이 삼각형의 내부에 있을 때'
+    note: '점 $O$가 $\triangle ABC$의 외심일 때 (외접원의 반지름)'
+  - name: 직각삼각형의 외접원의 반지름
+    tex: 'R = \frac{1}{2} \times (\text{빗변의 길이})'
+    note: '직각삼각형의 외심은 빗변의 중점'
 points:
-  - '**외심** $O$: 외접원의 중심 = 세 변의 수직이등분선의 교점'
-  - '외심에서 세 꼭짓점까지의 거리는 같음 (외접원의 반지름)'
-  - '위치: 예각삼각형은 **내부**, 직각삼각형은 **빗변의 중점**, 둔각삼각형은 **외부**'
-  - '직각삼각형의 외접원의 반지름은 빗변의 길이의 절반'
-order: 218
-prerequisites: [middle/triangle-congruence, middle/isosceles-triangle]
+  - '**외접**: 다각형의 모든 꼭짓점이 한 원 위에 있을 때 원이 다각형에 외접한다고 함'
+  - '**외접원**: 삼각형의 세 꼭짓점을 지나는 원, **외심**: 외접원의 중심 $O$'
+  - '외심 = 세 변의 **수직이등분선**의 교점 = 세 **꼭짓점**에 이르는 거리가 같은 점'
+  - '외심의 위치: 예각삼각형은 **내부**, 직각삼각형은 **빗변의 중점**, 둔각삼각형은 **외부**'
+  - '$\triangle OAB$, $\triangle OBC$, $\triangle OCA$는 모두 이등변삼각형이고, $\triangle OAD \equiv \triangle OBD$, $\triangle OBE \equiv \triangle OCE$, $\triangle OCF \equiv \triangle OAF$ (RHS 합동)'
+  - '이등변삼각형의 외심은 **꼭지각의 이등분선** 위에 있음'
+order: 220
+figure: |
+  size 300 260
+  point A 5 12 n
+  point B 0 0 sw
+  point C 14 0 se
+  point D 2.5 6 nw
+  point E 7 0 s
+  point F 9.5 6 ne
+  point O 7 4.125 w dot
+  poly A-B-C
+  circle O through A
+  dash O-D O-E O-F
+  right A D O
+  right C E O
+  right C F O
+  seg O-A O-B O-C
+  ticks 1 O-A O-B O-C
+prerequisites: [middle/isosceles-triangle-condition, middle/right-triangle-congruence]
 ---
 
 ## 개념
 
-- 원이 다각형의 모든 꼭짓점을 지날 때, 원이 다각형에 **외접**한다고 하고 이 원을 **외접원**이라고 합니다.
-- 삼각형의 외접원의 중심을 **외심**이라 하고, 보통 $O$로 나타냅니다.
+- 다각형의 모든 꼭짓점이 한 원 위에 있을 때, 이 원은 다각형에 **외접**한다고 합니다.
+- 삼각형의 세 꼭짓점을 지나는 원을 삼각형의 **외접원**, 그 중심을 **외심**이라 하고 보통 $O$로 나타냅니다.
+- 외심은 세 변의 수직이등분선의 교점이고, 세 꼭짓점까지의 거리 $\overline{OA} = \overline{OB} = \overline{OC}$가 외접원의 반지름입니다. 모든 삼각형에는 외접원이 꼭 하나 있습니다.
 
-## 성질
-
-1. 삼각형의 세 변의 수직이등분선은 한 점 $O$에서 만나고, 이 점이 외심입니다.
-2. 외심에서 세 꼭짓점까지의 거리는 같습니다. $\overline{OA} = \overline{OB} = \overline{OC}$ (외접원의 반지름)
+외심과 각의 크기 사이의 관계는 [삼각형의 외심과 각의 크기](../circumcenter-angles/)에 있습니다.
 
 ## 왜 그럴까?
 
-**1단계. 수직이등분선 위의 점은 양 끝점에서 거리가 같습니다.**
+**1단계.** $\triangle ABC$에서 $\overline{AB}$의 수직이등분선과 $\overline{BC}$의 수직이등분선이 만나는 점을 $O$라 하고, 두 변의 중점을 각각 $D$, $E$라고 합니다.
 
-$\overline{AB}$의 중점을 $M$이라 하고, $M$을 지나고 $\overline{AB}$에 수직인 직선 위에 점 $O$를 잡습니다. $\triangle OAM$과 $\triangle OBM$에서
+```figure
+caption OD, OE는 각각 AB, BC의 수직이등분선
+point A 5 12 n
+point B 0 0 sw
+point C 14 0 se
+point D 2.5 6 sw
+point E 7 0 se
+point O 7 4.125 ne
+poly A-B-C
+line D-O 0.25
+line E-O 0.4
+right A D O
+right C E O
+ticks 1 A-D D-B
+ticks 2 B-E E-C
+dash O-A O-B O-C
+```
 
-- $\overline{AM} = \overline{BM}$ ($M$은 중점)
-- $\angle OMA = \angle OMB = 90^\circ$
-- $\overline{OM}$은 공통
+**2단계.** [수직이등분선 위의 점은 선분의 양 끝점에서 같은 거리에 있으므로](../isosceles-triangle-condition/)
 
-이므로 **SAS 합동**이고, $\overline{OA} = \overline{OB}$입니다.
+- 점 $O$는 $\overline{AB}$의 수직이등분선 위에 있으므로 $\overline{OA} = \overline{OB}$
+- 점 $O$는 $\overline{BC}$의 수직이등분선 위에 있으므로 $\overline{OB} = \overline{OC}$
 
-**2단계.** $\triangle ABC$에서 $\overline{AB}$의 수직이등분선과 $\overline{BC}$의 수직이등분선이 만나는 점을 $O$라고 합니다. 1단계에 따라
+따라서 $\overline{OA} = \overline{OB} = \overline{OC}$입니다.
 
-$$
-\overline{OA} = \overline{OB}, \quad \overline{OB} = \overline{OC}
-$$
+**3단계.** 점 $O$에서 $\overline{AC}$에 내린 수선의 발을 $F$라고 합니다. $\triangle OAF$(파랑)와 $\triangle OCF$(주황)에서 $\angle OFA = \angle OFC = 90^\circ$, $\overline{OA} = \overline{OC}$(빗변), $\overline{OF}$는 공통이므로 **RHS 합동**이고 $\overline{AF} = \overline{CF}$입니다. 즉 $\overline{OF}$는 $\overline{AC}$의 수직이등분선입니다.
 
-이므로 $\overline{OA} = \overline{OB} = \overline{OC}$입니다.
+```figure
+caption OA = OC, OF ⊥ AC이면 AF = CF
+point A 5 12 n
+point B 0 0 sw
+point C 14 0 se
+point F 9.5 6 ne
+point O 7 4.125 sw
+fill O-A-F 1
+fill O-C-F 2
+poly A-B-C
+seg O-A O-C O-F
+right O F C
+ticks 1 O-A O-C
+ticks 2 A-F F-C
+```
 
-**3단계. $O$는 $\overline{AC}$의 수직이등분선 위에도 있습니다.**
+**4단계.** 그러므로 세 변의 수직이등분선은 한 점 $O$에서 만나고, $O$를 중심으로 반지름이 $\overline{OA}$인 원은 세 꼭짓점을 모두 지납니다. 이 원이 외접원이고 $O$가 외심입니다. (맨 위 그림)
 
-$\overline{AC}$의 중점을 $N$이라 하면, $\triangle OAN$과 $\triangle OCN$에서 $\overline{OA} = \overline{OC}$(2단계), $\overline{AN} = \overline{CN}$, $\overline{ON}$은 공통이므로 **SSS 합동**입니다. 따라서 $\angle ONA = \angle ONC$이고, 두 각의 합이 $180^\circ$이므로 둘 다 $90^\circ$입니다. 즉 $\overline{ON}$은 $\overline{AC}$의 수직이등분선입니다.
-
-**4단계.** 그러므로 세 변의 수직이등분선은 한 점 $O$에서 만납니다. $O$를 중심으로 반지름이 $\overline{OA}$인 원을 그리면 세 꼭짓점 $A$, $B$, $C$를 모두 지나므로, 이 원이 외접원이고 $O$가 외심입니다.
+이때 $\overline{OA} = \overline{OB} = \overline{OC}$이므로 $\triangle OAB$, $\triangle OBC$, $\triangle OCA$는 모두 이등변삼각형이고, 수직이등분선이 각각을 RHS 합동인 두 직각삼각형으로 나눕니다.
 
 ## 외심의 위치
 
-- **예각삼각형**: 삼각형의 내부
-- **직각삼각형**: 빗변의 중점
-- **둔각삼각형**: 삼각형의 외부
+- **예각삼각형**: 삼각형의 **내부** (맨 위 그림)
+- **직각삼각형**: **빗변의 중점**
+- **둔각삼각형**: 삼각형의 **외부**
 
-직각삼각형에서 외심이 빗변의 중점이므로, **빗변의 중점에서 세 꼭짓점까지의 거리가 같습니다**. 즉 외접원의 반지름은 빗변의 길이의 절반입니다.
+```figure
+caption 직각삼각형 (∠B = 90°): 외심은 빗변 AC의 중점
+point A 0 6 nw
+point B 0 0 sw
+point C 8 0 se
+point O 4 3 ne dot
+poly A-B-C
+right A B C
+circle O through A dash
+ticks 1 A-O O-C O-B
+seg O-B
+```
 
-## 외심과 각의 크기
+```figure
+caption 둔각삼각형 (∠A > 90°): 외심은 삼각형의 외부
+point A 1.5 2.5 n
+point B 0 0 w
+point C 8 0 e
+point O 4 -0.7 s dot
+poly A-B-C
+circle O through A dash
+dash O-A O-B O-C
+```
 
-외심 $O$가 $\triangle ABC$의 내부에 있을 때 $\angle BOC = 2\angle A$입니다.
-
-**1단계.** $\overline{OA} = \overline{OB}$이므로 $\triangle OAB$는 이등변삼각형이고 $\angle OAB = \angle OBA$입니다. 같은 이유로 $\angle OAC = \angle OCA$입니다.
-
-**2단계.** 반직선 $AO$를 그어 $\overline{BC}$와 만나는 점을 $D$라 합니다. 삼각형의 한 외각의 크기는 이웃하지 않은 두 내각의 합과 같으므로 $\triangle OAB$에서
-
-$$
-\angle BOD = \angle OAB + \angle OBA = 2\angle OAB
-$$
-
-같은 방법으로 $\angle COD = 2\angle OAC$입니다.
-
-**3단계.** 두 식을 더하면
-
-$$
-\angle BOC = 2(\angle OAB + \angle OAC) = 2\angle A
-$$
-
-## 예시
-
-**예 1.** 빗변의 길이가 $10\,\text{cm}$인 직각삼각형의 외접원의 반지름은 $5\,\text{cm}$입니다.
-
-**예 2.** 외심 $O$가 내부에 있는 $\triangle ABC$에서 $\angle A = 50^\circ$이면 $\angle BOC = 100^\circ$입니다. 이때 $\triangle OBC$는 이등변삼각형이므로
+직각삼각형에서는 외심이 빗변의 중점이므로 빗변의 중점에서 세 꼭짓점까지의 거리가 모두 같고
 
 $$
-\angle OBC = \frac{180^\circ - 100^\circ}{2} = 40^\circ
+(\text{외접원의 반지름}) = \frac{1}{2} \times (\text{빗변의 길이})
 $$
 
-> 참고: 외심이 내부에 있을 때 $\angle OAB + \angle OBC + \angle OCA = 90^\circ$도 성립합니다. 세 쌍의 같은 각을 모두 더하면 삼각형의 내각의 합 $180^\circ$가 되기 때문입니다.
+입니다. 위 그림에서 $\overline{OA} = \overline{OB} = \overline{OC} = \dfrac{1}{2}\overline{AC}$입니다.
 
-## 자주 하는 실수
+## 이등변삼각형의 외심
 
-- 외심과 내심 혼동: 외심은 **변의 수직이등분선**, 내심은 **각의 이등분선**의 교점입니다.
-- 외심에서 세 **변**까지의 거리가 같다고 하기: 같은 것은 세 **꼭짓점**까지의 거리입니다.
+$\overline{AB} = \overline{AC}$인 이등변삼각형에서 [꼭지각의 이등분선은 밑변을 수직이등분](../isosceles-triangle/)합니다. 즉 꼭지각의 이등분선이 곧 밑변 $\overline{BC}$의 수직이등분선이므로, 외심 $O$는 **꼭지각의 이등분선 위**에 있습니다.
+
+```figure
+caption AB = AC이면 외심 O는 꼭지각의 이등분선 AD 위에 있음
+point A 0 6 n
+point B -3 0 sw
+point C 3 0 se
+point D 0 0 s
+point O 0 2.25 e dot
+poly A-B-C
+seg A-D
+ticks 1 A-B A-C
+ticks 2 B-D D-C
+right A D C
+angle B A D 1
+angle D A C 1
+dash O-B O-C
+```

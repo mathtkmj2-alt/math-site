@@ -37,7 +37,6 @@ const FEATURED: Record<Level, string[]> = {
 const featured = (level: Level) =>
   FEATURED[level].map(id => byId.get(id)).filter(c => c !== undefined);
 const levels = Object.keys(LEVELS) as Level[];
-const count = (level: Level) => all.filter(c => c.data.level === level).length;
 ---
 <Base title="수학 개념 노트">
   <h1>초·중·고 수학, 공식이 왜 그런지까지</h1>
@@ -45,7 +44,7 @@ const count = (level: Level) => all.filter(c => c.data.level === level).length;
   <ul class="card-list">
     {levels.map(key => (
       <li><a class={`level-card ${key}`} href={u(`/level/${key}`)}>
-        <strong>{LEVELS[key].name} 수학</strong> <span class="sub">({count(key)}개)</span>
+        <strong>{LEVELS[key].name} 수학</strong>
         <div class="sub">{LEVELS[key].desc}</div>
       </a></li>
     ))}
@@ -65,7 +64,7 @@ const count = (level: Level) => all.filter(c => c.data.level === level).length;
           </a></li>
         ))}
       </ul>
-      <p class="meta"><a href={u(`/level/${key}`)}>{LEVELS[key].name} 수학 전체 {count(key)}개 보기 →</a></p>
+      <p class="meta"><a href={u(`/level/${key}`)}>{LEVELS[key].name} 수학 전체 보기 →</a></p>
     </section>
   ))}
 

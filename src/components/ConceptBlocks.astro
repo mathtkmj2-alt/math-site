@@ -1,5 +1,5 @@
 ---
-// 학년·학기 묶음 목록. showTitles=false면 묶음 제목을 숨김(한 학기만 보일 때)
+// 학년·학기 묶음 목록. 단원 이름을 누르면 개념 목록이 펼쳐짐. showTitles=false면 묶음 제목을 숨김(한 학기만 보일 때)
 import { u } from '../url';
 import { gradePath, type Level } from '../levels';
 import type { toBlocks } from '../listing';
@@ -10,8 +10,8 @@ const { level, blocks, showTitles = true } = Astro.props;
   <section class="term-block">
     {showTitles && <h2 class="term-title"><a href={u(gradePath(level, b.grade, b.term))}>{b.label}</a></h2>}
     {b.units.map(un => (
-      <section class="concept-group">
-        <h3>{un.category}</h3>
+      <details class="concept-group">
+        <summary><h3>{un.category}</h3></summary>
         <ul class="card-list">
           {un.list.map(c => (
             <li><a href={u(`/concepts/${c.id}`)}>
@@ -20,7 +20,7 @@ const { level, blocks, showTitles = true } = Astro.props;
             </a></li>
           ))}
         </ul>
-      </section>
+      </details>
     ))}
   </section>
 ))}

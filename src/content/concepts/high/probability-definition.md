@@ -18,7 +18,7 @@ points:
   - '**통계적 확률**: $n$번 반복해 $A$가 $r_n$번 일어날 때, $n$이 커지면 $\frac{r_n}{n}$이 가까워지는 값 $p$'
   - '$\varnothing$은 공사건'
 order: 5008
-prerequisites: [middle/probability-basics, middle/relative-frequency, high/sets]
+prerequisites: [middle/probability-basics, middle/probability-properties, middle/relative-frequency, high/sets]
 ---
 
 ## 용어
