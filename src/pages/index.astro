@@ -2,12 +2,14 @@
 import { u } from '../url';
 import Base from '../layouts/Base.astro';
 import AdSlot from '../components/AdSlot.astro';
+import InstallButton from '../components/InstallButton.astro';
 import { LEVELS, type Level } from '../levels';
 const levels = Object.keys(LEVELS) as Level[];
 ---
 <Base title="수학 개념 노트">
   <h1>초·중·고 수학 개념·공식 정리</h1>
   <p>수학 개념과 공식을 학년·학기별로 찾기 쉽게 정리했습니다. 회원가입 없이 바로 볼 수 있습니다.</p>
+  <InstallButton />
   <ul class="card-list">
     {levels.map(key => (
       <li><a class={`level-card ${key}`} href={u(`/level/${key}`)}>

@@ -18,6 +18,13 @@ const fullTitle = title === '수학 개념 노트' ? title : `${title} | 수학 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
+  <link rel="manifest" href={u('/manifest.webmanifest')} />
+  <meta name="theme-color" content="#2f5bd3" />
+  <link rel="apple-touch-icon" href={u('/icons/icon-180.png')} />
+  <link rel="icon" type="image/png" sizes="32x32" href={u('/icons/favicon-32.png')} />
+  <link rel="icon" type="image/png" sizes="192x192" href={u('/icons/icon-192.png')} />
+  <meta name="apple-mobile-web-app-title" content="수학 노트" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
@@ -42,5 +49,8 @@ const fullTitle = title === '수학 개념 노트' ? title : `${title} | 수학 
     <a href={u("/about")}>소개</a> · <a href={u("/privacy")}>개인정보처리방침</a>
     <p>© {new Date().getFullYear()} MJ Works</p>
   </footer>
+  <script is:inline define:vars={{ sw: u('/sw.js') }}>
+    if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register(sw).catch(() => {}));
+  </script>
 </body>
 </html>

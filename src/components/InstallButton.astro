@@ -1,0 +1,61 @@
+---
+// 홈 화면 바로가기 버튼.
+// 안드로이드(크롬·삼성 인터넷 등): 브라우저의 설치 창을 바로 띄웁니다.
+// 아이폰·아이패드: 웹사이트가 직접 추가할 수 없으므로 '공유 → 홈 화면에 추가' 안내를 띄웁니다.
+// 이미 홈 화면에서 연 경우와 컴퓨터(설치 창이 없는 브라우저)에서는 버튼을 숨깁니다.
+---
+<div class="install" id="install" hidden>
+  <button type="button" id="install-btn">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v7M8.5 11.5 12 15l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    홈 화면에 바로가기 추가
+  </button>
+</div>
+<dialog id="install-guide" class="install-guide">
+  <div id="guide-ios" hidden>
+    <h2>아이폰에서 홈 화면에 추가하기</h2>
+    <ol>
+      <li>화면 아래(아이패드는 위)의 <strong>공유 버튼</strong>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-label="공유 버튼"><path d="M12 3v12M8 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 10H5v11h14V10h-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        을 누릅니다.</li>
+      <li>목록을 올려 <strong>홈 화면에 추가</strong>를 누릅니다.</li>
+      <li>오른쪽 위의 <strong>추가</strong>를 누르면 끝입니다.</li>
+    </ol>
+    <p class="meta">카카오톡 등 앱 안에서 열었다면, 먼저 오른쪽 아래(또는 위) 메뉴에서 <strong>Safari로 열기</strong>를 누른 뒤 따라 하세요.</p>
+  </div>
+  <div id="guide-android" hidden>
+    <h2>홈 화면에 추가하기</h2>
+    <ol>
+      <li>브라우저 오른쪽 위(삼성 인터넷은 아래)의 <strong>메뉴</strong>(⋮ 또는 ≡)를 누릅니다.</li>
+      <li><strong>홈 화면에 추가</strong> 또는 <strong>앱 설치</strong>를 누릅니다.</li>
+    </ol>
+    <p class="meta">카카오톡 등 앱 안에서 열었다면, 먼저 메뉴에서 <strong>다른 브라우저로 열기</strong>를 누른 뒤 따라 하세요.</p>
+  </div>
+  <form method="dialog"><button>닫기</button></form>
+</dialog>
+<script is:inline>
+  (() => {
+    const box = document.getElementById('install'), btn = document.getElementById('install-btn');
+    const dlg = document.getElementById('install-guide');
+    const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    if (standalone) return;
+    const ua = navigator.userAgent;
+    const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const mobile = ios || /Android|Mobile/.test(ua);
+    let deferred = null;
+    addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; box.hidden = false; });
+    addEventListener('appinstalled', () => { box.hidden = true; });
+    if (mobile) box.hidden = false;
+    btn.addEventListener('click', async () => {
+      if (deferred) {
+        deferred.prompt();
+        const r = await deferred.userChoice.catch(() => null);
+        deferred = null;
+        if (r && r.outcome === 'accepted') box.hidden = true;
+        return;
+      }
+      document.getElementById(ios ? 'guide-ios' : 'guide-android').hidden = false;
+      document.getElementById(ios ? 'guide-android' : 'guide-ios').hidden = true;
+      dlg.showModal();
+    });
+  })();
+</script>
