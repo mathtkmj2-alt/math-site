@@ -83,3 +83,20 @@ article th { background: var(--box); }
 .pager a:hover { border-color: var(--accent); text-decoration: none; }
 .pager .next { text-align: right; grid-column: 2; }
 .pager .sub { color: var(--muted); font-size: .85rem; }
+
+/* 도형 그림 (```figure 블록) */
+.fig { margin: 1.2rem auto; text-align: center; }
+.fig svg { max-width: 100%; height: auto; overflow: visible; }
+.fig figcaption { font-size: .85rem; color: var(--muted); margin-top: .3rem; }
+.fig-line { stroke: var(--fg); stroke-width: 1.6; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.fig-line.dash { stroke-dasharray: 5 4; stroke-width: 1.3; }
+.fig-line.thick { stroke: var(--accent); stroke-width: 2.6; }
+.fig-mark { stroke: var(--accent); stroke-width: 1.4; fill: none; }
+.fig-dot { fill: var(--fg); }
+.fig-fill { stroke: none; }
+.fig-fill.f1 { fill: var(--accent); fill-opacity: .16; }
+.fig-fill.f2 { fill: var(--middle); fill-opacity: .2; }
+.fig-fill.f3 { fill: var(--elementary); fill-opacity: .18; }
+.fig-label { fill: var(--fg); font-family: KaTeX_Main, 'Times New Roman', serif; font-size: 16px; }
+.fig-label.it, .fig-note.it { font-style: italic; }
+.fig-note { fill: var(--accent); font-family: KaTeX_Main, 'Times New Roman', serif; font-size: 14px; }

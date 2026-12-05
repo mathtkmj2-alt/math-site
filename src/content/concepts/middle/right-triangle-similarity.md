@@ -27,6 +27,20 @@ prerequisites: [middle/triangle-similarity]
 
 ## 그림 설정
 
+```figure
+caption ∠A = 90°, AH ⊥ BC
+point A 3.2 4.66 n
+point B 0 0
+point C 10 0
+point H 3.2 0 s
+fill A-B-H 1
+fill A-H-C 2
+poly A-B-C
+seg A-H
+right B A C
+right A H C
+```
+
 $\angle A = 90^\circ$인 직각삼각형 $ABC$에서 꼭짓점 $A$에서 빗변 $\overline{BC}$에 내린 수선의 발을 $H$라고 합니다. 그러면 큰 직각삼각형 $\triangle ABC$ 안에 작은 직각삼각형 두 개 $\triangle HBA$, $\triangle HAC$가 생깁니다.
 
 - 빗변 $\overline{BC}$는 점 $H$에 의해 두 조각 $\overline{BH}$, $\overline{CH}$로 나뉩니다.
