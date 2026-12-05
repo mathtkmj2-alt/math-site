@@ -163,6 +163,8 @@ seg B-D A-M A-N M-N
 dash A-C
 ticks 1 B-M M-C
 ticks 2 C-N N-D
+point V 6 0 -
+para A-D B-V
 ```
 
 평행사변형 $ABCD$에서 $\overline{BC}$, $\overline{CD}$의 중점을 각각 $M$, $N$이라 하고, 두 대각선 $\overline{AC}$, $\overline{BD}$의 교점을 $O$, $\overline{AM}$, $\overline{AN}$이 대각선 $\overline{BD}$와 만나는 점을 각각 $P$, $Q$라 하면
@@ -190,6 +192,9 @@ poly A-B-C-D
 seg B-O A-M A-C
 ticks 1 B-M M-C
 ticks 2 A-O O-C
+point V 6 0 -
+para A-D B-V
+para A-B D-C 3
 ```
 
 따라서 $\overline{BP} : \overline{PO} = 2 : 1$입니다.
@@ -211,6 +216,7 @@ poly A-B-C-D
 seg D-O A-N A-C
 ticks 1 C-N N-D
 ticks 2 A-O O-C
+para A-D B-C
 ```
 
 **3단계. 대각선 3등분.** $\overline{BO} = \overline{OD}$이고, 둘 다 $2 : 1$로 나뉘므로 $\overline{BO} = \overline{OD} = 3k$로 두면
@@ -237,6 +243,9 @@ poly A-B-C-D
 thick B-D M-N
 ticks 1 B-M M-C
 ticks 2 C-N N-D
+point V 6 0 -
+para A-D B-V
+para M-N B-D 3
 ```
 
 **5단계. 넓이.** $\triangle ABP$, $\triangle APQ$, $\triangle AQD$는 꼭짓점 $A$를 함께 쓰고 밑변 $\overline{BP} = \overline{PQ} = \overline{QD}$가 한 직선 $BD$ 위에 있으므로 넓이가 같습니다.
@@ -256,6 +265,8 @@ fill A-Q-D 3
 poly A-B-C-D
 seg B-D A-P A-Q
 ticks 1 B-P P-Q Q-D
+para A-D B-C
+para A-B D-C 3
 ```
 
 $\triangle ABD = \dfrac{1}{2}\square ABCD$이므로 각각

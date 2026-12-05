@@ -95,6 +95,7 @@ seg A-D B-E
 thick D-E A-B
 ticks 1 B-D D-C
 ticks 2 C-E E-A
+para D-E A-B
 ```
 
 $\triangle ABC$에서 $D$, $E$는 두 변 $\overline{BC}$, $\overline{CA}$의 중점이므로, [삼각형의 두 변의 중점을 연결한 선분](../midpoint-theorem/)의 성질에 따라
@@ -121,6 +122,7 @@ angle B A G 1
 angle E D G 1
 angle A B G 2
 angle D E G 2
+para D-E A-B
 ```
 
 $\overline{AB} \parallel \overline{DE}$이므로 엇각의 크기가 같습니다.
@@ -157,6 +159,7 @@ angle C A G' 1
 angle F D G' 1
 angle A C G' 2
 angle D F G' 2
+para D-F A-C
 ```
 
 2, 3단계와 똑같이 엇각으로 $\triangle G'AC \backsim \triangle G'DF$ (AA 닮음, 닮음비 $2 : 1$)이므로

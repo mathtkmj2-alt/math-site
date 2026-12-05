@@ -112,9 +112,13 @@ poly A1-B1-C1-D1
 seg A1-C1 B1-D1
 ticks 1 O1-A1 O1-C1
 ticks 2 O1-B1 O1-D1
+para A1-D1 B1-C1
+para A1-B1 D1-C1 3
 poly A2-B2-C2-D2
 seg A2-C2 B2-D2
 ticks 1 O2-A2 O2-B2 O2-C2 O2-D2
+para A2-D2 B2-C2
+para A2-B2 D2-C2 3
 poly A3-B3-C3-D3
 seg A3-C3 B3-D3
 ticks 1 O3-A3 O3-C3

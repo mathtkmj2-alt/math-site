@@ -76,6 +76,7 @@ point M2 6.5 0 -
 fill P-Q-R 1
 fill P-Q-S 2
 seg L1-L2 M1-M2
+para L1-L2 M1-M2
 poly P-Q-R P-Q-S
 text 6.3 3.4 "l"
 text 6.3 0.4 "m"
@@ -128,6 +129,7 @@ point K 3.2 -5 s
 fill E-A-B 1
 seg E-B
 thick E-A D-B
+para E-A D-C
 poly A-C-D-E C-B-H-I A-F-G-B
 right A C B
 ```
@@ -190,6 +192,7 @@ point K 3.2 -5 s
 fill J-A-F 2
 seg C-F J-F
 thick A-F C-K
+para A-F C-K
 right C J B
 poly A-C-D-E C-B-H-I A-F-G-B
 seg C-K

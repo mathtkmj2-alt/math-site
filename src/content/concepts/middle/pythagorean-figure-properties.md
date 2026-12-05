@@ -46,6 +46,8 @@ figure: |
   point P3 17.7 0.5 s "P"
   poly A3-B3-C3-D3
   seg P3-A3 P3-B3 P3-C3 P3-D3
+  para A3-D3 B3-C3
+  para A3-B3 D3-C3 3
 prerequisites: [middle/pythagorean-theorem]
 ---
 
@@ -215,6 +217,8 @@ label A-H "a"
 label H-D "b"
 label B-E "d"
 label E-A "c"
+para A-D B-C
+para A-B D-C 3
 ```
 
 직사각형 $ABCD$의 내부의 한 점 $P$에 대하여

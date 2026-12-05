@@ -38,6 +38,9 @@ figure: |
   label B-C "b"
   text 1.2 3.9 "m"
   text 0.2 1.6 "n"
+  point U 4.6 4.5 -
+  point V 6 0 -
+  para A-U E-F B-V
 prerequisites: [middle/triangle-proportionality, middle/parallel-lines-ratio, middle/parallelogram-properties]
 ---
 
@@ -73,6 +76,10 @@ label A-D "a"
 text 5.33 2.6 "a"
 text 8 -0.5 "a"
 text 3 -0.5 "b − a"
+point U 4.6 4.5 -
+point V 9 0 -
+para A-U E-G B-V
+para G-H D-C 3
 ```
 
 **1단계.** 점 $A$를 지나 $\overline{DC}$에 평행한 직선을 긋고, $\overline{EF}$, $\overline{BC}$와 만나는 점을 각각 $G$, $H$라고 합니다. 사각형 $AHCD$와 $GHCF$는 평행사변형이므로
@@ -118,6 +125,9 @@ seg E-F
 dash A-C
 label A-D "a"
 label B-C "b"
+point U 4.6 4.5 -
+point V 6 0 -
+para A-U E-G B-V
 ```
 
 **1단계.** 대각선 $\overline{AC}$를 긋고 $\overline{EF}$와 만나는 점을 $G$라고 합니다.
@@ -159,6 +169,10 @@ seg A-C B-D E-F
 label A-D "a"
 label B-C "b"
 ticks 1 E-O O-F
+point U 4.6 4.5 -
+point V 6 0 -
+point W 2.3714 3.2143 -
+para A-U E-W B-V
 ```
 
 **1단계.** $\overline{AD} \parallel \overline{BC}$이므로 엇각이 같아 $\triangle AOD \backsim \triangle COB$ (AA 닮음)이고, $\overline{AO} : \overline{OC} = \overline{AD} : \overline{CB} = a : b$입니다.

@@ -104,6 +104,8 @@ seg A-C B-D
 ticks 2 B-O O-D
 right B O A
 right A O D
+para A-D B-C
+para A-B D-C 3
 ```
 
 **1단계.** 평행사변형 $ABCD$의 두 대각선의 교점을 $O$라 하면 $\overline{OB} = \overline{OD}$입니다.
