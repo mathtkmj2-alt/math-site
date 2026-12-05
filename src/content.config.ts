@@ -17,6 +17,7 @@ const concepts = defineCollection({
     order: z.number().default(0),
     // 여러 학기에 걸친 개념: 다른 학기 목록에도 함께 보이게 함
     also: z.array(z.object({ grade: z.string(), term: z.union([z.literal(1), z.literal(2)]), category: z.string(), order: z.number() })).default([]),
+    figure: z.string().optional(), // 맨 위 상자에 넣을 도형 그림 (figure 문법)
     prerequisites: z.array(z.string()).default([]), // 선행 개념 id
   }),
 });

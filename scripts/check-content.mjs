@@ -55,6 +55,7 @@ for (const f of targets) {
     for (const m of String(fx.name).matchAll(/\$([^$]+)\$/g)) render(f, m[1], false);
     if (fx.note) for (const m of String(fx.note).matchAll(/\$([^$]+)\$/g)) render(f, m[1], false);
   }
+  if (data.figure) { try { renderFigure(String(data.figure)); } catch (e) { err(f, 'figure: ' + e.message); } }
   for (const p of data.points || []) {
     if (typeof p !== 'string') { err(f, 'points 항목은 문자열이어야 합니다'); continue; }
     if ((p.match(/\$/g) || []).length % 2) err(f, `points의 $ 짝이 맞지 않음: ${p.slice(0, 40)}`);

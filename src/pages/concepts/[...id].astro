@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { getCollection, render } from 'astro:content';
 import katex from 'katex';
+import { renderFigure } from '../../remark-figure.mjs';
 import { LEVELS, gradeLabel, gradePath, termOf } from '../../levels';
 export async function getStaticPaths() {
   const all = await getCollection('concepts');
@@ -12,6 +13,7 @@ export async function getStaticPaths() {
 const { entry, all } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
+const figureHtml = d.figure ? renderFigure(d.figure) : '';
 const formulaHtml = katex.renderToString(d.formula, { displayMode: true, throwOnError: false, strict: false });
 // 핵심 정리 한 줄: $...$는 수식, **...**는 굵게, 나머지는 글자 그대로
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -45,6 +47,7 @@ const gradeText = (d.level === 'elementary' ? gradeLabel(d.grade) : d.grade) + (
     <h1>{d.title}</h1>
     <p>{d.summary}</p>
     <div class="formula-box">
+      {figureHtml && <Fragment set:html={figureHtml} />}
       {formulasHtml.length > 0 ? (
         <dl class="key-formulas">
           {formulasHtml.map(f => (
