@@ -14,8 +14,6 @@ points:
   - '**밑각**: 밑변의 양 끝 각'
   - '두 밑각의 크기는 같고, 역으로 두 내각의 크기가 같으면 이등변삼각형'
   - '꼭지각의 이등분선은 밑변을 **수직이등분**'
-  - '**RHA 합동**: 빗변의 길이와 한 예각의 크기가 각각 같은 두 직각삼각형'
-  - '**RHS 합동**: 빗변의 길이와 다른 한 변의 길이가 각각 같은 두 직각삼각형'
 order: 216
 prerequisites: [middle/triangle-congruence, elementary/triangle-types]
 ---
@@ -73,14 +71,9 @@ $\angle B = \angle C$, $\angle BAD = \angle CAD$이므로 $\angle ADB = \angle A
 
 **3단계.** $\triangle ABD$와 $\triangle ACD$에서 $\overline{AD}$는 공통이고, 그 양 끝 각이 $\angle BAD = \angle CAD$, $\angle ADB = \angle ADC$로 같으므로 **ASA 합동**입니다. 따라서 $\overline{AB} = \overline{AC}$입니다.
 
-## 직각삼각형의 합동 조건
+## 이어서
 
-이등변삼각형의 성질을 이용하면 직각삼각형에만 쓰는 합동 조건 두 가지를 얻습니다. 외심, 내심을 설명할 때 자주 씁니다.
-
-- **RHA 합동**: 빗변의 길이와 한 예각의 크기가 각각 같은 두 직각삼각형은 합동입니다.
-  나머지 예각은 $90^\circ - (\text{예각})$으로 같아지므로, 빗변과 그 양 끝 각이 같아 ASA 합동이 됩니다.
-- **RHS 합동**: 빗변의 길이와 다른 한 변의 길이가 각각 같은 두 직각삼각형은 합동입니다.
-  $\angle C = \angle F = 90^\circ$, $\overline{AB} = \overline{DE}$, $\overline{AC} = \overline{DF}$인 $\triangle ABC$, $\triangle DEF$에서 $\overline{DF}$를 $\overline{AC}$에 겹치고 $E$를 $B$의 반대쪽에 놓으면, $\angle ACB + \angle ACE = 180^\circ$이므로 $B$, $C$, $E$는 한 직선 위에 있습니다. 그러면 $\triangle ABE$는 $\overline{AB} = \overline{AE}$인 이등변삼각형이므로 $\angle B = \angle E$이고, RHA 합동이 됩니다.
+이등변삼각형의 성질을 이용하면 직각삼각형에만 쓰는 합동 조건(RHA, RHS)을 얻습니다. [직각삼각형의 합동 조건](../right-triangle-congruence/)에서 이어집니다.
 
 ## 예시
 

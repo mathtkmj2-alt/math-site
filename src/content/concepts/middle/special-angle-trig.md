@@ -12,7 +12,7 @@ points:
   - '$\sin$은 분자의 근호 안이 1, 2, 3으로 커지고 ($\frac{1}{2} = \frac{\sqrt{1}}{2}$), $\cos$은 그 거꾸로'
   - '$\tan$은 $\frac{\sqrt{3}}{3}$, $1$, $\sqrt{3}$으로 커짐'
 order: 320
-prerequisites: [middle/trig-ratios, middle/pythagorean-theorem, middle/radical-operations]
+prerequisites: [middle/trig-ratios, middle/pythagorean-theorem, middle/radical-operations, middle/right-triangle-congruence]
 ---
 
 ## 공식

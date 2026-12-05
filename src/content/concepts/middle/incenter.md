@@ -16,7 +16,7 @@ points:
   - '내심에서 세 변까지의 거리는 같음 (내접원의 반지름 $r$)'
   - '내심은 삼각형의 모양과 상관없이 항상 **내부**에 있음'
 order: 220
-prerequisites: [middle/triangle-congruence, middle/isosceles-triangle]
+prerequisites: [middle/triangle-congruence, middle/isosceles-triangle, middle/right-triangle-congruence]
 ---
 
 ## 개념

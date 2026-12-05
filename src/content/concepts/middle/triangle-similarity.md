@@ -87,6 +87,8 @@ $$
 
 대응변의 비에서 $\overline{AB} : \overline{HB} = \overline{BC} : \overline{BA}$, 즉 $\overline{AB}^2 = \overline{BH} \times \overline{BC}$입니다. $\overline{BH} = 4$, $\overline{BC} = 9$이면 $\overline{AB}^2 = 36$이고, $\overline{AB} > 0$이며 $6^2 = 36$이므로 $\overline{AB} = 6$입니다.
 
+이 그림에서 나오는 공식 전체는 [직각삼각형의 닮음](../right-triangle-similarity/)에 정리되어 있습니다.
+
 **예 2. (SAS 닮음)** $\triangle ABC$에서 $\overline{AB} = 12$, $\overline{AC} = 8$이고, $\overline{AB}$ 위의 점 $D$, $\overline{AC}$ 위의 점 $E$에 대해 $\overline{AE} = 6$, $\overline{AD} = 4$입니다. $\triangle ABC$와 $\triangle AED$에서
 
 $$
