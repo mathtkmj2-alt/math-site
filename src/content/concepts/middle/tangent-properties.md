@@ -72,28 +72,3 @@ $$
 $$
 
 즉 **마주 보는 두 변의 길이의 합이 같습니다**.
-
-## 예시
-
-**예 1.** 반지름이 5인 원의 중심 O에서 13만큼 떨어진 점 P에서 그은 접선의 길이는, 직각삼각형 PAO에서
-
-$$
-\overline{\text{PA}} = \sqrt{13^2 - 5^2} = \sqrt{144} = 12
-$$
-
-**예 2.** 삼각형 ABC의 내접원이 변 BC, CA, AB와 각각 D, E, F에서 접하고, $\overline{\text{AB}} = 7$, $\overline{\text{BC}} = 8$, $\overline{\text{CA}} = 9$일 때 $\overline{\text{AF}} = x$라 하면 접선의 길이가 같으므로
-
-$$
-\overline{\text{AE}} = x,\ \ \overline{\text{BD}} = \overline{\text{BF}} = 7 - x
-$$
-
-$$
-\overline{\text{CD}} = \overline{\text{CE}} = 9 - x
-$$
-
-$\overline{\text{BC}} = (7 - x) + (9 - x) = 8$에서 $16 - 2x = 8$, $x = 4$입니다.
-
-## 자주 하는 실수
-
-- 접선의 길이를 점 P에서 원의 중심까지의 거리로 착각하는 실수: 접선의 길이는 P에서 **접점**까지입니다.
-- 직각이 어디에 있는지 헷갈리는 실수: 직각은 **접점**에 있고, 빗변은 $\overline{\text{OP}}$입니다.

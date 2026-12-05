@@ -85,31 +85,3 @@ $$
 $$
 
 > 참고: 분모가 $\sqrt{3} + \sqrt{2}$처럼 두 항이면 곱셈 공식 $(a+b)(a-b) = a^2 - b^2$을 이용해 $\sqrt{3} - \sqrt{2}$를 곱합니다. 그러면 분모가 $3 - 2 = 1$이 됩니다.
-
-## 예시
-
-**예 1.** $\sqrt{18} + \sqrt{8} - \sqrt{2}$
-
-$$
-\begin{aligned}
-&\sqrt{18} + \sqrt{8} - \sqrt{2} \\
-&= 3\sqrt{2} + 2\sqrt{2} - \sqrt{2} \\
-&= 4\sqrt{2}
-\end{aligned}
-$$
-
-**예 2.** $\sqrt{6} \times \sqrt{3} + \dfrac{6}{\sqrt{2}}$
-
-$$
-\begin{aligned}
-&\sqrt{6} \times \sqrt{3} + \frac{6}{\sqrt{2}} \\
-&= \sqrt{18} + \frac{6\sqrt{2}}{2} \\
-&= 3\sqrt{2} + 3\sqrt{2} = 6\sqrt{2}
-\end{aligned}
-$$
-
-## 자주 하는 실수
-
-- $\sqrt{2} + \sqrt{3} = \sqrt{5}$라고 쓰는 실수: $\sqrt{2} + \sqrt{3} \approx 1.414 + 1.732 = 3.146$이고 $\sqrt{5} \approx 2.236$이므로 다릅니다.
-- $\sqrt{4 + 9} = \sqrt{4} + \sqrt{9}$라고 쓰는 실수: 왼쪽은 $\sqrt{13}$, 오른쪽은 $5$입니다. 곱셈과 달리 덧셈은 근호를 나눌 수 없습니다.
-- 유리화할 때 분모에만 곱하고 분자에는 곱하지 않는 실수.

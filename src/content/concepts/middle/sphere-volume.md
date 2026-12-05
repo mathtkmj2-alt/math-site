@@ -93,24 +93,3 @@ $$
 $$
 \frac{4}{3}\pi r^3 = \frac{1}{3} \times S \times r, \qquad S = 4\pi r^2
 $$
-
-## 예시
-
-**예 1.** 반지름이 3 cm인 구
-
-$$
-\begin{aligned}
-(\text{겉넓이}) &= 4\pi \times 3^2 = 36\pi\ (\text{cm}^2) \\
-(\text{부피}) &= \frac{4}{3}\pi \times 3^3 = 36\pi\ (\text{cm}^3)
-\end{aligned}
-$$
-
-**예 2.** 반지름이 6 cm인 반구
-
-- 겉넓이: 곡면 $\dfrac{1}{2} \times 4\pi \times 6^2 = 72\pi$에 잘린 면인 원 $\pi \times 6^2 = 36\pi$를 더해 $108\pi\ (\text{cm}^2)$
-- 부피: $\dfrac{1}{2} \times \dfrac{4}{3}\pi \times 6^3 = 144\pi\ (\text{cm}^3)$
-
-## 자주 하는 실수
-
-- 반구의 겉넓이에서 잘린 면(원)의 넓이를 빠뜨리는 실수가 많습니다.
-- 겉넓이는 $r^2$, 부피는 $r^3$입니다. 반지름이 2배가 되면 겉넓이는 4배, 부피는 8배가 됩니다.

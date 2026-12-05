@@ -80,28 +80,3 @@ S = ab\sin x
 $$
 
 입니다. ($x$가 둔각이면 $\sin(180^\circ - x)$를 씁니다.)
-
-## 예시
-
-**예 1.** $\overline{\text{BC}} = 8$, $\overline{\text{CA}} = 5$, $\angle C = 60^\circ$인 삼각형 ABC의 넓이
-
-$$
-\begin{aligned}
-S &= \frac{1}{2} \times 8 \times 5 \times \sin 60^\circ \\
-&= 20 \times \frac{\sqrt{3}}{2} = 10\sqrt{3}
-\end{aligned}
-$$
-
-**예 2.** $\overline{\text{AB}} = 6$, $\overline{\text{AC}} = 4$, $\angle A = 135^\circ$인 삼각형 ABC의 넓이: 끼인각이 둔각이므로 $180^\circ - 135^\circ = 45^\circ$를 씁니다.
-
-$$
-\begin{aligned}
-S &= \frac{1}{2} \times 6 \times 4 \times \sin 45^\circ \\
-&= 12 \times \frac{\sqrt{2}}{2} = 6\sqrt{2}
-\end{aligned}
-$$
-
-## 자주 하는 실수
-
-- 끼인각이 아닌 각을 쓰는 실수: 공식의 각은 반드시 **주어진 두 변 사이의 각**이어야 합니다.
-- $\dfrac{1}{2}$을 빠뜨리는 실수: 평행사변형은 $ab\sin x$, 삼각형은 그 절반입니다.

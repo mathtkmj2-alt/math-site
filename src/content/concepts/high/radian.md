@@ -78,22 +78,3 @@ S = \pi r^2 \times \frac{\theta}{2\pi} = \frac{1}{2}r^2\theta
 $$
 
 여기에 $r\theta = l$을 대입하면 $S = \dfrac{1}{2}rl$도 얻습니다.
-
-## 예시
-
-**예 1.** $150^\circ = 150 \times \dfrac{\pi}{180} = \dfrac{5}{6}\pi$, $\dfrac{3}{4}\pi = \dfrac{3}{4} \times 180^\circ = 135^\circ$
-
-**예 2.** 반지름이 $6$, 중심각이 $\dfrac{\pi}{3}$인 부채꼴에서
-
-$$
-l = 6 \times \frac{\pi}{3} = 2\pi,\quad S = \frac{1}{2} \times 6^2 \times \frac{\pi}{3} = 6\pi
-$$
-
-확인: $S = \dfrac{1}{2}rl = \dfrac{1}{2} \times 6 \times 2\pi = 6\pi$로 같습니다.
-
-**예 3.** 호도법으로 쓴 일반각은 $2n\pi + \alpha$ ($n$은 정수)입니다. $\dfrac{13}{6}\pi = 2\pi + \dfrac{\pi}{6}$이므로 $\dfrac{13}{6}\pi$의 동경은 $\dfrac{\pi}{6}$의 동경과 같습니다.
-
-## 자주 하는 실수
-
-- $l = r\theta$, $S = \frac{1}{2}r^2\theta$는 $\theta$가 **라디안**일 때만 성립합니다. 도($^\circ$) 단위를 그대로 넣으면 안 됩니다.
-- $\pi$는 $180^\circ$를 뜻하는 것이 아니라 "$\pi$ 라디안이 $180^\circ$와 같은 크기"라는 뜻입니다. $\pi$ 자체는 여전히 약 $3.14$인 수입니다.

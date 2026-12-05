@@ -99,26 +99,3 @@ $$
 **2단계.** $\dfrac kn$을 포함한 부분을 $x_k$로 보고 함수 $f$와 구간을 정합니다.
 
 **3단계.** $\displaystyle\sum$을 $\displaystyle\int$로, $\Delta x$를 $dx$로 바꾸어 계산합니다.
-
-## 예시
-
-**예 1.** $\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}\frac{1}{n+k}$
-
-분모를 $n$으로 묶으면 $\dfrac{1}{n+k} = \dfrac1n\cdot\dfrac{1}{1+\frac kn}$입니다. $f(x) = \dfrac{1}{1+x}$, 구간 $[0,\ 1]$이므로
-
-$$
-\int_0^1\frac{1}{1+x}\,dx = \Big[\ln(1+x)\Big]_0^1 = \ln 2
-$$
-
-**예 2.** $\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}\frac2n\left(1+\frac{2k}{n}\right)^2$
-
-$\Delta x = \dfrac2n$, $x_k = 1 + \dfrac{2k}{n}$으로 보면 $a = 1,\ b = 3,\ f(x) = x^2$입니다.
-
-$$
-\int_1^3 x^2\,dx = \Big[\frac13 x^3\Big]_1^3 = 9 - \frac13 = \frac{26}{3}
-$$
-
-## 자주 하는 실수
-
-- 함수와 구간을 따로따로 정하는 실수. 예 2에서 $f(x) = (1+x)^2$으로 보았다면 $x_k = \dfrac{2k}{n}$이므로 구간은 $[1,\ 3]$이 아니라 $[0,\ 2]$입니다. 이렇게 맞추면 $\displaystyle\int_0^2(1+x)^2\,dx = \frac{26}{3}$으로 같은 답이 나옵니다. $x_k$와 $\Delta x$를 함께 보고 정해야 합니다.
-- $\dfrac1n$을 $dx$로 바꾸는 것을 잊고 $\Delta x$의 계수를 빠뜨리는 실수. 예 2에서 $\dfrac2n$의 2를 버리면 답이 절반이 됩니다.

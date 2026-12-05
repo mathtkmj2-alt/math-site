@@ -98,38 +98,3 @@ x^2 - (\alpha + \beta)x + \alpha\beta = 0
 $$
 
 입니다. 즉 **합**과 **곱**만 알면 방정식을 만들 수 있습니다.
-
-## 예시
-
-**예 1.** $2x^2 - 6x + 3 = 0$의 두 근을 $\alpha, \beta$라 하면
-
-$$
-\alpha + \beta = 3, \quad \alpha\beta = \frac{3}{2}
-$$
-
-이를 이용하면
-
-$$
-\begin{aligned}
-\alpha^2 + \beta^2 &= (\alpha + \beta)^2 - 2\alpha\beta \\
-&= 9 - 3 = 6
-\end{aligned}
-$$
-
-$$
-\frac{1}{\alpha} + \frac{1}{\beta} = \frac{\alpha + \beta}{\alpha\beta} = \frac{3}{3/2} = 2
-$$
-
-검산: 실제 근은 $\dfrac{3 \pm \sqrt{3}}{2}$이고, 합은 $3$, 곱은 $\dfrac{9 - 3}{4} = \dfrac{3}{2}$입니다.
-
-**예 2.** $2 + i$, $2 - i$를 두 근으로 하는 이차방정식: 합은 $4$, 곱은 $(2+i)(2-i) = 4 + 1 = 5$이므로
-
-$$
-x^2 - 4x + 5 = 0
-$$
-
-## 자주 하는 실수
-
-- 두 근의 합은 $\dfrac{b}{a}$가 아니라 $-\dfrac{b}{a}$입니다. 부호를 빠뜨리지 않습니다.
-- $x^2$의 계수 $a$로 나누는 것을 잊기 쉽습니다. $a = 1$일 때만 합이 $-b$, 곱이 $c$입니다.
-- $\alpha^2 + \beta^2 = (\alpha + \beta)^2$이 아닙니다. $-2\alpha\beta$를 빼야 합니다.

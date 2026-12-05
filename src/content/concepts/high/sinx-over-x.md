@@ -96,28 +96,3 @@ $$
 &\to 1\cdot\frac{0}{2} = 0
 \end{aligned}
 $$
-
-## 예시
-
-**예 1.** $\displaystyle\lim_{x\to0}\frac{\sin 3x}{x}$
-
-$$
-\lim_{x\to0}\frac{\sin 3x}{3x}\cdot 3 = 1\cdot3 = 3
-$$
-
-$3x = t$로 놓으면 $x \to 0$일 때 $t \to 0$이므로 $\dfrac{\sin 3x}{3x} \to 1$입니다.
-
-**예 2.** $\displaystyle\lim_{x\to0}\frac{\sin 2x}{\sin 5x}$
-
-분자, 분모를 각각 $\dfrac{\sin\square}{\square}$ 꼴로 맞춥니다.
-
-$$
-\lim_{x\to0}\frac{\frac{\sin 2x}{2x}\cdot 2x}{\frac{\sin 5x}{5x}\cdot 5x}
-= \frac{1\cdot 2}{1\cdot 5} = \frac25
-$$
-
-## 자주 하는 실수
-
-- 각을 도($^\circ$)로 재면서 이 공식을 쓰는 실수. 부채꼴의 넓이가 $\dfrac12 r^2 x$인 것은 $x$가 라디안일 때뿐입니다. 도 단위라면 $\displaystyle\lim_{x\to0}\frac{\sin x^\circ}{x} = \frac{\pi}{180}$이 됩니다.
-- $\displaystyle\lim_{x\to0}\frac{\sin 3x}{x}$를 1로 쓰는 실수. 사인 안의 식과 분모가 같아야 1입니다.
-- $\displaystyle\lim_{x\to\infty}\frac{\sin x}{x}$도 1이라고 생각하는 실수. $x \to \infty$이면 $|\sin x| \le 1$이므로 이 극한은 0입니다.

@@ -66,21 +66,3 @@ prerequisites: [middle/points-lines-planes, elementary/perpendicular-parallel]
 $$
 \angle A + \angle B + \angle C = 180^\circ
 $$
-
-## 예시
-
-**예 1.** $l \parallel m$이고 $\angle a = 65^\circ$이면 동위각 $\angle e = 65^\circ$, 엇각 $\angle c = 65^\circ$, $\angle b = 180^\circ - 65^\circ = 115^\circ$입니다.
-
-**예 2. 꺾인 선.** 평행한 두 직선 $l$(위), $m$(아래) 사이에 점 P가 있습니다. $l$ 위의 점 A와 P를 잇는 선분이 $l$과 $40^\circ$를 이루고, $m$ 위의 점 B와 P를 잇는 선분이 $m$과 $30^\circ$를 이룹니다. A와 B는 모두 P보다 왼쪽에 있고, 두 각은 모두 A, B에서 오른쪽(P 쪽)으로 벌어진 각입니다. 즉 선분 AP, PB가 ">" 모양으로 꺾여 있습니다. 점 P를 지나고 $l$에 평행한 직선을 그으면, 이 직선은 $m$과도 평행합니다.
-
-- 위쪽 각: $l$과 엇각이므로 $40^\circ$
-- 아래쪽 각: $m$과 엇각이므로 $30^\circ$
-
-따라서 $\angle APB = 40^\circ + 30^\circ = 70^\circ$입니다.
-
-## 자주 하는 실수
-
-- 평행하지 않은 두 직선에서도 동위각, 엇각이라는 **이름**은 쓸 수 있습니다. 다만 크기가 같다는 성질은 평행할 때만 성립합니다.
-- 엇각은 두 직선의 **안쪽**에 있는 각입니다. 바깥쪽의 두 각($\angle b$와 $\angle h$)은 엇각이라고 하지 않습니다.
-
-> 참고: $l \parallel m$일 때 같은 쪽에 있는 안쪽 두 각, 예를 들어 $\angle d$와 $\angle e$의 합은 $180^\circ$입니다. $\angle d + \angle a = 180^\circ$이고 $\angle a = \angle e$이기 때문입니다.

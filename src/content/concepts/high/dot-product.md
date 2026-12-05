@@ -106,38 +106,3 @@ $$
 $$
 
 수직이면 $\theta = \dfrac{\pi}{2}$이고 $\cos\dfrac{\pi}{2} = 0$이기 때문입니다. 거꾸로 내적이 0이면 $|\vec{a}||\vec{b}| \neq 0$이므로 $\cos\theta = 0$, 즉 $\theta = \dfrac{\pi}{2}$입니다.
-
-## 예시
-
-**예 1.** $\vec{a} = (1, 0, 1)$, $\vec{b} = (1, 1, 0)$이 이루는 각을 구해 봅시다.
-
-$$
-\cos\theta = \frac{1 + 0 + 0}{\sqrt{2}\sqrt{2}} = \frac{1}{2}
-$$
-
-이므로 $\theta = \dfrac{\pi}{3}$ ($60^\circ$)입니다.
-
-**예 2.** $\vec{a} = (k, 2, 1)$과 $\vec{b} = (1, 3, -2)$가 수직이 되는 $k$를 구해 봅시다.
-
-$$
-\vec{a} \cdot \vec{b} = k + 6 - 2 = k + 4 = 0
-$$
-
-이므로 $k = -4$입니다.
-
-**예 3.** $|\vec{a}| = 2$, $|\vec{b}| = 3$, $\vec{a} \cdot \vec{b} = 3$일 때 $|\vec{a} + \vec{b}|$를 구해 봅시다. 크기는 제곱해서 내적으로 바꿉니다.
-
-$$
-\begin{aligned}
-|\vec{a} + \vec{b}|^2 &= |\vec{a}|^2 + 2\vec{a} \cdot \vec{b} + |\vec{b}|^2 \\
-&= 4 + 6 + 9 = 19
-\end{aligned}
-$$
-
-따라서 $|\vec{a} + \vec{b}| = \sqrt{19}$입니다.
-
-## 자주 하는 실수
-
-- 내적의 결과를 벡터로 씁니다. $\vec{a} \cdot \vec{b}$는 실수입니다. 그래서 $(\vec{a} \cdot \vec{b})\vec{c}$와 $\vec{a}(\vec{b} \cdot \vec{c})$는 일반적으로 다릅니다.
-- 두 벡터가 이루는 각을 잴 때 시점을 맞추지 않습니다. 예를 들어 정삼각형 $ABC$에서 $\overrightarrow{AB}$와 $\overrightarrow{BC}$가 이루는 각은 $60^\circ$가 아니라 $120^\circ$입니다.
-- $|\vec{a} + \vec{b}|$를 구할 때 제곱하지 않고 $|\vec{a}| + |\vec{b}|$로 계산합니다.

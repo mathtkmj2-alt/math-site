@@ -62,24 +62,3 @@ prerequisites: [high/lines-planes-space, middle/pythagorean-theorem]
 $$
 \overline{PH}^2 = \overline{PO}^2 + \overline{OH}^2
 $$
-
-## 예시
-
-**예 1.** 평면 $\alpha$ 위에 있지 않은 점 $P$에서 $\alpha$에 내린 수선의 발이 $O$이고 $\overline{PO} = 4$입니다. $\alpha$ 위의 직선 $l$과 점 $O$ 사이의 거리가 $3$일 때, 점 $P$와 직선 $l$ 사이의 거리를 구해 봅시다.
-
-$O$에서 $l$에 내린 수선의 발을 $H$라 하면 $\overline{OH} = 3$이고, 삼수선 정리 1에 의해 $\overline{PH} \perp l$입니다. 따라서 구하는 거리는 $\overline{PH}$이고
-
-$$
-\overline{PH} = \sqrt{4^2 + 3^2} = 5
-$$
-
-**예 2.** 예 1에서 직선 $l$ 위에 $\overline{AB} = 6$인 두 점 $A$, $B$를 잡으면, 삼각형 $PAB$의 밑변을 $AB$로 볼 때 높이는 $\overline{PH} = 5$이므로 넓이는
-
-$$
-\frac{1}{2} \times 6 \times 5 = 15
-$$
-
-## 자주 하는 실수
-
-- 정리 3에서 $\overline{PO} \perp \overline{OH}$ 조건을 빠뜨립니다. $\overline{PH} \perp l$, $\overline{OH} \perp l$만으로는 $\overline{PO}$가 $\alpha$에 수직이라는 보장이 없습니다.
-- 수선의 발 $H$를 $P$에서 직접 찾으려고 합니다. 평면 위의 점 $O$에서 $l$에 수선을 긋는 것이 핵심입니다.

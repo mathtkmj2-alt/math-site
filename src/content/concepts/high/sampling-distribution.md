@@ -112,32 +112,3 @@ $$
 $$
 
 **3단계.** $n$이 충분히 크면 $X$가 근사적으로 정규분포를 따르므로, $\hat{p}$도 근사적으로 $\mathrm{N}\left(p, \dfrac{pq}{n}\right)$을 따릅니다.
-
-## 예시
-
-**예 1.** 모집단이 $\mathrm{N}(50, 10^2)$을 따르고 크기 $25$인 표본을 임의추출할 때 $\mathrm{P}(\overline{X} \ge 54)$를 구합니다. $\sigma(\overline{X}) = \dfrac{10}{\sqrt{25}} = 2$이므로 $\overline{X}$는 $\mathrm{N}(50, 2^2)$을 따릅니다.
-
-$$
-\begin{aligned}
-&\mathrm{P}(\overline{X} \ge 54) \\
-&= \mathrm{P}\left(Z \ge \tfrac{54 - 50}{2}\right) = \mathrm{P}(Z \ge 2) \\
-&= 0.5 - 0.4772 = 0.0228
-\end{aligned}
-$$
-
-**예 2.** 모비율이 $p = 0.2$일 때 크기 $400$인 표본의 표본비율 $\hat{p}$에 대하여
-
-$$
-\mathrm{V}(\hat{p}) = \frac{0.2 \times 0.8}{400} = 0.0004, \quad \sigma(\hat{p}) = 0.02
-$$
-
-$n$이 충분히 크므로 $\hat{p}$는 근사적으로 $\mathrm{N}(0.2, 0.02^2)$을 따르고
-
-$$
-\mathrm{P}(\hat{p} \ge 0.24) \approx \mathrm{P}(Z \ge 2) = 0.0228
-$$
-
-## 자주 하는 실수
-
-- **$\sigma(\overline{X})$를 $\dfrac{\sigma}{n}$으로 쓰기**: 분산이 $\dfrac{\sigma^2}{n}$이므로 표준편차는 $\dfrac{\sigma}{\sqrt{n}}$입니다.
-- **표본평균의 분포와 모집단의 분포를 혼동하기**: 예 1에서 모집단의 표준편차는 $10$이지만 $\overline{X}$의 표준편차는 $2$입니다. 묻는 것이 "학생 한 명"인지 "표본 25명의 평균"인지 확인합니다.

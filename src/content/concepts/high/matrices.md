@@ -72,38 +72,3 @@ $$
 $$
 \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}\begin{pmatrix} 1000 \\ 2000 \end{pmatrix} = \begin{pmatrix} 4000 \\ 7000 \end{pmatrix}
 $$
-
-## 예시
-
-$A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$, $B = \begin{pmatrix} 2 & 0 \\ 1 & -1 \end{pmatrix}$일 때
-
-**예 1.** 덧셈과 실수배
-
-$$
-A + B = \begin{pmatrix} 3 & 2 \\ 4 & 3 \end{pmatrix}, \quad 2A - B = \begin{pmatrix} 0 & 4 \\ 5 & 9 \end{pmatrix}
-$$
-
-$2A - B$의 $(2, 2)$ 성분은 $2 \times 4 - (-1) = 9$입니다.
-
-**예 2.** 곱셈
-
-$$
-\begin{aligned}
-AB &= \begin{pmatrix} 1 \cdot 2 + 2 \cdot 1 & 1 \cdot 0 + 2 \cdot (-1) \\ 3 \cdot 2 + 4 \cdot 1 & 3 \cdot 0 + 4 \cdot (-1) \end{pmatrix} \\
-&= \begin{pmatrix} 4 & -2 \\ 10 & -4 \end{pmatrix}
-\end{aligned}
-$$
-
-순서를 바꾸어 곱하면
-
-$$
-BA = \begin{pmatrix} 2 & 4 \\ -2 & -2 \end{pmatrix}
-$$
-
-이므로 이 경우 $AB \neq BA$입니다.
-
-## 자주 하는 실수
-
-- 꼴이 다른 행렬끼리는 더하거나 뺄 수 없습니다.
-- 곱셈은 같은 위치의 성분끼리 곱하는 것이 아닙니다. **앞 행렬의 행**과 **뒤 행렬의 열**을 짝지어 곱해 더합니다.
-- 행렬의 곱은 순서를 바꾸면 결과가 달라질 수 있습니다. $AB$와 $BA$를 구분합니다.

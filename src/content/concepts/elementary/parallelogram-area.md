@@ -40,7 +40,3 @@ prerequisites: [elementary/rectangle-area]
 $$
 \text{(평행사변형의 넓이)} = \text{(밑변)} \times \text{(높이)}
 $$
-
-## 예시
-
-밑변이 8 cm, 높이가 5 cm인 평행사변형의 넓이는 $8 \times 5 = 40\,(\text{cm}^2)$입니다.

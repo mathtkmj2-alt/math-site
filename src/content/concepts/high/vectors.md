@@ -89,32 +89,3 @@ $$
 이를 이용하면 서로 다른 세 점 $A$, $B$, $C$가 한 직선 위에 있을 조건은 $\overrightarrow{AC} = k\overrightarrow{AB}$를 만족하는 실수 $k$가 있는 것입니다.
 
 > 참고: 영벡터가 아니고 서로 평행하지 않은 두 벡터 $\vec{a}$, $\vec{b}$에 대하여 $m\vec{a} + n\vec{b} = m'\vec{a} + n'\vec{b}$이면 $m = m'$, $n = n'$입니다.
-
-## 예시
-
-**예 1.** 평행사변형 $ABCD$에서 $\overrightarrow{AB} = \vec{a}$, $\overrightarrow{AD} = \vec{b}$라 하면
-
-$$
-\begin{aligned}
-\overrightarrow{AC} &= \overrightarrow{AB} + \overrightarrow{BC} = \vec{a} + \vec{b} \\
-\overrightarrow{BD} &= \overrightarrow{AD} - \overrightarrow{AB} = \vec{b} - \vec{a}
-\end{aligned}
-$$
-
-($\overrightarrow{BC} = \overrightarrow{AD}$는 평행사변형의 마주 보는 변이므로 크기와 방향이 같습니다.)
-
-**예 2.** 다항식처럼 계산합니다.
-
-$$
-\begin{aligned}
-&2(\vec{a} - 3\vec{b}) - (\vec{a} - 4\vec{b}) \\
-&= 2\vec{a} - 6\vec{b} - \vec{a} + 4\vec{b} \\
-&= \vec{a} - 2\vec{b}
-\end{aligned}
-$$
-
-## 자주 하는 실수
-
-- 크기가 같으면 같은 벡터라고 생각합니다. 방향까지 같아야 합니다. $\overrightarrow{AB} \neq \overrightarrow{BA}$입니다.
-- $|\vec{a} + \vec{b}| = |\vec{a}| + |\vec{b}|$라고 계산합니다. 두 벡터의 방향이 같을 때(또는 한쪽이 영벡터일 때)만 성립하고, 일반적으로는 $|\vec{a} + \vec{b}| \le |\vec{a}| + |\vec{b}|$입니다.
-- $\overrightarrow{OB} - \overrightarrow{OA}$를 $\overrightarrow{BA}$로 씁니다. 결과는 $\overrightarrow{AB}$입니다.

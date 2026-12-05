@@ -73,27 +73,3 @@ $$
 $$
 
 예를 들어 $n = 2$, $a_k = b_k = k$이면 왼쪽은 $1 + 4 = 5$, 오른쪽은 $3 \times 3 = 9$입니다.
-
-## 예시
-
-**예 1.** $\displaystyle\sum_{k=1}^{10} a_k = 5$, $\displaystyle\sum_{k=1}^{10} b_k = 3$일 때
-
-$$
-\begin{aligned}
-&\sum_{k=1}^{10} (2a_k - 3b_k + 1) \\
-&= 2 \times 5 - 3 \times 3 + 10 = 11
-\end{aligned}
-$$
-
-마지막의 $10$은 성질 (4)로 $\displaystyle\sum_{k=1}^{10} 1 = 10$입니다.
-
-**예 2.** 합을 Σ로 나타내기: $2 + 5 + 8 + \cdots + 29$는 일반항이 $3k - 1$이고 $3k - 1 = 29$에서 $k = 10$이므로
-
-$$
-2 + 5 + \cdots + 29 = \sum_{k=1}^{10} (3k - 1)
-$$
-
-## 자주 하는 실수
-
-- $\displaystyle\sum_{k=1}^{n} 3 = 3$이 아니라 $3n$입니다.
-- 상수가 아닌 것은 밖으로 꺼낼 수 없습니다. $\displaystyle\sum_{k=1}^{n} k\,a_k \neq k\sum_{k=1}^{n} a_k$입니다.

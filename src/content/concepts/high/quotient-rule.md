@@ -121,29 +121,3 @@ $$
 $$
 
 예를 들어 $(\sec x)' = -\dfrac{-\sin x}{\cos^2 x} = \dfrac{1}{\cos x}\cdot\dfrac{\sin x}{\cos x}$입니다.
-
-## 예시
-
-**예 1.** $y = \dfrac{x+1}{x-1}$ ($x \neq 1$)
-
-$$
-\begin{aligned}
-y' &= \frac{1\cdot(x-1)-(x+1)\cdot 1}{(x-1)^2} \\
-&= \frac{-2}{(x-1)^2}
-\end{aligned}
-$$
-
-**예 2.** $y = \dfrac{e^x}{x}$ ($x \neq 0$)
-
-$$
-y' = \frac{e^x\cdot x - e^x\cdot1}{x^2}
-= \frac{(x-1)e^x}{x^2}
-$$
-
-**예 3.** $y = \dfrac{3}{x^2}$은 $3x^{-2}$로 보면 몫의 미분법 없이 $y' = -6x^{-3} = -\dfrac{6}{x^3}$입니다.
-
-## 자주 하는 실수
-
-- 분자의 순서를 바꾸어 $\dfrac{fg'-f'g}{g^2}$로 쓰는 실수. 부호가 반대가 됩니다.
-- $\left(\dfrac fg\right)' = \dfrac{f'}{g'}$으로 계산하는 실수. 예를 들어 $\left(\dfrac{x}{x}\right)' = 0$이지만 $\dfrac{1}{1} = 1$입니다.
-- 분모를 제곱하는 것을 빠뜨리는 실수.

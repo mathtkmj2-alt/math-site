@@ -77,31 +77,3 @@ $n$이 커질수록 값은 조금씩 커지지만, 증가 폭이 점점 작아�
 ## e가 들어간 극한 계산
 
 $e$의 정의를 쓰려면 **괄호 안의 더해지는 부분과 지수가 서로 역수**가 되도록 맞춥니다.
-
-## 예시
-
-**예 1.** $\displaystyle\lim_{x\to0}(1+2x)^{\frac1x}$
-
-$2x = t$로 놓으면 $x \to 0$일 때 $t \to 0$이고 $\dfrac1x = \dfrac2t$입니다.
-
-$$
-\begin{aligned}
-\lim_{x\to0}(1+2x)^{\frac1x}
-&= \lim_{t\to0}\left\{(1+t)^{\frac1t}\right\}^2 \\
-&= e^2
-\end{aligned}
-$$
-
-**예 2.** $\displaystyle\lim_{n\to\infty}\left(1+\frac{1}{n}\right)^{3n}$
-
-$$
-\lim_{n\to\infty}\left\{\left(1+\frac1n\right)^n\right\}^3 = e^3
-$$
-
-**예 3.** 자연로그 값 계산: $\ln e^5 = 5$, $\ln\dfrac{1}{e} = -1$, $e^{\ln 3} = 3$.
-
-## 자주 하는 실수
-
-- $\displaystyle\lim_{x\to0}(1+x)^{\frac1x} = 1^\infty = 1$로 계산하는 실수.
-- $\displaystyle\lim_{x\to0}(1+2x)^{\frac1x}$을 바로 $e$라고 쓰는 실수. 괄호 안($2x$)과 지수($\frac1x$)가 역수가 아니므로 맞춰 주어야 하고, 답은 $e^2$입니다.
-- $\ln x$를 상용로그 $\log_{10} x$와 혼동하는 실수. $\ln 10 = 2.302\cdots$이고 $\log_{10} 10 = 1$입니다.

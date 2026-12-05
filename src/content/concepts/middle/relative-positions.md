@@ -60,29 +60,3 @@ prerequisites: [middle/points-lines-planes, elementary/perpendicular-parallel]
 1. **한 직선에서 만난다.** (교선이 생깁니다)
 2. **평행하다.** $P \parallel Q$
 3. **일치한다.**
-
-## 예시: 직육면체
-
-윗면이 ABCD, 아랫면이 EFGH이고 A, B, C, D 바로 아래에 각각 E, F, G, H가 있는 직육면체를 생각합니다.
-
-**예 1. 모서리 AB와의 위치 관계**
-
-- 한 점에서 만나는 모서리: $\overline{AD}$, $\overline{AE}$, $\overline{BC}$, $\overline{BF}$ (4개)
-- 평행한 모서리: $\overline{DC}$, $\overline{EF}$, $\overline{HG}$ (3개)
-- 꼬인 위치에 있는 모서리: $\overline{CG}$, $\overline{DH}$, $\overline{EH}$, $\overline{FG}$ (4개)
-
-모서리는 모두 12개이므로 AB 자신을 빼면 $4 + 3 + 4 = 11$개로 개수가 맞습니다.
-
-**예 2. 면 ABCD와의 위치 관계**
-
-- 면 ABCD와 평행한 모서리: $\overline{EF}$, $\overline{FG}$, $\overline{GH}$, $\overline{HE}$
-- 면 ABCD와 수직인 모서리: $\overline{AE}$, $\overline{BF}$, $\overline{CG}$, $\overline{DH}$
-- 면 ABCD와 평행한 면: 면 EFGH
-
-## 자주 하는 실수
-
-- "만나지 않으면 평행"이라고 하면 공간에서는 틀립니다. 꼬인 위치일 수도 있습니다.
-- 꼬인 위치는 공간에서만 생깁니다. 한 평면 위의 두 직선은 꼬인 위치에 있을 수 없습니다.
-- 꼬인 위치를 찾을 때는 먼저 만나는 것과 평행한 것을 지운 뒤 남는 것을 세면 빠뜨리지 않습니다.
-
-> 참고: 한 직선 위에 있지 않은 세 점은 평면을 하나로 정합니다. 세 발 의자가 흔들리지 않는 이유입니다.

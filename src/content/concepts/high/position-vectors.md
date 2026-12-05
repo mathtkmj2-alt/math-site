@@ -97,32 +97,3 @@ k\vec{a} &= (ka_1,\ ka_2,\ ka_3)
 $$
 
 두 점 $A(a_1, a_2, a_3)$, $B(b_1, b_2, b_3)$에 대하여 $\overrightarrow{AB} = (b_1 - a_1,\ b_2 - a_2,\ b_3 - a_3)$입니다. 평면벡터도 성분이 두 개일 뿐 같습니다.
-
-## 예시
-
-**예 1.** 삼각형 $ABC$의 무게중심 $G$의 위치벡터를 구해 봅시다. $BC$의 중점 $M$의 위치벡터는 $\dfrac{\vec{b} + \vec{c}}{2}$이고, $G$는 중선 $AM$을 $2 : 1$로 내분하므로 ($2 \times \dfrac{\vec{b} + \vec{c}}{2} = \vec{b} + \vec{c}$)
-
-$$
-\begin{aligned}
-\vec{g} &= \frac{(\vec{b} + \vec{c}) + \vec{a}}{2 + 1} \\
-&= \frac{\vec{a} + \vec{b} + \vec{c}}{3}
-\end{aligned}
-$$
-
-**예 2.** 두 점 $A(1, 2, -1)$, $B(3, -2, 3)$에 대하여
-
-$$
-\begin{aligned}
-\overrightarrow{AB} &= (2, -4, 4) \\
-|\overrightarrow{AB}| &= \sqrt{4 + 16 + 16} = 6
-\end{aligned}
-$$
-
-$\overrightarrow{AB}$와 같은 방향의 단위벡터는 크기로 나누어 $\left(\dfrac{1}{3}, -\dfrac{2}{3}, \dfrac{2}{3}\right)$입니다.
-
-**예 3.** $\vec{a} = (2, 1)$, $\vec{b} = (-1, 3)$이면 $2\vec{a} - \vec{b} = (5, -1)$이고 $|2\vec{a} - \vec{b}| = \sqrt{26}$입니다.
-
-## 자주 하는 실수
-
-- $\overrightarrow{AB}$의 성분을 $A - B$로 계산합니다. **종점 $-$ 시점**, 즉 $\vec{b} - \vec{a}$입니다.
-- 내분점 공식에서 $m$을 $\vec{a}$에 곱합니다. $A$에서 먼 쪽 비율 $m$이 $\vec{b}$에 곱해집니다.

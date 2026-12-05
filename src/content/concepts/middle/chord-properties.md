@@ -67,24 +67,3 @@ $$
 이므로 **RHS 합동**입니다. 따라서 $\overline{\text{AM}} = \overline{\text{CN}}$이고, 두 배를 하면 $\overline{\text{AB}} = \overline{\text{CD}}$입니다.
 
 **3단계. 성질 4.** 거꾸로 $\overline{\text{AB}} = \overline{\text{CD}}$이면 $\overline{\text{AM}} = \overline{\text{CN}}$입니다. 위의 두 직각삼각형은 빗변($\overline{\text{OA}} = \overline{\text{OC}}$)과 다른 한 변($\overline{\text{AM}} = \overline{\text{CN}}$)이 같아 역시 RHS 합동이므로 $\overline{\text{OM}} = \overline{\text{ON}}$입니다.
-
-## 예시
-
-**예 1.** 반지름이 5 cm인 원의 중심 O에서 현 AB까지의 거리가 3 cm일 때 현의 길이를 구합니다. 수선의 발을 M이라 하면 직각삼각형 OAM에서
-
-$$
-\overline{\text{AM}} = \sqrt{5^2 - 3^2} = \sqrt{16} = 4
-$$
-
-성질 1에 의해 $\overline{\text{AB}} = 2 \times 4 = 8\ (\text{cm})$입니다.
-
-**예 2.** 길이가 $12$인 현이 중심에서 $\sqrt{13}$만큼 떨어져 있을 때 반지름 $r$은
-
-$$
-r = \sqrt{6^2 + (\sqrt{13})^2} = \sqrt{49} = 7
-$$
-
-## 자주 하는 실수
-
-- 현의 길이 전체를 직각삼각형의 한 변으로 쓰는 실수: 직각삼각형의 변은 현의 **절반**입니다.
-- "중심에서 현까지의 거리"를 아무 선분이나 재는 실수: 거리는 중심에서 현에 내린 **수선**의 길이입니다.

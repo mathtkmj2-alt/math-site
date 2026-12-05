@@ -106,38 +106,3 @@ $$
 $$
 
 **6단계. $(\log_a x)' = \dfrac{1}{x\ln a}$.** 밑변환 공식으로 $\log_a x = \dfrac{\ln x}{\ln a}$이고 $\dfrac{1}{\ln a}$은 상수이므로 5단계에서 바로 나옵니다.
-
-## 예시
-
-**예 1.** $\displaystyle\lim_{x\to0}\frac{e^{3x}-1}{x}$
-
-$3x = t$로 놓으면
-
-$$
-\lim_{x\to0}\frac{e^{3x}-1}{3x}\cdot 3
-= 1\cdot 3 = 3
-$$
-
-**예 2.** $\displaystyle\lim_{x\to0}\frac{\ln(1+2x)}{x}$
-
-$$
-\lim_{x\to0}\frac{\ln(1+2x)}{2x}\cdot 2 = 2
-$$
-
-**예 3.** $y = xe^x$의 도함수 (곱의 미분법)
-
-$$
-y' = 1\cdot e^x + x\cdot e^x = (x+1)e^x
-$$
-
-**예 4.** $y = 2^x + \log_3 x$의 도함수
-
-$$
-y' = 2^x\ln 2 + \frac{1}{x\ln 3}
-$$
-
-## 자주 하는 실수
-
-- $(a^x)' = xa^{x-1}$로 쓰는 실수. 이것은 지수가 변수인 함수에 다항함수의 공식을 잘못 쓴 것입니다. $(a^x)' = a^x\ln a$입니다.
-- $(\ln x)' = \dfrac1x$을 $x \le 0$에서도 쓰는 실수. $\ln x$는 $x > 0$에서만 정의됩니다.
-- $\ln a$를 빠뜨리는 실수. 밑이 $e$일 때만 $\ln e = 1$이라 생략되는 것입니다.
