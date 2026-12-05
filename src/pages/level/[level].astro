@@ -9,14 +9,22 @@ export function getStaticPaths() {
 }
 const level = Astro.params.level as Level;
 const entries = await getEntries(level);
-// 학년·학기 카드: 내용이 있는 학년·학기만, 학년 순서 → 학기 순서
-const has = new Set(entries.map(e => `${e.grade}|${e.term ?? ''}`));
-const SUB: Record<string, string> = { '공통수학1': '고1 1학기', '공통수학2': '고1 2학기' };
-const cards = GRADES[level].flatMap(g => (HAS_TERMS[level] ? [1, 2] as const : [null]).filter(t => has.has(`${g}|${t ?? ''}`)).map(t => ({
-  href: u(gradePath(level, g, t)),
-  title: level === 'elementary' ? `${g.slice(1)}학년` : g,
-  sub: t ? `${t}학기` : SUB[g] ?? '',
-})));
+// 학년(과목 묶음)별 칸 → 학기(과목) 카드. 카드에는 그 학기(과목)의 단원 이름을 보여 줌
+const unitsOf = (g: string, t: 1 | 2 | null) =>
+  [...new Set(entries.filter(e => e.grade === g && (e.term ?? null) === t).map(e => e.category))];
+const card = (g: string, t: 1 | 2 | null, title: string) => ({ href: u(gradePath(level, g, t)), title, units: unitsOf(g, t) });
+const HIGH_GROUPS = [
+  { title: '공통 과목', grades: ['공통수학1', '공통수학2'] },
+  { title: '일반 선택', grades: ['대수', '미적분Ⅰ', '확률과 통계'] },
+  { title: '진로 선택', grades: ['미적분Ⅱ', '기하'] },
+];
+const groups = level === 'high'
+  ? HIGH_GROUPS.map(gr => ({ title: gr.title, cards: gr.grades.map(g => card(g, null, g)) }))
+  : GRADES[level].map(g => ({
+      title: level === 'elementary' ? `${g.slice(1)}학년` : g,
+      cards: ([1, 2] as const).map(t => card(g, t, `${t}학기`)),
+    }));
+const shown = groups.map(gr => ({ ...gr, cards: gr.cards.filter(c => c.units.length) })).filter(gr => gr.cards.length);
 // 예전 주소(?grade=…&term=…)로 들어오면 새 주소로 보냄
 const redirects: Record<string, string> = {};
 for (const g of GRADES[level]) {
@@ -31,11 +39,18 @@ const name = LEVELS[level].name;
     if (g) { const to = redirects[t ? `${g}|${t}` : g] || redirects[g]; if (to) location.replace(to); }
   </script>
   <p class={`eyebrow ${level}`}>{name} 수학</p>
-  <h1>{HAS_TERMS[level] ? '학년·학기 선택' : '과목 선택'}</h1>
-  <ul class="term-cards">
-    {cards.map(c => (
-      <li><a href={c.href}><strong>{c.title}</strong>{c.sub && <span>{c.sub}</span>}</a></li>
+  <h1>{HAS_TERMS[level] ? '학년·학기를 고르세요' : '과목을 고르세요'}</h1>
+  <div class="term-groups">
+    {shown.map(gr => (
+      <section class={`term-group ${level}`}>
+        <h2>{gr.title}</h2>
+        <ul>
+          {gr.cards.map(c => (
+            <li><a href={c.href}><strong>{c.title}</strong><span>{c.units.join(' · ')}</span></a></li>
+          ))}
+        </ul>
+      </section>
     ))}
-  </ul>
+  </div>
   <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_LIST} />
 </Base>
