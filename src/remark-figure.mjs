@@ -131,6 +131,23 @@ export function renderFigure(src) {
         }
         break;
       }
+      case 'para': {
+        // para A-D B-C [개수] : 평행 표시(변 가운데에 비스듬한 사선, 기본 두 줄)
+        const n = opts.find(x => /^\d+$/.test(x)) ? +opts.find(x => /^\d+$/.test(x)) : 2;
+        for (const s of opts.filter(x => x.includes('-'))) {
+          const [p1, p2] = pair(s);
+          const [ux, uy] = unit(p2.X - p1.X, p2.Y - p1.Y); const [nx, ny] = [-uy, ux];
+          const mx = (p1.X + p2.X) / 2, my = (p1.Y + p2.Y) / 2;
+          // 선분에 대해 약 60° 기울어진 짧은 사선
+          const dx = ux * 3 + nx * 5.2, dy = uy * 3 + ny * 5.2;
+          for (let i = 0; i < n; i++) {
+            const o = (i - (n - 1) / 2) * 5;
+            const x = mx + ux * o, y = my + uy * o;
+            marks.push(`<line class="fig-mark" x1="${r1(x - dx)}" y1="${r1(y - dy)}" x2="${r1(x + dx)}" y2="${r1(y + dy)}"/>`);
+          }
+        }
+        break;
+      }
       case 'right': {
         // right A H B : 꼭짓점 H의 직각 표시
         const [A, V, B] = opts.map(P); const s = 9;
