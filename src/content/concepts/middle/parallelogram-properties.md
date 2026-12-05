@@ -38,6 +38,8 @@ figure: |
   ticks 2 A-D B-C
   ticks 3 O-A O-C
   ticks 4 O-B O-D
+  para A-D B-C
+  para A-B D-C 3
   angle B A D 1
   angle D C B 1
   angle C B A 2
@@ -61,6 +63,8 @@ fill A-B-C 1
 fill C-D-A 2
 poly A-B-C-D
 seg A-C
+para A-D B-C
+para A-B D-C 3
 angle C A B 1
 angle A C D 1
 angle B C A 2
@@ -107,6 +111,8 @@ fill C-O-B 2
 poly A-B-C-D
 seg A-C B-D
 ticks 2 A-D B-C
+para A-D B-C
+para A-B D-C 3
 angle D A O 1
 angle B C O 1
 angle A D O 2
@@ -134,6 +140,8 @@ point B 0 0 sw
 point C 7 0 se
 point D 9 4 ne
 poly A-B-C-D
+para A-D B-C
+para A-B D-C 3
 angle B A D 1 "●"
 angle C B A 2 "×"
 ```

@@ -36,6 +36,7 @@ figure: |
   angle B A D 2
   angle A D C 2
   ticks 1 A-B D-C
+  para A-D B-C
 prerequisites: [middle/parallelogram-properties, middle/isosceles-triangle, middle/right-triangle-congruence, elementary/quadrilateral-types]
 ---
 
@@ -60,6 +61,8 @@ angle C B A 1
 angle C E D 1
 angle D C E 1
 ticks 1 A-B D-E D-C
+para A-D B-E
+para A-B D-E 3
 ```
 
 **1단계.** 점 $D$를 지나고 $\overline{AB}$에 평행한 직선을 그어 $\overline{BC}$와 만나는 점을 $E$라고 합니다.
@@ -87,6 +90,7 @@ seg A-C B-D
 angle C B A 1
 angle D C B 1
 ticks 1 A-B D-C
+para A-D B-C
 ```
 
 **1단계.** $\triangle ABC$(파랑)와 $\triangle DCB$(주황)를 비교합니다.

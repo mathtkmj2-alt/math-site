@@ -34,6 +34,8 @@ figure: |
   point O 4.5 2 s
   poly A-B-C-D
   seg A-C B-D
+  para A-D B-C
+  para A-B D-C 3
 prerequisites: [middle/parallelogram-properties, middle/triangle-congruence, middle/right-triangle-congruence]
 ---
 
@@ -138,6 +140,7 @@ fill C-D-A 2
 poly A-B-C-D
 seg A-C
 ticks 2 A-D B-C
+para A-D B-C
 angle B C A 2
 angle D A C 2
 ```
@@ -158,6 +161,7 @@ point C 8 0 se
 point D 6 3 ne
 poly A-B-C-D
 ticks 1 A-B D-C
+para A-D B-C
 ```
 
 평행한 변은 $\overline{AD}$, $\overline{BC}$인데 길이가 같은 변이 $\overline{AB}$, $\overline{DC}$이면 위 그림처럼 등변사다리꼴이 될 수 있습니다. 조건 ⑸는 **평행한 그 두 변**의 길이가 같아야 합니다.
@@ -179,6 +183,8 @@ point F 4 0 s
 fill E-B-F-D 1
 poly A-B-C-D
 seg B-E D-F
+para A-E F-C
+para A-B D-C 3
 angle A B E 1
 angle E B F 1
 angle E D F 1
@@ -211,6 +217,8 @@ fill E-B-F-D 1
 poly A-B-C-D
 seg A-C B-D
 poly E-B-F-D
+para A-D B-C
+para A-B D-C 3
 ticks 1 O-E O-F
 ticks 2 O-B O-D
 ```
@@ -230,6 +238,8 @@ point F 7.8 1.6 e
 fill E-B-F-D 1
 poly A-B-C-D
 poly E-B-F-D
+para A-D B-C 3
+para B-E D-F
 ticks 1 A-E C-F
 ticks 2 E-B F-D
 ```
@@ -252,6 +262,8 @@ poly A-B-C-D
 seg A-C B-E D-F
 right B E A
 right D F C
+para A-D B-C
+para A-B D-C 3
 ticks 1 A-B C-D
 angle B A E 1
 angle D C F 1

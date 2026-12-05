@@ -37,6 +37,8 @@ figure: |
   right B C D
   right C D A
   ticks 1 O-A O-B O-C O-D
+  para A-D B-C
+  para A-B D-C 3
 prerequisites: [middle/parallelogram-properties, middle/parallelogram-conditions]
 ---
 
@@ -59,6 +61,8 @@ seg A-C B-D
 right A B C
 right B C D
 ticks 1 A-B D-C
+para A-D B-C
+para A-B D-C 3
 ```
 
 **1단계.** 직사각형 $ABCD$에서 $\triangle ABC$(파랑)와 $\triangle DCB$(주황)를 비교합니다. 두 삼각형은 가운데 부분이 겹쳐 있습니다.
@@ -101,6 +105,8 @@ fill D-C-B 2
 poly A-B-C-D
 seg A-C B-D
 ticks 1 A-B D-C
+para A-D B-C
+para A-B D-C 3
 angle C B A 1
 angle D C B 1
 ```

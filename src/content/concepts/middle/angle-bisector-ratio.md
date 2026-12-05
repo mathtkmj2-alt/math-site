@@ -74,6 +74,7 @@ angle D A C 1
 angle A E C 1
 angle A C E 1
 ticks 1 A-E A-C
+para A-D C-E
 ```
 
 **1단계. 보조선을 긋습니다.** 점 $C$를 지나 $\overline{AD}$에 평행한 직선을 긋고, $\overline{BA}$의 연장선과 만나는 점을 $E$라고 합니다.
@@ -127,6 +128,7 @@ angle D A C 1
 angle A E C 1
 angle E C A 1
 ticks 1 A-E A-C
+para A-D E-C
 ```
 
 **1단계. 보조선을 긋습니다.** 점 $C$를 지나 $\overline{AD}$에 평행한 직선을 긋고, $\overline{AB}$와 만나는 점을 $E$라고 합니다. $F$는 $\overline{BA}$의 연장선 위의 점으로, $\angle FAC$가 $\angle A$의 외각입니다.

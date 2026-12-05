@@ -32,6 +32,10 @@ figure: |
   point N1 -0.5 0 -
   point N2 10 0 -
   seg L1-L2 M1-M2 N1-N2
+  point U1 6.5 5 -
+  point U2 7 3 -
+  point U3 1 0 -
+  para L1-U1 U2-M2 U3-N2
   line A-C 0.15
   line D-F 0.15
   text -1 5 "l"
@@ -75,6 +79,10 @@ point N2 10 0 -
 fill A-C-F 1
 fill F-A-D 2
 seg L1-L2 M1-M2 N1-N2
+point U1 6.5 5 -
+point U2 7 3 -
+point U3 1 0 -
+para L1-U1 U2-M2 U3-N2
 seg A-C D-F
 dash A-F
 text -1 5 "l"

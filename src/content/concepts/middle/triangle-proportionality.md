@@ -30,8 +30,7 @@ figure: |
   point E 5.4 2 e
   poly A-B-C
   seg D-E
-  angle C B A 1
-  angle E D A 1
+  para D-E B-C
 prerequisites: [middle/triangle-similarity, middle/parallel-lines, middle/parallelogram-properties]
 ---
 
@@ -50,6 +49,7 @@ point E 5.4 2 e
 fill A-D-E 2
 poly A-B-C
 seg D-E
+para D-E B-C
 ```
 
 ```figure
@@ -63,6 +63,7 @@ point E 9 -2.5 se
 fill A-B-C 1
 poly A-B-C
 seg B-D C-E D-E
+para D-E B-C
 ```
 
 ```figure
@@ -77,6 +78,7 @@ fill A-B-C 1
 fill A-D-E 2
 poly A-B-C
 seg A-D A-E D-E
+para D-E B-C
 ```
 
 ## 성질 (1): 꼭짓점에서 잰 길이의 비
@@ -119,6 +121,7 @@ angle C B A 1
 angle E D A 1
 angle A C B 2
 angle A E D 2
+para D-E B-C
 ```
 
 **1단계. 동위각을 찾습니다.** $\overline{BC} \parallel \overline{DE}$이므로 평행선의 동위각은 같습니다.
@@ -161,6 +164,9 @@ angle F E C 1
 angle A E D 2
 angle E C F 2
 ticks 1 D-B E-F
+point W 4.656 0.76 -
+para D-E B-F
+para A-D W-F 3
 ```
 
 **1단계. 보조선을 긋습니다.** 점 $E$를 지나 $\overline{AB}$에 평행한 직선을 긋고, $\overline{BC}$와 만나는 점을 $F$라고 합니다.

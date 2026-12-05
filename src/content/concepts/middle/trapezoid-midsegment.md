@@ -35,6 +35,9 @@ figure: |
   ticks 2 D-N N-C
   label A-D "a"
   label B-C "b"
+  point U 4.6 5 -
+  point V 6 0 -
+  para A-U M-N B-V
 prerequisites: [middle/midpoint-theorem, middle/triangle-congruence]
 ---
 
@@ -74,6 +77,9 @@ thick M-Q
 ticks 1 A-M M-B
 ticks 3 A-Q Q-C
 label B-C "b"
+point U 4.6 5 -
+point V 6 0 -
+para A-D B-V
 ```
 
 $$
@@ -98,6 +104,8 @@ thick Q-N
 ticks 2 D-N N-C
 ticks 3 A-Q Q-C
 label A-D "a"
+point U 4.6 5 -
+para A-U B-C
 ```
 
 $$
@@ -130,6 +138,7 @@ point N 8 2.5 ne
 point E 14 0 se
 poly A-B-C-D
 seg A-E C-E
+para A-D B-E
 fill A-N-D 1
 fill E-N-C 2
 ticks 2 D-N N-C
@@ -200,6 +209,8 @@ thick M-P
 ticks 1 A-M M-B
 ticks 3 B-P P-D
 label A-D "a"
+point U 4.6 5 -
+para A-U M-N B-C
 ```
 
 **2단계.** $\triangle ABC$에서 $M$은 $\overline{AB}$의 중점이고 $\overline{MQ} \parallel \overline{BC}$이므로, $Q$는 $\overline{AC}$의 중점이고 $\overline{MQ} = \dfrac{1}{2}b$입니다.
@@ -220,6 +231,8 @@ thick M-Q
 ticks 1 A-M M-B
 ticks 3 A-Q Q-C
 label B-C "b"
+point V 6 0 -
+para A-D M-N B-V
 ```
 
 **3단계.**

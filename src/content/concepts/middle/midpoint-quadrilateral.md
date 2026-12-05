@@ -35,6 +35,8 @@ figure: |
   ticks 2 B-F F-C
   ticks 3 C-G G-D
   ticks 4 D-H H-A
+  para E-F H-G
+  para E-H F-G 3
 prerequisites: [middle/midpoint-theorem, middle/parallelogram-properties, middle/quadrilateral-relations]
 ---
 
@@ -80,6 +82,7 @@ dash A-C
 thick E-F
 ticks 1 A-E E-B
 ticks 2 B-F F-C
+para E-F A-C
 ```
 
 $$
@@ -104,6 +107,7 @@ dash A-C
 thick H-G
 ticks 3 C-G G-D
 ticks 4 D-H H-A
+para H-G A-C
 ```
 
 $$
@@ -131,6 +135,7 @@ ticks 1 A-E E-B
 ticks 2 B-F F-C
 ticks 3 C-G G-D
 ticks 4 D-H H-A
+para E-H F-G B-D 3
 ```
 
 $\triangle ABD$에서 $E$, $H$가 두 변의 중점이고, $\triangle BCD$에서 $F$, $G$가 두 변의 중점이므로
@@ -187,6 +192,8 @@ poly E-F-G-H
 dash A-C B-D
 ticks 1 E-F F-G G-H H-E
 right A B C
+para A-H B-F
+para A-E D-G 3
 ```
 
 ```figure
@@ -205,6 +212,7 @@ poly E-F-G-H
 dash A-C B-D
 ticks 1 E-F F-G G-H H-E
 ticks 2 A-B D-C
+para A-H B-F
 ```
 
 ### 대각선이 수직일 때 → 직사각형 (마름모)
@@ -230,6 +238,8 @@ right A O D
 right H E F
 right E F G
 ticks 1 A-B B-C C-D D-A
+para A-E D-G
+para A-H B-F 3
 ```
 
 ### 둘 다일 때 → 정사각형 (정사각형)
@@ -252,6 +262,8 @@ poly E-F-G-H
 dash A-C B-D
 ticks 1 E-F F-G G-H H-E
 right H E F
+para A-H B-F
+para A-E D-G 3
 ```
 
 평행사변형은 대각선이 서로를 이등분할 뿐 길이가 같거나 수직이라는 보장이 없으므로, 일반적으로는 평행사변형 그대로입니다.

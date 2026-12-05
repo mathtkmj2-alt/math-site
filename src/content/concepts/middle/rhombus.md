@@ -38,6 +38,8 @@ figure: |
   ticks 1 A-B B-C C-D D-A
   ticks 2 O-A O-C
   ticks 3 O-B O-D
+  para A-D B-C
+  para A-B D-C 3
 prerequisites: [middle/parallelogram-properties, middle/parallelogram-conditions, elementary/rhombus-area]
 ---
 
@@ -60,6 +62,8 @@ poly A-B-C-D
 seg A-C B-D
 ticks 1 A-B A-D
 ticks 2 B-O O-D
+para A-D B-C
+para A-B D-C 3
 angle B O A 1
 angle A O D 1
 ```
@@ -104,6 +108,8 @@ seg A-C B-D
 ticks 2 B-O O-D
 right B O A
 right A O D
+para A-D B-C
+para A-B D-C 3
 ```
 
 **1단계.** 평행사변형 $ABCD$의 두 대각선의 교점을 $O$라 하면 $\overline{OB} = \overline{OD}$입니다.

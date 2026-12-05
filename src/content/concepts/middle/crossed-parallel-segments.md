@@ -31,6 +31,9 @@ figure: |
   seg A-B D-C B-C A-C B-D E-F
   label A-B "a"
   label D-C "b"
+  point U 0 2.4 -
+  point V 10 2.4 -
+  para B-U E-F C-V
 prerequisites: [middle/triangle-proportionality, middle/triangle-similarity]
 ---
 
@@ -63,6 +66,9 @@ angle A B E 2
 angle C D E 2
 label A-B "a"
 label D-C "b"
+point U 0 1.6 -
+point V 10 3.6 -
+para A-U C-V
 ```
 
 $\overline{AB} \parallel \overline{DC}$이므로 $\angle BAE = \angle DCE$, $\angle ABE = \angle CDE$ (엇각)입니다. 따라서 $\triangle ABE \backsim \triangle CDE$ (AA 닮음)이고 닮음비는 $a : b$이므로
@@ -88,6 +94,9 @@ seg A-B A-C
 poly B-C-D
 seg E-F
 label D-C "b"
+point U 0 2.4 -
+point V 10 2.4 -
+para B-U E-F C-V
 ```
 
 $\triangle BCD$에서 $\overline{EF} \parallel \overline{DC}$이고 1단계에서 $\overline{BE} : \overline{BD} = a : (a + b)$이므로

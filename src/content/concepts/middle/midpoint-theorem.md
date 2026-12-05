@@ -29,6 +29,9 @@ figure: |
   ticks 2 A-N N-C
   label B-C "a"
   label M-N "a/2" in
+  point U 4.5 3 -
+  point V 5 0 -
+  para U-N B-V
 prerequisites: [middle/triangle-similarity, middle/triangle-proportionality]
 ---
 
@@ -122,6 +125,7 @@ thick M-N
 thick B-C
 angle A M N 1
 angle A B C 1
+para M-N B-C
 ```
 
 이 두 각은 두 직선 $MN$, $BC$가 직선 $AB$와 만나서 생기는 **동위각**입니다. 동위각의 크기가 같으면 두 직선은 평행하므로 $\overline{MN} \parallel \overline{BC}$입니다.
@@ -145,6 +149,7 @@ ticks 1 A-M M-B
 angle A M N 1
 angle A B C 1
 angle M A N 2
+para M-N B-C
 ```
 
 따라서 $\triangle AMN \backsim \triangle ABC$ (**AA 닮음**)입니다.

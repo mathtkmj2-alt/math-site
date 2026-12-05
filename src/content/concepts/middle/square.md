@@ -35,6 +35,8 @@ figure: |
   right A B C
   right C O D
   ticks 2 O-A O-B O-C O-D
+  para A-D B-C
+  para A-B D-C 3
 prerequisites: [middle/rectangle, middle/rhombus]
 ---
 
@@ -65,6 +67,8 @@ right A O B
 ticks 1 O-A O-B O-C O-D
 angle B A O 1 "45°"
 angle O B A 1 "45°"
+para A-D B-C
+para A-B D-C 3
 ```
 
 **3단계.** 그래서 대각선이 나눈 네 삼각형은 두 변이 같고(눈금) 그 끼인각이 $90^\circ$인 **직각이등변삼각형**이며, 모두 SAS 합동입니다. 밑각은 $(180^\circ - 90^\circ) \div 2 = 45^\circ$입니다.

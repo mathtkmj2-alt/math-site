@@ -47,6 +47,7 @@ figure: |
   right D K C
   text 8.5 4 "l"
   text 8.5 0 "m"
+  para L1-L2 M1-M2
 prerequisites: [middle/parallelogram-properties, middle/parallel-lines, elementary/triangle-area]
 ---
 
@@ -75,6 +76,7 @@ fill A-B-O 1
 fill D-O-C 2
 poly A-B-C-D
 seg A-C B-D
+para A-D B-C
 ```
 
 $\overline{AD} \parallel \overline{BC}$인 사다리꼴 $ABCD$의 두 대각선의 교점을 $O$라고 합니다.
@@ -105,6 +107,7 @@ fill A-C-D 1
 fill A-C-E 2
 poly A-B-C-D
 seg A-C D-E C-E A-E
+para A-C D-E
 ```
 
 **1단계.** $\square ABCD$에서 대각선 $\overline{AC}$를 긋고, 점 $D$를 지나 $\overline{AC}$에 평행한 직선이 $\overline{BC}$의 연장선과 만나는 점을 $E$라고 합니다.
@@ -178,6 +181,8 @@ fill O-B-C 2
 poly A-B-C-D
 seg A-C B-D
 ticks 1 O-A O-C
+para A-D B-C
+para A-B D-C 3
 ```
 
 **1단계.** 대각선 $\overline{AC}$는 평행사변형을 합동인 두 삼각형 $\triangle ABC \equiv \triangle CDA$로 나누므로 각각 $\frac{1}{2}\square ABCD$입니다. 대각선 $\overline{BD}$도 마찬가지입니다.
@@ -218,6 +223,8 @@ seg P-A P-B P-C P-D
 dash Q-R
 text 3.8 2.8 "h₁"
 text 3.8 0.8 "h₂"
+para A-D B-C
+para A-B D-C 3
 ```
 
 평행사변형 $ABCD$의 내부에 한 점 $P$를 잡습니다.
