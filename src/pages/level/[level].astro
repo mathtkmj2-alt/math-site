@@ -2,15 +2,21 @@
 import { u } from '../../url';
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
-import ConceptBlocks from '../../components/ConceptBlocks.astro';
-import { LEVELS, GRADES, HAS_TERMS, gradePath, gradeTitle, type Level } from '../../levels';
-import { getEntries, toBlocks } from '../../listing';
+import { LEVELS, GRADES, HAS_TERMS, gradePath, type Level } from '../../levels';
+import { getEntries } from '../../listing';
 export function getStaticPaths() {
   return Object.keys(LEVELS).map(level => ({ params: { level } }));
 }
 const level = Astro.params.level as Level;
 const entries = await getEntries(level);
-const blocks = toBlocks(entries);
+// 학년·학기 카드: 내용이 있는 학년·학기만, 학년 순서 → 학기 순서
+const has = new Set(entries.map(e => `${e.grade}|${e.term ?? ''}`));
+const SUB: Record<string, string> = { '공통수학1': '고1 1학기', '공통수학2': '고1 2학기' };
+const cards = GRADES[level].flatMap(g => (HAS_TERMS[level] ? [1, 2] as const : [null]).filter(t => has.has(`${g}|${t ?? ''}`)).map(t => ({
+  href: u(gradePath(level, g, t)),
+  title: level === 'elementary' ? `${g.slice(1)}학년` : g,
+  sub: t ? `${t}학기` : SUB[g] ?? '',
+})));
 // 예전 주소(?grade=…&term=…)로 들어오면 새 주소로 보냄
 const redirects: Record<string, string> = {};
 for (const g of GRADES[level]) {
@@ -25,7 +31,11 @@ const name = LEVELS[level].name;
     if (g) { const to = redirects[t ? `${g}|${t}` : g] || redirects[g]; if (to) location.replace(to); }
   </script>
   <p class={`eyebrow ${level}`}>{name} 수학</p>
-  <h1>전체 개념·공식</h1>
-  <ConceptBlocks level={level} blocks={blocks} />
+  <h1>{HAS_TERMS[level] ? '학년·학기 선택' : '과목 선택'}</h1>
+  <ul class="term-cards">
+    {cards.map(c => (
+      <li><a href={c.href}><strong>{c.title}</strong>{c.sub && <span>{c.sub}</span>}</a></li>
+    ))}
+  </ul>
   <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_LIST} />
 </Base>

@@ -81,6 +81,9 @@ export function renderFigure(src) {
     return [mx + nx * d, my + ny * d, nx, ny];
   };
 
+  // 같은 길이 눈금이 있는 변: 평행 표시를 가운데에서 비켜 그림
+  const ticked = new Set();
+  for (const c of cmds) if (c[0] === 'ticks') for (const sg of c.slice(2)) { const [x, y] = String(sg).split('-'); ticked.add(`${x}-${y}`); ticked.add(`${y}-${x}`); }
   for (const c of cmds) {
     const [op, ...a] = c;
     const opts = a.filter(x => typeof x === 'string');
@@ -137,7 +140,8 @@ export function renderFigure(src) {
         for (const s of opts.filter(x => x.includes('-'))) {
           const [p1, p2] = pair(s);
           const [ux, uy] = unit(p2.X - p1.X, p2.Y - p1.Y); const [nx, ny] = [-uy, ux];
-          const mx = (p1.X + p2.X) / 2, my = (p1.Y + p2.Y) / 2;
+          const t = ticked.has(s) ? 0.3 : 0.5;
+          const mx = p1.X + (p2.X - p1.X) * t, my = p1.Y + (p2.Y - p1.Y) * t;
           // 선분에 대해 약 60° 기울어진 짧은 사선
           const dx = ux * 3 + nx * 5.2, dy = uy * 3 + ny * 5.2;
           for (let i = 0; i < n; i++) {

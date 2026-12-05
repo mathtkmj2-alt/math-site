@@ -105,3 +105,10 @@ article th { background: var(--box); }
 .fig-label { fill: var(--fg); font-family: KaTeX_Main, 'Times New Roman', serif; font-size: 16px; }
 .fig-label.it, .fig-note.it { font-style: italic; }
 .fig-note { fill: var(--accent); font-family: KaTeX_Main, 'Times New Roman', serif; font-size: 14px; }
+
+/* 학교급 페이지의 학년·학기 카드 */
+.term-cards { list-style: none; padding: 0; margin: 1.2rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+.term-cards a { display: flex; flex-direction: column; justify-content: center; gap: 4px; min-height: 76px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--box); color: var(--fg); }
+.term-cards a:hover { border-color: var(--accent); text-decoration: none; }
+.term-cards strong { font-size: 1.1rem; }
+.term-cards span { color: var(--muted); font-size: .9rem; }
