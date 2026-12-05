@@ -16,7 +16,7 @@ points:
   - '0.1, 0.01을 곱하면 소수점이 왼쪽으로 1, 2칸 이동'
 order: 574
 term: 2
-prerequisites: [elementary/decimal-basics, elementary/fraction-multiplication]
+prerequisites: [elementary/fraction-multiplication]
 ---
 
 ## 개념

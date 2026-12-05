@@ -18,7 +18,7 @@ points:
   - '각도의 합과 차는 자연수처럼 계산하고 단위 °를 붙임'
 order: 408
 term: 1
-prerequisites: [elementary/lines-and-angles]
+prerequisites: []
 ---
 
 ## 개념

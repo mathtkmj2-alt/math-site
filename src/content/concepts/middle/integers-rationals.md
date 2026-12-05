@@ -21,7 +21,7 @@ points:
   - '$x \le 3$: 이하(크지 않다)'
   - '$x < 3$: 미만'
 order: 104
-prerequisites: [elementary/fraction-basics]
+prerequisites: []
 ---
 
 ## 개념

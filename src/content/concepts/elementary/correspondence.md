@@ -15,7 +15,7 @@ points:
   - '표로 정리 → 두 양을 **함께** 보며 규칙 찾기 → □, △를 써서 식으로 나타내기'
 order: 516
 term: 1
-prerequisites: [elementary/patterns-and-equality, elementary/multiplication-table]
+prerequisites: [elementary/patterns-and-equality]
 ---
 
 ## 개념

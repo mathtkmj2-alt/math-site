@@ -17,7 +17,7 @@ points:
   - '**원주율**: 원의 크기와 상관없이 항상 같은 값 $3.1415926535\cdots$, 보통 3.14를 씀'
 order: 682
 term: 2
-prerequisites: [elementary/circle-basics, elementary/decimal-division]
+prerequisites: [elementary/decimal-division]
 ---
 
 ## 개념

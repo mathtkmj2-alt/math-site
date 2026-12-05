@@ -18,7 +18,7 @@ points:
   - '서로 다른 두 동전·주사위에서 $(1, 2)$와 $(2, 1)$, (앞, 뒤)와 (뒤, 앞)은 **서로 다른 경우**'
   - '약수·배수의 개수를 묻는 사건은 해당하는 수를 모두 나열해서 셈 (예: 1~20에서 6의 배수 → 6, 12, 18의 3가지)'
 order: 257
-prerequisites: [elementary/multiplication-table]
+prerequisites: []
 ---
 
 ## 개념

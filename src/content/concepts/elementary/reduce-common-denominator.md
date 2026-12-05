@@ -17,7 +17,7 @@ points:
   - '**통분**: 분모를 같게 만드는 것. **공통분모**는 두 분모의 곱이나 최소공배수'
 order: 524
 term: 1
-prerequisites: [elementary/fraction-basics, elementary/factors-multiples]
+prerequisites: [elementary/factors-multiples]
 ---
 
 ## 개념

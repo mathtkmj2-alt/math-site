@@ -25,7 +25,7 @@ points:
   - '**반올림**: 바로 아래 자리 숫자가 0~4이면 버리고, 5~9이면 올림'
 order: 550
 term: 2
-prerequisites: [elementary/large-numbers, elementary/decimal-basics]
+prerequisites: [elementary/large-numbers]
 ---
 
 ## 수의 범위

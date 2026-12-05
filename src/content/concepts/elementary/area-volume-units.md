@@ -19,7 +19,7 @@ points:
 order: 546
 term: 1
 also: [{grade: 초6, term: 1, category: 직육면체의 겉넓이와 부피, order: 647}]
-prerequisites: [elementary/units, elementary/rectangle-area]
+prerequisites: [elementary/rectangle-area]
 ---
 
 ## 넓이의 단위

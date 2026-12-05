@@ -17,7 +17,7 @@ points:
   - '모든 삼각형에는 예각이 적어도 2개 있음'
 order: 458
 term: 2
-prerequisites: [elementary/triangle-angle-sum, elementary/lines-and-angles]
+prerequisites: [elementary/triangle-angle-sum]
 ---
 
 ## 변의 길이에 따라 나누기

@@ -13,37 +13,21 @@
 
 ## 초등
 
-### 1~2학년
-- [x] 네 자리 이하의 수와 자릿값 (`place-value`)
-- [x] 받아올림·받아내림이 있는 덧셈과 뺄셈 (`addition-subtraction`)
-- [x] 곱셈의 뜻과 곱셈구구 (`multiplication-table`)
-- [x] 여러 가지 모양 (평면·입체 모양) (`basic-shapes`)
-- [x] 길이 재기 (cm, m) (`length`)
-- [x] 시각과 시간 (`time`)
-- [x] 분류하기, 표와 그래프 (`classify-and-table`)
-- [x] 규칙 찾기 (`patterns`)
-
-### 3~4학년
-- [x] 세 자리 수의 덧셈과 뺄셈 (`three-digit-addition`)
+### 4학년
 - [x] 곱셈 (두 자리 × 두 자리) ★ (`multi-digit-multiplication`)
 - [x] 나눗셈의 뜻과 몫·나머지 ★ (`division`)
-- [x] 분수의 뜻 (단위분수, 진분수, 가분수, 대분수) (`fraction-basics`)
-- [x] 소수의 뜻 (`decimal-basics`)
 - [x] 분모가 같은 분수의 덧셈과 뺄셈 ★ (`like-fraction-addition`)
 - [x] 소수의 덧셈과 뺄셈 (`decimal-addition`)
 - [x] 큰 수 (만, 억, 조) (`large-numbers`)
-- [x] 직선, 선분, 반직선과 각 (`lines-and-angles`)
 - [x] 각도와 각도의 합·차 (`angle-measure`)
 - [x] 삼각형 세 각의 합 = 180° ★ (`triangle-angle-sum`)
 - [x] 사각형 네 각의 합 = 360° ★ (`quadrilateral-angle-sum`)
-- [x] 원의 중심, 반지름, 지름 (`circle-basics`)
 - [x] 삼각형의 분류 (이등변·정삼각형, 예각·둔각삼각형) (`triangle-types`)
 - [x] 수직과 평행 (`perpendicular-parallel`)
 - [x] 여러 가지 사각형 (사다리꼴, 평행사변형, 마름모, 직사각형, 정사각형) (`quadrilateral-types`)
 - [x] 다각형과 대각선 (`polygons`)
 - [x] 평면도형의 이동 (밀기, 뒤집기, 돌리기) (`transformations`)
-- [x] 길이·들이·무게·시간의 단위 (mm, km, L, mL, g, kg, t, 초) (`units`)
-- [x] 그림그래프, 막대그래프, 꺾은선그래프 (`bar-line-graph`)
+- [x] 막대그래프, 꺾은선그래프 (`bar-line-graph`)
 - [x] 규칙 찾기와 등호를 사용한 식 (`patterns-and-equality`)
 
 ### 5~6학년

@@ -15,7 +15,7 @@ points:
   - '평행선 사이의 수선은 가장 짧고, 어디에서 그어도 길이가 **모두 같음**'
 order: 474
 term: 2
-prerequisites: [elementary/lines-and-angles, elementary/angle-measure]
+prerequisites: [elementary/angle-measure]
 ---
 
 ## 수직과 수선

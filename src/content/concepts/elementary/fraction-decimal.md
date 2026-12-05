@@ -14,7 +14,7 @@ points:
   - '분수와 소수의 크기 비교는 한 가지 모양으로 통일한 뒤 비교'
 order: 525
 term: 1
-prerequisites: [elementary/decimal-basics, elementary/reduce-common-denominator, elementary/fraction-division]
+prerequisites: [elementary/reduce-common-denominator, elementary/fraction-division]
 ---
 
 ## 개념

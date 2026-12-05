@@ -18,7 +18,7 @@ points:
   - '분수끼리 뺄 수 없으면 자연수 1을 $\frac{5}{5}$처럼 바꾸어 받아내림'
 order: 450
 term: 2
-prerequisites: [elementary/fraction-basics]
+prerequisites: []
 ---
 
 ## 개념

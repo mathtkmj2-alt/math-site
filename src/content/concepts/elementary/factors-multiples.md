@@ -17,7 +17,7 @@ points:
   - '공약수는 최대공약수의 약수, 공배수는 최소공배수의 배수'
 order: 508
 term: 1
-prerequisites: [elementary/multiplication-table, elementary/division]
+prerequisites: [elementary/division]
 ---
 
 ## 개념

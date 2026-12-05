@@ -7,7 +7,7 @@ export type Level = keyof typeof LEVELS;
 
 // 드롭다운에 보일 학년(과목) 순서
 export const GRADES: Record<Level, string[]> = {
-  elementary: ['초1', '초2', '초3', '초4', '초5', '초6'],
+  elementary: ['초4', '초5', '초6'],
   middle: ['중1', '중2', '중3'],
   high: ['공통수학1', '공통수학2', '대수', '미적분Ⅰ', '확률과 통계', '미적분Ⅱ', '기하'],
 };

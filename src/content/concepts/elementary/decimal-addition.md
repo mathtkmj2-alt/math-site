@@ -14,7 +14,7 @@ points:
   - '자리 수가 다르면 끝에 0을 붙여 맞춤 ($5.3 = 5.30$)'
 order: 466
 term: 2
-prerequisites: [elementary/decimal-basics, elementary/three-digit-addition]
+prerequisites: []
 ---
 
 ## 개념

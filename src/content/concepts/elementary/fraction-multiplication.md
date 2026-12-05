@@ -19,7 +19,7 @@ points:
   - '1보다 작은 분수를 곱하면 결과는 처음 수보다 작아짐'
 order: 558
 term: 2
-prerequisites: [elementary/fraction-basics, elementary/reduce-common-denominator]
+prerequisites: [elementary/reduce-common-denominator]
 ---
 
 ## 개념

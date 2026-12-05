@@ -15,7 +15,7 @@ points:
   - '한 수가 커진 만큼 다른 수가 작아지면 합은 그대로'
 order: 440
 term: 1
-prerequisites: [elementary/patterns, elementary/multi-digit-multiplication]
+prerequisites: [elementary/multi-digit-multiplication]
 ---
 
 ## 변화 규칙을 찾아 수로 나타내기

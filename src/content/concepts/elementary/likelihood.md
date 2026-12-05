@@ -14,7 +14,7 @@ points:
   - '가능성은 0보다 작거나 1보다 클 수 없음'
 order: 591
 term: 2
-prerequisites: [elementary/fraction-basics]
+prerequisites: []
 ---
 
 ## 개념

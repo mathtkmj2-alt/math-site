@@ -19,7 +19,7 @@ points:
   - '크기 비교: 자리 수가 많은 쪽이 크고, 같으면 높은 자리부터 비교'
 order: 400
 term: 1
-prerequisites: [elementary/place-value]
+prerequisites: []
 ---
 
 ## 개념
