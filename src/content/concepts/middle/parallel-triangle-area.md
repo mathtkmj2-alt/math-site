@@ -25,7 +25,7 @@ points:
   - '**사각형을 삼각형으로**: $\square ABCD$에서 $\overline{AC} \parallel \overline{DE}$가 되도록 $\overline{BC}$의 연장선 위에 $E$를 잡으면 $\square ABCD = \triangle ABE$'
   - '$\triangle ABC$에서 $\overline{BD} = \overline{CD}$이면 (중선) $\triangle ABD = \triangle ACD$'
   - '평행사변형 $ABCD$의 변 $\overline{AD}$ 위의 어느 점 $E$를 잡아도 $\triangle EBC = \frac{1}{2}\square ABCD$'
-order: 233
+order: 433
 figure: |
   point L1 -1 4 -
   point L2 8 4 -

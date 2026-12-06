@@ -3,83 +3,127 @@ title: 부채꼴의 호의 길이와 넓이
 level: middle
 grade: 중1
 category: 평면도형의 성질
-summary: 한 원에서 부채꼴의 호의 길이와 넓이는 중심각의 크기에 정비례합니다. 그래서 원 전체의 둘레와 넓이에 (중심각)/360을 곱하면 됩니다.
-formula: '\begin{aligned}&l = 2\pi r \times \dfrac{x}{360},\quad S = \pi r^2 \times \dfrac{x}{360} \\ &S = \dfrac{1}{2}rl\end{aligned}'
+summary: 반지름의 길이가 r, 중심각의 크기가 x°인 부채꼴은 원 전체의 x/360이므로 호의 길이는 2πr×x/360, 넓이는 πr²×x/360입니다.
+formula: '\begin{aligned}&l = 2\pi r \times \dfrac{x}{360} \\ &S = \pi r^2 \times \dfrac{x}{360}\end{aligned}'
 formulas:
   - name: 부채꼴의 호의 길이
     tex: 'l = 2\pi r \times \dfrac{x}{360}'
   - name: 부채꼴의 넓이
     tex: 'S = \pi r^2 \times \dfrac{x}{360}'
-  - name: 호의 길이로 구하는 부채꼴의 넓이
-    tex: 'S = \dfrac{1}{2}rl'
-  - name: 원의 둘레
-    tex: '2\pi r'
-  - name: 원의 넓이
-    tex: '\pi r^2'
 points:
-  - '반지름 $r$, 중심각 $x^\circ$인 부채꼴의 호의 길이 $l$, 넓이 $S$'
-  - '**호** $\overset{\frown}{AB}$: 원 위의 두 점 사이의 원의 일부분'
-  - '**현**: 두 점을 이은 선분 (지름이 가장 긴 현)'
-  - '**부채꼴**: 두 반지름과 호로 이루어진 도형'
-  - '**중심각**: 두 반지름이 이루는 각'
-  - '**활꼴**: 현과 호로 이루어진 도형'
-  - '**원주율** $\pi = 3.14159\cdots$: 원의 지름에 대한 둘레의 비'
-order: 176
-prerequisites: [elementary/circumference, elementary/circle-area, middle/direct-inverse-proportion]
+  - '$r$: 반지름의 길이, $x^\circ$: 중심각의 크기, $l$: 호의 길이, $S$: 넓이'
+  - '부채꼴의 반지름의 길이와 중심각의 크기를 알면 호의 길이와 넓이를 구할 수 있음'
+  - '중심각을 모르고 호의 길이 $l$을 알 때는 $S = \frac{1}{2}rl$로 넓이를 구함'
+order: 236
+figure: |
+  caption 반지름 r, 중심각 x°인 부채꼴: 원 전체의 x/360
+  point O 0 0 s dot
+  point A 2.819 1.026 e
+  point B -1.5 2.598 nw
+  point q1 2.691 1.327 -
+  point q2 2.53 1.612 -
+  point q3 2.34 1.878 -
+  point q4 2.121 2.121 -
+  point q5 1.878 2.34 -
+  point q6 1.612 2.53 -
+  point q7 1.327 2.691 -
+  point q8 1.026 2.819 -
+  point q9 0.713 2.914 -
+  point q10 0.392 2.974 -
+  point q11 0.065 2.999 -
+  point q12 -0.261 2.989 -
+  point q13 -0.585 2.942 -
+  point q14 -0.902 2.861 -
+  point q15 -1.208 2.746 -
+  seg A-q1 q1-q2 q2-q3 q3-q4 q4-q5 q5-q6 q6-q7 q7-q8 q8-q9 q9-q10 q10-q11 q11-q12
+  seg q12-q13 q13-q14 q14-q15 q15-B
+  fill O-A-q1-q2-q3-q4-q5-q6-q7-q8-q9-q10-q11-q12-q13-q14-q15-B 1
+  point q16 -1.721 2.457 -
+  point q17 -1.928 2.298 -
+  point q18 -2.121 2.121 -
+  point q19 -2.298 1.928 -
+  point q20 -2.457 1.721 -
+  point q21 -2.598 1.5 -
+  point q22 -2.719 1.268 -
+  point q23 -2.819 1.026 -
+  point q24 -2.898 0.776 -
+  point q25 -2.954 0.521 -
+  point q26 -2.989 0.261 -
+  point q27 -3 0 -
+  point q28 -2.989 -0.261 -
+  point q29 -2.954 -0.521 -
+  point q30 -2.898 -0.776 -
+  point q31 -2.819 -1.026 -
+  point q32 -2.719 -1.268 -
+  point q33 -2.598 -1.5 -
+  point q34 -2.457 -1.721 -
+  point q35 -2.298 -1.928 -
+  point q36 -2.121 -2.121 -
+  point q37 -1.928 -2.298 -
+  point q38 -1.721 -2.457 -
+  point q39 -1.5 -2.598 -
+  point q40 -1.268 -2.719 -
+  point q41 -1.026 -2.819 -
+  point q42 -0.776 -2.898 -
+  point q43 -0.521 -2.954 -
+  point q44 -0.261 -2.989 -
+  point q45 0 -3 -
+  point q46 0.261 -2.989 -
+  point q47 0.521 -2.954 -
+  point q48 0.776 -2.898 -
+  point q49 1.026 -2.819 -
+  point q50 1.268 -2.719 -
+  point q51 1.5 -2.598 -
+  point q52 1.721 -2.457 -
+  point q53 1.928 -2.298 -
+  point q54 2.121 -2.121 -
+  point q55 2.298 -1.928 -
+  point q56 2.457 -1.721 -
+  point q57 2.598 -1.5 -
+  point q58 2.719 -1.268 -
+  point q59 2.819 -1.026 -
+  point q60 2.898 -0.776 -
+  point q61 2.954 -0.521 -
+  point q62 2.989 -0.261 -
+  point q63 3 0 -
+  point q64 2.989 0.261 -
+  point q65 2.954 0.521 -
+  point q66 2.898 0.776 -
+  seg B-q16 q17-q18 q19-q20 q21-q22 q23-q24 q25-q26 q27-q28 q29-q30 q31-q32 q33-q34 q35-q36 q37-q38
+  seg q39-q40 q41-q42 q43-q44 q45-q46 q47-q48 q49-q50 q51-q52 q53-q54 q55-q56 q57-q58 q59-q60 q61-q62
+  seg q63-q64 q65-q66
+  seg O-A O-B
+  label O-A "r"
+  angle A O B 1 "x°"
+  text 1.18 3.242 "l"
+  text 0.65 1.785 "S"
+prerequisites: [middle/central-angle-arc-area, middle/circle-circumference-area]
 ---
 
-## 용어
+## 개념
 
-원 O 위의 두 점 A, B에 대하여
-
-- **호 AB**: 원 위의 두 점 A, B 사이에 있는 원의 일부분. 기호로 $\overset{\frown}{AB}$
-- **현 AB**: 두 점 A, B를 이은 선분. 지름은 가장 긴 현입니다.
-- **부채꼴 AOB**: 두 반지름 OA, OB와 호 AB로 이루어진 도형
-- **중심각**: 부채꼴에서 두 반지름이 이루는 각 $\angle AOB$
-- **활꼴**: 현 AB와 호 AB로 이루어진 도형
-
-## 원주율 $\pi$
-
-원의 지름에 대한 둘레의 비는 원의 크기와 상관없이 일정하며, 이 값을 **원주율**이라 하고 $\pi$(파이)로 나타냅니다. $\pi = 3.14159\cdots$로 끝없이 이어지는 수이므로 중학교부터는 3.14 대신 기호 $\pi$를 그대로 씁니다. 반지름이 $r$인 원에서
-
-$$
-(\text{둘레}) = 2\pi r, \qquad (\text{넓이}) = \pi r^2
-$$
-
-## 공식
-
-반지름이 $r$, 중심각의 크기가 $x^\circ$인 부채꼴의 호의 길이를 $l$, 넓이를 $S$라고 하면
-
-$$
-l = 2\pi r \times \frac{x}{360}, \qquad S = \pi r^2 \times \frac{x}{360}
-$$
-
-또 호의 길이를 알 때는
-
-$$
-S = \frac{1}{2} r l
-$$
+원 전체는 중심각이 $360^\circ$인 부채꼴로 볼 수 있습니다. 둘레가 $2\pi r$, 넓이가 $\pi r^2$이므로, 중심각이 $x^\circ$인 부채꼴의 호의 길이와 넓이는 원 전체의 $\dfrac{x}{360}$입니다.
 
 ## 유도 과정
 
-**1단계. 중심각이 같으면 호와 넓이도 같습니다.** 한 원에서 중심각의 크기가 같은 두 부채꼴은 원의 중심을 축으로 돌리면 완전히 포개어집니다. 따라서 호의 길이와 넓이가 각각 같습니다.
+부채꼴의 호의 길이와 넓이는 각각 중심각의 크기에 정비례하므로, 원 전체(중심각 $360^\circ$)와 비례식을 세웁니다.
 
-**2단계. 호의 길이와 넓이는 중심각에 정비례합니다.** 중심각이 $20^\circ$인 부채꼴 3개를 이어 붙이면 중심각이 $60^\circ$인 부채꼴이 됩니다. 1단계에 의해 세 조각의 호와 넓이가 같으므로, 중심각이 3배가 되면 호의 길이와 넓이도 3배가 됩니다. 다른 배수도 마찬가지이므로 호의 길이와 넓이는 중심각의 크기에 **정비례**합니다.
-
-**3단계. 원 전체와 비교합니다.** 원 전체는 중심각이 $360^\circ$인 부채꼴로 볼 수 있습니다. 중심각이 $x^\circ$인 부채꼴은 원 전체의 $\dfrac{x}{360}$이므로
-
-$$
-l = 2\pi r \times \frac{x}{360}, \qquad S = \pi r^2 \times \frac{x}{360}
-$$
-
-**4단계. $S = \dfrac{1}{2}rl$을 이끌어 냅니다.** 넓이 공식의 $\pi r^2$을 $\dfrac{1}{2} r \times 2\pi r$로 나누어 씁니다.
+**호의 길이.**
 
 $$
 \begin{aligned}
-S &= \pi r^2 \times \frac{x}{360} \\
-&= \frac{1}{2} r \times \left(2\pi r \times \frac{x}{360}\right) \\
-&= \frac{1}{2} r l
+l : 2\pi r &= x : 360 \\
+360\,l &= 2\pi r x \\
+l &= 2\pi r \times \frac{x}{360}
 \end{aligned}
 $$
 
-**직관적으로 보기.** 부채꼴을 아주 가는 부채꼴 여러 개로 잘라 서로 엇갈리게 붙이면, 가로가 $\dfrac{1}{2}l$, 세로가 $r$에 가까운 직사각형 모양이 됩니다. 그래서 넓이가 $\dfrac{1}{2}rl$입니다. 밑변이 $l$, 높이가 $r$인 삼각형의 넓이와 같은 모양의 식입니다.
+**넓이.**
+
+$$
+\begin{aligned}
+S : \pi r^2 &= x : 360 \\
+360\,S &= \pi r^2 x \\
+S &= \pi r^2 \times \frac{x}{360}
+\end{aligned}
+$$

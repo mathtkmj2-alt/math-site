@@ -6,9 +6,6 @@ category: 문자와 식
 summary: 미지수에 어떤 수를 대입해도 항상 참이 되는 등식을 항등식이라고 합니다. 좌변과 우변을 각각 정리했을 때 양변의 식이 같으면 항등식입니다.
 formula: 'ax + b = cx + d\ \text{가 항등식} \iff a = c,\ b = d'
 formulas:
-  - name: 예 (항등식)
-    tex: '2x + 3x = 5x'
-    note: '$x$에 어떤 수를 넣어도 참'
   - name: ax+b=cx+d가 방정식이 될 조건
     tex: 'a \neq c'
   - name: ax+b=cx+d가 항등식이 될 조건

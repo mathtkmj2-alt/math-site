@@ -25,7 +25,7 @@ points:
   - '**복잡한 식의 계산 순서**: ① 괄호는 분배법칙으로 전개 ② 나눗셈은 곱셈으로 바꾸고 약분 ③ 근호 안의 제곱인 인수는 밖으로 ④ 분모는 유리화 ⑤ 곱셈·나눗셈 먼저, 덧셈·뺄셈 나중'
   - '덧셈에서도 교환법칙·결합법칙이 성립'
   - '$a + b\sqrt{k}$ ($a$, $b$ 유리수, $\sqrt{k}$ 무리수)가 유리수가 되려면 $b = 0$'
-order: 320
+order: 520
 prerequisites: [middle/radical-operations, middle/rationalizing-denominator, middle/polynomial-operations]
 ---
 

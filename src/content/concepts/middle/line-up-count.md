@@ -22,7 +22,7 @@ points:
   - '예: 5명 → $5 \times 4 \times 3 \times 2 \times 1 = 120$, 6명 → $720$, 7명 중 2명 → $7 \times 6 = 42$'
   - '**특정한 사람의 자리 고정**: 그 사람을 빼고 나머지만 한 줄로 세움 (6명 중 한 명의 자리를 정하면 → $5 \times 4 \times 3 \times 2 \times 1 = 120$)'
   - '**이웃하여 세우기**: 이웃하는 사람들을 1명으로 묶어 세운 수 × 묶음 안에서 한 줄로 세우는 수'
-order: 260
+order: 460
 prerequisites: [middle/counting-product-rule]
 ---
 

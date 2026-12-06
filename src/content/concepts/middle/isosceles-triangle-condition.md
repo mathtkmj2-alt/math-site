@@ -17,7 +17,7 @@ points:
   - '어떤 삼각형이 이등변삼각형임을 보이려면 **두 변의 길이** 또는 **두 내각의 크기**가 같음을 보이면 됨'
   - '**수직이등분선**: 선분의 중점 $M$을 지나고 그 선분에 수직인 직선 ($\overline{BM} = \overline{CM}$, $\overline{BC} \perp l$)'
   - '선분의 수직이등분선 위의 점에서 선분의 양 끝점까지의 거리는 같음'
-order: 217
+order: 417
 figure: |
   point A 0 4 ne
   point B -3 0 sw

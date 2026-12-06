@@ -10,8 +10,6 @@ formulas:
     tex: 'ax + bx = (a + b)x'
   - name: 동류항의 뺄셈
     tex: 'ax - bx = (a - b)x'
-  - name: 예
-    tex: '\begin{aligned}5a + 2b - a - 6b &= (5 - 1)a + (2 - 6)b \\ &= 4a - 4b\end{aligned}'
 points:
   - '**동류항**: 문자와 차수가 모두 같은 항. 예) $2x$와 $-7x$, $x^2$과 $3x^2$'
   - '상수항끼리는 모두 동류항'

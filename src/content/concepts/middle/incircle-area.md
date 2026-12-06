@@ -18,7 +18,7 @@ points:
   - '$\triangle ABC = \triangle IBC + \triangle ICA + \triangle IAB$이고, 세 삼각형의 높이는 모두 $r$'
   - '말로 하면 (삼각형의 넓이) $= \dfrac{1}{2} \times (\text{내접원의 반지름}) \times (\text{둘레})$'
   - '직각삼각형에서는 직각인 꼭짓점 $C$, 두 접점, 내심 $I$가 한 변이 $r$인 **정사각형**을 이룸'
-order: 225
+order: 425
 figure: |
   size 300 260
   point A 5 12 n

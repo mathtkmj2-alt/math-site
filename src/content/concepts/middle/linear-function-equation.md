@@ -17,7 +17,7 @@ points:
   - '한 점에서 만남(기울기 다름) → 해 한 쌍'
   - '평행 → 해 없음'
   - '일치 → 해가 무수히 많음'
-order: 214
+order: 398
 prerequisites: [middle/linear-function, middle/simultaneous-equations]
 ---
 

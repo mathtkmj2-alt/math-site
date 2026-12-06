@@ -12,11 +12,6 @@ formulas:
   - name: 서로소
     tex: '(\text{최대공약수}) = 1'
     note: '최대공약수가 1인 두 자연수'
-  - name: 소인수분해로 구하기 (예)
-    tex: '\begin{aligned}24 &= 2^3 \times 3 \\ 90 &= 2 \times 3^2 \times 5 \\ \text{최대공약수} &= 2 \times 3 = 6\end{aligned}'
-    note: '공통인 소인수만, 지수가 같거나 작은 것'
-  - name: 세 수의 최대공약수 (예)
-    tex: '\begin{aligned}24 &= 2^3 \times 3 \\ 36 &= 2^2 \times 3^2 \\ 60 &= 2^2 \times 3 \times 5 \\ \text{최대공약수} &= 2^2 \times 3 = 12\end{aligned}'
 points:
   - '**공약수**: 두 개 이상의 자연수의 공통인 약수'
   - '**최대공약수**: 공약수 중 가장 큰 수'

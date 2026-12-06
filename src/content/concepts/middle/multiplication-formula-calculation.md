@@ -23,7 +23,7 @@ points:
   - '분모가 $\sqrt{a} \pm \sqrt{b}$ 또는 $p \pm \sqrt{b}$이면 부호만 바꾼 식을 분자·분모에 곱함 → 분모가 $a - b$ 또는 $p^2 - b$'
   - '$p + q\sqrt{m}$ ($p$, $q$ 유리수, $\sqrt{m}$ 무리수)이 유리수가 될 조건은 $q = 0$'
   - '간단한 수는 그냥 계산하는 것이 빠르고, 큰 수의 제곱·곱에서 곱셈 공식이 편리함'
-order: 334
+order: 534
 prerequisites: [middle/multiplication-formulas, middle/sum-difference-product, middle/rationalizing-denominator]
 ---
 

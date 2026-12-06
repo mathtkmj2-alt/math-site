@@ -12,8 +12,6 @@ formulas:
   - name: 소인수분해의 꼴
     tex: 'N = p^{l} \times q^{m} \times r^{n} \times \cdots'
     note: '$p$, $q$, $r$, …는 서로 다른 소수 ($N$의 소인수)'
-  - name: 예
-    tex: '84 = 2 \times 2 \times 3 \times 7 = 2^2 \times 3 \times 7'
 points:
   - '**인수**: 자연수 $a = b \times c$일 때 $b$, $c$를 $a$의 인수라 함 (자연수에서 인수는 약수와 같음)'
   - '**소인수**: 어떤 자연수의 인수 중에서 소수인 것'

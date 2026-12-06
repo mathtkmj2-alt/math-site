@@ -11,11 +11,6 @@ formulas:
     note: '두 개 이상의 자연수에 대하여 성립'
   - name: 최소공배수의 성질 ②
     tex: '(\text{서로소인 } a,\ b \text{의 최소공배수}) = a \times b'
-  - name: 소인수분해로 구하기 (예)
-    tex: '\begin{aligned}24 &= 2^3 \times 3 \\ 90 &= 2 \times 3^2 \times 5 \\ \text{최소공배수} &= 2^3 \times 3^2 \times 5 \\ &= 360\end{aligned}'
-    note: '모든 소인수를, 지수가 같거나 큰 것으로'
-  - name: 세 수의 최소공배수 (예)
-    tex: '\begin{aligned}8 &= 2^3 \\ 12 &= 2^2 \times 3 \\ 30 &= 2 \times 3 \times 5 \\ \text{최소공배수} &= 2^3 \times 3 \times 5 = 120\end{aligned}'
 points:
   - '**공배수**: 두 개 이상의 자연수의 공통인 배수'
   - '**최소공배수**: 공배수 중 가장 작은 수'

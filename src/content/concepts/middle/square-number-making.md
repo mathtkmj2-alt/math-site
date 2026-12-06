@@ -9,9 +9,6 @@ formulas:
   - name: 제곱인 수의 소인수분해
     tex: '(p^{l} \times q^{m})^2 = p^{2l} \times q^{2m}'
     note: '$p$, $q$는 서로 다른 소수. 지수가 모두 짝수'
-  - name: 예
-    tex: '\begin{aligned}45 &= 3^2 \times 5 \\ 45 \times 5 &= 3^2 \times 5^2 = 15^2\end{aligned}'
-    note: '곱할 수 있는 자연수는 $5 \times (\text{자연수})^2$ 꼴, 가장 작은 수는 5'
 points:
   - '**제곱인 수**: 어떤 자연수를 2번 곱한 수 ($1^2$, $2^2$, $3^2$, …)'
   - '제곱인 수를 소인수분해하면 **각 소인수의 지수가 모두 짝수**'

@@ -19,7 +19,7 @@ points:
   - '$q > 0$이면 위쪽으로, $q < 0$이면 아래쪽으로 $|q|$만큼 이동'
   - '그래프의 모양(볼록한 방향)과 폭은 $y = ax^2$과 같음 → $x^2$의 계수 $a$가 같음'
   - '$a > 0$: $x < 0$에서 감소, $x > 0$에서 증가 / $a < 0$: $x < 0$에서 증가, $x > 0$에서 감소'
-order: 380
+order: 580
 prerequisites: [middle/quadratic-function-basic]
 figure: |
   size 260 230

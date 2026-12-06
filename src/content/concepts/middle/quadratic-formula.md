@@ -13,7 +13,7 @@ points:
   - '$b^2 - 4ac < 0$이면 근호 안이 음수가 되어 **근이 없음**'
   - '좌변이 인수분해되면 인수분해, 되지 않으면 근의 공식을 이용'
   - '$x$의 계수가 짝수이면 [짝수 공식](../quadratic-formula-even/)이 더 간단'
-order: 360
+order: 560
 prerequisites: [middle/quadratic-completing-square]
 ---
 

@@ -25,7 +25,7 @@ points:
   - '$\triangle GAB$, $\triangle GBC$, $\triangle GCA$는 넓이는 같지만 **합동은 아님**'
   - '$\square AFGE = \triangle GAF + \triangle GAE = \frac{1}{3}\triangle ABC$'
   - '평행사변형 $ABCD$에서 대각선의 교점 $O$에 대해 $P$는 $\triangle ABC$의 무게중심, $Q$는 $\triangle ACD$의 무게중심'
-order: 247
+order: 447
 figure: |
   point A 3 6 n
   point B 0 0 sw

@@ -25,7 +25,7 @@ points:
   - '대각선 $\overline{AC}$ 위에 $\overline{OE} = \overline{OF}$ (또는 $\overline{AE} = \overline{CF}$) → 두 대각선이 서로를 이등분'
   - '$\overline{AE} = \overline{CF}$ ($E$는 $\overline{AB}$ 위, $F$는 $\overline{CD}$ 위) → $\overline{EB} \parallel \overline{DF}$, $\overline{EB} = \overline{DF}$'
   - '$B$, $D$에서 대각선 $\overline{AC}$에 내린 수선의 발 $E$, $F$ → $\overline{EB} \parallel \overline{DF}$, $\overline{EB} = \overline{DF}$'
-order: 227
+order: 427
 figure: |
   point A 2 4 nw
   point B 0 0 sw

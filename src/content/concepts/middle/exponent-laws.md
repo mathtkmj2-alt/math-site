@@ -1,79 +1,52 @@
 ---
-title: 지수법칙
+title: 지수법칙 (지수의 합과 곱)
 level: middle
 grade: 중2
 category: 수와 식
-summary: 같은 수를 여러 번 곱한 거듭제곱끼리 곱하거나 나눌 때 지수를 더하고 빼는 규칙입니다. 곱해진 개수를 세어 보면 모두 설명됩니다.
-formula: '\begin{aligned}&a^m \times a^n = a^{m+n}, \quad (a^m)^n = a^{mn} \\ &a^m \div a^n = \begin{cases} a^{m-n} & (m > n) \\ 1 & (m = n) \\ \dfrac{1}{a^{n-m}} & (m < n) \end{cases} \\ &(ab)^n = a^n b^n,\ \left(\dfrac{a}{b}\right)^n = \dfrac{a^n}{b^n}\end{aligned}'
+summary: 밑이 같은 거듭제곱끼리 곱하면 지수끼리 더하고(aᵐ×aⁿ=aᵐ⁺ⁿ), 거듭제곱을 다시 거듭제곱하면 지수끼리 곱합니다((aᵐ)ⁿ=aᵐⁿ).
+formula: '\begin{aligned}&a^m \times a^n = a^{m+n} \\ &(a^m)^n = a^{mn}\end{aligned}'
 formulas:
-  - name: 거듭제곱의 곱셈
+  - name: 지수법칙 ⑴ 지수의 합
     tex: 'a^m \times a^n = a^{m+n}'
-  - name: 거듭제곱의 거듭제곱
+    note: '$m$, $n$은 자연수. 밑이 같을 때만 성립'
+  - name: 지수법칙 ⑵ 지수의 곱
     tex: '(a^m)^n = a^{mn}'
-  - name: 거듭제곱의 나눗셈
-    tex: 'a^m \div a^n = \begin{cases} a^{m-n} & (m > n) \\ 1 & (m = n) \\ \dfrac{1}{a^{n-m}} & (m < n) \end{cases}'
-    note: '$a \neq 0$'
-  - name: 곱의 거듭제곱
-    tex: '(ab)^n = a^n b^n'
-  - name: 분수의 거듭제곱
-    tex: '\left(\dfrac{a}{b}\right)^n = \dfrac{a^n}{b^n}'
-    note: '$b \neq 0$'
+    note: '$m$, $n$은 자연수'
 points:
-  - '**거듭제곱** $a^m$: $a$를 $m$번 곱한 수. $a$는 **밑**, $m$은 **지수**'
-  - '모든 공식에서 $m$, $n$은 자연수'
-order: 202
+  - '**거듭제곱**: 같은 수나 문자를 거듭하여 곱한 것 ($\underbrace{a \times a \times \cdots \times a}_{n\text{개}} = a^n$)'
+  - '**밑**: 거듭제곱에서 거듭하여 곱한 수나 문자, **지수**: 거듭하여 곱한 횟수'
+  - '$a^1$은 지수 $1$을 생략하여 $a$로 씀'
+  - '밑이 다른 거듭제곱의 곱은 밑이 같은 것끼리 모아서 간단히 함'
+order: 310
 prerequisites: [middle/powers]
 ---
 
-## 공식
+## 개념
 
-$m$, $n$이 자연수일 때 다음이 성립합니다.
+$a$를 $n$번 곱한 것을 $a^n$으로 쓰고 **거듭제곱**이라고 합니다. 이때 $a$는 **밑**, $n$은 **지수**입니다.
 
-1. $a^m \times a^n = a^{m+n}$
-2. $(a^m)^n = a^{mn}$
-3. $a \neq 0$일 때
+$m$, $n$이 자연수일 때
 
-$$
-a^m \div a^n =
-\begin{cases}
-a^{m-n} & (m > n) \\
-1 & (m = n) \\
-\dfrac{1}{a^{n-m}} & (m < n)
-\end{cases}
-$$
+- **지수의 합**: $a^m \times a^n = a^{m+n}$ (밑이 같은 거듭제곱의 곱셈)
+- **지수의 곱**: $(a^m)^n = a^{mn}$ (거듭제곱의 거듭제곱)
 
-4. $(ab)^n = a^n b^n$, $\left(\dfrac{a}{b}\right)^n = \dfrac{a^n}{b^n}$ (단, $b \neq 0$)
+나눗셈은 [지수법칙 (지수의 차)](../exponent-law-quotient/), 곱과 분수의 거듭제곱은 [지수법칙 (지수의 분배)](../exponent-law-distribution/)을 보세요.
 
-여기서 $a^m$은 $a$를 $m$번 곱한 수이고, $a$를 **밑**, $m$을 **지수**라고 합니다.
+## 유도 과정
 
-## 왜 그럴까?
-
-모든 법칙은 "$a$가 몇 번 곱해졌는지" 세어 보면 나옵니다.
-
-**1단계. 곱셈** $a^m \times a^n$은 $a$를 $m$번 곱한 것에 다시 $a$를 $n$번 곱한 것이므로, $a$를 모두 $m+n$번 곱한 것입니다.
+**⑴ 지수의 합.** $a^m$은 $a$가 $m$개, $a^n$은 $a$가 $n$개 곱해진 것이므로 둘을 곱하면 $a$가 모두 $m+n$개 곱해집니다.
 
 $$
-a^3 \times a^2 = (a \times a \times a) \times (a \times a) = a^5
+\begin{aligned}
+a^4 \times a^2 &= (a \times a \times a \times a) \times (a \times a) \\
+&= a^6 = a^{4+2}
+\end{aligned}
 $$
 
-**2단계. 거듭제곱의 거듭제곱** $(a^m)^n$은 $a^m$을 $n$번 곱한 것입니다. 1단계에 따라 지수 $m$을 $n$번 더하게 되므로 지수는 $m \times n$입니다.
+**⑵ 지수의 곱.** $(a^m)^n$은 $a^m$을 $n$번 곱한 것이므로 ⑴에 따라 지수 $m$을 $n$번 더하게 되어 지수는 $mn$입니다.
 
 $$
-(a^2)^3 = a^2 \times a^2 \times a^2 = a^{2+2+2} = a^6
+(a^4)^3 = a^4 \times a^4 \times a^4 = a^{4+4+4} = a^{4 \times 3}
 $$
 
-**3단계. 나눗셈** $a^m \div a^n = \dfrac{a^m}{a^n}$에서 분자에 $a$가 $m$개, 분모에 $a$가 $n$개 있습니다. $a \neq 0$이므로 분자와 분모의 $a$를 하나씩 짝지어 약분할 수 있습니다.
-
-- $m > n$이면 분자에 $a$가 $m-n$개 남습니다: $\dfrac{a^5}{a^2} = a^3$
-- $m = n$이면 모두 약분되어 $1$이 됩니다: $\dfrac{a^3}{a^3} = 1$
-- $m < n$이면 분모에 $a$가 $n-m$개 남습니다: $\dfrac{a^2}{a^5} = \dfrac{1}{a^3}$
-
-$a = 0$이면 $0$으로 나누게 되므로 이 법칙은 $a \neq 0$일 때만 씁니다.
-
-**4단계. 곱의 거듭제곱** $(ab)^n$은 $ab$를 $n$번 곱한 것입니다. 곱셈은 순서를 바꾸어도 되므로 $a$끼리, $b$끼리 모으면 $a^n b^n$이 됩니다.
-
-$$
-(ab)^3 = ab \times ab \times ab = a^3 b^3
-$$
-
-분수도 마찬가지로 분자끼리, 분모끼리 곱하면 $\left(\dfrac{a}{b}\right)^n = \dfrac{a^n}{b^n}$입니다.
+> 참고: 고등학교에서는 지수를 정수·유리수·실수까지 넓혀도 같은 법칙이 성립함을 배웁니다. [지수의 확장](../../high/exponent-extension/)

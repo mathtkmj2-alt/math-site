@@ -21,7 +21,7 @@ points:
   - '$p$의 부호: 꼭짓점(축 $x = p$)이 $y$축의 오른쪽이면 $p > 0$, 왼쪽이면 $p < 0$, $y$축 위이면 $p = 0$'
   - '$q$의 부호: 꼭짓점이 $x$축보다 위쪽이면 $q > 0$, 아래쪽이면 $q < 0$, $x$축 위이면 $q = 0$'
   - '사분면의 부호: 제1 $(+, +)$, 제2 $(-, +)$, 제3 $(-, -)$, 제4 $(+, -)$'
-order: 386
+order: 586
 prerequisites: [middle/quadratic-function-vertex, middle/coordinate-plane]
 figure: |
   size 280 230

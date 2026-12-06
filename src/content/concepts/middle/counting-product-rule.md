@@ -24,7 +24,7 @@ points:
   - '**길 찾기**: A에서 B로 가는 길 $m$가지, B에서 C로 가는 길 $n$가지 → A에서 B를 거쳐 C로 가는 방법 $m \times n$가지'
   - '**옷·메뉴 고르기**: 종류마다 하나씩 모두 고르면 곱함 (셔츠 3벌, 바지 2벌 → $6$가지)'
   - '갈림길이 여러 갈래이면 각 갈래를 곱으로 구한 뒤 합의 법칙으로 더함'
-order: 259
+order: 459
 prerequisites: [middle/counting-basics, middle/counting-sum-rule]
 ---
 

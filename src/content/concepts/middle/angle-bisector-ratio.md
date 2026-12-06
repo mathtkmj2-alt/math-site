@@ -22,7 +22,7 @@ points:
   - '외각의 이등분선: $\overline{AB} > \overline{AC}$이면 $D$는 $C$ 쪽 연장선 위, $\overline{AB} < \overline{AC}$이면 $B$ 쪽 연장선 위 ($\overline{AB} = \overline{AC}$이면 외각의 이등분선은 $\overline{BC}$와 평행해서 만나지 않음)'
   - '증명은 $C$를 지나 $\overline{AD}$에 평행한 보조선을 그어 이등변삼각형을 만든 뒤 [삼각형에서 평행선과 선분의 길이의 비](../triangle-proportionality/)를 씀'
   - '높이가 같은 두 삼각형의 넓이의 비는 밑변의 길이의 비와 같음'
-order: 239
+order: 439
 figure: |
   size 340 140
   point A 4.5 3.969 n

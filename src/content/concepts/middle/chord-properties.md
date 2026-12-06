@@ -1,69 +1,83 @@
 ---
-title: 원의 현에 대한 성질
+title: 원의 중심과 현의 수직이등분선
 level: middle
 grade: 중3
 category: 원의 성질
-summary: 원의 중심에서 현에 내린 수선은 그 현을 이등분하고, 중심에서 같은 거리에 있는 두 현의 길이는 같습니다. 모두 반지름이 같다는 사실과 RHS 합동으로 설명됩니다.
-formula: '\begin{aligned}&\overline{\text{OM}} \perp \overline{\text{AB}} \Rightarrow \overline{\text{AM}} = \overline{\text{BM}} \\ &\overline{\text{OM}} = \overline{\text{ON}} \iff \overline{\text{AB}} = \overline{\text{CD}}\end{aligned}'
+summary: 원의 중심에서 현에 내린 수선은 그 현을 이등분하고, 현의 수직이등분선은 원의 중심을 지납니다. 반지름이 같다는 것과 직각삼각형의 RHS 합동으로 설명합니다.
+formula: '\overline{AB} \perp \overline{OM} \Rightarrow \overline{AM} = \overline{BM}'
 formulas:
-  - name: 현의 수직이등분
-    tex: '\overline{\text{OM}} \perp \overline{\text{AB}} \Rightarrow \overline{\text{AM}} = \overline{\text{BM}}'
-  - name: 현의 길이와 중심까지의 거리
-    tex: '\overline{\text{OM}} = \overline{\text{ON}} \iff \overline{\text{AB}} = \overline{\text{CD}}'
+  - name: 중심에서 현에 내린 수선은 현을 이등분
+    tex: '\overline{AB} \perp \overline{OM} \Rightarrow \overline{AM} = \overline{BM}'
+    note: '이때 $\overline{AB} = 2\overline{AM} = 2\overline{BM}$'
+  - name: 현의 수직이등분선은 원의 중심을 지남
+    tex: '\overline{AB}\text{의 수직이등분선은 중심 } O\text{를 지남}'
 points:
-  - '**현**: 원 위의 두 점을 이은 선분'
-  - '원의 중심에서 현에 내린 수선은 그 현을 **이등분**'
-  - '현의 수직이등분선은 원의 **중심을 지남**'
-  - '중심에서 같은 거리에 있는 두 현의 길이는 같고, 길이가 같은 두 현은 중심에서 같은 거리'
-order: 424
-prerequisites: [middle/triangle-congruence, middle/isosceles-triangle, middle/pythagorean-theorem, middle/right-triangle-congruence]
+  - '**현**: 원 위의 두 점을 이은 선분, **호**: 원 위의 두 점을 양 끝으로 하는 원의 일부분'
+  - '$\triangle OAM \equiv \triangle OBM$ (RHS 합동): $\angle OMA = \angle OMB = 90^\circ$, $\overline{OA} = \overline{OB}$ (반지름), $\overline{OM}$은 공통'
+  - '원의 중심 $O$는 현의 양 끝 $A$, $B$에서 같은 거리에 있음 (원 $O$는 원 위의 세 점으로 만든 삼각형의 외접원, $O$는 외심)'
+order: 630
+figure: |
+  point O 0 0 ne dot
+  point A -4 -3 sw
+  point B 4 -3 se
+  point M 0 -3 s
+  circle O 5
+  seg A-B O-M
+  right O M B
+  ticks 1 A-M M-B
+prerequisites: [middle/right-triangle-congruence, middle/circumcenter]
 ---
 
 ## 개념
 
-원 위의 두 점을 이은 선분을 **현**이라고 합니다. 원의 중심 O에 대하여 다음 성질이 성립합니다.
+원 위의 두 점을 이은 선분을 **현**, 원 위의 두 점을 양 끝으로 하는 원의 일부분을 **호**라고 합니다. 원의 중심 $O$와 현 $AB$ 사이에는 다음 성질이 있습니다.
 
 1. 원의 중심에서 현에 내린 수선은 그 현을 **이등분**합니다.
 2. 현의 수직이등분선은 원의 **중심을 지납니다**.
-3. 원의 중심에서 같은 거리에 있는 두 현의 길이는 **같습니다**.
-4. 길이가 같은 두 현은 원의 중심에서 같은 거리에 있습니다.
 
-## 왜 그럴까? 성질 1
+## 왜 그럴까? (성질 1)
 
-**1단계. 그림 그리기.** 중심이 O인 원에 현 AB가 있습니다(AB는 지름이 아니라고 합니다). 점 O에서 현 AB에 수선을 내리고, 그 발을 M이라고 합니다. 그리고 반지름 OA, OB를 긋습니다.
+```figure
+caption △OAM ≡ △OBM (RHS 합동)
+point O 0 0 n dot
+point A -4 -3 sw
+point B 4 -3 se
+point M 0 -3 s
+circle O 5
+fill O-A-M 1
+fill O-B-M 2
+seg A-B O-M O-A O-B
+right O M A
+right O M B
+ticks 2 O-A O-B
+```
 
-**2단계. 두 직각삼각형을 비교합니다.** 삼각형 OAM과 OBM에서
+**1단계.** 중심 $O$에서 현 $AB$에 내린 수선의 발을 $M$이라 하고 반지름 $\overline{OA}$, $\overline{OB}$를 긋습니다.
 
-- $\angle\text{OMA} = \angle\text{OMB} = 90^\circ$ (수선이므로)
-- $\overline{\text{OA}} = \overline{\text{OB}}$ (반지름, 두 삼각형의 빗변)
-- $\overline{\text{OM}}$은 공통
+**2단계.** $\triangle OAM$과 $\triangle OBM$에서
 
-입니다. 빗변과 다른 한 변의 길이가 각각 같으므로 $\triangle\text{OAM} \equiv \triangle\text{OBM}$ (**RHS 합동**)입니다.
+- $\angle OMA = \angle OMB = 90^\circ$
+- $\overline{OA} = \overline{OB}$ (반지름, 빗변)
+- $\overline{OM}$은 공통
 
-**3단계. 결론.** 합동인 삼각형의 대응변이므로 $\overline{\text{AM}} = \overline{\text{BM}}$, 즉 점 M은 현 AB의 중점입니다.
+이므로 $\triangle OAM \equiv \triangle OBM$ (**RHS 합동**)입니다.
 
-> AB가 지름이면 중심 O가 이미 AB의 중점이므로 성질이 바로 성립합니다.
+**3단계.** 대응변의 길이가 같으므로 $\overline{AM} = \overline{BM}$입니다.
 
-## 왜 그럴까? 성질 2
+## 왜 그럴까? (성질 2)
 
-현 AB의 양 끝점에서 같은 거리에 있는 점들은 모두 AB의 수직이등분선 위에 있습니다. 원의 중심 O는 $\overline{\text{OA}} = \overline{\text{OB}}$ (반지름)이므로 A, B에서 같은 거리에 있고, 따라서 AB의 수직이등분선 위에 있습니다.
+```figure
+caption 원 O는 △ABC의 외접원, O는 외심
+point O 0 0 e dot
+point A -4 -3 sw
+point B 4 -3 se
+point C -4.8 1.4 w
+point M 0 -3 s
+circle O 5
+poly A-B-C
+dash M-O
+right O M B
+ticks 1 A-M M-B
+```
 
-이 성질을 쓰면 원의 일부(호)만 남아 있어도 중심을 찾을 수 있습니다. 호 위에 현을 두 개 긋고 각각의 수직이등분선을 그리면, 두 직선의 교점이 원의 중심입니다.
-
-## 왜 그럴까? 성질 3, 4
-
-**1단계. 그림 그리기.** 중심이 O인 원에 두 현 AB, CD가 있고, O에서 각 현에 내린 수선의 발을 M, N이라고 합니다. 성질 1에 의해 M, N은 각 현의 중점이므로
-
-$$
-\overline{\text{AB}} = 2\overline{\text{AM}}, \quad \overline{\text{CD}} = 2\overline{\text{CN}}
-$$
-
-**2단계. 성질 3.** $\overline{\text{OM}} = \overline{\text{ON}}$이라고 합시다. 직각삼각형 OAM과 OCN에서
-
-- $\angle\text{OMA} = \angle\text{ONC} = 90^\circ$
-- $\overline{\text{OA}} = \overline{\text{OC}}$ (반지름, 빗변)
-- $\overline{\text{OM}} = \overline{\text{ON}}$
-
-이므로 **RHS 합동**입니다. 따라서 $\overline{\text{AM}} = \overline{\text{CN}}$이고, 두 배를 하면 $\overline{\text{AB}} = \overline{\text{CD}}$입니다.
-
-**3단계. 성질 4.** 거꾸로 $\overline{\text{AB}} = \overline{\text{CD}}$이면 $\overline{\text{AM}} = \overline{\text{CN}}$입니다. 위의 두 직각삼각형은 빗변($\overline{\text{OA}} = \overline{\text{OC}}$)과 다른 한 변($\overline{\text{AM}} = \overline{\text{CN}}$)이 같아 역시 RHS 합동이므로 $\overline{\text{OM}} = \overline{\text{ON}}$입니다.
+현 $AB$와 원 위의 다른 한 점 $C$로 $\triangle ABC$를 만들면 원 $O$는 $\triangle ABC$의 외접원이므로 중심 $O$는 $\triangle ABC$의 **외심**입니다. 외심은 세 변의 수직이등분선의 교점이므로 현 $AB$의 수직이등분선은 원의 중심 $O$를 지납니다.

@@ -12,7 +12,7 @@ formulas:
 points:
   - '$x$의 계수 $b$가 짝수이면 $b'' = \dfrac{b}{2}$로 놓음'
   - '근의 공식에서 분자·분모를 2로 약분한 것과 같음'
-order: 362
+order: 562
 prerequisites: [middle/quadratic-formula]
 ---
 

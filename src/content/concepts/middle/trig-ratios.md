@@ -3,86 +3,73 @@ title: 삼각비의 뜻
 level: middle
 grade: 중3
 category: 삼각비
-summary: 직각삼각형에서 한 예각의 크기가 정해지면 두 변의 길이의 비가 일정합니다. 이 비를 사인, 코사인, 탄젠트라고 합니다.
-formula: '\begin{aligned}&\sin A = \frac{a}{c},\ \cos A = \frac{b}{c},\ \tan A = \frac{a}{b} \\ &\sin 0^\circ = 0,\ \cos 0^\circ = 1,\ \tan 0^\circ = 0 \\ &\sin 90^\circ = 1,\ \cos 90^\circ = 0\end{aligned}'
+summary: 직각삼각형에서 한 예각의 크기가 정해지면 두 변의 길이의 비가 삼각형의 크기와 관계없이 일정합니다. 이 비를 사인, 코사인, 탄젠트라 하고 통틀어 삼각비라고 합니다.
+formula: '\sin A = \frac{a}{c},\ \cos A = \frac{b}{c},\ \tan A = \frac{a}{b}'
 formulas:
   - name: 사인
-    tex: '\sin A = \frac{a}{c}'
+    tex: '\sin A = \frac{(\text{높이})}{(\text{빗변의 길이})} = \frac{a}{c}'
   - name: 코사인
-    tex: '\cos A = \frac{b}{c}'
+    tex: '\cos A = \frac{(\text{밑변의 길이})}{(\text{빗변의 길이})} = \frac{b}{c}'
   - name: 탄젠트
-    tex: '\tan A = \frac{a}{b}'
-  - name: 0°의 삼각비
-    tex: '\sin 0^\circ = 0,\ \cos 0^\circ = 1,\ \tan 0^\circ = 0'
-  - name: 90°의 삼각비
-    tex: '\sin 90^\circ = 1,\ \cos 90^\circ = 0'
-    note: '$\tan 90^\circ$는 정할 수 없음'
+    tex: '\tan A = \frac{(\text{높이})}{(\text{밑변의 길이})} = \frac{a}{b}'
+    note: '모두 $\angle C = 90^\circ$인 직각삼각형 $ABC$에서 $a = \overline{BC}$, $b = \overline{CA}$, $c = \overline{AB}$'
 points:
-  - '$\angle C = 90^\circ$인 직각삼각형에서 $a$: $\angle A$의 대변(높이), $b$: 밑변, $c$: 빗변'
-  - '사인 = $\frac{\text{높이}}{\text{빗변}}$, 코사인 = $\frac{\text{밑변}}{\text{빗변}}$, 탄젠트 = $\frac{\text{높이}}{\text{밑변}}$'
-  - '삼각비는 삼각형의 크기와 관계없이 **각의 크기만으로** 정해짐 (AA 닮음)'
-order: 418
-prerequisites: [middle/triangle-similarity, middle/pythagorean-theorem]
+  - '**삼각비**: $\sin A$, $\cos A$, $\tan A$를 통틀어 $\angle A$의 삼각비라 함 ($\sin$은 사인, $\cos$은 코사인, $\tan$은 탄젠트로 읽음)'
+  - '**기준각**: 삼각비를 구할 때 기준이 되는 각 ($\sin A$의 $A$는 $\angle A$의 크기)'
+  - '**높이**: 기준각의 대변, **밑변**: 기준각을 낀 두 변 중 빗변이 아닌 변, **빗변**: 직각의 대변'
+  - '$\angle A$의 크기가 정해지면 직각삼각형의 크기와 관계없이 삼각비의 값은 **일정** (닮음)'
+  - '모르는 변은 피타고라스 정리 $a^2 + b^2 = c^2$으로 먼저 구함'
+order: 600
+figure: |
+  point A 0 0 sw
+  point C 8 0 se
+  point B 8 6 ne
+  poly A-B-C
+  right A C B
+  angle C A B 1
+  label B-C "a"
+  label C-A "b"
+  label A-B "c"
+prerequisites: [middle/right-triangle-similarity, middle/pythagorean-theorem]
 ---
 
 ## 개념
 
-$\angle C = 90^\circ$인 직각삼각형 ABC에서 각 꼭짓점과 마주 보는 변의 길이를 $a = \overline{\text{BC}}$, $b = \overline{\text{CA}}$, $c = \overline{\text{AB}}$라고 합니다. 빗변은 $c$입니다.
-
-예각 $\angle A$를 기준으로 보면
-
-- $a$: $\angle A$와 **마주 보는 변**(높이)
-- $b$: $\angle A$를 끼고 있는, 빗변이 아닌 변(밑변)
-- $c$: 빗변
-
-이고, 다음 세 가지 비를 $\angle A$의 **삼각비**라고 합니다.
+$\angle C = 90^\circ$인 직각삼각형 $ABC$에서 $\angle A$를 기준각으로 보면, $\angle A$와 마주 보는 변 $a$가 **높이**, $\angle A$를 낀 변 중 빗변이 아닌 $b$가 **밑변**, 직각과 마주 보는 $c$가 **빗변**입니다. 이 세 변 중 두 변의 길이의 비를 $\angle A$의 **삼각비**라고 합니다.
 
 $$
 \sin A = \frac{a}{c}, \quad \cos A = \frac{b}{c}, \quad \tan A = \frac{a}{b}
 $$
 
-말로 쓰면
+기준각이 바뀌면 높이와 밑변도 바뀝니다. 같은 삼각형에서 $\angle B$를 기준각으로 하면 높이는 $b$, 밑변은 $a$이므로 $\sin B = \dfrac{b}{c}$, $\cos B = \dfrac{a}{c}$, $\tan B = \dfrac{b}{a}$입니다.
 
-- 사인: $\dfrac{\text{높이}}{\text{빗변}}$, 코사인: $\dfrac{\text{밑변}}{\text{빗변}}$, 탄젠트: $\dfrac{\text{높이}}{\text{밑변}}$
+## 왜 그럴까? (각의 크기만으로 비가 정해지는 까닭)
 
-입니다.
+```figure
+caption ∠A가 공통인 직각삼각형은 모두 닮음
+point A 0 0 sw
+point C1 4 0 s
+point B1 4 3 n
+point C 8 0 se
+point B 8 6 ne
+fill A-C1-B1 1
+poly A-B-C
+seg B1-C1
+right A C1 B1
+right A C B
+angle C A B 1
+```
 
-## 왜 각만으로 비가 정해질까?
+**1단계.** $\angle A$가 공통이고 $\angle C_1 = \angle C = 90^\circ$인 두 직각삼각형 $AB_1C_1$, $ABC$는 두 쌍의 대응각이 같으므로 **AA 닮음**입니다.
 
-삼각비가 "각의 크기만으로" 정해지려면, 삼각형의 크기가 달라져도 비가 변하지 않아야 합니다. 이것을 닮음으로 확인합니다.
-
-**1단계.** $\angle A$의 크기가 같은 두 직각삼각형 ABC와 A′B′C′ ($\angle C = \angle C' = 90^\circ$)를 생각합니다.
-
-**2단계.** 두 삼각형은 $\angle A = \angle A'$, $\angle C = \angle C' = 90^\circ$로 두 쌍의 대응각이 같으므로 **AA 닮음**입니다.
-
-**3단계.** 닮은 도형에서 대응변의 길이의 비는 일정하므로, 닮음비를 $k$라 하면 $a' = ka$, $c' = kc$입니다. 따라서
-
-$$
-\frac{a'}{c'} = \frac{ka}{kc} = \frac{a}{c}
-$$
-
-입니다. $\cos$, $\tan$도 마찬가지입니다.
-
-**4단계.** 그러므로 삼각비는 삼각형의 크기와 관계없이 **예각 $A$의 크기만으로** 정해집니다.
-
-## 0°와 90°의 삼각비
-
-좌표평면에서 원점 O를 중심으로 하고 반지름이 1인 사분원을 그립니다. $x$축의 양의 방향과 이루는 각이 $x$인 반지름 OP를 긋고, 점 P에서 $x$축에 내린 수선의 발을 H라 하면 빗변 $\overline{\text{OP}} = 1$이므로
+**2단계.** 닮은 도형에서 대응변의 길이의 비는 같으므로
 
 $$
-\sin x = \overline{\text{PH}}, \quad \cos x = \overline{\text{OH}}
+\begin{aligned}
+&\frac{\overline{B_1C_1}}{\overline{AB_1}} = \frac{\overline{BC}}{\overline{AB}} \ (\sin A) \\
+&\frac{\overline{AC_1}}{\overline{AB_1}} = \frac{\overline{AC}}{\overline{AB}} \ (\cos A) \\
+&\frac{\overline{B_1C_1}}{\overline{AC_1}} = \frac{\overline{BC}}{\overline{AC}} \ (\tan A)
+\end{aligned}
 $$
 
-입니다. 각 $x$가 $0^\circ$에 가까워지면 $\overline{\text{PH}}$는 0에, $\overline{\text{OH}}$는 1에 가까워지고, $90^\circ$에 가까워지면 $\overline{\text{PH}}$는 1에, $\overline{\text{OH}}$는 0에 가까워집니다. 그래서
-
-$$
-\sin 0^\circ = 0,\ \cos 0^\circ = 1,\ \tan 0^\circ = 0
-$$
-
-$$
-\sin 90^\circ = 1,\ \cos 90^\circ = 0
-$$
-
-으로 정합니다. $\tan 90^\circ$는 정할 수 없습니다.
-
-> 중학교에서는 $0^\circ$ 이상 $90^\circ$ 이하인 각의 삼각비만 다룹니다. 삼각비 사이의 관계식은 고등학교에서 배웁니다.
+**3단계.** 따라서 직각삼각형의 크기가 달라져도 $\angle A$의 크기가 같으면 $\sin A$, $\cos A$, $\tan A$의 값은 각각 일정합니다.

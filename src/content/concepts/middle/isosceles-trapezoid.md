@@ -23,7 +23,7 @@ points:
   - '$\triangle ABC \equiv \triangle DCB$ (SAS 합동), $\triangle ABD \equiv \triangle DCA$ (SSS 합동)'
   - '두 대각선의 교점을 $O$라 하면 $\triangle ABO \equiv \triangle DCO$ (ASA 합동)이고 $\overline{OB} = \overline{OC}$, $\overline{OA} = \overline{OD}$'
   - '한 쌍의 대변이 평행하고 다른 한 쌍의 길이가 같아도 평행사변형일 수 있으므로, 등변사다리꼴의 뜻은 **각**으로 정함'
-order: 231
+order: 431
 figure: |
   point A 2 3 nw
   point B 0 0 sw

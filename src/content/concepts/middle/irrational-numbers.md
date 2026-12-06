@@ -21,7 +21,7 @@ points:
   - '$(\text{유리수}) + (\text{무리수})$도 무리수. 예) $1 + \sqrt{2} = 2.414\cdots$'
   - '제곱수가 아닌 자연수의 양의 제곱근($\sqrt{2}$, $\sqrt{3}$, $\sqrt{5}$, …)은 무리수'
   - '$\sqrt{2}$가 무리수임은 귀류법으로 증명 (기약분수 $\frac{p}{q}$의 $p$, $q$가 모두 짝수가 되는 모순)'
-order: 308
+order: 508
 prerequisites: [middle/square-roots, middle/repeating-decimals, middle/prime-factorization]
 ---
 

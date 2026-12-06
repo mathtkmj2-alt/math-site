@@ -20,7 +20,7 @@ points:
   - '이차방정식 $ax^2 + bx + c = 0$ ($a \ne 0$)의 근의 개수는 $b^2 - 4ac$의 부호로 결정'
   - '**판별식**: 근의 개수를 판별하는 식 $b^2 - 4ac$, 기호 $D$로 나타내기도 함'
   - '$b^2 - 4ac < 0$이면 $\sqrt{b^2 - 4ac}$가 실수로 존재하지 않아 근이 없음'
-order: 366
+order: 566
 prerequisites: [middle/quadratic-formula]
 ---
 

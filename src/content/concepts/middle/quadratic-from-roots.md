@@ -20,7 +20,7 @@ points:
   - '전개하면 $a(x-\alpha)(x-\beta) = a\{x^2 - (\alpha+\beta)x + \alpha\beta\}$ → $x$의 계수에 두 근의 합, 상수항에 두 근의 곱'
   - '$x^2$의 계수가 주어지지 않으면 보통 1로 놓음'
   - '계수가 유리수라는 조건이 없으면 무리수 근이 짝으로 나온다고 할 수 없음'
-order: 370
+order: 570
 prerequisites: [middle/quadratic-root-coefficient]
 ---
 

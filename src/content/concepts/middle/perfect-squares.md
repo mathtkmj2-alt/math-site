@@ -19,7 +19,7 @@ points:
   - '$16^2 = 256$, $17^2 = 289$, $18^2 = 324$, $19^2 = 361$, $20^2 = 400$, $25^2 = 625$'
   - '$\sqrt{Ax}$가 자연수가 되려면 $Ax$가 제곱수, 즉 소인수의 지수가 모두 짝수가 되게 $x$를 정함'
   - '$\sqrt{A - x}$가 정수가 되려면 $A - x$가 0 또는 제곱수'
-order: 304
+order: 504
 prerequisites: [middle/square-root-properties, middle/prime-factorization]
 ---
 

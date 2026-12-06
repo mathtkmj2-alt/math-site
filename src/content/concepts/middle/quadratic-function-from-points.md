@@ -18,7 +18,7 @@ points:
   - '세 점 중 $(0, c)$꼴($y$축 위의 점)이 있으면 $c$를 먼저 얻어 계산이 쉬워짐'
   - '$x$절편이 $m$, $n$ → $x = m$, $x = n$일 때 $y = 0$이므로 $a(x-m)(x-n)$ 꼴'
   - '**식 놓는 법 정리**: 꼭짓점·축 → $y = a(x-p)^2 + q$ / 세 점 → $y = ax^2 + bx + c$ / $x$절편 → $y = a(x-m)(x-n)$'
-order: 398
+order: 598
 prerequisites: [middle/quadratic-function-from-vertex, middle/quadratic-graph-intercepts]
 figure: |
   size 260 200

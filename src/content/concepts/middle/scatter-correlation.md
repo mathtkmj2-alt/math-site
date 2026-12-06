@@ -17,7 +17,7 @@ points:
   - '**음의 상관관계**: $x$가 커지면 $y$는 대체로 작아짐 (점들이 오른쪽 아래로 향하는 직선 주변)'
   - '**상관관계가 없음**: 뚜렷한 경향이 없음'
   - '점들이 한 직선에 가까이 모일수록 상관관계가 **강하고**, 넓게 흩어질수록 **약함**'
-order: 434
+order: 684
 prerequisites: [middle/coordinate-plane, middle/linear-function]
 ---
 

@@ -3,73 +3,70 @@ title: 부등식의 성질
 level: middle
 grade: 중2
 category: 일차부등식
-summary: 부등식의 양변에 같은 수를 더하거나 빼도, 양수를 곱하거나 나누어도 부등호 방향은 그대로입니다. 단, 음수를 곱하거나 나누면 부등호 방향이 바뀝니다.
+summary: 부등식의 양변에 같은 수를 더하거나 빼도, 같은 양수를 곱하거나 나누어도 부등호의 방향은 바뀌지 않습니다. 같은 음수를 곱하거나 나누면 부등호의 방향이 바뀝니다.
 formula: '\begin{aligned}&a < b \Rightarrow a + c < b + c,\ a - c < b - c \\ &a < b,\ c > 0 \Rightarrow ac < bc,\ \dfrac{a}{c} < \dfrac{b}{c} \\ &a < b,\ c < 0 \Rightarrow ac > bc,\ \dfrac{a}{c} > \dfrac{b}{c}\end{aligned}'
+figure: |
+  size 300 90
+  point P -6 0 -
+  point Q 6 0 -
+  seg P-Q
+  point O 0 0 s dot "0"
+  point A 2 0 s dot "2"
+  point B 5 0 s dot "5"
+  point A2 -2 0 s dot "−2"
+  point B2 -5 0 s dot "−5"
+  text 3.5 1 "2 < 5"
+  text -3.5 1 "−2 > −5"
 formulas:
-  - name: 부등식의 성질 1 (더하기·빼기)
-    tex: 'a < b \Rightarrow a + c < b + c,\ a - c < b - c'
-  - name: 부등식의 성질 2 (양수를 곱하거나 나누기)
-    tex: 'a < b,\ c > 0 \Rightarrow ac < bc,\ \dfrac{a}{c} < \dfrac{b}{c}'
-  - name: 부등식의 성질 3 (음수를 곱하거나 나누기)
-    tex: 'a < b,\ c < 0 \Rightarrow ac > bc,\ \dfrac{a}{c} > \dfrac{b}{c}'
-    note: '부등호의 방향이 바뀜'
+  - name: 성질 ⑴ 같은 수를 더하거나 빼기
+    tex: '\begin{aligned}a < b \Rightarrow\ &a + c < b + c \\ &a - c < b - c\end{aligned}'
+    note: '부등호의 방향이 바뀌지 않음'
+  - name: 성질 ⑵ 같은 양수를 곱하거나 나누기
+    tex: '\begin{aligned}a < b,\ c > 0 \Rightarrow\ &ac < bc \\ &\dfrac{a}{c} < \dfrac{b}{c}\end{aligned}'
+    note: '부등호의 방향이 바뀌지 않음'
+  - name: 성질 ⑶ 같은 음수를 곱하거나 나누기
+    tex: '\begin{aligned}a < b,\ c < 0 \Rightarrow\ &ac > bc \\ &\dfrac{a}{c} > \dfrac{b}{c}\end{aligned}'
+    note: '부등호의 방향이 **바뀜**'
 points:
-  - '**부등식**: $<$, $>$, $\le$, $\ge$로 수나 식의 대소 관계를 나타낸 식'
-  - '음수를 곱하거나 음수로 나누면 **부등호의 방향이 바뀜**'
-  - '$\le$, $\ge$에서도 똑같이 성립'
-order: 206
-prerequisites: [middle/equality-properties, middle/signed-number-operations]
+  - '부등식의 성질은 부등호가 $>$, $\le$, $\ge$일 때에도 모두 성립'
+  - '$0$으로 나누는 것은 생각하지 않음'
+order: 341
+prerequisites: [middle/inequality-meaning, middle/equality-properties]
 ---
 
 ## 개념
 
-$<, >, \le, \ge$를 써서 수나 식의 대소 관계를 나타낸 식을 **부등식**이라고 합니다.
-
-| 부등식 | 읽는 법 |
-|---|---|
-| $x < 3$ | $x$는 3보다 작다(3 미만) |
-| $x \le 3$ | $x$는 3보다 작거나 같다(3 이하) |
-| $x > 3$ | $x$는 3보다 크다(3 초과) |
-| $x \ge 3$ | $x$는 3보다 크거나 같다(3 이상) |
-
-## 성질
-
 $a < b$일 때
 
-1. $a + c < b + c$, $a - c < b - c$
-2. $c > 0$이면 $ac < bc$, $\dfrac{a}{c} < \dfrac{b}{c}$
-3. $c < 0$이면 $ac > bc$, $\dfrac{a}{c} > \dfrac{b}{c}$ ← **부등호 방향이 바뀝니다**
+1. 양변에 같은 수를 더하거나 빼도 부등호의 방향은 그대로: $a + c < b + c$, $a - c < b - c$
+2. 양변에 같은 **양수**를 곱하거나 나누어도 그대로: $c > 0$이면 $ac < bc$, $\dfrac{a}{c} < \dfrac{b}{c}$
+3. 양변에 같은 **음수**를 곱하거나 나누면 방향이 **바뀜**: $c < 0$이면 $ac > bc$, $\dfrac{a}{c} > \dfrac{b}{c}$
 
-$\le$, $\ge$에 대해서도 똑같이 성립합니다.
+부등호가 $>$, $\le$, $\ge$인 부등식에서도 똑같이 성립합니다.
 
-## 왜 그럴까?
+## 유도 과정
 
-**1단계. 대소를 차로 바꾸어 보기**
+**1단계. 대소를 차의 부호로 보기.** $a < b$는 $b - a > 0$과 같은 뜻입니다.
 
-$a < b$라는 것은 수직선에서 $b$가 $a$보다 오른쪽에 있다는 뜻이고, 이것은 $b - a$가 양수라는 것과 같습니다. 그래서 두 수의 크기를 비교할 때는 **큰 쪽에서 작은 쪽을 뺀 값이 양수인지** 보면 됩니다.
+**2단계. 같은 수를 더하거나 빼기.** $(b + c) - (a + c) = b - a > 0$이므로 $a + c < b + c$입니다. 빼기는 $-c$를 더하는 것과 같습니다.
 
-**2단계. 같은 수를 더하거나 빼기**
+**3단계. 양수를 곱하기.** $bc - ac = (b - a)c$이고, $b - a > 0$, $c > 0$이면 이 값은 양수이므로 $ac < bc$입니다.
 
-$$
-(b + c) - (a + c) = b - a > 0
-$$
+**4단계. 음수를 곱하기.** $c < 0$이면 $(b - a)c$는 (양수)×(음수)이므로 음수입니다. 즉 $bc - ac < 0$이고 $ac > bc$가 되어 부등호의 방향이 바뀝니다.
 
-이므로 $a + c < b + c$입니다. 수직선에서 두 점을 같은 방향으로 같은 거리만큼 옮기는 것이라 순서가 그대로입니다. 빼기도 $-c$를 더하는 것이므로 같습니다.
+```figure
+size 300 90
+caption 양변에 −1을 곱하면 0을 중심으로 좌우가 뒤집힌다
+point P -6 0 -
+point Q 6 0 -
+seg P-Q
+point O 0 0 s dot "0"
+point A 2 0 s dot "2"
+point B 5 0 s dot "5"
+point A2 -2 0 s dot "−2"
+point B2 -5 0 s dot "−5"
+text 3.5 1 "2 < 5"
+text -3.5 1 "−2 > −5"
+```
 
-**3단계. 양수를 곱하기**
-
-$$
-bc - ac = (b - a) \times c
-$$
-
-$b - a > 0$이고 $c > 0$이면 (양수)×(양수)는 양수이므로 $bc - ac > 0$, 즉 $ac < bc$입니다.
-
-**4단계. 음수를 곱하기**
-
-$c < 0$이면 $(b - a) \times c$는 (양수)×(음수)이므로 음수입니다. 즉 $bc - ac < 0$이고, $ac > bc$가 되어 **부등호 방향이 바뀝니다**.
-
-수직선으로 보면 $-1$을 곱하는 것은 0을 중심으로 좌우를 뒤집는 것입니다. $2 < 5$였던 두 점이 뒤집히면 $-2 > -5$가 됩니다.
-
-**5단계. 나누기**
-
-$c$로 나누는 것은 $\dfrac{1}{c}$을 곱하는 것이고, $\dfrac{1}{c}$의 부호는 $c$의 부호와 같습니다. 그래서 나눗셈도 곱셈과 같은 규칙을 따릅니다.
+**5단계. 나누기.** $c$로 나누는 것은 $\dfrac{1}{c}$을 곱하는 것이고 $\dfrac{1}{c}$의 부호는 $c$의 부호와 같으므로, 나눗셈도 곱셈과 같은 규칙을 따릅니다.

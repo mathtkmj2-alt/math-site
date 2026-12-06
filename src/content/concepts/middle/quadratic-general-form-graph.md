@@ -19,7 +19,7 @@ points:
   - '$a > 0$이면 아래로 볼록, $a < 0$이면 위로 볼록 (일반형에서 바로 알 수 있음)'
   - '**그리는 순서**: 표준형으로 바꿔 꼭짓점·축을 찾고, $y$축과의 교점 $(0, c)$를 지나도록 그림'
   - '$y = ax^2 + bx + c$의 그래프는 $y = ax^2$의 그래프를 평행이동한 것 → 모양과 폭은 $y = ax^2$과 같음'
-order: 390
+order: 590
 prerequisites: [middle/quadratic-function-vertex, middle/quadratic-completing-square]
 figure: |
   size 260 240

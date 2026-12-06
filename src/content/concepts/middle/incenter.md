@@ -21,7 +21,7 @@ points:
   - '내심은 삼각형의 모양과 상관없이 항상 삼각형의 **내부**에 있음'
   - '$\triangle IAD \equiv \triangle IAF$, $\triangle IBD \equiv \triangle IBE$, $\triangle ICE \equiv \triangle ICF$ (RHA 합동)'
   - '이등변삼각형의 외심과 내심은 모두 **꼭지각의 이등분선** 위에 있고, 정삼각형의 외심과 내심은 **일치**'
-order: 222
+order: 422
 figure: |
   size 300 260
   point A 5 12 n

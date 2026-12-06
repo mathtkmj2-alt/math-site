@@ -24,7 +24,7 @@ points:
   - '$b$의 부호 → **축의 위치**와 $a$의 부호로 판단: 축 $x = -\dfrac{b}{2a}$'
   - '외우기: 축이 **왼쪽이면 같은 부호, 오른쪽이면 다른 부호** ("왼같오다")'
   - '$c$의 부호 → **$y$축과 만나는 점** $(0, c)$의 위치'
-order: 394
+order: 594
 prerequisites: [middle/quadratic-general-form-graph]
 figure: |
   size 260 240

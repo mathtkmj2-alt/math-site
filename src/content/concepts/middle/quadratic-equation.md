@@ -18,7 +18,7 @@ points:
   - '**이차방정식의 해(근)**: 이차방정식을 참이 되게 하는 $x$의 값'
   - '**이차방정식을 푼다**: 이차방정식의 해를 모두 구하는 것'
   - '이차방정식과 이차식의 차이: 이차방정식은 등호가 있는 등식, 이차식은 등호가 없는 식'
-order: 350
+order: 550
 prerequisites: [middle/linear-equation, middle/polynomial-operations]
 ---
 

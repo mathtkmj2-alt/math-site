@@ -14,8 +14,6 @@ formulas:
   - name: (단항식)÷(수) — 역수의 곱셈
     tex: 'ax \div \dfrac{c}{d} = ax \times \dfrac{d}{c} = \dfrac{ad}{c}x'
     note: '$c \neq 0$, $d \neq 0$'
-  - name: 예
-    tex: '6x \div \left(-\dfrac{3}{4}\right) = 6x \times \left(-\dfrac{4}{3}\right) = -8x'
 points:
   - '곱셈: 곱셈의 **교환법칙**, **결합법칙**으로 수끼리 모아 곱한 뒤 수를 문자 앞에 씀'
   - '나눗셈: 분수 꼴로 고치거나, 나누는 수의 **역수**를 곱함 (나누는 수가 분수이면 역수의 곱셈이 편함)'

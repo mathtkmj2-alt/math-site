@@ -22,7 +22,7 @@ points:
   - '**적어도 하나**(명중, 합격 등): $1 - $ (모두 일어나지 않을 확률)'
   - '**둘 중 하나만**: ($A$만) + ($B$만) $= p(1-q) + (1-p)q$ → 곱셈과 덧셈을 함께 씀'
   - '확률이 백분율(%)이나 소수로 주어지면 소수로 바꿔 곱해도 됨'
-order: 266
+order: 466
 prerequisites: [middle/probability-properties, middle/counting-product-rule]
 ---
 

@@ -22,7 +22,7 @@ points:
   - '$y = -x^2$: 원점을 지나고 위로 볼록, $y$축에 대칭, 원점을 뺀 부분은 모두 $x$축보다 아래쪽'
   - '$y = -x^2$: $x < 0$이면 $x$가 증가할 때 $y$도 **증가**, $x > 0$이면 $y$는 **감소**'
   - '$y = x^2$과 $y = -x^2$의 그래프는 **$x$축에 대칭**'
-order: 376
+order: 576
 prerequisites: [middle/quadratic-function-meaning, middle/coordinate-plane]
 figure: |
   size 260 230

@@ -1,89 +1,123 @@
 ---
-title: 특수각의 삼각비
+title: 30°, 45°, 60°의 삼각비의 값
 level: middle
 grade: 중3
 category: 삼각비
-summary: 30°, 45°, 60°의 삼각비는 직각이등변삼각형과 정삼각형을 반으로 자른 삼각형에서 정확한 값으로 구할 수 있습니다.
+summary: 30°, 45°, 60°의 삼각비는 세 변의 길이의 비가 1, 1, √2인 직각이등변삼각형과 1, √3, 2인 직각삼각형(정삼각형의 절반)에서 정확한 값으로 구합니다.
 formula: '\begin{array}{c|ccc} & 30^\circ & 45^\circ & 60^\circ \\ \hline \sin & \dfrac{1}{2} & \dfrac{\sqrt{2}}{2} & \dfrac{\sqrt{3}}{2} \\[6pt] \cos & \dfrac{\sqrt{3}}{2} & \dfrac{\sqrt{2}}{2} & \dfrac{1}{2} \\[6pt] \tan & \dfrac{\sqrt{3}}{3} & 1 & \sqrt{3} \end{array}'
 formulas:
-  - name: 30°, 45°, 60°의 삼각비
+  - name: 30°, 45°, 60°의 삼각비의 값
     tex: '\begin{array}{c|ccc} & 30^\circ & 45^\circ & 60^\circ \\ \hline \sin & \dfrac{1}{2} & \dfrac{\sqrt{2}}{2} & \dfrac{\sqrt{3}}{2} \\[6pt] \cos & \dfrac{\sqrt{3}}{2} & \dfrac{\sqrt{2}}{2} & \dfrac{1}{2} \\[6pt] \tan & \dfrac{\sqrt{3}}{3} & 1 & \sqrt{3} \end{array}'
+  - name: 45°인 직각삼각형의 세 변의 비
+    tex: '1 : 1 : \sqrt{2}'
+    note: '한 변의 길이가 1인 정사각형의 대각선의 길이는 $\sqrt{1^2 + 1^2} = \sqrt{2}$'
+  - name: 30°, 60°인 직각삼각형의 세 변의 비
+    tex: '1 : \sqrt{3} : 2'
+    note: '한 변의 길이가 2인 정삼각형의 높이는 $\sqrt{2^2 - 1^2} = \sqrt{3}$'
 points:
-  - '$\sin$은 분자의 근호 안이 1, 2, 3으로 커지고 ($\frac{1}{2} = \frac{\sqrt{1}}{2}$), $\cos$은 그 거꾸로'
-  - '$\tan$은 $\frac{\sqrt{3}}{3}$, $1$, $\sqrt{3}$으로 커짐'
-order: 420
-prerequisites: [middle/trig-ratios, middle/pythagorean-theorem, middle/radical-operations, middle/right-triangle-congruence]
+  - '$\sin 30^\circ = \cos 60^\circ$, $\cos 30^\circ = \sin 60^\circ$, $\sin 45^\circ = \cos 45^\circ$'
+  - '$\tan 30^\circ = \dfrac{1}{\tan 60^\circ}$'
+order: 601
+figure: |
+  size 320 170
+  point P 0 0 -
+  point Q 3 0 -
+  point R 3 3 -
+  point S 5 0 -
+  point T 10.196 0 -
+  point U 10.196 3 -
+  poly P-Q-R
+  poly S-T-U
+  right P Q R
+  right S T U
+  angle Q P R 1 "45°"
+  angle P R Q 1 "45°"
+  angle T S U 1 "30°"
+  angle S U T 2 "60°"
+  text 1.5 -0.5 "1"
+  text 3.45 1.5 "1"
+  text 1.15 1.9 "√2"
+  text 7.6 -0.5 "√3"
+  text 10.65 1.5 "1"
+  text 7.35 2.0 "2"
+prerequisites: [middle/trig-ratios, middle/pythagorean-theorem, middle/rationalizing-denominator]
 ---
 
-## 공식
+## 개념
 
-| | $30^\circ$ | $45^\circ$ | $60^\circ$ |
-|---|---|---|---|
-| $\sin$ | $\dfrac{1}{2}$ | $\dfrac{\sqrt{2}}{2}$ | $\dfrac{\sqrt{3}}{2}$ |
-| $\cos$ | $\dfrac{\sqrt{3}}{2}$ | $\dfrac{\sqrt{2}}{2}$ | $\dfrac{1}{2}$ |
-| $\tan$ | $\dfrac{\sqrt{3}}{3}$ | $1$ | $\sqrt{3}$ |
+특수한 각 $30^\circ$, $45^\circ$, $60^\circ$의 삼각비는 세 변의 길이의 비를 정확히 아는 두 직각삼각형에서 구합니다.
 
-## 유도 과정 1: 45° (직각이등변삼각형)
+- $45^\circ$: 직각이등변삼각형, 세 변의 비 $1 : 1 : \sqrt{2}$
+- $30^\circ$, $60^\circ$: 정삼각형을 반으로 자른 직각삼각형, 세 변의 비 $1 : \sqrt{3} : 2$
 
-**1단계.** $\angle C = 90^\circ$, $\overline{\text{AC}} = \overline{\text{BC}} = 1$인 직각이등변삼각형 ABC를 그립니다. 이등변삼각형의 두 밑각은 같고, 두 밑각의 합은 $180^\circ - 90^\circ = 90^\circ$이므로 $\angle A = \angle B = 45^\circ$입니다.
+## 유도 과정 (45°)
 
-**2단계.** 피타고라스 정리로 빗변을 구합니다.
+```figure
+caption 한 변이 1인 정사각형을 대각선으로 자른 삼각형
+point A 0 0 sw
+point C 4 0 se
+point B 4 4 ne
+point D 0 4 nw
+polydash A-C-B-D
+fill A-C-B 1
+poly A-C-B
+right A C B
+angle C A B 1 "45°"
+angle A B C 1 "45°"
+label A-C "1"
+label C-B "1"
+text 1.75 2.35 "√2"
+```
 
-$$
-\overline{\text{AB}} = \sqrt{1^2 + 1^2} = \sqrt{2}
-$$
+**1단계.** 한 변의 길이가 1인 정사각형을 대각선으로 자르면 $\angle C = 90^\circ$, $\overline{AC} = \overline{BC} = 1$인 직각이등변삼각형이 되고, $\angle A = \angle B = 45^\circ$입니다.
 
-**3단계.** $\angle A = 45^\circ$를 기준으로 높이 $\overline{\text{BC}} = 1$, 밑변 $\overline{\text{AC}} = 1$, 빗변 $\sqrt{2}$이므로
+**2단계.** 피타고라스 정리로 $\overline{AB} = \sqrt{1^2 + 1^2} = \sqrt{2}$입니다.
 
-$$
-\sin 45^\circ = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2}
-$$
-
-$$
-\cos 45^\circ = \frac{\sqrt{2}}{2}, \quad \tan 45^\circ = \frac{1}{1} = 1
-$$
-
-## 유도 과정 2: 30°와 60° (정삼각형의 절반)
-
-**1단계.** 한 변의 길이가 2인 정삼각형 ABD를 그립니다. 세 각은 모두 $60^\circ$입니다.
-
-**2단계.** 꼭짓점 A에서 변 BD에 수선을 내리고, 그 발을 C라고 합니다. 두 직각삼각형 ABC와 ADC는
-
-- $\overline{\text{AB}} = \overline{\text{AD}} = 2$ (빗변),
-- $\overline{\text{AC}}$는 공통
-
-이므로 **RHS 합동**입니다. 따라서 $\overline{\text{BC}} = \overline{\text{DC}} = 1$이고, $\angle\text{BAC} = \angle\text{DAC} = 30^\circ$입니다.
-
-**3단계.** 직각삼각형 ABC에서 $\angle B = 60^\circ$, $\angle\text{BAC} = 30^\circ$, $\angle C = 90^\circ$이고, 피타고라스 정리로
+**3단계.** $\angle A = 45^\circ$를 기준으로 높이 1, 밑변 1, 빗변 $\sqrt{2}$이므로
 
 $$
-\overline{\text{AC}} = \sqrt{2^2 - 1^2} = \sqrt{3}
+\begin{aligned}
+&\sin 45^\circ = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2} \\
+&\cos 45^\circ = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2} \\
+&\tan 45^\circ = \frac{1}{1} = 1
+\end{aligned}
 $$
 
-입니다. 세 변의 비는 $\overline{\text{BC}} : \overline{\text{AC}} : \overline{\text{AB}} = 1 : \sqrt{3} : 2$입니다.
+## 유도 과정 (30°, 60°)
 
-**4단계. $60^\circ$의 삼각비.** $\angle B = 60^\circ$를 기준으로 높이 $\overline{\text{AC}} = \sqrt{3}$, 밑변 $\overline{\text{BC}} = 1$이므로
+```figure
+caption 한 변이 2인 정삼각형을 높이로 자른 삼각형
+point A 2 3.4641 n
+point B 0 0 sw
+point D 4 0 se
+point C 2 0 s
+fill A-B-C 1
+poly A-B-D
+seg A-C
+right A C B
+ticks 1 B-C C-D
+angle C B A 2 "60°"
+angle B A C 1 "30°"
+label A-B "2"
+text 0.6 -0.35 "1"
+label A-C "√3" in
+```
+
+**1단계.** 한 변의 길이가 2인 정삼각형 $ABD$에서 꼭짓점 $A$에서 $\overline{BD}$에 수선 $\overline{AC}$를 그으면 $\overline{BC} = \overline{CD} = 1$이고 $\angle B = 60^\circ$, $\angle BAC = 30^\circ$입니다.
+
+**2단계.** 피타고라스 정리로 높이는 $\overline{AC} = \sqrt{2^2 - 1^2} = \sqrt{3}$입니다.
+
+**3단계.** $\angle B = 60^\circ$를 기준으로 높이 $\sqrt{3}$, 밑변 1, 빗변 2이므로
 
 $$
-\sin 60^\circ = \frac{\sqrt{3}}{2}, \quad \cos 60^\circ = \frac{1}{2}
+\begin{aligned}&\sin 60^\circ = \frac{\sqrt{3}}{2}, \quad \cos 60^\circ = \frac{1}{2} \\ &\tan 60^\circ = \sqrt{3}\end{aligned}
 $$
 
-$$
-\tan 60^\circ = \frac{\sqrt{3}}{1} = \sqrt{3}
-$$
-
-**5단계. $30^\circ$의 삼각비.** $\angle\text{BAC} = 30^\circ$를 기준으로 하면 마주 보는 변이 $\overline{\text{BC}} = 1$, 밑변이 $\overline{\text{AC}} = \sqrt{3}$이므로
+**4단계.** $\angle BAC = 30^\circ$를 기준으로 높이 1, 밑변 $\sqrt{3}$, 빗변 2이므로
 
 $$
-\sin 30^\circ = \frac{1}{2}, \quad \cos 30^\circ = \frac{\sqrt{3}}{2}
+\begin{aligned}
+&\sin 30^\circ = \frac{1}{2}, \quad \cos 30^\circ = \frac{\sqrt{3}}{2} \\
+&\tan 30^\circ = \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3}
+\end{aligned}
 $$
-
-$$
-\tan 30^\circ = \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3}
-$$
-
-## 표를 기억하는 요령
-
-- $\sin$은 $30^\circ \to 45^\circ \to 60^\circ$로 갈수록 $\dfrac{1}{2}, \dfrac{\sqrt{2}}{2}, \dfrac{\sqrt{3}}{2}$로 근호 안이 1, 2, 3으로 커집니다. ($\dfrac{1}{2} = \dfrac{\sqrt{1}}{2}$)
-- $\cos$은 $\sin$의 순서를 거꾸로 한 것입니다.
-- $\tan$는 $\dfrac{\sqrt{3}}{3}, 1, \sqrt{3}$으로 커집니다.

@@ -21,7 +21,7 @@ points:
   - '판별: 첫째 항과 끝 항이 각각 $(\square)^2$, $(\triangle)^2$ 꼴이고 가운데 항이 $\pm 2 \times \square \times \triangle$이면 완전제곱식'
   - '$x^2$의 계수가 1이 아니어도 같음. 예) $9x^2 + Ax + 4 = (3x)^2 + Ax + 2^2$이 완전제곱식이면 $A = \pm 2 \times 3 \times 2 = \pm 12$'
   - '근호 안의 식을 완전제곱식으로 인수분해하면 $\sqrt{(x+1)^2} = |x+1|$처럼 근호를 없앨 수 있음 (부호는 $x$의 범위로 판단)'
-order: 342
+order: 542
 figure: |
   caption a² + 2ab + b² = (a + b)²
   point P 0 0 -

@@ -17,7 +17,7 @@ points:
   - '"그래프가 점 $(m, n)$을 지난다" → 식에 $x = m$, $y = n$을 대입'
   - '$y = ax^2$의 그래프를 평행이동한 것이거나 폭·모양이 같다고 주어지면 $a$가 같음'
   - '답은 보통 $y = ax^2 + bx + c$ 꼴로 전개해서 나타냄'
-order: 396
+order: 596
 prerequisites: [middle/quadratic-function-vertex, middle/simultaneous-equations]
 figure: |
   size 260 220

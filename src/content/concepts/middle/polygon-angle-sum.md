@@ -6,6 +6,8 @@ category: 평면도형의 성질
 summary: n각형의 내각의 크기의 합은 180°×(n−2)이고, 외각의 크기의 합은 n에 관계없이 항상 360°입니다. 다각형을 삼각형으로 나누어 설명합니다.
 formula: '\begin{aligned}&\text{내각의 합: } 180^\circ \times (n-2) \\ &\text{외각의 합: } 360^\circ \\ &\text{정}n\text{각형의 한 내각: } \dfrac{180^\circ \times (n-2)}{n} \\ &\text{정}n\text{각형의 한 외각: } \dfrac{360^\circ}{n}\end{aligned}'
 formulas:
+  - name: 삼각형의 세 내각의 합
+    tex: '\angle A + \angle B + \angle C = 180^\circ'
   - name: 다각형의 내각의 합
     tex: '180^\circ \times (n-2)'
   - name: 다각형의 외각의 합
@@ -19,7 +21,7 @@ points:
   - '**외각**: 한 변과 이웃한 변의 연장선이 이루는 각'
   - '한 꼭짓점에서 (내각) + (외각) $= 180^\circ$'
   - '삼각형의 한 외각의 크기는 그와 이웃하지 않는 두 내각의 크기의 합'
-order: 174
+order: 231
 prerequisites: [middle/diagonal-count, middle/parallel-lines, elementary/triangle-angle-sum]
 ---
 
@@ -36,7 +38,26 @@ $n$각형에서
 
 ## 먼저: 삼각형의 내각과 외각
 
-삼각형의 세 내각의 합은 $180^\circ$입니다(평행선의 엇각으로 설명할 수 있습니다).
+꼭짓점 A를 지나고 변 BC에 평행한 직선 DE를 그으면 엇각끼리 크기가 같으므로 $\angle DAB = \angle B$, $\angle EAC = \angle C$입니다. 세 각 $\angle DAB$, $\angle BAC$, $\angle EAC$가 한 직선 위에 모이므로
+
+$$
+\angle A + \angle B + \angle C = 180^\circ
+$$
+
+```figure
+point A 3 3.2 n
+point B 0 0 sw
+point C 6 0 se
+point D -0.6 3.2 w
+point E 6.6 3.2 e
+poly A-B-C
+seg D-E
+para D-A B-C
+angle B A D 1
+angle A B C 1
+angle C A E 2
+angle B C A 2
+```
 
 삼각형 ABC에서 변 BC의 연장선 위에 점 D를 잡으면 $\angle ACD$는 $\angle C$의 외각입니다.
 

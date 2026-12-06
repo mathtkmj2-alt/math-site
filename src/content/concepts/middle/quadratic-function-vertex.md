@@ -22,7 +22,7 @@ points:
   - '$y = a(x-p)^2$ → $(p, 0)$, $x = p$ / $y = a(x-p)^2 + q$ → $(p, q)$, $x = p$'
   - '$a > 0$이면 $x < p$에서 감소, $x > p$에서 증가 / $a < 0$이면 $x < p$에서 증가, $x > p$에서 감소'
   - '**그리는 순서**: 꼭짓점 $(p, q)$를 찍고, $a$의 부호로 볼록한 방향을 정한 뒤, $y$축과 만나는 점 $(0,\ ap^2 + q)$를 지나게 그림'
-order: 384
+order: 584
 prerequisites: [middle/quadratic-graph-x-shift, middle/quadratic-graph-y-shift]
 figure: |
   size 280 220

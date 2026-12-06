@@ -18,7 +18,7 @@ points:
   - '$\overline{AD} = a$, $\overline{BC} = b$이면 $\overline{MN} = \frac{a+b}{2}$ (두 밑변의 평균)'
   - '대각선 하나를 그어 삼각형 두 개로 나누면: $\overline{MN} = \frac{1}{2}a + \frac{1}{2}b$'
   - '$\overline{MP} = \overline{QN} = \frac{1}{2}a$, $\overline{MQ} = \overline{PN} = \frac{1}{2}b$'
-order: 245
+order: 445
 figure: |
   point A 2 5 nw
   point D 6 5 ne

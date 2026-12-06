@@ -17,7 +17,7 @@ points:
   - '평행이동해도 $x^2$의 계수 $a$는 그대로 → 그래프의 모양과 폭이 같음'
   - '**꼭짓점만 옮겨서** 식을 세우면 편함: 새 꼭짓점 $(p + m,\ q + n)$으로 $y = a\{x - (p+m)\}^2 + (q + n)$'
   - '$y = ax^2 + bx + c$ 꼴이면 먼저 $y = a(x-p)^2 + q$ 꼴로 바꾼 뒤 평행이동'
-order: 388
+order: 588
 prerequisites: [middle/quadratic-function-vertex]
 figure: |
   size 280 230

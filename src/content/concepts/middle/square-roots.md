@@ -23,7 +23,7 @@ points:
   - '**근호**: 기호 $\sqrt{\phantom{a}}$. $\sqrt{a}$는 "제곱근 $a$" 또는 "루트 $a$"라고 읽음'
   - '$\sqrt{a}$와 $-\sqrt{a}$를 한꺼번에 $\pm\sqrt{a}$로 씀 ("플러스 마이너스 루트 $a$")'
   - '넓이가 $a$인 정사각형의 한 변의 길이는 $\sqrt{a}$'
-order: 300
+order: 500
 figure: |
   caption 넓이가 a인 정사각형의 한 변의 길이는 √a
   point A 0 3 -

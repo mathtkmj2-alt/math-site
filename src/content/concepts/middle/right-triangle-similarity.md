@@ -21,7 +21,7 @@ points:
   - '세 삼각형은 모두 **AA 닮음** (직각 + 공통인 한 각)'
   - '외우는 요령: "변의 제곱 = 그 변에 붙은 빗변 조각 × 빗변 전체", "수선의 제곱 = 빗변 두 조각의 곱"'
   - '처음 두 식을 더하면 피타고라스 정리 $\overline{AB}^2 + \overline{AC}^2 = \overline{BC}^2$이 나옴'
-order: 237
+order: 437
 figure: |
   point A 3.2 4.66 n
   point B 0 0

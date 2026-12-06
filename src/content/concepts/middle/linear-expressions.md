@@ -13,8 +13,6 @@ formulas:
   - name: 괄호 풀기
     tex: '\begin{aligned}&+(A + B) = A + B \\ &-(A + B) = -A - B\end{aligned}'
     note: '괄호 앞이 $+$이면 부호 그대로, $-$이면 괄호 안 모든 항의 부호를 반대로'
-  - name: 예 (계수가 분수인 식)
-    tex: '\begin{aligned}\frac{x + 1}{3} - \frac{x - 2}{4} &= \frac{4(x + 1) - 3(x - 2)}{12} \\ &= \frac{x + 10}{12}\end{aligned}'
 points:
   - '계산 순서: ① 분배법칙으로 괄호 풀기 → ② 동류항끼리 모으기 → ③ 동류항끼리 계산하여 정리'
   - '계수가 분수인 일차식은 분모의 **최소공배수로 통분**한 다음 동류항끼리 계산'

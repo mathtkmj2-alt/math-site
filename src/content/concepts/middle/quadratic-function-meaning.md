@@ -18,7 +18,7 @@ points:
   - '식을 전개·정리한 뒤 판단: 정리하면 $x^2$ 항이 없어지는 식은 이차함수가 아님'
   - '분모에 $x^2$이 있는 식(예: $y = \dfrac{1}{x^2}$)은 이차식이 아니므로 이차함수가 아님'
   - '$x$의 값의 범위가 따로 주어지지 않으면 $x$의 값은 **실수 전체**로 생각함'
-order: 374
+order: 574
 prerequisites: [middle/linear-function, middle/polynomial-operations]
 ---
 

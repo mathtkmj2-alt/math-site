@@ -18,7 +18,7 @@ points:
   - '**중근**: 이차방정식의 두 근이 중복될 때, 이 근 (중복될 重, 뿌리 根)'
   - '이차방정식이 $(\text{완전제곱식}) = 0$ 꼴로 나타내어지면 중근을 가짐'
   - '**완전제곱식**: 다항식의 제곱 또는 그것에 상수를 곱한 식. 예: $(x+3)^2$, $2(a-b)^2$'
-order: 354
+order: 554
 prerequisites: [middle/quadratic-factoring-solution]
 ---
 

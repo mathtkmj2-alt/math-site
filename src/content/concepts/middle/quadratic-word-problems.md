@@ -25,7 +25,7 @@ points:
   - '② **이차방정식 세우기**: 문제의 뜻에 맞게 식을 세움'
   - '③ **이차방정식 풀기**'
   - '④ **확인하기**: 구한 해가 문제의 뜻에 맞는지 확인'
-order: 372
+order: 572
 prerequisites: [middle/quadratic-factoring-solution, middle/quadratic-formula]
 ---
 
