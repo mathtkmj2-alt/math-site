@@ -20,7 +20,9 @@ const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const inline = (line: string) => line.split(/(\$[^$]+\$)/).map(part =>
   part.startsWith('$') && part.endsWith('$') && part.length > 1
     ? katex.renderToString(part.slice(1, -1), { throwOnError: false, strict: false })
-    : esc(part).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')).join('');
+    : esc(part)).join('')
+  // 굵게는 수식을 사이에 두고도 묶일 수 있으므로 합친 뒤에 처리
+  .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 const pointsHtml = d.points.map(inline);
 const formulasHtml = d.formulas.map(f => ({
   name: inline(f.name), note: f.note ? inline(f.note) : '',

@@ -21,7 +21,7 @@ points:
   - '$\angle C = 90^\circ$인 직각삼각형에서 $a$: $\angle A$의 대변(높이), $b$: 밑변, $c$: 빗변'
   - '사인 = $\frac{\text{높이}}{\text{빗변}}$, 코사인 = $\frac{\text{밑변}}{\text{빗변}}$, 탄젠트 = $\frac{\text{높이}}{\text{밑변}}$'
   - '삼각비는 삼각형의 크기와 관계없이 **각의 크기만으로** 정해짐 (AA 닮음)'
-order: 318
+order: 418
 prerequisites: [middle/triangle-similarity, middle/pythagorean-theorem]
 ---
 

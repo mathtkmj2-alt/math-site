@@ -1,87 +1,64 @@
 ---
-title: 근호를 포함한 식의 계산, 분모의 유리화
+title: 제곱근의 곱셈과 나눗셈
 level: middle
 grade: 중3
 category: 실수와 그 계산
-summary: 제곱근끼리의 곱셈·나눗셈은 근호 안끼리 계산하고, 덧셈·뺄셈은 근호 안이 같은 것끼리 묶습니다. 분모에 근호가 있으면 유리화하여 정리합니다.
-formula: '\begin{aligned}&\sqrt{a}\sqrt{b} = \sqrt{ab}, \quad \frac{\sqrt{a}}{\sqrt{b}} = \sqrt{\frac{a}{b}} \\ &\sqrt{a^2 b} = a\sqrt{b}, \quad \frac{1}{\sqrt{a}} = \frac{\sqrt{a}}{a} \\ &m\sqrt{a} + n\sqrt{a} = (m+n)\sqrt{a} \\ &(a > 0,\ b > 0)\end{aligned}'
+summary: 제곱근끼리 곱하거나 나눌 때는 근호 안의 수끼리, 근호 밖의 수끼리 계산합니다. 근호 안에 제곱인 인수가 있으면 근호 밖으로 꺼내 √ 안을 가장 작은 자연수로 만듭니다.
+formula: '\begin{aligned}&\sqrt{a}\sqrt{b} = \sqrt{ab}, \quad \frac{\sqrt{a}}{\sqrt{b}} = \sqrt{\frac{a}{b}} \\ &\sqrt{a^2 b} = a\sqrt{b}, \quad \sqrt{\frac{a}{b^2}} = \frac{\sqrt{a}}{b} \\ &(a > 0,\ b > 0)\end{aligned}'
 formulas:
   - name: 제곱근의 곱셈
-    tex: '\sqrt{a}\sqrt{b} = \sqrt{ab}'
-  - name: 제곱근의 나눗셈
-    tex: '\frac{\sqrt{a}}{\sqrt{b}} = \sqrt{\frac{a}{b}}'
-  - name: 근호 밖으로 꺼내기
-    tex: '\sqrt{a^2 b} = a\sqrt{b}'
-  - name: 분모의 유리화
-    tex: '\frac{1}{\sqrt{a}} = \frac{\sqrt{a}}{a}'
-  - name: 제곱근의 덧셈
-    tex: 'm\sqrt{a} + n\sqrt{a} = (m+n)\sqrt{a}'
+    tex: '\sqrt{a} \times \sqrt{b} = \sqrt{ab}'
+    note: '$a > 0$, $b > 0$. 세 개 이상도 같음: $\sqrt{a}\sqrt{b}\sqrt{c} = \sqrt{abc}$'
+  - name: 근호 밖에 수가 있는 곱셈
+    tex: 'm\sqrt{a} \times n\sqrt{b} = mn\sqrt{ab}'
     note: '$m$, $n$은 유리수'
+  - name: 제곱근의 나눗셈
+    tex: '\sqrt{a} \div \sqrt{b} = \frac{\sqrt{a}}{\sqrt{b}} = \sqrt{\frac{a}{b}}'
+  - name: 근호 밖에 수가 있는 나눗셈
+    tex: 'm\sqrt{a} \div n\sqrt{b} = \frac{m}{n}\sqrt{\frac{a}{b}}'
+    note: '$n \ne 0$'
+  - name: 근호 밖으로 꺼내기(곱)
+    tex: '\sqrt{a^2 b} = a\sqrt{b}'
+    note: '예) $\sqrt{50} = \sqrt{5^2 \times 2} = 5\sqrt{2}$'
+  - name: 근호 밖으로 꺼내기(분수)
+    tex: '\sqrt{\frac{a}{b^2}} = \frac{\sqrt{a}}{b}'
+    note: '예) $\sqrt{\frac{7}{16}} = \frac{\sqrt{7}}{4}$'
 points:
-  - '모든 공식은 $a > 0$, $b > 0$일 때 성립'
-  - '덧셈·뺄셈은 근호 안의 수가 같은 것끼리만'
-  - '**분모의 유리화**: 분모와 분자에 같은 수를 곱해 분모를 유리수로 바꾸는 것'
-  - '$\frac{b}{\sqrt{a}} = \frac{b\sqrt{a}}{a}$. 분모가 $c\sqrt{a}$ 꼴이면 $\sqrt{a}$만 곱함'
-order: 304
-prerequisites: [middle/square-roots, middle/irrational-numbers]
+  - '근호 안의 수끼리 곱하거나 나누고, 근호 밖의 수끼리 곱하거나 나눔'
+  - '근호 안을 소인수분해해서 제곱인 인수는 모두 밖으로 꺼냄 → 근호 안은 **가장 작은 자연수**. 예) $\sqrt{72} = 6\sqrt{2}$ ($2\sqrt{18}$은 덜 정리된 것)'
+  - '근호 안으로 넣을 때 근호 밖의 수가 음수이면 **부호는 밖에 두고** 양수만 제곱해서 넣음: $-3\sqrt{2} = -\sqrt{18}$ ($\sqrt{(-3)^2 \times 2}$가 아님)'
+  - '곱셈과 나눗셈이 섞이면 앞에서부터 차례로. 나눗셈은 나누는 수의 역수를 곱함'
+  - '계산 결과의 분모에 근호가 있으면 보통 분모를 유리화함'
+order: 314
+prerequisites: [middle/square-root-properties, middle/perfect-squares, middle/irrational-numbers]
 ---
 
 ## 공식
 
-$a > 0$, $b > 0$일 때
+$a > 0$, $b > 0$이고 $m$, $n$이 유리수일 때
 
 $$
-\sqrt{a}\,\sqrt{b} = \sqrt{ab}, \qquad \frac{\sqrt{a}}{\sqrt{b}} = \sqrt{\frac{a}{b}}
+\sqrt{a}\,\sqrt{b} = \sqrt{ab}, \qquad m\sqrt{a} \times n\sqrt{b} = mn\sqrt{ab}
 $$
 
 $$
-\sqrt{a^2 b} = a\sqrt{b}
+\frac{\sqrt{a}}{\sqrt{b}} = \sqrt{\frac{a}{b}}, \qquad \sqrt{a^2 b} = a\sqrt{b}
 $$
 
-덧셈과 뺄셈은 근호 안의 수가 같은 것끼리만 모읍니다. ($m$, $n$은 유리수)
+곱셈과 나눗셈이 섞인 식은 앞에서부터 차례로 계산하고, 나눗셈은 역수의 곱셈으로 바꿉니다. 예)
 
 $$
-m\sqrt{a} + n\sqrt{a} = (m+n)\sqrt{a}
+\begin{aligned}
+\sqrt{6} \div \sqrt{2} \times \sqrt{5}
+&= \sqrt{6} \times \frac{1}{\sqrt{2}} \times \sqrt{5} \\
+&= \sqrt{\frac{6 \times 5}{2}} = \sqrt{15}
+\end{aligned}
 $$
 
-## 왜 그럴까?
+## 유도 과정
 
-**1단계. 곱셈 공식 $\sqrt{a}\sqrt{b} = \sqrt{ab}$.** $\sqrt{a}\sqrt{b}$를 제곱해 봅니다. 곱셈은 순서를 바꿔도 되므로
+**1단계. 곱셈.** $(\sqrt{a}\sqrt{b})^2 = (\sqrt{a})^2(\sqrt{b})^2 = ab$이므로 $\sqrt{a}\sqrt{b}$는 제곱해서 $ab$가 되는 양수, 즉 $\sqrt{ab}$입니다.
 
-$$
-(\sqrt{a}\sqrt{b})^2 = (\sqrt{a})^2 (\sqrt{b})^2 = ab
-$$
+**2단계. 나눗셈.** $\left(\dfrac{\sqrt{a}}{\sqrt{b}}\right)^2 = \dfrac{a}{b}$이고 $\dfrac{\sqrt{a}}{\sqrt{b}} > 0$이므로 $\dfrac{\sqrt{a}}{\sqrt{b}} = \sqrt{\dfrac{a}{b}}$입니다.
 
-입니다. 즉 $\sqrt{a}\sqrt{b}$는 제곱해서 $ab$가 되는 수입니다. 또 양수와 양수의 곱이므로 양수입니다. 제곱해서 $ab$가 되는 양수는 $\sqrt{ab}$ 하나뿐이므로 $\sqrt{a}\sqrt{b} = \sqrt{ab}$입니다.
-
-**2단계. 나눗셈 공식.** 같은 방법으로 $\left(\dfrac{\sqrt{a}}{\sqrt{b}}\right)^2 = \dfrac{a}{b}$이고 $\dfrac{\sqrt{a}}{\sqrt{b}} > 0$이므로 $\dfrac{\sqrt{a}}{\sqrt{b}} = \sqrt{\dfrac{a}{b}}$입니다.
-
-**3단계. 근호 밖으로 꺼내기.** 1단계를 이용하면 ($a > 0$)
-
-$$
-\sqrt{a^2 b} = \sqrt{a^2}\,\sqrt{b} = a\sqrt{b}
-$$
-
-예를 들어 $\sqrt{12} = \sqrt{2^2 \times 3} = 2\sqrt{3}$입니다.
-
-**4단계. 덧셈과 뺄셈.** $\sqrt{a}$를 문자 $x$처럼 생각하면 $2x + 3x = 5x$와 같은 원리(분배법칙)로 $2\sqrt{a} + 3\sqrt{a} = 5\sqrt{a}$입니다. 하지만 $\sqrt{2} + \sqrt{3}$은 $x + y$처럼 서로 다른 것이므로 더 이상 간단히 할 수 없습니다.
-
-## 분모의 유리화
-
-분모에 근호가 있을 때, 분모와 분자에 같은 수를 곱해 분모를 유리수로 바꾸는 것을 **분모의 유리화**라고 합니다.
-
-**1단계.** 분수의 분모와 분자에 0이 아닌 같은 수를 곱해도 값은 변하지 않습니다.
-
-**2단계.** 분모 $\sqrt{a}$에 $\sqrt{a}$를 곱하면 $(\sqrt{a})^2 = a$로 근호가 사라집니다. 그래서 분모와 분자에 모두 $\sqrt{a}$를 곱합니다. ($a > 0$)
-
-$$
-\frac{b}{\sqrt{a}} = \frac{b \times \sqrt{a}}{\sqrt{a} \times \sqrt{a}} = \frac{b\sqrt{a}}{a}
-$$
-
-**3단계.** 분모가 $c\sqrt{a}$ 꼴이면 $\sqrt{a}$만 곱하면 충분합니다.
-
-$$
-\frac{1}{2\sqrt{3}} = \frac{\sqrt{3}}{2\sqrt{3} \times \sqrt{3}} = \frac{\sqrt{3}}{6}
-$$
-
-> 참고: 분모가 $\sqrt{3} + \sqrt{2}$처럼 두 항이면 곱셈 공식 $(a+b)(a-b) = a^2 - b^2$을 이용해 $\sqrt{3} - \sqrt{2}$를 곱합니다. 그러면 분모가 $3 - 2 = 1$이 됩니다.
+**3단계. 근호 밖으로 꺼내기.** 1단계에서 $\sqrt{a^2 b} = \sqrt{a^2}\sqrt{b} = a\sqrt{b}$이고, 2단계에서 $\sqrt{\dfrac{a}{b^2}} = \dfrac{\sqrt{a}}{\sqrt{b^2}} = \dfrac{\sqrt{a}}{b}$입니다. 거꾸로 읽으면 근호 밖의 양수를 제곱해서 근호 안으로 넣을 수 있습니다: $a\sqrt{b} = \sqrt{a^2 b}$

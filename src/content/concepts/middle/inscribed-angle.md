@@ -14,7 +14,7 @@ points:
   - '**원주각**: 호 AB 위에 있지 않은 원 위의 점 P에 대한 $\angle\text{APB}$'
   - '**중심각**: $\angle\text{AOB}$'
   - '한 호에 대한 원주각의 크기는 점 P의 위치와 관계없이 모두 같음'
-order: 328
+order: 428
 prerequisites: [middle/isosceles-triangle, middle/polygon-angle-sum, middle/sector]
 ---
 

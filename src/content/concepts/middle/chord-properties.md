@@ -15,7 +15,7 @@ points:
   - '원의 중심에서 현에 내린 수선은 그 현을 **이등분**'
   - '현의 수직이등분선은 원의 **중심을 지남**'
   - '중심에서 같은 거리에 있는 두 현의 길이는 같고, 길이가 같은 두 현은 중심에서 같은 거리'
-order: 324
+order: 424
 prerequisites: [middle/triangle-congruence, middle/isosceles-triangle, middle/pythagorean-theorem, middle/right-triangle-congruence]
 ---
 

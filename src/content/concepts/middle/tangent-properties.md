@@ -18,7 +18,7 @@ formulas:
 points:
   - '**접선**: 원과 한 점에서만 만나는 직선. 만나는 점이 **접점**'
   - '**접선의 길이**: 원 밖의 점 P에서 접점 A까지의 선분 PA의 길이'
-order: 326
+order: 426
 prerequisites: [middle/chord-properties, middle/triangle-congruence, middle/pythagorean-theorem, middle/right-triangle-congruence]
 ---
 

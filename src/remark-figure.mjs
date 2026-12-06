@@ -62,6 +62,16 @@ export function renderFigure(src) {
     const o = P(c[1]); const r = c[2] === 'through' ? Math.hypot(P(c[3]).x - o.x, P(c[3]).y - o.y) : +c[2];
     xs.push(o.x - r, o.x + r); ys.push(o.y - r, o.y + r);
   }
+  // 좌표축·포물선도 범위에 넣음
+  const num = (c) => c.filter(x => typeof x === 'string' && /^-?[\d.]+$/.test(x)).map(Number);
+  const parab = (a, p, q) => (x) => a * (x - p) ** 2 + q;
+  for (const c of cmds) {
+    if (c[0] === 'axes') { const [x0, x1, y0, y1] = num(c); xs.push(x0, x1); ys.push(y0, y1); }
+    if (c[0] === 'parabola') {
+      const [a, p, q, x0, x1] = num(c); const f = parab(a, p, q);
+      xs.push(x0, x1); ys.push(f(x0), f(x1)); if (p > x0 && p < x1) ys.push(q);
+    }
+  }
   const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
   const pad = 26;
   const k = Math.min((W - 2 * pad) / Math.max(maxX - minX, 1e-9), (H - 2 * pad) / Math.max(maxY - minY, 1e-9));
@@ -179,6 +189,26 @@ export function renderFigure(src) {
         let [x, y] = sideOffset(p1, p2, 11);
         if (inside) { const [ox, oy] = sideOffset(p1, p2, 11); x = 2 * ((p1.X + p2.X) / 2) - ox; y = 2 * ((p1.Y + p2.Y) / 2) - oy; }
         labels.push(labelSvg(q ?? '', x, y, 'middle', 'fig-note'));
+        break;
+      }
+      case 'axes': {
+        // axes x0 x1 y0 y1 [noO] : x축·y축(화살표), 원점 O, 축 이름 x·y
+        const [x0, x1, y0, y1] = num(c);
+        const X = (x) => pad + (x - minX) * k, Y = (y) => pad + (maxY - y) * k;
+        const arrow = (x, y, dx, dy) => `<polyline class="fig-line" points="${r1(x - dx * 6 - dy * 3.5)},${r1(y - dy * 6 + dx * 3.5)} ${r1(x)},${r1(y)} ${r1(x - dx * 6 + dy * 3.5)},${r1(y - dy * 6 - dx * 3.5)}"/>`;
+        lines.push(`<line class="fig-line axis" x1="${r1(X(x0))}" y1="${r1(Y(0))}" x2="${r1(X(x1))}" y2="${r1(Y(0))}"/>`, arrow(X(x1), Y(0), 1, 0));
+        lines.push(`<line class="fig-line axis" x1="${r1(X(0))}" y1="${r1(Y(y0))}" x2="${r1(X(0))}" y2="${r1(Y(y1))}"/>`, arrow(X(0), Y(y1), 0, -1));
+        labels.push(labelSvg('x', X(x1) + 2, Y(0) + 12), labelSvg('y', X(0) + 11, Y(y1) + 2));
+        if (!opts.includes('noO')) labels.push(labelSvg('O', X(0) - 10, Y(0) + 11));
+        break;
+      }
+      case 'parabola': {
+        // parabola a p q x0 x1 [dash] ["글자"] : y = a(x-p)^2 + q 를 x0부터 x1까지
+        const [pa, pp, pq, x0, x1] = num(c); const f = parab(pa, pp, pq);
+        const X = (x) => pad + (x - minX) * k, Y = (y) => pad + (maxY - y) * k;
+        const xm = (x0 + x1) / 2, ym = f(x0) + 2 * pa * (x0 - pp) * (xm - x0); // 2차 베지에 조절점(정확한 포물선)
+        lines.push(`<path class="fig-line curve${opts.includes('dash') ? ' dash' : ''}" d="M ${r1(X(x0))} ${r1(Y(f(x0)))} Q ${r1(X(xm))} ${r1(Y(ym))} ${r1(X(x1))} ${r1(Y(f(x1)))}"/>`);
+        if (q) { const xe = x1, ye = f(x1); labels.push(labelSvg(q, X(xe) + 4, Y(ye) - 10, 'start', 'fig-note')); }
         break;
       }
       case 'text': {

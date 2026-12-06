@@ -18,7 +18,7 @@ prerequisites: [elementary/triangle-angle-sum]
 
 ## 개념
 
-사각형에는 각이 4개 있습니다. 모양이 어떻든, **사각형의 네 각의 크기를 모두 더하면 항상 $360^\circ$**입니다.
+사각형에는 각이 4개 있습니다. 모양이 어떻든, <strong>사각형의 네 각의 크기를 모두 더하면 항상 $360^\circ$</strong>입니다.
 
 $$
 \text{(네 각의 합)} = 360^\circ

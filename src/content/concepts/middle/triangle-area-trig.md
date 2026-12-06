@@ -17,7 +17,7 @@ formulas:
 points:
   - '$a$, $b$: 두 변의 길이, $\angle C$: 그 끼인각'
   - '평행사변형은 이웃한 두 변 $a$, $b$와 끼인각 $x$. $x$가 둔각이면 $\sin(180^\circ - x)$'
-order: 322
+order: 422
 prerequisites: [middle/trig-ratios, middle/special-angle-trig, elementary/triangle-area]
 ---
 
