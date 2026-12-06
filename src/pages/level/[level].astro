@@ -52,5 +52,19 @@ const name = LEVELS[level].name;
       </section>
     ))}
   </div>
+  <script is:inline>
+    // 학기(과목) 카드 높이를 가장 긴 카드에 맞춤 (화면 폭·글꼴이 바뀌면 다시 맞춤)
+    (() => {
+      const cards = [...document.querySelectorAll('.term-group a')];
+      const fit = () => {
+        cards.forEach(c => c.style.minHeight = '');
+        const h = Math.max(...cards.map(c => c.offsetHeight));
+        cards.forEach(c => c.style.minHeight = h + 'px');
+      };
+      fit();
+      addEventListener('resize', fit);
+      document.fonts && document.fonts.ready.then(fit);
+    })();
+  </script>
   <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_LIST} />
 </Base>

@@ -113,7 +113,7 @@ article th { background: var(--box); }
 .term-group.middle h2 { border-color: var(--middle); }
 .term-group.high h2 { border-color: var(--high); }
 .term-group ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-.term-group a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); transition: border-color .15s, box-shadow .15s; }
+.term-group a { display: block; box-sizing: border-box; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); transition: border-color .15s, box-shadow .15s; }
 .term-group a:hover { border-color: var(--accent); box-shadow: 0 2px 10px rgba(0,0,0,.06); text-decoration: none; }
 .term-group strong { display: block; font-size: 1.05rem; margin-bottom: 4px; }
 .term-group span { display: block; color: var(--muted); font-size: .88rem; line-height: 1.5; }
