@@ -154,16 +154,3 @@ ticks 1 A-B B-C C-A
 circle O through A dash
 circle O 1.732 dash
 ```
-
-## 외심과 내심 비교
-
-| | 외심 $O$ | 내심 $I$ |
-|---|---|---|
-| 뜻 | 외접원의 중심 | 내접원의 중심 |
-| 교점 | 세 변의 수직이등분선 | 세 내각의 이등분선 |
-| 같은 거리 | 세 꼭짓점까지 $\overline{OA} = \overline{OB} = \overline{OC}$ | 세 변까지 $\overline{ID} = \overline{IE} = \overline{IF}$ |
-| 위치 | 예각: 내부, 직각: 빗변의 중점, 둔각: 외부 | 항상 내부 |
-| 합동인 삼각형 | $\triangle OAD \equiv \triangle OBD$ 등 (RHS) | $\triangle IAD \equiv \triangle IAF$ 등 (RHA) |
-| 각의 크기 | $\angle BOC = 2\angle A$ | $\angle BIC = 90^\circ + \frac{1}{2}\angle A$ |
-
-각의 크기에 대한 자세한 내용은 [삼각형의 외심과 각의 크기](../circumcenter-angles/), [삼각형의 내심과 각의 크기](../incenter-angles/)에 있습니다. 두 경우 모두 그림의 $\angle x + \angle y + \angle z = 90^\circ$도 성립합니다.

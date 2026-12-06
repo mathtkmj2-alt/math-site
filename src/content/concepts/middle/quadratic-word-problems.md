@@ -3,7 +3,7 @@ title: 이차방정식의 활용
 level: middle
 grade: 중3
 category: 이차방정식
-summary: 이차방정식의 활용 문제는 미지수 정하기, 방정식 세우기, 풀기, 확인하기 순서로 풉니다. 구한 해가 문제의 조건(양수, 자연수 등)에 맞는지 반드시 확인합니다.
+summary: 이차방정식의 활용 문제는 미지수 정하기, 방정식 세우기, 풀기, 확인하기 순서로 풉니다.
 formula: '\begin{aligned}&\text{미지수 정하기} \to \text{방정식 세우기} \\ &\to \text{풀기} \to \text{확인하기}\end{aligned}'
 formulas:
   - name: 연속하는 두 정수
@@ -25,7 +25,6 @@ points:
   - '② **이차방정식 세우기**: 문제의 뜻에 맞게 식을 세움'
   - '③ **이차방정식 풀기**'
   - '④ **확인하기**: 구한 해가 문제의 뜻에 맞는지 확인'
-  - '거리·길이·넓이·부피·시간·속력은 **양수**, 사람 수·나이·개수는 **자연수**여야 함 → 맞지 않는 해는 버림'
 order: 372
 prerequisites: [middle/quadratic-factoring-solution, middle/quadratic-formula]
 ---
@@ -37,7 +36,7 @@ prerequisites: [middle/quadratic-factoring-solution, middle/quadratic-formula]
 1. **미지수 정하기**: 구하는 것을 $x$로 놓습니다.
 2. **이차방정식 세우기**: 조건을 식으로 나타냅니다.
 3. **이차방정식 풀기**: 인수분해나 근의 공식으로 풉니다.
-4. **확인하기**: 해가 문제의 조건에 맞는지 봅니다. 이차방정식은 해가 2개 나오는 경우가 많아, 그중 하나를 버려야 할 때가 많습니다.
+4. **확인하기**: 해가 문제의 조건에 맞는지 봅니다.
 
 ## 풀이 과정
 

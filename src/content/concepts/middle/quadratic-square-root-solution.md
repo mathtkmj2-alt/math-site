@@ -17,9 +17,6 @@ formulas:
 points:
   - '$x^2 = q$이면 $x$는 $q$의 제곱근, $(x-p)^2 = q$이면 $x - p$는 $q$의 제곱근'
   - '$ax^2 = q$ 꼴은 먼저 $x^2 = \dfrac{q}{a}$로 고침'
-  - '$(x-p)^2 = q$에서 $q > 0$이면 **서로 다른 두 근** $x = p \pm \sqrt{q}$'
-  - '$q = 0$이면 **중근** $x = p$ (근 1개)'
-  - '$q < 0$이면 **근이 없음** (제곱해서 음수가 되는 실수는 없음)'
 order: 356
 prerequisites: [middle/quadratic-equation, middle/square-roots]
 ---
