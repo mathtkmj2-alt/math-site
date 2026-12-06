@@ -1,9 +1,9 @@
 ---
-title: 정비례·반비례 관계식 구하기와 활용
+title: 정비례·반비례 관계식 구하기
 level: middle
 grade: 중1
 category: 좌표평면과 그래프
-summary: 그래프가 지나는 한 점 (p, q)를 대입하면 정비례 y = ax에서는 a = q/p, 반비례 y = a/x에서는 a = pq로 관계식을 구합니다. 두 그래프의 교점은 두 관계식을 모두 만족하고, 실생활 문제는 변수를 정해 관계식을 세운 뒤 값을 대입하여 풉니다.
+summary: 그래프가 지나는 한 점 (p, q)를 대입하면 정비례 y = ax에서는 a = q/p, 반비례 y = a/x에서는 a = pq로 관계식을 구합니다. 두 그래프의 교점은 두 관계식을 모두 만족합니다.
 formula: '\begin{aligned}&y = ax \text{가 } (p,\ q)\text{를 지남} \Rightarrow a = \dfrac{q}{p} \\ &y = \dfrac{a}{x} \text{가 } (p,\ q)\text{를 지남} \Rightarrow a = pq\end{aligned}'
 formulas:
   - name: 그래프 위의 점
@@ -20,7 +20,6 @@ formulas:
     note: '$y = ax$와 $y = \frac{b}{x}$의 그래프가 점 $(p, q)$에서 만날 때 두 식을 모두 만족'
 points:
   - '그래프가 어떤 점을 지난다 ⇔ 그 점의 좌표를 관계식에 대입하면 등식이 성립'
-  - '**활용 문제 풀이 순서**: ① 변하는 두 양을 변수 $x$, $y$로 정함 ② $x$와 $y$ 사이의 관계식 $y = ax$ 또는 $y = \frac{a}{x}$를 세움 ③ 주어진 값을 대입하여 답을 구함 ④ 답이 문제의 조건에 맞는지 확인'
   - '$y = ax$와 $y = \frac{b}{x}$의 그래프가 만나는 점은 원점에 대칭인 두 점'
 order: 156
 prerequisites: [middle/direct-proportion-graph, middle/inverse-proportion-graph]
@@ -71,11 +70,3 @@ $y = ax$와 $y = \dfrac{b}{x}$의 그래프가 점 $(p, q)$에서 만나면 이 
 
 맨 위 그림에서 $y = x$와 $y = \dfrac{4}{x}$는 $x = \dfrac{4}{x}$, 즉 $x^2 = 4$인 $x = 2$, $x = -2$에서 만나므로 교점은 $\mathrm{P}(2, 2)$, $\mathrm{Q}(-2, -2)$입니다. 두 그래프가 모두 원점에 대칭이므로 교점도 원점에 대칭입니다.
 
-## 활용
-
-변하는 두 양 사이의 관계가 정비례인지 반비례인지 먼저 판단합니다.
-
-- 한쪽이 2배, 3배가 될 때 다른 쪽도 2배, 3배 → $y = ax$
-- 두 양의 곱이 일정 → $y = \dfrac{a}{x}$
-
-그다음 관계식을 세우고, 주어진 $x$ 또는 $y$의 값을 대입합니다. 예를 들어 1분에 3 L씩 물을 넣을 때 $x$분 동안 넣은 물의 양 $y$ L는 $y = 3x$이고, 60 L를 채우는 데 걸리는 시간은 $60 = 3x$에서 $x = 20$(분)입니다. 또 60 L 물통을 1분에 $x$ L씩 채우는 데 걸리는 시간 $y$분은 $xy = 60$에서 $y = \dfrac{60}{x}$입니다.
