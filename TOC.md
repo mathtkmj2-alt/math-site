@@ -189,7 +189,6 @@
 - [x] 부등식의 성질 (`inequality-properties`)
 - [x] 일차부등식과 그 풀이 (`linear-inequality`)
 - [x] 복잡한 일차부등식의 풀이 (`linear-inequality-complex`)
-- [x] 일차부등식의 활용 (`linear-inequality-word-problems`)
 - [x] 미지수가 2개인 일차방정식 (`linear-equation-two-variables`)
 - [x] 연립일차방정식과 그 해 (`simultaneous-equations`)
 - [x] 대입법 (`simultaneous-substitution`)
