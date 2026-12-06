@@ -13,7 +13,7 @@ formulas:
 points:
   - '**대각선**: 다각형에서 서로 이웃하지 않는 두 꼭짓점을 이은 선분 ($n$각형, $n \ge 3$)'
   - '한 꼭짓점에서 자기 자신과 이웃한 두 꼭짓점을 빼면 $n - 3$개, 대각선마다 두 번 세므로 2로 나눔'
-order: 132
+order: 172
 prerequisites: [elementary/polygons]
 ---
 

@@ -22,7 +22,7 @@ points:
   - '**거듭제곱** $a^m$: $a$를 $m$번 곱한 수. $a$는 **밑**, $m$은 **지수**'
   - '모든 공식에서 $m$, $n$은 자연수'
 order: 202
-prerequisites: [middle/prime-factorization]
+prerequisites: [middle/powers]
 ---
 
 ## 공식

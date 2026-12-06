@@ -13,7 +13,7 @@ points:
   - '직사각형의 넓이는 도수에 **정비례**'
   - '**도수분포다각형**: 각 직사각형 윗변의 중앙과 양 끝 도수 0인 계급의 중앙을 이은 꺾은선'
   - '(도수분포다각형과 가로축으로 둘러싸인 넓이) = (히스토그램의 넓이)'
-order: 150
+order: 190
 prerequisites: [middle/frequency-table, middle/coordinate-plane]
 ---
 

@@ -1,59 +1,78 @@
 ---
-title: 문자의 사용과 식의 값
+title: 문자를 사용한 식
 level: middle
 grade: 중1
 category: 문자와 식
-summary: 문자를 사용하면 여러 상황에서 수량 사이의 관계를 간단한 식으로 나타낼 수 있습니다. 곱셈·나눗셈 기호를 생략하는 규칙과 식의 값을 구하는 방법을 배웁니다.
-formula: '\begin{aligned}&a \times b = ab,\quad a \div b = \dfrac{a}{b} \\ &a \times 3 = 3a,\quad a \times a \times b = a^2 b\end{aligned}'
+summary: 문자를 사용하면 수량 사이의 관계를 간단한 식으로 나타낼 수 있습니다. 도형의 둘레·넓이, 단위와 백분율, 거리·속력·시간처럼 식을 세울 때 자주 쓰는 공식을 모았습니다.
+formula: '\begin{aligned}&(\text{거리}) = (\text{속력}) \times (\text{시간}) \\ &x\,\% = \dfrac{x}{100},\quad a\text{분} = \dfrac{a}{60}\text{시간}\end{aligned}'
 formulas:
-  - name: 곱셈 기호의 생략
-    tex: 'a \times b = ab,\quad a \times a \times b = a^2 b'
-  - name: 수와 문자의 곱
-    tex: 'a \times 3 = 3a'
-  - name: 나눗셈 기호의 생략
-    tex: 'a \div b = \dfrac{a}{b}'
+  - name: 직사각형의 둘레의 길이
+    tex: '2(a + b)'
+    note: '가로 $a$, 세로 $b$'
+  - name: 직사각형의 넓이
+    tex: 'ab'
+  - name: 삼각형의 넓이
+    tex: '\dfrac{1}{2}ah'
+    note: '밑변 $a$, 높이 $h$'
+  - name: 사다리꼴의 넓이
+    tex: '\dfrac{1}{2}(a + b)h'
+    note: '윗변 $a$, 아랫변 $b$, 높이 $h$'
+  - name: 분을 시간으로
+    tex: 'a\text{분} = \dfrac{a}{60}\text{시간}'
+  - name: 백분율
+    tex: 'x\,\% = \dfrac{x}{100}'
+  - name: 센티미터를 미터로
+    tex: 'x\text{ cm} = \dfrac{x}{100}\text{ m}'
+  - name: 거리·속력·시간
+    tex: '\begin{aligned}&(\text{거리}) = (\text{속력}) \times (\text{시간}) \\ &(\text{속력}) = \dfrac{(\text{거리})}{(\text{시간})} \\ &(\text{시간}) = \dfrac{(\text{거리})}{(\text{속력})}\end{aligned}'
 points:
-  - '곱셈 기호 생략: 수는 문자 앞에, 문자는 알파벳 순, 같은 문자의 곱은 거듭제곱'
-  - '1, $-1$과 문자의 곱은 1을 생략: $1 \times a = a$, $(-1) \times a = -a$ (단, $0.1a$)'
-  - '나눗셈 기호는 분수 꼴로: $a \div 3 = \frac{a}{3}$ (역수의 곱셈 $\frac{1}{3}a$)'
-  - '**대입**: 문자에 수를 바꾸어 넣는 것. 대입해 계산한 결과가 **식의 값**'
-  - '대입할 때는 생략된 $\times$를 살리고, 음수는 반드시 괄호를 씌움'
-order: 110
-prerequisites: [middle/signed-number-operations]
+  - '**문자의 사용**: 문자를 쓰면 수량 사이의 관계를 식으로 간단히 나타낼 수 있음'
+  - '식 세우기: 문제의 뜻에서 규칙 찾기 → 규칙에 맞게 문자로 식 세우기'
+  - '식으로 나타낼 때는 **단위**를 함께 씀 (원, km, cm² 등)'
+order: 131
+figure: |
+  size 340 120
+  point P1 0 0 -
+  point P2 4 0 -
+  point P3 4 3 -
+  point P4 0 3 -
+  poly P1-P2-P3-P4
+  text 2 -0.6 "a"
+  text -0.5 1.5 "b"
+  point T1 5.5 0 -
+  point T2 9.5 0 -
+  point T3 6.7 3 -
+  point T4 6.7 0 -
+  poly T1-T2-T3
+  dash T3-T4
+  right T1 T4 T3
+  text 7.5 -0.6 "a"
+  text 7.1 1.3 "h"
+  point R1 11 0 -
+  point R2 16 0 -
+  point R3 15 3 -
+  point R4 12.2 3 -
+  point R5 12.2 0 -
+  poly R1-R2-R3-R4
+  dash R4-R5
+  right R1 R5 R4
+  text 13.6 3.6 "a"
+  text 13.5 -0.6 "b"
+  text 12.6 1.3 "h"
+prerequisites: [middle/sign-omission]
 ---
 
-## 문자를 사용한 식
+## 개념
 
-값이 정해지지 않았거나 여러 값으로 바뀌는 수량은 $a$, $x$ 같은 문자로 나타냅니다.
+값이 정해지지 않았거나 여러 가지로 바뀌는 수량은 $a$, $x$ 같은 문자로 나타냅니다. 문자를 사용하여 식을 세울 때는
 
-- 한 개에 $a$원인 연필 3자루의 값: $3 \times a$ (원)
-- 1000원을 내고 위의 연필을 샀을 때 거스름돈: $1000 - 3 \times a$ (원)
-- 시속 $x$ km로 2시간 동안 간 거리: $x \times 2$ (km)
-- $x$원의 20 %: $x \times \dfrac{20}{100}$ (원)
+1. 문제의 뜻을 파악하여 수량 사이의 규칙을 찾고,
+2. 그 규칙에 맞게 문자를 사용하여 식을 세웁니다. 이때 단위를 함께 씁니다.
 
-## 곱셈 기호의 생략
+예를 들어 한 권에 $a$원인 공책 4권의 값은 $a \times 4 = 4a$(원), 시속 $x$ km로 3시간 동안 간 거리는 $x \times 3 = 3x$(km)입니다.
 
-1. 수와 문자의 곱에서는 $\times$를 생략하고 **수를 문자 앞에** 씁니다. $a \times 3 = 3a$
-2. 1 또는 $-1$과 문자의 곱에서는 **1을 생략**합니다. $1 \times a = a$, $(-1) \times a = -a$
-   - 단, $0.1 \times a$는 $0.1a$로 씁니다. 0.1의 1은 생략하지 않습니다.
-3. 문자끼리의 곱은 보통 **알파벳 순서**로 씁니다. $b \times a \times c = abc$
-4. 같은 문자의 곱은 **거듭제곱**으로 씁니다. $a \times a \times b = a^2 b$
-5. 괄호가 있는 식과 수의 곱에서는 수를 괄호 앞에 씁니다. $(x+1) \times 2 = 2(x+1)$
+## 유도 과정
 
-## 나눗셈 기호의 생략
+**단위와 백분율.** 1시간은 60분이므로 1분은 $\dfrac{1}{60}$시간이고, $a$분은 $\dfrac{a}{60}$시간입니다. 1 m는 100 cm이므로 $x$ cm는 $\dfrac{x}{100}$ m입니다. $x\,\%$는 전체를 100으로 볼 때 $x$만큼이므로 $\dfrac{x}{100}$입니다.
 
-나눗셈 기호 $\div$는 생략하고 **분수 꼴**로 씁니다.
-
-$$
-a \div 3 = \frac{a}{3}, \qquad x \div (-2) = -\frac{x}{2}
-$$
-
-$a \div 3$은 $a \times \dfrac{1}{3}$과 같으므로 $\dfrac{1}{3}a$로 써도 됩니다. 나눗셈을 역수의 곱셈으로 바꾸면 곱셈 기호 생략 규칙을 그대로 쓸 수 있습니다.
-
-## 식의 값
-
-문자에 수를 바꾸어 넣는 것을 **대입**이라고 하고, 대입하여 계산한 결과를 **식의 값**이라고 합니다.
-
-- 생략된 곱셈 기호를 다시 살려서 씁니다. $3x$에 $x = 4$를 대입하면 $3 \times 4 = 12$입니다(34가 아닙니다).
-- **음수를 대입할 때는 반드시 괄호**를 씌웁니다.
-- 분모에 분수를 대입할 때는 나눗셈 기호를 살려서 계산합니다.
+**거리·속력·시간.** 속력은 단위 시간 동안 가는 거리이므로 (거리) = (속력) × (시간)이고, 이 식의 양변을 (시간) 또는 (속력)으로 나누면 나머지 두 식이 나옵니다.

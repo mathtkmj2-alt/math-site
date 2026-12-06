@@ -14,7 +14,7 @@ points:
   - '**동위각**: 두 직선이 다른 한 직선과 만날 때 같은 위치에 있는 두 각'
   - '**엇각**: 두 직선 사이에 있으면서 다른 한 직선의 서로 반대쪽에 있는 두 각'
   - '두 직선이 평행하면 동위각, 엇각의 크기가 각각 같고, 역으로 같으면 평행'
-order: 126
+order: 166
 prerequisites: [middle/points-lines-planes, elementary/perpendicular-parallel]
 ---
 

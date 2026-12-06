@@ -19,7 +19,7 @@ points:
   - '두 평면: 한 직선(교선)에서 만남, 평행, 일치'
   - '$l \perp P$: $l$이 $P$와 점 H에서 만나고 H를 지나는 $P$ 위의 모든 직선과 수직'
   - '점 A와 평면 $P$ 사이의 거리: A에서 $P$에 내린 수선의 발 H까지의 길이 $\overline{AH}$'
-order: 124
+order: 164
 prerequisites: [middle/points-lines-planes, elementary/perpendicular-parallel]
 ---
 

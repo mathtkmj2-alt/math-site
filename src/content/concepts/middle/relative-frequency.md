@@ -16,7 +16,7 @@ points:
   - '상대도수는 0 이상 1 이하. 100을 곱하면 백분율(%)'
   - '전체 크기가 다른 두 자료를 비교할 때 사용'
   - '상대도수 그래프의 넓이의 합 = (계급의 크기)'
-order: 152
+order: 192
 prerequisites: [middle/histogram, elementary/ratio-percent]
 ---
 

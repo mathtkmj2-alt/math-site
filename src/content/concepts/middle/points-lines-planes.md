@@ -18,7 +18,7 @@ points:
   - '**평각** $180^\circ$, **직각** $90^\circ$, **예각** $0^\circ$~$90^\circ$, **둔각** $90^\circ$~$180^\circ$'
   - '**맞꼭지각**: 두 직선이 만날 때 서로 마주 보는 두 각. 크기가 같음'
   - '**수직이등분선**: 중점을 지나고 수직인 직선. **수선의 발** H까지의 $\overline{PH}$가 점과 직선 사이의 거리'
-order: 122
+order: 162
 prerequisites: [elementary/angle-measure]
 ---
 

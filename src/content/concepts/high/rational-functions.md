@@ -16,7 +16,7 @@ points:
   - '점근선 $x = p$, $y = q$, 정의역 $x \neq p$, 치역 $y \neq q$, 점 $(p, q)$에 대하여 대칭'
   - '$y = \frac{ax + b}{cx + d}$는 분자를 분모로 나눠 위 꼴로 바꿈'
 order: 2036
-prerequisites: [high/translation, middle/direct-inverse-proportion, high/functions]
+prerequisites: [high/translation, middle/inverse-proportion-graph, high/functions]
 ---
 
 ## 개념

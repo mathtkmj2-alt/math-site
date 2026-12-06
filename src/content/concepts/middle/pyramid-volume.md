@@ -18,7 +18,7 @@ points:
   - '뿔의 부피는 밑넓이와 높이가 같은 기둥의 부피의 $\frac{1}{3}$'
   - '원뿔의 옆면은 반지름이 모선 $l$, 호의 길이가 $2\pi r$인 부채꼴 → 옆넓이 $\pi r l$'
   - '각뿔의 겉넓이 = 밑넓이 + 옆면인 삼각형들의 넓이'
-order: 142
+order: 182
 prerequisites: [middle/prism-volume, middle/sector]
 ---
 

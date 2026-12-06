@@ -14,7 +14,7 @@ points:
   - '반지름이 $r$인 구의 겉넓이 $S$, 부피 $V$'
   - '구가 꼭 들어가는 원기둥(밑면의 반지름 $r$, 높이 $2r$)과 같은 밑면·높이의 원뿔에 대해'
   - '부피의 비 (원뿔) : (구) : (원기둥) $= 1 : 2 : 3$'
-order: 144
+order: 184
 prerequisites: [middle/pyramid-volume, middle/prism-volume, middle/pythagorean-theorem]
 ---
 

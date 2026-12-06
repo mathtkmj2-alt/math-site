@@ -19,7 +19,7 @@ points:
   - '**외각**: 한 변과 이웃한 변의 연장선이 이루는 각'
   - '한 꼭짓점에서 (내각) + (외각) $= 180^\circ$'
   - '삼각형의 한 외각의 크기는 그와 이웃하지 않는 두 내각의 크기의 합'
-order: 134
+order: 174
 prerequisites: [middle/diagonal-count, middle/parallel-lines, elementary/triangle-angle-sum]
 ---
 

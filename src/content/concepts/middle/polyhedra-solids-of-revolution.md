@@ -15,7 +15,7 @@ points:
   - '정다면체는 정사면체, 정육면체, 정팔면체, 정십이면체, 정이십면체 **5가지뿐**'
   - '**회전체**: 평면도형을 한 직선(회전축)을 축으로 1회전시킨 입체도형'
   - '회전축에 수직인 단면은 **원**, 회전축을 포함하는 단면은 회전축에 대한 **선대칭도형**'
-order: 138
+order: 178
 prerequisites: [elementary/prisms-pyramids, elementary/cylinder-cone-sphere, middle/polygon-angle-sum]
 ---
 

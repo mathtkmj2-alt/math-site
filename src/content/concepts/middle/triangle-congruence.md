@@ -14,7 +14,7 @@ points:
   - '**SSS 합동**: 대응하는 세 변의 길이가 각각 같음'
   - '**SAS 합동**: 대응하는 두 변의 길이가 각각 같고, 그 **끼인각**의 크기가 같음'
   - '**ASA 합동**: 대응하는 한 변의 길이가 같고, 그 **양 끝 각**의 크기가 각각 같음'
-order: 130
+order: 170
 prerequisites: [middle/constructions, elementary/congruence-symmetry]
 ---
 
