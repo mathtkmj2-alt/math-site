@@ -125,7 +125,7 @@ export function renderFigure(src) {
       }
       case 'circle': {
         const o = P(a[0]); const r = a[1] === 'through' ? Math.hypot(P(a[2]).x - o.x, P(a[2]).y - o.y) : +a[1];
-        const cls = opts.includes('dash') ? ' dash' : '';
+        const cls = (opts.includes('dash') ? ' dash' : '') + (opts.includes('solid') ? ' solid' : '');
         lines.push(`<circle class="fig-line${cls}" cx="${r1(o.X)}" cy="${r1(o.Y)}" r="${r1(r * k)}"/>`);
         break;
       }

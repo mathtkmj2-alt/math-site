@@ -120,7 +120,7 @@ right A H C
 | `poly A-B-C` / `polydash A-B-C-D` | 닫힌 다각형 (점선) |
 | `seg A-B C-D` / `dash A-H` / `thick A-B` | 선분 / 점선 / 강조 선분 |
 | `line A-B [비율]` | 두 점을 지나 양쪽으로 늘린 직선 |
-| `circle O 3` / `circle O through A [dash]` | 반지름 3인 원 / 점 A를 지나는 원 |
+| `circle O 3 [solid]` / `circle O through A [dash]` | 반지름 3인 원(`solid`면 속을 칠함 — 수직선의 ●) / 점 A를 지나는 원 |
 | `fill A-B-H [1\|2\|3]` | 영역 색칠 (1 파랑, 2 주황, 3 초록) — 비교하는 두 삼각형을 다른 색으로 |
 | `right A H B` | 꼭짓점 H의 직각 표시 |
 | `angle A V B [호 개수] ["글자"]` | 꼭짓점 V의 각 표시. 같은 크기의 각은 같은 호 개수로 |
