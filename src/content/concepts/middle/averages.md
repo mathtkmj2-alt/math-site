@@ -14,7 +14,7 @@ points:
   - '$n$이 홀수이면 $\frac{n+1}{2}$번째 값, 짝수이면 $\frac{n}{2}$번째와 $\left(\frac{n}{2}+1\right)$번째 값의 평균'
   - '**최빈값**: 가장 많이 나타나는 값. 두 개 이상이거나 없을 수 있고, 수가 아닌 자료에도 씀'
   - '극단적인 값이 있으면 평균보다 중앙값이 알맞음'
-order: 186
+order: 260
 prerequisites: [elementary/mean]
 ---
 

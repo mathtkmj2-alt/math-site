@@ -25,7 +25,7 @@ points:
   - '$x^2 + ax + 1 = 0$이면 $x \neq 0$이므로 양변을 $x$로 나누어 $x + \frac{1}{x} = -a$'
   - '$x = p + \sqrt{q}$일 때 식의 값: $x - p = \sqrt{q}$의 양변을 제곱하면 $x^2 - 2px + p^2 = q$ → 이 관계로 식을 간단히 함'
   - '$x$, $y$의 값이 두 항의 무리수로 주어지면 $x+y$, $xy$를 먼저 구해 대입하면 편리함'
-order: 338
+order: 538
 figure: |
   caption (a+b)² = (a−b)² + 4ab
   point P 0 0 -

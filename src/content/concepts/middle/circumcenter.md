@@ -19,7 +19,7 @@ points:
   - '외심의 위치: 예각삼각형은 **내부**, 직각삼각형은 **빗변의 중점**, 둔각삼각형은 **외부**'
   - '$\triangle OAB$, $\triangle OBC$, $\triangle OCA$는 모두 이등변삼각형이고, $\triangle OAD \equiv \triangle OBD$, $\triangle OBE \equiv \triangle OCE$, $\triangle OCF \equiv \triangle OAF$ (RHS 합동)'
   - '이등변삼각형의 외심은 **꼭지각의 이등분선** 위에 있음'
-order: 220
+order: 420
 figure: |
   size 300 260
   point A 5 12 n

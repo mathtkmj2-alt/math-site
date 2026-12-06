@@ -24,7 +24,7 @@ points:
   - '공식을 외우기보다 보조선(평행선 또는 대각선)을 그어 삼각형 두 개 또는 삼각형과 평행사변형으로 나누어 구함'
   - '윗변 $a$에 곱하는 것은 $n$(먼 쪽 조각), 아랫변 $b$에 곱하는 것은 $m$: 가까운 밑변일수록 무게가 커짐'
   - '대각선의 교점을 지날 때는 $\triangle AOD \backsim \triangle COB$에서 $\overline{AO} : \overline{OC} = a : b$, 즉 $m : n = a : b$'
-order: 241
+order: 441
 figure: |
   point A 2 4.5 nw
   point D 6 4.5 ne

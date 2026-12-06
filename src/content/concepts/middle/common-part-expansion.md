@@ -20,7 +20,7 @@ points:
   - '대입할 때는 괄호를 씌워 $A = (a+b)$처럼 넣으면 부호 실수가 줄어듦'
   - '부호가 같은 항과 다른 항이 섞여 있으면 항의 순서를 바꾸어 묶음. 예) $(a+b-c)(a-b+c) = \{a+(b-c)\}\{a-(b-c)\}$'
   - '$(\;)(\;)(\;)(\;)$ 꼴은 상수항의 합이 같은 두 쌍으로 짝지어 먼저 전개'
-order: 336
+order: 536
 prerequisites: [middle/multiplication-formulas, middle/sum-difference-product, middle/linear-product-formulas]
 ---
 

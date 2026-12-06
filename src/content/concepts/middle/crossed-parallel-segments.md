@@ -20,7 +20,7 @@ points:
   - '$\triangle BFE \backsim \triangle BCD$, 닮음비 $a : (a + b)$'
   - '$\triangle CFE \backsim \triangle CBA$, 닮음비 $b : (a + b)$'
   - '$\overline{EF}$의 길이는 $\overline{BC}$의 길이와 관계없이 $a$, $b$만으로 정해짐'
-order: 242
+order: 442
 figure: |
   point A 0 4 nw
   point B 0 0 sw

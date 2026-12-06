@@ -18,7 +18,7 @@ points:
   - '꼭짓점이 $x$축 위에 있으므로 그래프는 $x$축과 한 점 $(p, 0)$에서 만남'
   - '**증가·감소는 축 $x = p$를 기준**으로: $a > 0$이면 $x < p$에서 감소, $x > p$에서 증가'
   - '$a < 0$이면 $x < p$에서 증가, $x > p$에서 감소'
-order: 382
+order: 582
 prerequisites: [middle/quadratic-graph-y-shift]
 figure: |
   size 260 220

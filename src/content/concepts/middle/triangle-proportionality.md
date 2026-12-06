@@ -21,7 +21,7 @@ points:
   - '(1)은 $\triangle ABC \backsim \triangle ADE$ (AA 닮음)에서, (1)의 역은 SAS 닮음에서 나옴'
   - '**주의**: $\overline{AD} : \overline{DB} \neq \overline{DE} : \overline{BC}$. $\overline{DE}$와 비교할 때는 조각 $\overline{DB}$가 아니라 전체 $\overline{AB}$를 씀'
   - '외우는 요령: (1)은 "꼭짓점 $A$에서 잰 길이끼리", (2)는 "평행선이 자른 두 조각끼리"'
-order: 238
+order: 438
 figure: |
   point A 3 5 n
   point B 0 0 sw

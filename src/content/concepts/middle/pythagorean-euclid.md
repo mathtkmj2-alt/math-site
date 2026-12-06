@@ -20,7 +20,7 @@ points:
   - '넓이 바꾸기 순서: $\triangle EAC = \triangle EAB = \triangle CAF = \triangle JAF$ (평행선 → SAS 합동 → 평행선)'
   - '$\triangle EAB \equiv \triangle CAF$ (SAS 합동): $\overline{EA} = \overline{CA}$, $\overline{AB} = \overline{AF}$, $\angle EAB = 90^\circ + \angle CAB = \angle CAF$'
   - '$\square ACDE = 2\triangle EAC = 2\triangle JAF = \square AFKJ$, 같은 방법으로 $\square CBHI = \square JKGB$'
-order: 252
+order: 452
 figure: |
   size 280 300
   point A 0 0 w

@@ -17,7 +17,7 @@ formulas:
 points:
   - '예) $\sqrt{3} = 1.732\cdots = 1 + 0.732\cdots$이므로 정수 부분 1, 소수 부분 $\sqrt{3} - 1$'
   - '$a + \sqrt{k}$ ($a$ 정수)의 정수 부분은 $a + (\sqrt{k}\text{의 정수 부분})$, 소수 부분은 $\sqrt{k}$의 소수 부분과 같음'
-order: 322
+order: 522
 figure: |
   caption 2 < √5 < 3 이므로 √5 = 2 + (√5 - 2)
   size 300 110

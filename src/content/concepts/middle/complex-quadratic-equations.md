@@ -24,7 +24,7 @@ points:
   - '$x$의 계수가 짝수이면 짝수 공식'
   - '소수·분수 계수는 **모든 항**에 같은 수를 곱함'
   - '치환해서 구한 $A$의 값은 반드시 원래 식에 넣어 $x$를 구함'
-order: 364
+order: 564
 prerequisites: [middle/quadratic-formula-even]
 ---
 

@@ -20,7 +20,7 @@ points:
   - '$x$축과의 교점의 개수 = 이차방정식 $ax^2 + bx + c = 0$의 서로 다른 해의 개수'
   - '해가 2개 → $x$축과 두 점에서 만남 / 중근 → 한 점에서 만남(꼭짓점이 $x$축 위) / 해 없음 → 만나지 않음'
   - '근의 개수는 $b^2 - 4ac$의 부호로 판단: 양수 2개, 0이면 1개(중근), 음수 0개'
-order: 392
+order: 592
 prerequisites: [middle/quadratic-general-form-graph, middle/quadratic-factoring-solution, middle/quadratic-formula]
 figure: |
   size 260 240

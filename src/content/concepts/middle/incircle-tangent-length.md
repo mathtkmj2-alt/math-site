@@ -16,7 +16,7 @@ points:
   - '각 변은 두 조각으로 나뉨: $\overline{AB} = \overline{AD} + \overline{BD}$, $\overline{BC} = \overline{BE} + \overline{CE}$, $\overline{CA} = \overline{CF} + \overline{AF}$'
   - '$\triangle IAD \equiv \triangle IAF$, $\triangle IBD \equiv \triangle IBE$, $\triangle ICE \equiv \triangle ICF$ (RHA 합동)'
   - '둘레 $= 2(\overline{AD} + \overline{BE} + \overline{CF})$'
-order: 224
+order: 424
 figure: |
   size 300 260
   point A 5 12 n

@@ -17,7 +17,7 @@ formulas:
 points:
   - '$x^2 = q$이면 $x$는 $q$의 제곱근, $(x-p)^2 = q$이면 $x - p$는 $q$의 제곱근'
   - '$ax^2 = q$ 꼴은 먼저 $x^2 = \dfrac{q}{a}$로 고침'
-order: 356
+order: 556
 prerequisites: [middle/quadratic-equation, middle/square-roots]
 ---
 

@@ -25,7 +25,7 @@ points:
   - '두 대각선이 나눈 네 직각삼각형 $\triangle ABO$, $\triangle CBO$, $\triangle CDO$, $\triangle ADO$는 모두 합동'
   - '대각선은 꼭짓점의 각을 이등분: $\angle ABD = \angle CBD$, $\angle BAC = \angle DAC$'
   - '평행사변형에 조건 ①, ② 중 **하나**만 더해지면 마름모'
-order: 229
+order: 429
 figure: |
   point A 0 3 n
   point B -4 0 w

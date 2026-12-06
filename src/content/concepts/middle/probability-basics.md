@@ -18,7 +18,7 @@ points:
   - '확률은 보통 영어 probability의 첫 글자 $p$로 나타냄'
   - '확률은 분수, 소수, 백분율(%)로 나타낼 수 있음 ($\dfrac{1}{4} = 0.25 = 25\%$)'
   - '구하는 순서: ① 모든 경우의 수 $n$ ② 사건 $A$의 경우의 수 $a$ ③ $\dfrac{a}{n}$'
-order: 263
+order: 463
 prerequisites: [middle/counting-basics, middle/relative-frequency]
 ---
 

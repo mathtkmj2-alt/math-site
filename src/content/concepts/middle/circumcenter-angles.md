@@ -16,7 +16,7 @@ points:
   - '두 공식 모두 점 $O$가 $\triangle ABC$의 외심이고, 그림처럼 삼각형의 **내부**에 있을 때'
   - '$\overline{OA} = \overline{OB} = \overline{OC}$이므로 $\triangle OAB$, $\triangle OBC$, $\triangle OCA$는 **이등변삼각형** → 밑각끼리 같음'
   - '$\angle A = \angle x + \angle z$, $\angle B = \angle x + \angle y$, $\angle C = \angle y + \angle z$'
-order: 221
+order: 421
 figure: |
   point A 5 12 n
   point B 0 0 sw

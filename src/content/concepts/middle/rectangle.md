@@ -23,7 +23,7 @@ points:
   - '네 내각의 합이 $360^\circ$이므로 직사각형의 한 내각은 $360^\circ \div 4 = 90^\circ$'
   - '두 대각선이 나눈 네 삼각형 $\triangle OAB$, $\triangle OBC$, $\triangle OCD$, $\triangle ODA$는 모두 **이등변삼각형**'
   - '평행사변형에 조건 ①, ② 중 **하나**만 더해지면 직사각형'
-order: 228
+order: 428
 figure: |
   point A 0 4 nw
   point B 0 0 sw

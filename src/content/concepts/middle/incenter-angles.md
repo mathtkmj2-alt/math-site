@@ -16,7 +16,7 @@ points:
   - '두 공식 모두 점 $I$가 $\triangle ABC$의 내심일 때 (내심은 항상 삼각형의 내부)'
   - '$\overline{AI}$, $\overline{BI}$, $\overline{CI}$는 각각 $\angle A$, $\angle B$, $\angle C$의 **이등분선**이므로 $\angle A = 2\angle x$, $\angle B = 2\angle y$, $\angle C = 2\angle z$'
   - '외심의 $\angle BOC = 2\angle A$와 헷갈리지 않기'
-order: 223
+order: 423
 figure: |
   point A 5 12 n
   point B 0 0 sw

@@ -15,7 +15,7 @@ points:
   - '두 근을 직접 구하지 않고도 계수만으로 두 근의 합과 곱을 구할 수 있음'
   - '$x^2$의 계수가 1이면 $x^2 + bx + c = 0$에서 합 $= -b$, 곱 $= c$'
   - '계수가 분수·소수이면 먼저 정수 계수로 정리한 뒤 적용해도 결과가 같음'
-order: 368
+order: 568
 prerequisites: [middle/quadratic-formula]
 ---
 

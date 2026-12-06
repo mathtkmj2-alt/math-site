@@ -25,7 +25,7 @@ points:
   - '**차수**: 어떤 항에서 한 문자가 곱해진 개수. 예) $3x^2$에서 $x$의 차수는 2'
   - '$(x+a)(x+b)(x+c)(x+d) + k$ 꼴은 $a+d = b+c$가 되게 짝지어 전개한 뒤 공통부분을 치환'
   - '인수분해는 더 이상 인수분해할 수 없을 때까지 함'
-order: 346
+order: 546
 prerequisites: [middle/factorization-formulas, middle/perfect-square-factoring, middle/common-part-expansion]
 ---
 

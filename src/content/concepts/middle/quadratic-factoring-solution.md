@@ -17,7 +17,7 @@ points:
   - '$AB \ne 0$이면 $A \ne 0$이고 $B \ne 0$'
   - '**풀이 순서**: ① $ax^2 + bx + c = 0$ 꼴로 정리 → ② 좌변을 인수분해 → ③ 각 일차식이 0이 되는 $x$를 구함'
   - '$x^2 - kx = 0 \Rightarrow x(x-k) = 0 \Rightarrow x = 0$ 또는 $x = k$ (양변을 $x$로 나누면 $x = 0$인 해를 잃음)'
-order: 352
+order: 552
 prerequisites: [middle/quadratic-equation, middle/factorization]
 ---
 

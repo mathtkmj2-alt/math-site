@@ -21,7 +21,7 @@ points:
   - '분수 꼴의 수는 분자·분모를 각각 인수분해한 뒤 약분'
   - '$x$, $y$가 두 항으로 된 무리수이면 $x + y$, $x - y$, $xy$를 먼저 구해 인수분해한 식에 대입'
   - '$x + y$와 $xy$만 주어지고 $x - y$가 필요하면 $(x-y)^2 = (x+y)^2 - 4xy$를 이용하고 $x > y$ 같은 조건으로 부호를 정함'
-order: 348
+order: 548
 prerequisites: [middle/factorization-formulas, middle/perfect-square-factoring]
 ---
 

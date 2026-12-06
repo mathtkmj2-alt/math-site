@@ -16,7 +16,7 @@ points:
   - '**산포도**: 자료가 대푯값 주위에 흩어져 있는 정도를 나타내는 수 (분산, 표준편차)'
   - '편차의 총합은 항상 0'
   - '분산·표준편차가 클수록 자료가 평균에서 멀리 흩어져 있음'
-order: 430
+order: 680
 prerequisites: [middle/averages, middle/square-roots]
 ---
 

@@ -17,7 +17,7 @@ formulas:
 points:
   - '음수끼리는 부등호 방향이 반대: $\sqrt{3} < \sqrt{5}$이므로 $-\sqrt{3} > -\sqrt{5}$'
   - '$n < \sqrt{x} < m$ ($n$, $m$ 양수)을 만족하는 $x$는 각 변을 제곱한 $n^2 < x < m^2$에서 구함'
-order: 306
+order: 506
 prerequisites: [middle/square-root-properties, middle/inequality-properties]
 ---
 

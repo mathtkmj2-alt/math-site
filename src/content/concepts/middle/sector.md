@@ -24,7 +24,7 @@ points:
   - '**중심각**: 두 반지름이 이루는 각'
   - '**활꼴**: 현과 호로 이루어진 도형'
   - '**원주율** $\pi = 3.14159\cdots$: 원의 지름에 대한 둘레의 비'
-order: 176
+order: 232
 prerequisites: [elementary/circumference, elementary/circle-area, middle/direct-inverse-proportion]
 ---
 

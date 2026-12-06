@@ -16,7 +16,7 @@ points:
   - '**계급의 크기**: 구간의 너비'
   - '**도수**: 각 계급에 속하는 자료의 개수'
   - '**도수분포표**: 계급과 도수를 표로 나타낸 것. 계급의 개수는 보통 5~15개'
-order: 188
+order: 262
 prerequisites: [middle/averages, elementary/bar-line-graph]
 ---
 

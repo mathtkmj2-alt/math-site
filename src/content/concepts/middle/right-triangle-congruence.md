@@ -17,7 +17,7 @@ points:
   - '**R**: 직각(Right angle), **H**: 빗변(Hypotenuse), **A**: 각(Angle), **S**: 변(Side)'
   - '직각삼각형에서만 쓰는 조건이며, 반드시 두 **빗변**의 길이가 같아야 함'
   - '직각삼각형은 한 예각이 정해지면 다른 예각도 정해짐 (두 예각의 합 $= 90^\circ$)'
-order: 218
+order: 418
 figure: |
   caption RHA: 빗변과 한 예각, RHS: 빗변과 다른 한 변
   point B 0 0 sw

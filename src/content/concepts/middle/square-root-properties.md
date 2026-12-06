@@ -20,7 +20,7 @@ points:
   - '$\sqrt{(\text{양수})^2} = (\text{양수})$, $\sqrt{(\text{음수})^2} = -(\text{음수})$: 결과는 항상 0 이상'
   - '근호 안이 문자나 식이면 **먼저 부호를 판단**한 뒤 근호를 풂'
   - '예) $a < 0$이면 $\sqrt{(3a)^2} = -3a$, $\sqrt{(-3a)^2} = -3a$'
-order: 302
+order: 502
 prerequisites: [middle/square-roots, middle/absolute-value]
 ---
 

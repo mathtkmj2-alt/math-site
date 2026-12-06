@@ -22,7 +22,7 @@ points:
   - '**분모의 유리화**: 분모가 근호가 있는 무리수일 때, 분모와 분자에 0이 아닌 같은 수를 곱해 분모를 유리수로 고치는 것'
   - '분모의 **근호 부분만** 분모와 분자에 똑같이 곱함'
   - '분모가 $\sqrt{a^2 b}$ 꼴이면 먼저 $a\sqrt{b}$로 고친 뒤 유리화. 예) $\frac{3}{\sqrt{20}} = \frac{3}{2\sqrt{5}} = \frac{3\sqrt{5}}{10}$'
-order: 316
+order: 516
 prerequisites: [middle/radical-operations]
 ---
 

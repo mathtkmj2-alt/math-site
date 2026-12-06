@@ -3,80 +3,61 @@ title: 삼각비를 이용한 삼각형의 넓이
 level: middle
 grade: 중3
 category: 삼각비
-summary: 두 변의 길이와 그 끼인각의 크기를 알면, 높이를 삼각비로 구하여 삼각형의 넓이를 계산할 수 있습니다.
-formula: '\begin{aligned}&S = \frac{1}{2}ab\sin C \quad (0^\circ < C \le 90^\circ) \\ &S = \frac{1}{2}ab\sin(180^\circ - C) \quad (C > 90^\circ) \\ &(\text{평행사변형}) = ab\sin x\end{aligned}'
+summary: 두 변의 길이 a, c와 그 끼인각 ∠B의 크기를 알면 높이를 삼각비로 나타내어 삼각형의 넓이를 구합니다. ∠B가 예각이면 ½ac sin B, 둔각이면 ½ac sin(180°−B)입니다.
+formula: '\begin{aligned}&S = \frac{1}{2}ac\sin B \ (\angle B \le 90^\circ) \\ &S = \frac{1}{2}ac\sin(180^\circ - B) \ (\angle B > 90^\circ)\end{aligned}'
 formulas:
-  - name: 삼각형의 넓이
-    tex: 'S = \frac{1}{2}ab\sin C'
-    note: '$0^\circ < C \le 90^\circ$'
-  - name: 삼각형의 넓이 (둔각)
-    tex: 'S = \frac{1}{2}ab\sin(180^\circ - C)'
-    note: '$C > 90^\circ$'
-  - name: 평행사변형의 넓이
-    tex: '(\text{평행사변형}) = ab\sin x'
+  - name: 삼각형의 넓이 (끼인각이 예각)
+    tex: 'S = \frac{1}{2}ac\sin B'
+    note: '$\angle B = 90^\circ$일 때도 $\sin 90^\circ = 1$이므로 $S = \frac{1}{2}ac$로 성립'
+  - name: 삼각형의 넓이 (끼인각이 둔각)
+    tex: 'S = \frac{1}{2}ac\sin(180^\circ - B)'
 points:
-  - '$a$, $b$: 두 변의 길이, $\angle C$: 그 끼인각'
-  - '평행사변형은 이웃한 두 변 $a$, $b$와 끼인각 $x$. $x$가 둔각이면 $\sin(180^\circ - x)$'
-order: 422
-prerequisites: [middle/trig-ratios, middle/special-angle-trig, elementary/triangle-area]
+  - '$\triangle ABC$에서 $a = \overline{BC}$, $c = \overline{AB}$, $\angle B$: 두 변의 끼인각'
+  - '높이 $h = \overline{AH}$를 삼각비로 나타냄: 예각이면 $h = c\sin B$, 둔각이면 $h = c\sin(180^\circ - B)$'
+order: 609
+figure: |
+  size 360 170
+  point A 2.5 4 n
+  point B 0 0 sw
+  point C 7 0 se
+  point H 2.5 0 s
+  poly A-B-C
+  dash A-H
+  right A H C
+  angle C B A 1
+  label A-B "c"
+  text 4.75 -0.6 "a"
+  text 2.85 1.6 "h"
+  point A2 9 3.5 n "A"
+  point H2 9 0 s "H"
+  point B2 11 0 s "B"
+  point C2 17 0 se "C"
+  poly A2-B2-C2
+  dash A2-H2 H2-B2
+  right A2 H2 B2
+  angle C2 B2 A2 1
+  text 10.55 2.2 "c"
+  text 14 -0.6 "a"
+  text 8.65 1.6 "h"
+prerequisites: [middle/trig-ratios, middle/special-angle-trig]
 ---
 
-## 공식
+## 개념
 
-삼각형 ABC에서 $\overline{\text{BC}} = a$, $\overline{\text{CA}} = b$이고 두 변의 끼인각이 $\angle C$일 때, 넓이 $S$는
-
-- $\angle C$가 예각 또는 직각이면
-
-$$
-S = \frac{1}{2}ab\sin C
-$$
-
-- $\angle C$가 둔각이면
-
-$$
-S = \frac{1}{2}ab\sin(180^\circ - C)
-$$
+삼각형의 넓이는 $\dfrac{1}{2} \times (\text{밑변}) \times (\text{높이})$입니다. 두 변 $a = \overline{BC}$, $c = \overline{AB}$와 그 끼인각 $\angle B$를 알면, 높이를 $c$와 $\angle B$의 삼각비로 나타내어 넓이를 구할 수 있습니다.
 
 ## 유도 과정
 
-핵심은 "넓이 = $\dfrac{1}{2}$ × 밑변 × 높이"에서 **높이를 삼각비로 나타내는 것**입니다. 변 BC를 밑변으로 잡고, 꼭짓점 A에서 직선 BC에 내린 수선의 발을 H라고 합니다. 그러면 높이는 $h = \overline{\text{AH}}$입니다.
-
-**1단계. $\angle C$가 예각인 경우.** 점 H는 점 C에서 B 쪽으로 뻗은 반직선 CB 위에 있습니다(∠B가 둔각이면 H는 B 너머에 있지만 마찬가지입니다). 따라서 직각삼각형 AHC에서 $\angle\text{AHC} = 90^\circ$, $\angle\text{ACH} = \angle C$, 빗변 $\overline{\text{AC}} = b$입니다. 사인의 뜻에서
+**① $\angle B$가 예각일 때** (왼쪽 그림). 꼭짓점 $A$에서 $\overline{BC}$에 내린 수선의 발을 $H$, $h = \overline{AH}$라 합니다. 직각삼각형 $ABH$에서 $\sin B = \dfrac{h}{c}$이므로 $h = c\sin B$이고
 
 $$
-\sin C = \frac{\overline{\text{AH}}}{\overline{\text{AC}}} = \frac{h}{b}
+S = \frac{1}{2}ah = \frac{1}{2}ac\sin B
 $$
 
-이므로 $h = b\sin C$입니다.
-
-**2단계. 넓이를 구합니다.**
+**② $\angle B$가 둔각일 때** (오른쪽 그림). 수선의 발 $H$는 $\overline{CB}$의 연장선 위에 있습니다. 직각삼각형 $AHB$에서 $\angle ABH = 180^\circ - B$이므로 $h = c\sin(180^\circ - B)$이고
 
 $$
-S = \frac{1}{2} \times a \times h = \frac{1}{2}ab\sin C
+S = \frac{1}{2}ah = \frac{1}{2}ac\sin(180^\circ - B)
 $$
 
-**3단계. $\angle C$가 직각인 경우.** H가 C와 겹치고 높이는 $b$ 자체입니다. $\sin 90^\circ = 1$이므로 공식은 $S = \dfrac{1}{2}ab$가 되어 그대로 맞습니다.
-
-**4단계. $\angle C$가 둔각인 경우.** 이때 수선의 발 H는 변 BC를 C 쪽으로 연장한 직선 위, 삼각형 바깥에 있습니다. 점 B, C, H가 이 순서로 한 직선 위에 있으므로
-
-$$
-\angle\text{ACH} = 180^\circ - \angle C
-$$
-
-이고, 이 각은 예각입니다. 직각삼각형 AHC에서 $h = b\sin(180^\circ - C)$이므로
-
-$$
-S = \frac{1}{2}ab\sin(180^\circ - C)
-$$
-
-> 중학교에서는 $90^\circ$보다 큰 각의 삼각비를 다루지 않으므로, 둔각일 때는 이렇게 $180^\circ - C$인 예각을 이용합니다.
-
-## 평행사변형의 넓이
-
-이웃한 두 변의 길이가 $a$, $b$이고 끼인각 $x$가 예각인 평행사변형은 대각선으로 합동인 삼각형 2개로 나뉩니다. 각 삼각형의 넓이가 $\dfrac{1}{2}ab\sin x$이므로 평행사변형의 넓이는
-
-$$
-S = ab\sin x
-$$
-
-입니다. ($x$가 둔각이면 $\sin(180^\circ - x)$를 씁니다.)
+> 참고: 고등학교에서는 둔각의 삼각비도 정의하여 두 경우를 $S = \dfrac{1}{2}ac\sin B$ 하나로 씁니다. [삼각형의 넓이](../../high/triangle-area-sine/)

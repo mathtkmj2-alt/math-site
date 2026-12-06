@@ -28,7 +28,7 @@ points:
   - '근호 안을 소인수분해해서 제곱인 인수는 모두 밖으로 꺼냄 → 근호 안은 **가장 작은 자연수**. 예) $\sqrt{72} = 6\sqrt{2}$'
   - '곱셈과 나눗셈이 섞이면 앞에서부터 차례로. 나눗셈은 나누는 수의 역수를 곱함'
   - '계산 결과의 분모에 근호가 있으면 보통 분모를 유리화함'
-order: 314
+order: 514
 prerequisites: [middle/square-root-properties, middle/perfect-squares, middle/irrational-numbers]
 ---
 

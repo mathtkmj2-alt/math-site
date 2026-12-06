@@ -21,7 +21,7 @@ points:
   - '이차식 $ax^2 + bx + c$가 일차식 $mx + n$을 인수로 가지면 $ax^2 + bx + c = (mx+n)(\square x + \triangle)$로 놓고 계수를 비교'
   - '두 다항식에 공통인 인수는 각각 인수분해하여 찾음'
   - '인수분해한 결과는 다시 전개해서 검산'
-order: 344
+order: 544
 figure: |
   caption x² + (a + b)x + ab = (x + a)(x + b)
   point P 0 0 -

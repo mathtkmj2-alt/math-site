@@ -14,7 +14,7 @@ points:
   - '경우의 수의 **합의 법칙**과 같은 원리: 모든 경우의 수가 같으므로 분자끼리 더하는 것과 같음'
   - '세 사건 이상도 서로 동시에 일어나지 않으면 모두 더함'
   - '동시에 일어날 수 있는 사건에는 그대로 쓸 수 없음 (겹친 부분을 두 번 더하게 됨)'
-order: 265
+order: 465
 prerequisites: [middle/probability-properties, middle/counting-sum-rule]
 ---
 

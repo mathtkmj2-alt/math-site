@@ -17,7 +17,7 @@ formulas:
 points:
   - '$S$: 밑넓이(한 밑면의 넓이), $h$: 높이. 각기둥·원기둥 모두 부피 = 밑넓이 × 높이'
   - '옆면을 펼치면 직사각형: (옆넓이) = (밑면의 둘레) × $h$'
-order: 180
+order: 245
 prerequisites: [elementary/cuboid-volume, elementary/circle-area, middle/polyhedra-solids-of-revolution]
 ---
 

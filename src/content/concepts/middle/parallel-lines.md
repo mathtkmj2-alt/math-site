@@ -3,66 +3,61 @@ title: 평행선의 성질
 level: middle
 grade: 중1
 category: 기본 도형
-summary: 두 직선이 다른 한 직선과 만날 때 생기는 동위각과 엇각을 알아봅니다. 두 직선이 평행하면 동위각과 엇각의 크기가 각각 같고, 그 역도 성립합니다.
-formula: 'l \parallel m \Leftrightarrow \text{동위각(엇각)의 크기가 같다}'
+summary: 한 평면 위에서 평행한 두 직선이 다른 한 직선과 만나면 동위각의 크기와 엇각의 크기가 각각 같고, 동측내각의 크기의 합은 180°입니다.
+formula: '\begin{aligned}&l \parallel m \Rightarrow \angle a = \angle e\ (\text{동위각}) \\ &l \parallel m \Rightarrow \angle c = \angle e\ (\text{엇각})\end{aligned}'
 formulas:
-  - name: 평행선의 성질
-    tex: 'l \parallel m \Leftrightarrow \text{동위각(엇각)의 크기가 같다}'
-  - name: 삼각형의 세 내각의 합
-    tex: '\angle A + \angle B + \angle C = 180^\circ'
+  - name: 평행선과 동위각
+    tex: 'l \parallel m \Rightarrow \angle a = \angle e'
+    note: '두 직선이 평행하면 동위각의 크기는 서로 같다'
+  - name: 평행선과 엇각
+    tex: 'l \parallel m \Rightarrow \angle c = \angle e'
+    note: '두 직선이 평행하면 엇각의 크기는 서로 같다'
+  - name: 평행선과 동측내각
+    tex: 'l \parallel m \Rightarrow \angle c + \angle f = 180^\circ'
+    note: '두 직선이 평행하면 동측내각의 크기의 합은 $180^\circ$'
 points:
-  - '**동위각**: 두 직선이 다른 한 직선과 만날 때 같은 위치에 있는 두 각'
-  - '**엇각**: 두 직선 사이에 있으면서 다른 한 직선의 서로 반대쪽에 있는 두 각'
-  - '두 직선이 평행하면 동위각, 엇각의 크기가 각각 같고, 역으로 같으면 평행'
-order: 166
-prerequisites: [middle/points-lines-planes, elementary/perpendicular-parallel]
+  - '한 평면 위에서 서로 다른 두 직선 $l$, $m$이 다른 한 직선 $n$과 만날 때의 성질'
+  - '나머지 동위각($\angle b = \angle f$, $\angle c = \angle g$, $\angle d = \angle h$), 엇각($\angle d = \angle f$), 동측내각($\angle d + \angle e = 180^\circ$)도 같은 성질을 가짐'
+order: 211
+figure: |
+  caption l ∥ m일 때 동위각, 엇각
+  size 300 220
+  point L1 0 2.5 -
+  point L2 9 2.5 -
+  point M1 0 0.5 -
+  point M2 9 0.5 -
+  point N1 0.5 -1.5 -
+  point N2 3.5 3.5 -
+  point P 2.9 2.5 -
+  point Q 1.7 0.5 -
+  seg L1-L2 M1-M2 N1-N2
+  para L1-L2 M1-M2
+  angle L2 P N2 1 "a"
+  angle L1 P N1 1 "c"
+  angle M2 Q P 1 "e"
+  angle P Q M1 2 "f"
+  text 9.3 2.5 "l"
+  text 9.3 0.5 "m"
+  text 3.75 3.6 "n"
+prerequisites: [middle/corresponding-alternate-angles]
 ---
 
-## 동위각과 엇각
+## 개념
 
-한 평면 위에서 두 직선 $l$, $m$이 다른 한 직선 $n$과 만나는 상황을 생각합니다. $l$이 위쪽, $m$이 아래쪽에 있고, $n$은 $l$과 점 P에서, $m$과 점 Q에서 만납니다.
-
-- 점 P 둘레의 네 각을 오른쪽 위부터 시계 반대 방향으로 $\angle a$(오른쪽 위), $\angle b$(왼쪽 위), $\angle c$(왼쪽 아래), $\angle d$(오른쪽 아래)라고 합니다.
-- 점 Q 둘레의 네 각도 같은 방식으로 $\angle e$, $\angle f$, $\angle g$, $\angle h$라고 합니다.
-
-**동위각**은 같은 위치에 있는 두 각입니다: $\angle a$와 $\angle e$, $\angle b$와 $\angle f$, $\angle c$와 $\angle g$, $\angle d$와 $\angle h$
-
-**엇각**은 두 직선 $l$, $m$ 사이(안쪽)에 있으면서 직선 $n$의 서로 반대쪽에 있는 두 각입니다: $\angle c$와 $\angle e$, $\angle d$와 $\angle f$
-
-## 평행선의 성질
-
-두 직선 $l$, $m$이 평행하면
-
-1. 동위각의 크기는 서로 같습니다.
-2. 엇각의 크기는 서로 같습니다.
-
-거꾸로, 동위각 또는 엇각의 크기가 같으면 두 직선 $l$, $m$은 평행합니다.
+맨 위 그림의 각 이름은 [동위각과 엇각](../corresponding-alternate-angles/)과 같습니다. $l \parallel m$이면 호가 1개인 세 각 $\angle a$, $\angle c$, $\angle e$의 크기가 모두 같습니다. 중학교에서는 "평행한 두 직선에서 동위각의 크기는 같다"를 기본 성질로 받아들이고, 나머지 성질을 이것으로 설명합니다.
 
 ## 왜 그럴까?
 
-**1단계. 동위각이 같은 이유.** $l \parallel m$이라고 합니다. 직선 $l$을 방향은 그대로 둔 채 직선 $n$을 따라 미끄러뜨려, 점 P가 점 Q에 닿을 때까지 옮깁니다. $l$과 $m$은 방향이 같으므로(평행하므로) 옮긴 $l$은 $m$과 완전히 겹칩니다. 이때 $\angle a$는 모양이 바뀌지 않은 채 $\angle e$ 자리로 가서 겹치므로 $\angle a = \angle e$입니다. 나머지 동위각도 같은 방법으로 같습니다.
-
-> 이 설명은 직관적인 것입니다. 중학교에서는 "평행선에서 동위각의 크기는 같다"를 기본 성질로 받아들이고, 이것으로 다른 성질을 설명합니다.
-
-**2단계. 엇각이 같은 이유.** $\angle c$와 $\angle e$가 같음을 보입니다.
-
-- $\angle c$와 $\angle a$는 맞꼭지각이므로 $\angle c = \angle a$
-- $\angle a$와 $\angle e$는 동위각이므로 $\angle a = \angle e$
-
-따라서 $\angle c = \angle e$입니다. $\angle d = \angle f$도 같은 방법($\angle d = \angle b = \angle f$)으로 보일 수 있습니다.
-
-**3단계. 거꾸로도 성립하는 이유.** 동위각 $\angle a$와 $\angle e$가 같다고 합시다. 점 Q를 지나 $l$에 평행한 직선을 그을 수 있고, 1단계에 의해 그 직선이 $n$과 이루는 동위각도 $\angle a$와 같습니다. 점 Q에서 직선 $n$과 같은 크기의 각을 같은 쪽에 이루는 직선은 하나뿐이므로, 그 직선은 $m$과 일치합니다. 즉 $m$은 $l$과 평행합니다.
-
-## 활용: 삼각형의 세 내각의 합
-
-삼각형 ABC에서 꼭짓점 A를 지나고 변 BC에 평행한 직선 DE를 긋습니다(D는 B 쪽, E는 C 쪽).
-
-- $\angle DAB$와 $\angle B$는 엇각이므로 같습니다.
-- $\angle EAC$와 $\angle C$는 엇각이므로 같습니다.
-- 점 A에서 $\angle DAB$, $\angle BAC$, $\angle EAC$가 한 직선 위에 모이므로 합은 $180^\circ$입니다.
-
-따라서
+**1단계. 엇각.** $\angle a$와 $\angle c$는 맞꼭지각이므로 $\angle c = \angle a$이고, $l \parallel m$이므로 동위각 $\angle a = \angle e$입니다. 따라서
 
 $$
-\angle A + \angle B + \angle C = 180^\circ
+\angle c = \angle a = \angle e
 $$
+
+**2단계. 동측내각.** $\angle e$와 $\angle f$는 직선 $m$ 위에서 이웃하므로 $\angle e + \angle f = 180^\circ$입니다. 1단계에서 $\angle c = \angle e$이므로
+
+$$
+\angle c + \angle f = \angle e + \angle f = 180^\circ
+$$
+
+거꾸로 동위각·엇각이 같으면 두 직선이 평행하다는 판정은 [두 직선이 평행하기 위한 조건](../parallel-conditions/)에 있습니다.

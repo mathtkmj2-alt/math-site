@@ -15,7 +15,7 @@ points:
   - '풀이: 괄호 풀기 → 계수를 정수로(양수를 곱함) → 이항 → $ax > b$ 꼴 → 양변을 $a$로 나누기'
   - '$a < 0$으로 나누면 **부등호 방향을 바꿈**'
   - '수직선: $<$, $>$는 경계에 빈 동그라미(○), $\le$, $\ge$는 색칠한 동그라미(●)'
-order: 208
+order: 350
 prerequisites: [middle/inequality-properties, middle/linear-equation]
 ---
 

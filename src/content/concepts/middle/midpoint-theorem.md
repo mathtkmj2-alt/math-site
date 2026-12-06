@@ -16,7 +16,7 @@ points:
   - '중점을 연결한 선분 $\overline{MN}$은 $M$, $N$이 **없는** 변 $\overline{BC}$와 평행하고, 그 길이는 $\overline{BC}$의 $\frac{1}{2}$'
   - '거꾸로 $\overline{BC} = 2\overline{MN}$'
   - '근거: $\triangle AMN \backsim \triangle ABC$ (SAS 닮음, 닮음비 $1 : 2$)'
-order: 243
+order: 443
 figure: |
   point A 3 6 n
   point B 0 0

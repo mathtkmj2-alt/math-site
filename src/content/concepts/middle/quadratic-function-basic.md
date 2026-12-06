@@ -20,7 +20,7 @@ points:
   - '$y = ax^2$과 $y = -ax^2$의 그래프는 $x$축에 서로 대칭'
   - '$a > 0$: $x < 0$에서 감소, $x > 0$에서 증가 / $a < 0$: $x < 0$에서 증가, $x > 0$에서 감소'
   - '그래프가 점 $(m, n)$을 지나면 $n = am^2$ (식에 $x = m$, $y = n$을 대입)'
-order: 378
+order: 578
 prerequisites: [middle/parabola-y-x-squared]
 figure: |
   size 260 230
