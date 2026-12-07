@@ -1,88 +1,66 @@
 ---
-title: 두 직선의 평행과 수직
+title: 두 직선의 위치 관계와 평행·수직 조건
 level: high
 grade: 공통수학2
 category: 도형의 방정식
-summary: 두 직선은 기울기가 같고 y절편이 다르면 평행하고, 기울기의 곱이 -1이면 수직입니다. 수직 조건은 피타고라스 정리로 이끌어 냅니다.
-formula: '\begin{aligned}&\text{평행: } m = m'',\ n \neq n'' \\ &\text{수직: } mm'' = -1 \\ &\text{평행: } \frac{a}{a''} = \frac{b}{b''} \neq \frac{c}{c''} \\ &\text{수직: } aa'' + bb'' = 0\end{aligned}'
+summary: 한 평면 위의 두 직선은 평행하거나, 일치하거나, 한 점에서 만납니다. y = mx + n 꼴에서는 기울기가 같고 y절편이 다르면 평행, 기울기의 곱이 -1이면 수직입니다.
+formula: '\begin{aligned}&\text{평행: } m = m'',\ n \neq n'' \\ &\text{수직: } mm'' = -1\end{aligned}'
 formulas:
   - name: 두 직선의 평행 조건
     tex: 'm = m'',\ n \neq n'''
-    note: '$y = mx + n$, $y = m''x + n''$'
+  - name: 두 직선이 일치할 조건
+    tex: 'm = m'',\ n = n'''
+  - name: 두 직선이 한 점에서 만날 조건
+    tex: 'm \neq m'''
   - name: 두 직선의 수직 조건
     tex: 'mm'' = -1'
-    note: '$y = mx + n$, $y = m''x + n''$'
-  - name: 두 직선의 평행 조건 (일반형)
-    tex: '\frac{a}{a''} = \frac{b}{b''} \neq \frac{c}{c''}'
-    note: '$ax + by + c = 0$, $a''x + b''y + c'' = 0$ (분모가 0이 아닐 때)'
-  - name: 두 직선의 수직 조건 (일반형)
-    tex: 'aa'' + bb'' = 0'
-    note: '$ax + by + c = 0$, $a''x + b''y + c'' = 0$'
+figure: |
+  size 260 210
+  axes -1.2 5.5 -1.8 4
+  point A1 -1 0.5 -
+  point A2 5 3.5 -
+  point B1 -1 -1.5 -
+  point B2 5 1.5 -
+  point C1 0.5 3 -
+  point C2 2.5 -1 -
+  point R 1.2 1.6 -
+  seg A1-A2 B1-B2 C1-C2
+  right A2 R C1
+  para A1-A2 B1-B2 1
+  text 3.6 3.95 "y = mx + n"
+  text 4 1.9 "y = m′x + n′"
+  caption 기울기가 같으면 평행, 기울기의 곱이 −1이면 수직
 points:
-  - '$m = m''$, $n = n''$이면 두 직선은 **일치**'
-order: 2006
-prerequisites: [high/line-equation, high/distance-formula, middle/pythagorean-theorem]
+  - '두 직선 $y = mx + n$, $y = m''x + n''$에 대한 조건'
+  - '한 평면 위의 두 직선의 위치 관계: **평행하다**, **일치한다**, **한 점에서 만난다**'
+  - '각 조건은 역도 성립 (예: $mm'' = -1$이면 두 직선은 수직)'
+  - '두 직선이 수직인 것은 한 점에서 만나는 경우의 특수한 경우'
+order: 2014
+prerequisites: [high/line-equation, high/distance-formula, middle/linear-function-parallel]
 ---
 
-## 조건
+## 왜 그럴까? (평행·일치·한 점)
 
-두 직선 $y = mx + n$, $y = m'x + n'$에 대하여
+두 직선의 교점의 $x$좌표는 $mx + n = m'x + n'$, 즉 $(m - m')x = n' - n$의 해입니다.
 
-- **평행**: $m = m'$, $n \neq n'$
-- **일치**: $m = m'$, $n = n'$
-- **수직**: $mm' = -1$
-
-일반형 $ax + by + c = 0$, $a'x + b'y + c' = 0$으로 주어지면
-
-- **평행**: $\dfrac{a}{a'} = \dfrac{b}{b'} \neq \dfrac{c}{c'}$ (분모가 0이 아닐 때)
-- **수직**: $aa' + bb' = 0$
-
-## 왜 그럴까? (평행 조건)
-
-**1단계.** 두 직선의 교점은 두 식을 동시에 만족하는 점이므로 $mx + n = m'x + n'$의 해가 교점의 $x$좌표입니다. 정리하면
-
-$$
-(m - m')x = n' - n
-$$
-
-**2단계.** $m \neq m'$이면 $x = \dfrac{n' - n}{m - m'}$ 하나로 정해지므로 두 직선은 한 점에서 만납니다.
-
-**3단계.** $m = m'$이면 좌변이 0이 됩니다. 이때 $n \neq n'$이면 $0 = n' - n \neq 0$이 되어 해가 없으므로 만나지 않습니다(평행). $n = n'$이면 모든 $x$가 해이므로 두 직선은 일치합니다.
+- $m \neq m'$이면 해가 하나이므로 한 점에서 만납니다.
+- $m = m'$, $n \neq n'$이면 $0 \times x = n' - n \neq 0$이므로 해가 없어 평행합니다.
+- $m = m'$, $n = n'$이면 모든 $x$가 해이므로 일치합니다.
 
 ## 유도 과정 (수직 조건)
 
-$m \neq 0$, $m' \neq 0$이라고 합시다. (기울기가 0인 가로 직선과 수직인 직선은 세로 직선 $x = k$이므로 기울기로 나타낼 수 없습니다.)
+**1단계.** 두 직선 $y = mx + n$, $y = m'x + n'$이 수직이면, 이 두 직선에 각각 평행하고 원점을 지나는 두 직선 $y = mx$, $y = m'x$도 수직입니다.
 
-**1단계. 원점을 지나는 직선으로 옮깁니다.** 직선을 평행하게 옮겨도 기울기와 두 직선이 이루는 각은 변하지 않습니다. 그래서 두 직선 $y = mx$, $y = m'x$가 수직일 조건만 구하면 됩니다.
+**2단계.** 두 직선 $y = mx$, $y = m'x$와 직선 $x = 1$의 교점을 각각 $\text{P}(1, m)$, $\text{Q}(1, m')$이라 하면, $\triangle\text{POQ}$는 $\angle\text{POQ} = 90^\circ$인 직각삼각형입니다.
 
-**2단계. 각 직선 위에 점을 하나씩 잡습니다.** $x = 1$일 때의 점을 잡으면 $P(1, m)$, $Q(1, m')$입니다. 두 직선이 수직이라는 것은 $\angle POQ = 90^\circ$라는 뜻입니다.
-
-**3단계. 피타고라스 정리와 그 역을 씁니다.** $\triangle POQ$에서 $\angle POQ = 90^\circ$인 것과 $\overline{OP}^2 + \overline{OQ}^2 = \overline{PQ}^2$인 것은 같은 말입니다. 두 점 사이의 거리 공식으로 각각 구하면
+**3단계.** 피타고라스 정리 $\overline{\text{OP}}^2 + \overline{\text{OQ}}^2 = \overline{\text{PQ}}^2$에서
 
 $$
 \begin{aligned}
-\overline{OP}^2 &= 1 + m^2 \\
-\overline{OQ}^2 &= 1 + m'^2 \\
-\overline{PQ}^2 &= (m - m')^2
-\end{aligned}
-$$
-
-**4단계. 식을 정리합니다.**
-
-$$
-\begin{aligned}
-2 + m^2 + m'^2 &= m^2 - 2mm' + m'^2 \\
+(1 + m^2) + (1 + m'^2) &= (m - m')^2 \\
 2 &= -2mm' \\
 mm' &= -1
 \end{aligned}
 $$
 
-모든 단계가 '같은 말'로 이어졌으므로, 수직이면 $mm' = -1$이고 거꾸로 $mm' = -1$이면 수직입니다.
-
-**5단계. 일반형으로 바꿉니다.** $b, b' \neq 0$이면 기울기는 $-\dfrac{a}{b}$, $-\dfrac{a'}{b'}$이므로
-
-$$
-\left(-\frac{a}{b}\right)\left(-\frac{a'}{b'}\right) = -1 \iff aa' + bb' = 0
-$$
-
-이 식은 한 직선이 가로, 다른 직선이 세로인 경우(예: $b' = 0$, $a = 0$)에도 그대로 맞으므로 일반형에서는 $aa' + bb' = 0$ 하나로 기억하면 편합니다.
+**4단계.** 거꾸로 $mm' = -1$이면 $\overline{\text{OP}}^2 + \overline{\text{OQ}}^2 = \overline{\text{PQ}}^2$이 성립하므로 피타고라스 정리의 역에 의하여 $\angle\text{POQ} = 90^\circ$이고, 두 직선은 수직입니다.

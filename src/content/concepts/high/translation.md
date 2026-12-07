@@ -1,48 +1,39 @@
 ---
-title: 평행이동
+title: 점의 평행이동
 level: high
 grade: 공통수학2
 category: 도형의 방정식
-summary: 점을 평행이동하면 좌표에 이동한 양을 더하고, 도형의 방정식을 평행이동하면 x 대신 x-a, y 대신 y-b를 넣습니다.
-formula: '\begin{aligned}&(x, y) \to (x + a,\ y + b) \\ &f(x, y) = 0 \ \to \ f(x - a,\ y - b) = 0\end{aligned}'
+summary: 점 (x, y)를 x축의 방향으로 a만큼, y축의 방향으로 b만큼 평행이동하면 (x + a, y + b)가 됩니다.
+formula: '(x, y) \longrightarrow (x + a,\ y + b)'
 formulas:
   - name: 점의 평행이동
-    tex: '(x, y) \to (x + a,\ y + b)'
-  - name: 도형의 평행이동
-    tex: 'f(x, y) = 0 \ \to \ f(x - a,\ y - b) = 0'
+    tex: '(x, y) \longrightarrow (x + a,\ y + b)'
+    note: '$x$축의 방향으로 $a$만큼, $y$축의 방향으로 $b$만큼'
+figure: |
+  size 250 200
+  axes -0.6 5.2 -0.6 4
+  point P 1 1 sw dot "P(x, y)"
+  point Q 4.2 3.2 ne dot "P′(x+a, y+b)"
+  point R 4.2 1 -
+  thick P-Q
+  dash P-R R-Q
+  label P-R "a"
+  label R-Q "b"
+  caption 점 P를 P′으로 옮기는 평행이동
 points:
-  - '$x$축 방향으로 $a$만큼, $y$축 방향으로 $b$만큼 평행이동'
-  - '도형은 $x$ 대신 $x - a$, $y$ 대신 $y - b$를 넣음 (점과 부호가 반대)'
-order: 2014
-prerequisites: [high/circle-equation, middle/quadratic-function-vertex]
+  - '**평행이동**: 도형을 모양과 크기를 바꾸지 않고 일정한 방향으로 일정한 거리만큼 이동하는 것'
+  - '이 평행이동을 $(x, y) \longrightarrow (x + a,\ y + b)$로 나타냄'
+  - '$x$축의 방향으로 $a$만큼 평행이동: $a > 0$이면 양의 방향으로, $a < 0$이면 음의 방향으로 $|a|$만큼 이동 ($y$축 방향도 같음)'
+order: 2042
+prerequisites: [middle/coordinate-plane]
 ---
 
-## 개념
+## 왜 그럴까?
 
-도형의 모든 점을 같은 방향으로 같은 거리만큼 옮기는 것을 **평행이동**이라고 합니다. 좌표평면에서는 '$x$축의 방향으로 $a$만큼, $y$축의 방향으로 $b$만큼' 옮긴다고 말합니다.
-
-**점의 평행이동.** 점 $(x, y)$는 점 $(x + a, y + b)$로 옮겨집니다.
-
-**도형의 평행이동.** 방정식 $f(x, y) = 0$이 나타내는 도형을 옮긴 도형의 방정식은
+점 $\text{P}(x, y)$를 $x$축의 방향으로 $a$만큼, $y$축의 방향으로 $b$만큼 평행이동한 점을 $\text{P}'(x', y')$이라 하면, $x$좌표는 $a$만큼, $y$좌표는 $b$만큼 늘어나므로
 
 $$
-f(x - a,\ y - b) = 0
+x' = x + a, \quad y' = y + b
 $$
 
-즉 $x$ 대신 $x - a$, $y$ 대신 $y - b$를 넣습니다.
-
-## 왜 그럴까? (도형은 왜 빼는가)
-
-**1단계.** 옮긴 도형 위의 점을 $P'(X, Y)$라 합시다. 이 점은 원래 도형 위의 어떤 점 $P$를 옮겨서 생긴 점입니다.
-
-**2단계.** 옮기기 전으로 되돌리려면 반대로 $x$축 방향으로 $-a$, $y$축 방향으로 $-b$만큼 옮기면 됩니다. 따라서 $P$의 좌표는
-
-$$
-P(X - a,\ Y - b)
-$$
-
-**3단계.** $P$는 원래 도형 위의 점이므로 $f(X - a, Y - b) = 0$을 만족합니다. 거꾸로 이 식을 만족하는 $(X, Y)$는 원래 도형 위의 점 $(X - a, Y - b)$를 옮긴 점입니다.
-
-**4단계.** 문자 $X$, $Y$를 다시 $x$, $y$로 쓰면 옮긴 도형의 방정식은 $f(x - a, y - b) = 0$입니다.
-
-점은 '옮긴 결과'를 묻기 때문에 더하고, 도형의 방정식은 '옮긴 점이 만족할 조건'을 묻기 때문에 되돌려서 빼는 것입니다.
+입니다.

@@ -1,48 +1,68 @@
 ---
-title: 대칭이동
+title: 점의 대칭이동
 level: high
 grade: 공통수학2
 category: 도형의 방정식
-summary: x축, y축, 원점, 직선 y=x에 대한 대칭이동은 좌표의 부호를 바꾸거나 x와 y를 서로 바꾸는 것입니다.
-formula: '\begin{aligned}&x\text{축: } (x, -y),\ f(x, -y) = 0 \\ &y\text{축: } (-x, y),\ f(-x, y) = 0 \\ &\text{원점: } (-x, -y),\ f(-x, -y) = 0 \\ &y = x\text{: } (y, x),\ f(y, x) = 0\end{aligned}'
+summary: 점 (x, y)를 x축, y축, 원점, 직선 y = x에 대하여 대칭이동하면 각각 (x, −y), (−x, y), (−x, −y), (y, x)가 됩니다.
+formula: '\begin{aligned}&x\text{축: } (x, -y) \quad y\text{축: } (-x, y) \\ &\text{원점: } (-x, -y) \quad y = x\text{: } (y, x)\end{aligned}'
 formulas:
-  - name: '$x$축에 대한 대칭이동'
-    tex: '(x, -y),\ f(x, -y) = 0'
-  - name: '$y$축에 대한 대칭이동'
-    tex: '(-x, y),\ f(-x, y) = 0'
+  - name: $x$축에 대한 대칭이동
+    tex: '(x, y) \longrightarrow (x, -y)'
+    note: '$y$좌표의 부호가 바뀜'
+  - name: $y$축에 대한 대칭이동
+    tex: '(x, y) \longrightarrow (-x, y)'
+    note: '$x$좌표의 부호가 바뀜'
   - name: 원점에 대한 대칭이동
-    tex: '(-x, -y),\ f(-x, -y) = 0'
-  - name: '직선 $y = x$에 대한 대칭이동'
-    tex: '(y, x),\ f(y, x) = 0'
+    tex: '(x, y) \longrightarrow (-x, -y)'
+    note: '$x$좌표, $y$좌표의 부호가 모두 바뀜'
+  - name: 직선 $y = x$에 대한 대칭이동
+    tex: '(x, y) \longrightarrow (y, x)'
+    note: '$x$좌표와 $y$좌표가 서로 바뀜'
+  - name: 직선 $y = -x$에 대한 대칭이동
+    tex: '(x, y) \longrightarrow (-y, -x)'
+figure: |
+  size 260 250
+  axes -4 4 -4 4
+  point P 3 1.5 - dot
+  point P1 3 -1.5 - dot
+  point P2 -3 1.5 - dot
+  point P3 -3 -1.5 - dot
+  point P4 1.5 3 - dot
+  point L1 -3.6 -3.6 -
+  point L2 3.6 3.6 -
+  dash L1-L2 P-P4
+  text 3.55 2.75 "y=x"
+  text 3.4 1.0 "(x, y)"
+  text 3.2 -2.0 "(x, −y)"
+  text -3 2.0 "(−x, y)"
+  text -3 -2.0 "(−x, −y)"
+  text 1.5 3.45 "(y, x)"
+  caption 점 (x, y)의 대칭이동
 points:
-  - '각 식은 점 $(x, y)$를 옮긴 점과 도형 $f(x, y) = 0$을 옮긴 도형'
-  - '$x$축 대칭은 $y$ 대신 $-y$, $y$축 대칭은 $x$ 대신 $-x$, $y = x$ 대칭은 $x$와 $y$를 바꿈'
-order: 2016
-prerequisites: [high/translation, high/parallel-perpendicular-lines, high/section-formula]
+  - '**대칭이동**: 도형을 한 점 또는 한 직선에 대하여 대칭인 도형으로 이동하는 것'
+  - '원점에 대한 대칭이동은 $x$축에 대하여 대칭이동한 후 $y$축에 대하여 대칭이동한 것과 같음'
+order: 2046
+prerequisites: [high/translation, high/section-formula, high/parallel-perpendicular-lines]
 ---
 
-## 개념
+## 유도 과정 (직선 $y = x$)
 
-도형을 한 점 또는 한 직선에 대하여 대칭인 도형으로 옮기는 것을 **대칭이동**이라고 합니다.
+점 $\text{P}(x, y)$를 직선 $y = x$에 대하여 대칭이동한 점을 $\text{P}'(x', y')$이라 합니다.
 
-| 대칭의 기준 | 점 $(x, y)$의 이동 | 도형 $f(x, y) = 0$의 이동 |
-|---|---|---|
-| $x$축 | $(x, -y)$ | $f(x, -y) = 0$ |
-| $y$축 | $(-x, y)$ | $f(-x, y) = 0$ |
-| 원점 | $(-x, -y)$ | $f(-x, -y) = 0$ |
-| 직선 $y = x$ | $(y, x)$ | $f(y, x) = 0$ |
+**1단계. 중점 조건.** 선분 PP′의 중점 $\left(\dfrac{x + x'}{2}, \dfrac{y + y'}{2}\right)$은 직선 $y = x$ 위에 있으므로
 
-## 왜 그럴까?
+$$
+\frac{x + x'}{2} = \frac{y + y'}{2}, \quad x' - y' = -x + y
+$$
 
-**1단계. 축에 대한 대칭.** 점 $P(a, b)$를 $x$축에 대하여 대칭이동한 점 $P'$은, $P$에서 $x$축에 내린 수선을 반대쪽으로 같은 길이만큼 연장한 점이므로 $P'(a, -b)$입니다. $y$축에 대해서도 같은 방법으로 $(-a, b)$입니다.
+**2단계. 수직 조건.** 직선 PP′은 직선 $y = x$에 수직이므로
 
-**2단계. 원점에 대한 대칭.** 원점이 선분 $PP'$의 중점이 되도록 옮기는 것이므로 $P'(-a, -b)$입니다. $x$축과 $y$축에 대한 대칭을 차례로 한 것과 같습니다.
+$$
+\frac{y' - y}{x' - x} = -1, \quad x' + y' = x + y
+$$
 
-**3단계. 직선 $y = x$에 대한 대칭.** $a \neq b$일 때 $P(a, b)$와 $Q(b, a)$를 확인합니다.
+**3단계.** 두 식을 더하면 $2x' = 2y$, 빼면 $-2y' = -2x$이므로 $x' = y$, $y' = x$입니다.
 
-- 중점 $\left(\dfrac{a + b}{2}, \dfrac{a + b}{2}\right)$는 $x$좌표와 $y$좌표가 같으므로 직선 $y = x$ 위에 있습니다.
-- 선분 $PQ$의 기울기는 $\dfrac{a - b}{b - a} = -1$이고, 직선 $y = x$의 기울기 1과 곱하면 $-1$이므로 수직입니다.
+직선 $y = -x$에 대해서도 중점 조건 $\dfrac{y + y'}{2} = -\dfrac{x + x'}{2}$과 수직 조건 $\dfrac{y' - y}{x' - x} = 1$을 연립하면 $x' = -y$, $y' = -x$입니다.
 
-따라서 직선 $y = x$는 선분 $PQ$의 수직이등분선이고, $Q(b, a)$가 대칭점입니다. ($a = b$이면 $P$가 직선 위에 있어 그대로입니다.)
-
-**4단계. 도형의 방정식.** 평행이동 때와 같은 방법을 씁니다. 옮긴 도형 위의 점 $(X, Y)$를 되돌린 점이 원래 도형 위에 있어야 합니다. 예를 들어 $x$축 대칭에서 $(X, Y)$를 되돌리면 $(X, -Y)$이므로 $f(X, -Y) = 0$입니다. 대칭이동은 두 번 하면 제자리이므로, 되돌리는 것도 같은 대칭이동입니다.
+$x$축, $y$축, 원점에 대한 대칭이동은 각각 축이나 원점이 선분 PP′의 수직이등분선 또는 중점이 되도록 옮기는 것이므로 해당 좌표의 부호만 바뀝니다.
