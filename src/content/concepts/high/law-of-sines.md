@@ -16,7 +16,7 @@ points:
   - '$A, B, C$는 세 각, $a, b, c$는 각각의 대변의 길이, $R$은 외접원의 반지름'
   - '한 변과 두 각을 알 때, 두 변과 끼인각이 아닌 한 각을 알 때, 외접원의 반지름이 나올 때 씀'
 order: 3022
-prerequisites: [high/trig-functions, middle/inscribed-angle, middle/circumcenter]
+prerequisites: [high/trig-functions, middle/inscribed-angle-properties, middle/circumcenter]
 ---
 
 ## 공식

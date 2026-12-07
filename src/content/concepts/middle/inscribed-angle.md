@@ -1,32 +1,38 @@
 ---
-title: 원주각의 성질
+title: 원주각과 중심각의 크기
 level: middle
 grade: 중3
 category: 원의 성질
-summary: 한 호에 대한 원주각의 크기는 그 호에 대한 중심각의 크기의 절반입니다. 그래서 같은 호에 대한 원주각은 모두 같고, 반원에 대한 원주각은 직각입니다.
-formula: '\begin{aligned}&\angle\text{APB} = \frac{1}{2}\angle\text{AOB} \\ &(\text{반원에 대한 원주각}) = 90^\circ\end{aligned}'
+summary: 원 위의 한 점에서 호의 양 끝을 이은 각이 원주각입니다. 한 호에 대한 원주각의 크기는 그 호에 대한 중심각의 크기의 절반입니다.
+formula: '\angle\text{APB} = \frac{1}{2}\angle\text{AOB}'
 formulas:
   - name: 원주각과 중심각의 관계
     tex: '\angle\text{APB} = \frac{1}{2}\angle\text{AOB}'
-  - name: 반원에 대한 원주각
-    tex: '(\text{반원에 대한 원주각}) = 90^\circ'
+figure: |
+  size 230 230
+  point O 0 0 n dot
+  circle O 2
+  point A -1.732 -1.000 sw
+  point B 1.732 -1.000 se
+  point P -0.518 1.932 n
+  seg P-A P-B
+  seg O-A O-B
+  angle A P B 1
+  angle A O B 2
+  caption 호 AB에 대한 원주각 ∠APB와 중심각 ∠AOB
 points:
-  - '**원주각**: 호 AB 위에 있지 않은 원 위의 점 P에 대한 $\angle\text{APB}$'
-  - '**중심각**: $\angle\text{AOB}$'
-  - '한 호에 대한 원주각의 크기는 점 P의 위치와 관계없이 모두 같음'
+  - '**원주각**: 원 O에서 호 AB 위에 있지 않은 원 위의 한 점 P에 대하여 $\angle\text{APB}$를 호 AB에 대한 원주각이라고 함'
+  - '**중심각**: 호 AB에 대한 $\angle\text{AOB}$. 한 호에 대한 중심각은 하나, 원주각은 무수히 많음'
 order: 660
-prerequisites: [middle/isosceles-triangle, middle/polygon-angle-sum, middle/sector]
+prerequisites: [middle/isosceles-triangle, middle/triangle-interior-exterior, middle/sector]
 ---
+
 
 ## 개념
 
 중심이 O인 원에서 호 AB 위에 있지 않은 원 위의 점 P를 잡을 때, $\angle\text{APB}$를 호 AB에 대한 **원주각**이라고 합니다. 또 $\angle\text{AOB}$는 호 AB에 대한 **중심각**입니다.
 
-**원주각의 성질**
-
-1. 한 호에 대한 원주각의 크기는 그 호에 대한 중심각의 크기의 $\dfrac{1}{2}$입니다.
-2. 한 호에 대한 원주각의 크기는 점 P의 위치와 관계없이 모두 같습니다.
-3. 반원에 대한 원주각의 크기는 $90^\circ$입니다.
+한 호에 대한 중심각은 하나로 정해지지만, 원주각은 점 P의 위치에 따라 무수히 많습니다. 한 원에서 한 호에 대한 **원주각의 크기는 그 호에 대한 중심각의 크기의 $\dfrac{1}{2}$**입니다.
 
 ## 유도 과정 (원주각 = 중심각의 절반)
 
@@ -97,10 +103,3 @@ $$
 $$
 
 세 경우 모두 원주각은 중심각의 절반입니다.
-
-## 나머지 성질이 나오는 이유
-
-- **성질 2:** 한 호에 대한 중심각은 하나로 정해져 있습니다. 원주각은 모두 그 절반이므로 P가 호 AB 밖의 어디에 있든 크기가 같습니다.
-- **성질 3:** 호 AB가 반원이면 선분 AB는 지름이고 중심각 $\angle\text{AOB} = 180^\circ$입니다. 따라서 원주각은 $90^\circ$입니다.
-
-> 참고: 한 원에서 길이가 같은 호에 대한 원주각의 크기는 같고, 원주각의 크기는 호의 길이에 정비례합니다. 중심각이 호의 길이에 정비례하기 때문입니다.

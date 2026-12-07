@@ -4,12 +4,73 @@ level: middle
 grade: 중3
 category: 통계
 summary: 두 변량의 순서쌍을 좌표평면에 점으로 찍은 그림이 산점도입니다. 점들이 놓인 모양을 보고 양의 상관관계, 음의 상관관계, 상관관계가 없음을 판단합니다.
-formula: '\text{양의 상관관계} \nearrow \qquad \text{음의 상관관계} \searrow'
+formula: '\begin{aligned}&\text{양의 상관관계: } x\text{가 증가} \Rightarrow y\text{도 대체로 증가} \\ &\text{음의 상관관계: } x\text{가 증가} \Rightarrow y\text{는 대체로 감소}\end{aligned}'
 formulas:
   - name: 양의 상관관계
-    tex: '\nearrow'
+    tex: 'x\text{가 증가} \Rightarrow y\text{도 대체로 증가}'
+    note: '점들이 기울기가 양수인 직선 주위에 분포'
   - name: 음의 상관관계
-    tex: '\searrow'
+    tex: 'x\text{가 증가} \Rightarrow y\text{는 대체로 감소}'
+    note: '점들이 기울기가 음수인 직선 주위에 분포'
+figure: |
+  size 330 140
+  point o0 0.0 0 -
+  point x0 3.6 0 -
+  point y0 0.0 3.4 -
+  seg o0-x0 o0-y0
+  point s0_0 1.24 0.84 - dot
+  point s0_1 2.19 1.57 - dot
+  point s0_2 1.85 1.56 - dot
+  point s0_3 0.47 0.50 - dot
+  point s0_4 0.41 0.39 - dot
+  point s0_5 0.50 0.16 - dot
+  point s0_6 1.53 1.70 - dot
+  point s0_7 0.66 0.41 - dot
+  point s0_8 2.12 2.30 - dot
+  point s0_9 1.97 1.68 - dot
+  point s0_10 3.13 2.35 - dot
+  point s0_11 2.79 2.28 - dot
+  point s0_12 0.72 0.37 - dot
+  point s0_13 1.19 1.40 - dot
+  text 1.8 -0.55 "양의 상관관계"
+  point o1 4.6 0 -
+  point x1 8.2 0 -
+  point y1 4.6 3.4 -
+  seg o1-x1 o1-y1
+  point s1_0 5.42 2.45 - dot
+  point s1_1 6.75 1.13 - dot
+  point s1_2 6.49 1.08 - dot
+  point s1_3 5.07 2.41 - dot
+  point s1_4 6.87 1.08 - dot
+  point s1_5 5.81 2.12 - dot
+  point s1_6 6.21 1.52 - dot
+  point s1_7 7.20 1.04 - dot
+  point s1_8 5.61 2.29 - dot
+  point s1_9 6.42 1.86 - dot
+  point s1_10 7.02 0.83 - dot
+  point s1_11 7.74 0.06 - dot
+  point s1_12 6.11 2.02 - dot
+  point s1_13 5.34 2.44 - dot
+  text 6.3999999999999995 -0.55 "음의 상관관계"
+  point o2 9.2 0 -
+  point x2 12.799999999999999 0 -
+  point y2 9.2 3.4 -
+  seg o2-x2 o2-y2
+  point s2_0 11.47 2.39 - dot
+  point s2_1 12.05 1.22 - dot
+  point s2_2 11.26 1.91 - dot
+  point s2_3 11.95 2.86 - dot
+  point s2_4 11.46 0.56 - dot
+  point s2_5 11.41 2.98 - dot
+  point s2_6 10.40 1.40 - dot
+  point s2_7 9.66 1.60 - dot
+  point s2_8 9.93 0.55 - dot
+  point s2_9 9.96 1.04 - dot
+  point s2_10 12.04 0.61 - dot
+  point s2_11 11.14 2.70 - dot
+  point s2_12 12.02 1.12 - dot
+  point s2_13 10.60 2.70 - dot
+  text 11.0 -0.55 "상관관계가 없음"
 points:
   - '**산점도**: 두 변량의 순서쌍 $(x, y)$를 좌표평면 위에 점으로 나타낸 그림'
   - '**상관관계**: 한 변량이 변할 때 다른 변량도 대체로 일정한 경향으로 변하는 관계'
