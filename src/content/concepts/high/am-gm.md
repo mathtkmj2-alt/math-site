@@ -1,70 +1,34 @@
 ---
-title: 절대부등식
+title: 산술평균과 기하평균의 관계
 level: high
 grade: 공통수학2
 category: 집합과 명제
-summary: 문자에 어떤 실수를 넣어도 항상 성립하는 부등식이 절대부등식입니다. 대표적인 예인 산술평균과 기하평균의 관계를 증명하고 등호 조건을 확인합니다.
-formula: '\begin{aligned}&\frac{a + b}{2} \ge \sqrt{ab} \ \ (a > 0,\ b > 0) \\ &a^2 + b^2 \ge 2ab\end{aligned}'
+summary: 두 양수 a, b의 산술평균은 기하평균보다 크거나 같습니다. 등호는 a=b일 때 성립하며, a+b≥2√ab 꼴로 많이 씁니다.
+formula: '\frac{a + b}{2} \ge \sqrt{ab}\ \ (a > 0,\ b > 0)'
 formulas:
   - name: 산술평균과 기하평균의 관계
     tex: '\frac{a + b}{2} \ge \sqrt{ab}'
     note: '$a > 0$, $b > 0$ (등호는 $a = b$일 때)'
-  - name: 제곱의 합과 곱의 관계
-    tex: 'a^2 + b^2 \ge 2ab'
-    note: '$a$, $b$는 실수 (등호는 $a = b$일 때)'
+  - name: 합과 곱의 관계
+    tex: 'a + b \ge 2\sqrt{ab}'
+    note: '$a > 0$, $b > 0$ (등호는 $a = b$일 때)'
 points:
-  - '**절대부등식**: 문자에 어떤 실수를 대입해도 항상 성립하는 부등식'
-  - '**산술평균**: $\frac{a+b}{2}$, **기하평균**: $\sqrt{ab}$'
-  - '증명에 쓰는 사실: $A - B > 0 \iff A > B$, 실수 $a$에 대하여 $a^2 \ge 0$'
-  - '$A > 0,\ B > 0$일 때 $A^2 > B^2 \iff A > B$'
-order: 2028
-prerequisites: [high/proof-methods, middle/square-roots, middle/multiplication-formulas]
+  - '$a > 0$, $b > 0$일 때 $\dfrac{a+b}{2}$를 $a$와 $b$의 **산술평균**, $\sqrt{ab}$를 **기하평균**이라고 함'
+order: 2238
+prerequisites: [high/absolute-inequality, middle/square-roots]
 ---
 
-## 개념
+## 유도 과정
 
-문자를 포함한 부등식에서 문자에 **어떤 실수를 대입해도 항상 성립**하는 부등식(문자의 범위가 주어지면 그 범위의 모든 실수에서 성립하는 부등식)을 **절대부등식**이라고 합니다. 예를 들어 $x^2 + 1 > 0$은 절대부등식이고, $x - 1 > 0$은 $x = 0$일 때 거짓이므로 절대부등식이 아닙니다.
-
-부등식을 증명할 때는 주로 다음 사실을 씁니다.
-
-- $A - B > 0 \iff A > B$
-- 실수 $a$에 대하여 $a^2 \ge 0$ (등호는 $a = 0$일 때)
-- $A > 0$, $B > 0$일 때 $A^2 > B^2 \iff A > B$
-
-## 산술평균과 기하평균의 관계
-
-$a > 0$, $b > 0$일 때 $\dfrac{a + b}{2}$를 **산술평균**, $\sqrt{ab}$를 **기하평균**이라 하고
+**1단계. 차를 만듭니다.** $a > 0$, $b > 0$이면 $a = (\sqrt{a})^2$, $b = (\sqrt{b})^2$, $\sqrt{ab} = \sqrt{a}\sqrt{b}$이므로
 
 $$
-\frac{a + b}{2} \ge \sqrt{ab}
+\begin{aligned}
+\frac{a + b}{2} - \sqrt{ab} &= \frac{a + b - 2\sqrt{ab}}{2} \\
+&= \frac{(\sqrt{a} - \sqrt{b})^2}{2} \ge 0
+\end{aligned}
 $$
 
-가 성립합니다. 등호는 $a = b$일 때만 성립합니다.
+**2단계. 등호 조건.** 등호는 $\sqrt{a} - \sqrt{b} = 0$, 즉 $a = b$일 때 성립합니다.
 
-## 증명
-
-**1단계. 차를 만듭니다.** 두 식의 크기를 비교하려면 차가 0 이상임을 보이면 됩니다.
-
-$$
-\frac{a + b}{2} - \sqrt{ab} = \frac{a + b - 2\sqrt{ab}}{2}
-$$
-
-**2단계. 완전제곱식을 찾습니다.** $a > 0$, $b > 0$이므로 $a = (\sqrt{a})^2$, $b = (\sqrt{b})^2$, $\sqrt{ab} = \sqrt{a}\sqrt{b}$입니다. 그러면 분자는
-
-$$
-(\sqrt{a})^2 - 2\sqrt{a}\sqrt{b} + (\sqrt{b})^2 = (\sqrt{a} - \sqrt{b})^2
-$$
-
-**3단계. 부호를 판단합니다.** 실수의 제곱은 0 이상이므로
-
-$$
-\frac{a + b}{2} - \sqrt{ab} = \frac{(\sqrt{a} - \sqrt{b})^2}{2} \ge 0
-$$
-
-**4단계. 등호 조건을 확인합니다.** 등호는 $(\sqrt{a} - \sqrt{b})^2 = 0$, 즉 $\sqrt{a} = \sqrt{b}$일 때 성립합니다. 양변을 제곱하면 $a = b$이고, 거꾸로 $a = b$이면 차가 0입니다. 따라서 등호는 $a = b$일 때, 그리고 그때만 성립합니다.
-
-양변에 2를 곱한 $a + b \ge 2\sqrt{ab}$ 꼴로 많이 씁니다.
-
-## 다른 절대부등식
-
-실수 $a$, $b$에 대하여 $a^2 + b^2 \ge 2ab$ (등호는 $a = b$일 때)입니다. 차가 $a^2 - 2ab + b^2 = (a - b)^2 \ge 0$이기 때문입니다.
+따라서 $\dfrac{a + b}{2} \ge \sqrt{ab}$이고, 양변에 2를 곱하면 $a + b \ge 2\sqrt{ab}$입니다.

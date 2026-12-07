@@ -3,86 +3,72 @@ title: 선분의 내분점
 level: high
 grade: 공통수학2
 category: 도형의 방정식
-summary: 선분을 m:n으로 내분하는 점의 좌표는 양 끝점의 좌표에 비의 반대쪽 수를 곱해 더한 뒤 m+n으로 나누어 구합니다.
-formula: '\begin{aligned}&P\left(\frac{mx_2 + nx_1}{m+n},\ \frac{my_2 + ny_1}{m+n}\right) \\ &\text{중점: } \left(\frac{x_1 + x_2}{2},\ \frac{y_1 + y_2}{2}\right)\end{aligned}'
+summary: 선분 AB를 m:n으로 내분하는 점의 좌표는 양 끝점의 좌표에 비를 엇갈려 곱해 더한 뒤 m+n으로 나누어 구합니다. 중점은 1:1로 내분하는 점입니다.
+formula: '\text{P}\left(\frac{mx_2 + nx_1}{m+n},\ \frac{my_2 + ny_1}{m+n}\right)'
 formulas:
-  - name: 내분점의 좌표
-    tex: 'P\left(\frac{mx_2 + nx_1}{m+n},\ \frac{my_2 + ny_1}{m+n}\right)'
-  - name: 중점의 좌표
-    tex: '\left(\frac{x_1 + x_2}{2},\ \frac{y_1 + y_2}{2}\right)'
+  - name: 수직선 위의 내분점
+    tex: '\text{P}\left(\frac{mx_2 + nx_1}{m+n}\right)'
+    note: '$\text{A}(x_1)$, $\text{B}(x_2)$, $m > 0$, $n > 0$'
+  - name: 수직선 위의 중점
+    tex: '\text{M}\left(\frac{x_1 + x_2}{2}\right)'
+  - name: 좌표평면 위의 내분점
+    tex: '\text{P}\left(\frac{mx_2 + nx_1}{m+n},\ \frac{my_2 + ny_1}{m+n}\right)'
+    note: '$\text{A}(x_1, y_1)$, $\text{B}(x_2, y_2)$, $m > 0$, $n > 0$'
+  - name: 좌표평면 위의 중점
+    tex: '\text{M}\left(\frac{x_1 + x_2}{2},\ \frac{y_1 + y_2}{2}\right)'
+figure: |
+  size 260 200
+  axes -0.6 8 -0.6 5
+  point A 1 1 - dot
+  point B 7 4 - dot
+  point P 5 3 - dot
+  seg A-B
+  dash A-A1 P-P1 B-B1
+  point A1 1 0 -
+  point P1 5 0 -
+  point B1 7 0 -
+  text 1 1.55 "A"
+  text 7 4.55 "B"
+  text 4.85 3.55 "P"
+  text 2.75 2.45 "m"
+  text 5.85 3.95 "n"
+  text 1 -0.45 "x₁"
+  text 5 -0.45 "x"
+  text 7 -0.45 "x₂"
+  caption AP : PB = m : n이면 x좌표도 m : n으로 내분된다
 points:
-  - '선분 $AB$를 $m : n$ ($m > 0,\ n > 0$)으로 **내분**하는 점 $P$. $m$은 $A$ 쪽, $n$은 $B$ 쪽'
-  - '수직선 위에서는 $P\left(\frac{mx_2 + nx_1}{m+n}\right)$'
+  - '**내분**: 선분 AB 위의 점 P가 $\overline{\text{AP}} : \overline{\text{PB}} = m : n$ $(m > 0,\ n > 0)$을 만족할 때, P는 선분 AB를 $m : n$으로 내분한다고 하고 P를 **내분점**이라 함'
+  - '선분 AB의 **중점**은 선분 AB를 $1 : 1$로 내분하는 점'
 order: 2002
-prerequisites: [high/distance-formula, middle/triangle-similarity]
+prerequisites: [high/distance-formula, middle/parallel-lines-ratio]
 ---
 
-## 개념
+## 유도 과정 (수직선)
 
-선분 $AB$ 위의 점 $P$가
+내분점을 $\text{P}(x)$라 합니다.
 
-$$
-\overline{AP} : \overline{PB} = m : n \quad (m > 0,\ n > 0)
-$$
-
-을 만족할 때, 점 $P$는 선분 $AB$를 $m : n$으로 **내분**한다고 하고, $P$를 **내분점**이라고 합니다. 비의 순서가 중요합니다. $m$은 $A$ 쪽 조각, $n$은 $B$ 쪽 조각입니다.
-
-## 공식
-
-**수직선 위**에서 $A(x_1)$, $B(x_2)$를 잇는 선분을 $m : n$으로 내분하는 점은
-
-$$
-P\left(\frac{mx_2 + nx_1}{m+n}\right)
-$$
-
-**좌표평면 위**에서 $A(x_1, y_1)$, $B(x_2, y_2)$를 잇는 선분을 $m : n$으로 내분하는 점은
-
-$$
-P\left(\frac{mx_2 + nx_1}{m+n},\ \frac{my_2 + ny_1}{m+n}\right)
-$$
-
-$m = n$이면 **중점**이 되어 $\left(\dfrac{x_1 + x_2}{2}, \dfrac{y_1 + y_2}{2}\right)$입니다.
-
-## 유도 과정 1 (수직선)
-
-**1단계.** $x_1 < x_2$라고 합시다. 선분의 길이는 $x_2 - x_1$이고, 이것을 $m : n$으로 나누면 $A$ 쪽 조각은 전체의 $\dfrac{m}{m+n}$입니다.
-
-$$
-\overline{AP} = \frac{m}{m+n}(x_2 - x_1)
-$$
-
-**2단계.** $P$는 $A$에서 오른쪽으로 $\overline{AP}$만큼 간 점이므로
+**1단계.** $x_1 < x_2$이면 $\overline{\text{AP}} = x - x_1$, $\overline{\text{PB}} = x_2 - x$이므로
 
 $$
 \begin{aligned}
-P &= x_1 + \frac{m(x_2 - x_1)}{m+n} \\
-&= \frac{(m+n)x_1 + mx_2 - mx_1}{m+n} \\
-&= \frac{mx_2 + nx_1}{m+n}
+(x - x_1) : (x_2 - x) &= m : n \\
+n(x - x_1) &= m(x_2 - x) \\
+(m + n)x &= mx_2 + nx_1
 \end{aligned}
 $$
 
-**3단계.** $x_1 > x_2$이면 $P$는 $A$에서 왼쪽으로 $\dfrac{m}{m+n}(x_1 - x_2)$만큼 간 점입니다. $x_1 - \dfrac{m(x_1 - x_2)}{m+n}$을 정리해도 같은 식이 나오므로, 공식은 두 점의 위치와 관계없이 성립합니다.
+**2단계.** $x_1 > x_2$일 때도 $\overline{\text{AP}} = x_1 - x$, $\overline{\text{PB}} = x - x_2$로 놓고 같은 방법으로 정리하면 같은 식이 나옵니다. 따라서 $x = \dfrac{mx_2 + nx_1}{m+n}$입니다.
 
-## 유도 과정 2 (좌표평면, 닮은 삼각형)
+**3단계.** 중점은 $m = n = 1$인 경우이므로 $x = \dfrac{x_1 + x_2}{2}$입니다.
 
-내분점 $P$의 좌표를 $(x, y)$라 합니다. $x_1 < x_2$, $y_1 < y_2$인 경우로 설명합니다(다른 경우도 길이를 쓰는 방향만 바뀔 뿐 같은 결과가 나옵니다).
+## 유도 과정 (좌표평면)
 
-**1단계. 닮은 두 삼각형을 만듭니다.** 점 $A$를 지나고 $x$축에 평행한 직선을 긋습니다. 점 $P$, $B$에서 이 직선에 내린 수선의 발을 각각 $C$, $D$라 하면 $C(x, y_1)$, $D(x_2, y_1)$입니다.
-
-**2단계. 닮음을 확인합니다.** $\triangle APC$와 $\triangle ABD$는 $\angle A$를 공유하고 $\angle ACP = \angle ADB = 90^\circ$이므로 AA 닮음입니다. 닮은 도형에서 대응하는 변의 길이의 비는 같으므로
+**1단계.** 세 점 A, P, B에서 $x$축에 내린 수선의 발을 각각 $\text{A}'$, $\text{P}'$, $\text{B}'$이라 하면, 평행선 사이의 선분의 길이의 비에 의하여
 
 $$
-\overline{AC} : \overline{AD} = \overline{AP} : \overline{AB} = m : (m+n)
+\overline{\text{A}'\text{P}'} : \overline{\text{P}'\text{B}'} = \overline{\text{AP}} : \overline{\text{PB}} = m : n
 $$
 
-**3단계. $x$좌표를 구합니다.** $\overline{AC} = x - x_1$, $\overline{AD} = x_2 - x_1$이므로
+**2단계.** 즉 $\text{P}'$은 수직선($x$축) 위에서 $\text{A}'(x_1)$, $\text{B}'(x_2)$를 잇는 선분을 $m : n$으로 내분하는 점이므로 P의 $x$좌표는 $\dfrac{mx_2 + nx_1}{m+n}$입니다.
 
-$$
-x - x_1 = \frac{m}{m+n}(x_2 - x_1)
-$$
-
-이 식은 수직선의 1~2단계와 똑같은 식이므로 $x = \dfrac{mx_2 + nx_1}{m+n}$입니다. 즉 **$x$좌표만 보면 $x_1$과 $x_2$를 $m : n$으로 내분한 값**입니다.
-
-**4단계. $y$좌표를 구합니다.** 같은 닮음에서 세로 변의 비도 $\overline{PC} : \overline{BD} = m : (m+n)$이고, $\overline{PC} = y - y_1$, $\overline{BD} = y_2 - y_1$이므로 같은 계산으로 $y = \dfrac{my_2 + ny_1}{m+n}$입니다.
-
-(만약 $x_1 = x_2$이면 삼각형이 생기지 않지만, 이때는 선분이 세로로 서 있어 $x = x_1$이고 공식도 $\dfrac{(m+n)x_1}{m+n} = x_1$을 줍니다.)
+**3단계.** $y$축에 내린 수선의 발로 같은 방법을 쓰면 P의 $y$좌표는 $\dfrac{my_2 + ny_1}{m+n}$입니다.

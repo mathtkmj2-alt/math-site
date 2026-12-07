@@ -3,55 +3,32 @@ title: 이차함수의 최대·최소
 level: high
 grade: 공통수학1
 category: 방정식과 부등식
-summary: x의 값의 범위가 α ≤ x ≤ β로 제한된 이차함수의 최댓값과 최솟값은 꼭짓점과 양 끝점에서의 함숫값 중에서 나옵니다. 꼭짓점의 x좌표가 범위 안에 있는지 먼저 확인합니다.
-formula: '\begin{aligned}&f(x) = a(x-p)^2 + q \quad (\alpha \le x \le \beta)\end{aligned}'
+summary: 이차함수 y=ax²+bx+c를 y=a(x−p)²+q 꼴로 바꾸면, a>0일 때 x=p에서 최솟값 q를 갖고 최댓값은 없으며, a<0일 때 x=p에서 최댓값 q를 갖고 최솟값은 없습니다.
+formula: '\begin{aligned}&y = a(x-p)^2 + q \\ &a > 0:\ \text{최솟값 } q \\ &a < 0:\ \text{최댓값 } q\end{aligned}'
 formulas:
-  - name: 범위가 주어진 이차함수
-    tex: 'f(x) = a(x-p)^2 + q'
-    note: '$\alpha \le x \le \beta$'
+  - name: '$a > 0$일 때'
+    tex: 'x = p \text{일 때 최솟값 } q'
+    note: '최댓값은 없음'
+  - name: '$a < 0$일 때'
+    tex: 'x = p \text{일 때 최댓값 } q'
+    note: '최솟값은 없음'
+figure: |
+  size 240 220
+  axes -1 4.6 -0.8 5
+  parabola 1 2 1 -0.1 4.1
+  point V 2 1 - dot
+  text 2 0.45 "(p, q)"
+  caption a > 0이면 꼭짓점에서 최솟값 q
 points:
-  - '꼭짓점 $(p, q)$. $\alpha \le p \le \beta$이면 $f(\alpha)$, $f(p)$, $f(\beta)$ 중 가장 큰 값이 최댓값, 가장 작은 값이 최솟값'
-  - '$p$가 범위 밖이면 $f(\alpha)$, $f(\beta)$ 중 큰 값이 최댓값, 작은 값이 최솟값'
-order: 1020
-prerequisites: [middle/quadratic-function-vertex, high/quadratic-equation-function]
+  - '$x$의 값의 범위가 실수 전체일 때, 이차함수의 최대·최소는 $y = a(x-p)^2 + q$ 꼴로 바꾸어 꼭짓점에서 구함'
+order: 1142
+prerequisites: [high/quadratic-function-graph]
 ---
-
-## 개념
-
-이차함수 $f(x) = ax^2 + bx + c$를 $f(x) = a(x - p)^2 + q$ 꼴로 바꾸면 꼭짓점은 $(p, q)$입니다. $x$의 값의 범위가 $\alpha \le x \le \beta$로 제한되어 있을 때 최댓값과 최솟값은 다음과 같이 구합니다.
-
-**꼭짓점의 $x$좌표 $p$가 범위 안에 있을 때** ($\alpha \le p \le \beta$)
-
-$$
-f(\alpha),\ f(p),\ f(\beta)
-$$
-
-중 가장 큰 값이 최댓값, 가장 작은 값이 최솟값입니다.
-
-**$p$가 범위 밖에 있을 때**
-
-$$
-f(\alpha),\ f(\beta)
-$$
-
-중 큰 값이 최댓값, 작은 값이 최솟값입니다.
 
 ## 왜 그럴까?
 
-$a > 0$인 경우를 생각합니다.
+$(x - p)^2 \ge 0$이고, 등호는 $x = p$일 때만 성립합니다.
 
-**1단계. 함숫값은 축까지의 거리로 정해집니다.** $f(x) = a(x - p)^2 + q$에서 $(x - p)^2$은 $x$와 축 $x = p$ 사이의 거리 $|x - p|$의 제곱입니다. $a > 0$이므로
+**$a > 0$일 때.** $a(x - p)^2 \ge 0$이므로 $y \ge q$이고, $x = p$일 때 $y = q$입니다. 따라서 최솟값은 $q$입니다. $x$가 $p$에서 멀어질수록 $y$는 한없이 커지므로 최댓값은 없습니다.
 
-$$
-|x - p| \text{가 클수록 } f(x) \text{가 큽니다.}
-$$
-
-**2단계. 최솟값.** 범위 안에서 축 $x = p$에 **가장 가까운** $x$에서 최솟값을 가집니다. $p$가 범위 안에 있으면 그 점은 $x = p$ 자신이고 최솟값은 $q$입니다. $p$가 범위 밖에 있으면 $p$에 가까운 쪽 끝점입니다.
-
-**3단계. 최댓값.** 범위 안에서 축에서 **가장 먼** $x$는 항상 양 끝점 $\alpha$, $\beta$ 중 하나입니다. 범위 안의 어느 점도 축에서 두 끝점 중 먼 쪽보다 더 멀 수는 없기 때문입니다.
-
-**4단계. $a < 0$인 경우.** $|x - p|$가 클수록 $f(x)$가 작아지므로 2, 3단계의 최대와 최소가 서로 바뀝니다.
-
-따라서 어느 경우든 최댓값과 최솟값은 $f(\alpha)$, $f(\beta)$, 그리고 ($p$가 범위 안에 있을 때) $f(p)$ 중에서 나옵니다.
-
-> 참고: $x$의 범위가 실수 전체이면, $a > 0$일 때 최솟값 $q$만 있고 최댓값은 없으며, $a < 0$일 때 최댓값 $q$만 있고 최솟값은 없습니다.
+**$a < 0$일 때.** $a(x - p)^2 \le 0$이므로 $y \le q$이고, $x = p$일 때 최댓값 $q$를 갖습니다. $y$는 한없이 작아지므로 최솟값은 없습니다.

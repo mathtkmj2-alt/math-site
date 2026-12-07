@@ -3,33 +3,26 @@ title: 근과 계수의 관계
 level: high
 grade: 공통수학1
 category: 방정식과 부등식
-summary: 이차방정식 ax²+bx+c=0의 두 근의 합은 −b/a, 곱은 c/a입니다. 근을 직접 구하지 않고도 두 근의 합과 곱, 그리고 이를 이용한 식의 값을 알 수 있습니다.
-formula: '\begin{aligned}&\alpha + \beta = -\frac{b}{a}, \quad \alpha\beta = \frac{c}{a} \\ &x^2 - (\alpha + \beta)x + \alpha\beta = 0\end{aligned}'
+summary: 이차방정식 ax²+bx+c=0의 두 근의 합은 −b/a, 곱은 c/a입니다. 근을 직접 구하지 않고 계수만으로 두 근의 합, 곱, 차를 알 수 있습니다.
+formula: '\begin{aligned}&\alpha + \beta = -\frac{b}{a}, \quad \alpha\beta = \frac{c}{a} \\ &|\alpha - \beta| = \frac{\sqrt{b^2 - 4ac}}{|a|}\end{aligned}'
 formulas:
-  - name: 근과 계수의 관계
-    tex: '\alpha + \beta = -\frac{b}{a}, \quad \alpha\beta = \frac{c}{a}'
-  - name: 두 수를 근으로 하는 이차방정식
-    tex: 'x^2 - (\alpha + \beta)x + \alpha\beta = 0'
+  - name: 두 근의 합
+    tex: '\alpha + \beta = -\frac{b}{a}'
+  - name: 두 근의 곱
+    tex: '\alpha\beta = \frac{c}{a}'
+  - name: 두 근의 차
+    tex: '|\alpha - \beta| = \frac{\sqrt{b^2 - 4ac}}{|a|}'
+    note: '$a$, $\alpha$, $\beta$는 실수'
 points:
-  - '이차방정식 $ax^2 + bx + c = 0$ ($a \neq 0$)의 두 근 $\alpha$, $\beta$. 실근이든 허근이든 성립'
-  - '두 수를 근으로 하는 이차방정식은 $\alpha$, $\beta$를 근으로 하고 $x^2$의 계수가 $1$인 이차방정식'
-order: 1014
-prerequisites: [high/discriminant, middle/quadratic-formula]
+  - '이차방정식 $ax^2 + bx + c = 0$ ($a \neq 0$)의 두 근을 $\alpha$, $\beta$라 할 때'
+  - '두 근의 합과 곱은 두 근이 실근이든 허근이든 성립하고, 두 근의 차는 두 근이 실근일 때만 성립'
+order: 1124
+prerequisites: [high/discriminant]
 ---
 
-## 공식
+## 유도 과정
 
-이차방정식 $ax^2 + bx + c = 0$ ($a \neq 0$)의 두 근을 $\alpha$, $\beta$라 하면
-
-$$
-\alpha + \beta = -\frac{b}{a}, \qquad \alpha\beta = \frac{c}{a}
-$$
-
-두 근이 실근이든 허근이든 항상 성립합니다.
-
-## 유도 과정 1 (근의 공식에서)
-
-**1단계.** $D = b^2 - 4ac$라 하면 근의 공식에서 두 근은
+$D = b^2 - 4ac$라 하면 근의 공식에서 두 근은
 
 $$
 \alpha = \frac{-b + \sqrt{D}}{2a}, \quad \beta = \frac{-b - \sqrt{D}}{2a}
@@ -37,64 +30,25 @@ $$
 
 $D < 0$일 때는 $\sqrt{D} = \sqrt{-D}\,i$이고, 이때도 $(\sqrt{D})^2 = D$입니다.
 
-**2단계. 두 근을 더합니다.** $\sqrt{D}$끼리 지워집니다.
+**1단계. 두 근의 합.** $\sqrt{D}$끼리 지워집니다.
 
 $$
 \alpha + \beta = \frac{-2b}{2a} = -\frac{b}{a}
 $$
 
-**3단계. 두 근을 곱합니다.** 분자는 합차 공식 $(p+q)(p-q) = p^2 - q^2$ 꼴입니다.
+**2단계. 두 근의 곱.** 분자는 합차 공식 꼴입니다.
 
 $$
 \begin{aligned}
 \alpha\beta &= \frac{(-b)^2 - (\sqrt{D})^2}{4a^2} \\
-&= \frac{b^2 - (b^2 - 4ac)}{4a^2} \\
-&= \frac{4ac}{4a^2} = \frac{c}{a}
+&= \frac{b^2 - (b^2 - 4ac)}{4a^2} = \frac{c}{a}
 \end{aligned}
 $$
 
-## 유도 과정 2 (인수분해된 꼴에서)
-
-**1단계. 인수분해된 꼴을 얻습니다.** 근의 공식을 만들 때처럼 완전제곱식을 만들면
+**3단계. 두 근의 차.** 두 근이 실근이면
 
 $$
-\begin{aligned}
-&ax^2 + bx + c \\
-&= a\left\{\left(x + \frac{b}{2a}\right)^2 - \frac{D}{4a^2}\right\}
-\end{aligned}
+|\alpha - \beta| = \left|\frac{2\sqrt{D}}{2a}\right| = \frac{\sqrt{b^2 - 4ac}}{|a|}
 $$
 
-중괄호 안은 $\left(\dfrac{\sqrt{D}}{2a}\right)^2 = \dfrac{D}{4a^2}$이므로 제곱의 차입니다. 인수분해하면 두 괄호가 각각 $x - \alpha$, $x - \beta$가 되어
-
-$$
-ax^2 + bx + c = a(x - \alpha)(x - \beta)
-$$
-
-이 등식은 모든 $x$에 대하여 성립하는 항등식입니다.
-
-**2단계. 우변을 전개합니다.**
-
-$$
-\begin{aligned}
-&a(x - \alpha)(x - \beta) \\
-&= ax^2 - a(\alpha + \beta)x + a\alpha\beta
-\end{aligned}
-$$
-
-**3단계. 계수를 비교합니다.**
-
-$$
-b = -a(\alpha + \beta), \quad c = a\alpha\beta
-$$
-
-양변을 $a$로 나누면 $\alpha + \beta = -\dfrac{b}{a}$, $\alpha\beta = \dfrac{c}{a}$입니다.
-
-## 두 수를 근으로 하는 이차방정식
-
-유도 과정 2를 거꾸로 쓰면, 두 수 $\alpha, \beta$를 근으로 하고 $x^2$의 계수가 $1$인 이차방정식은
-
-$$
-x^2 - (\alpha + \beta)x + \alpha\beta = 0
-$$
-
-입니다. 즉 **합**과 **곱**만 알면 방정식을 만들 수 있습니다.
+두 근이 허근이면 $\alpha - \beta$가 허수라서 절댓값을 이렇게 쓸 수 없으므로 실근일 때만 씁니다.
