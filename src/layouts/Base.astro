@@ -33,6 +33,14 @@ const fullTitle = title === '수학 개념 노트' ? title : `${title} | 수학 
   {googleVerify && <meta name="google-site-verification" content={googleVerify} />}
   {naverVerify && <meta name="naver-site-verification" content={naverVerify} />}
   {client && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`} crossorigin="anonymous"></script>}
+  <!-- 방문자 집계(구글 애널리틱스 4) -->
+  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-J5TLRZNXFJ"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-J5TLRZNXFJ');
+  </script>
 </head>
 <body>
   <header class="site-header">
