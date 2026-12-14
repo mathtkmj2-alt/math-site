@@ -1,0 +1,47 @@
+---
+import Naesin from '../../layouts/Naesin.astro';
+import { u } from '../../url';
+import { naesinPath } from '../../naesin/pages';
+---
+<Naesin slug="rank-grade" kind="calc" title="석차등급 계산기 (5등급제)"
+  description="수강자 수, 내 석차, 동점자 수를 넣으면 고교 내신 5등급제 석차등급과 중간석차 백분율, 과목의 등급별 석차 범위를 계산합니다."
+  lead="수강자 수와 내 석차를 넣으면 5등급제 석차등급을 구합니다. 성적표에 '5(3)'처럼 적혀 있으면 석차 5, 동점자 수 3입니다.">
+  <div class="calc" id="rg">
+    <div class="calc-fields">
+      <label>수강자 수 <input id="rg-n" type="number" inputmode="numeric" min="1" step="1" placeholder="예: 30" /></label>
+      <label>내 석차 <input id="rg-rank" type="number" inputmode="numeric" min="1" step="1" placeholder="예: 5" /></label>
+      <label>동점자 수 <input id="rg-ties" type="number" inputmode="numeric" min="1" step="1" value="1" /><span class="hint">나를 포함한 인원. 동점자가 없으면 1</span></label>
+    </div>
+    <div class="calc-result" id="rg-out" aria-live="polite"><p class="calc-message">수강자 수와 석차를 넣으면 바로 계산합니다.</p></div>
+  </div>
+  <p class="meta">동점자가 등급 경계에 걸릴 때의 계산 방법은 <a href={u(naesinPath('ties'))}>동점자와 중간석차</a>에서 설명합니다.</p>
+</Naesin>
+<script>
+  import { rankGrade, checkRankInput } from '../../naesin/rules';
+  import { $, num, disclaimer, message, rangeTable, fixed } from '../../naesin/ui';
+  const n = $<HTMLInputElement>('rg-n'), rank = $<HTMLInputElement>('rg-rank'), ties = $<HTMLInputElement>('rg-ties'), out = $('rg-out');
+  const run = () => {
+    const N = num(n), R = num(rank), T = ties.value.trim() === '' ? 1 : num(ties);
+    if (Number.isNaN(N) || Number.isNaN(R)) { out.innerHTML = message('수강자 수와 석차를 넣으면 바로 계산합니다.'); return; }
+    const err = checkRankInput(N, R, T);
+    if (err) { out.innerHTML = message(err); return; }
+    const r = rankGrade(N, R, T);
+    const how = T === 1 ? `석차 ${R}등이 들어가는 등급입니다.`
+      : r.crossesBoundary
+        ? `동점자 ${T}명(${R}~${R + T - 1}등)이 ${r.firstGrade}등급과 ${r.lastGrade}등급 경계에 걸려, 중간석차 ${r.midRank} → 백분율 ${fixed(r.midPct, 2)}%로 등급을 정했습니다.`
+        : `동점자 ${T}명(${R}~${R + T - 1}등)이 모두 ${r.grade}등급 안에 있어 그대로 ${r.grade}등급입니다.`;
+    out.innerHTML = `
+      <div class="result-main"><span class="result-label">석차등급</span><strong class="result-value">${r.grade}등급</strong></div>
+      <dl class="result-list">
+        <div><dt>성적표 표기</dt><dd>${R}(${T})</dd></div>
+        <div><dt>중간석차</dt><dd>${r.midRank}</dd></div>
+        <div><dt>중간석차 백분율</dt><dd>${fixed(r.midPct, 2)}%</dd></div>
+      </dl>
+      <p>${how}</p>
+      <h3>이 과목(수강자 ${N}명)의 등급별 석차 범위</h3>
+      ${rangeTable(N, r.grade)}
+      ${disclaimer()}`;
+  };
+  [n, rank, ties].forEach(el => el.addEventListener('input', run));
+  run();
+</script>

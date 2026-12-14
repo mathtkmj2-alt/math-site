@@ -1,0 +1,80 @@
+---
+import Naesin from '../../layouts/Naesin.astro';
+import { FIVE_GRADE_CUM, NINE_GRADE_CUM, CONVERT_NOTICE, pctRange } from '../../naesin/rules';
+const nine = NINE_GRADE_CUM.map((_, i) => ({ grade: i + 1, ...pctRange(NINE_GRADE_CUM, i + 1) }));
+const five = FIVE_GRADE_CUM.map((_, i) => ({ grade: i + 1, ...pctRange(FIVE_GRADE_CUM, i + 1) }));
+const rangeText = (lo: number, hi: number) => (lo === 0 ? `상위 ${hi}% 이하` : `상위 ${lo}% 초과 ~ ${hi}% 이하`);
+---
+<Naesin slug="convert" kind="calc" title="9등급 ↔ 5등급 참고 환산"
+  description="고교 내신 9등급제 등급을 5등급제로, 5등급제 등급을 9등급제로 석차백분율이 겹치는 범위로 견주어 봅니다. 공식 환산표가 아닌 참고값입니다."
+  lead="한 등급제의 등급을 고르면, 그 등급의 석차백분율 범위와 겹치는 다른 등급제의 등급을 보여 줍니다.">
+  <div class="calc" id="cv">
+    <fieldset class="calc-choice">
+      <legend>환산 방향</legend>
+      <label><input type="radio" name="cv-dir" value="9to5" checked /> 9등급 → 5등급</label>
+      <label><input type="radio" name="cv-dir" value="5to9" /> 5등급 → 9등급</label>
+    </fieldset>
+    <div class="calc-fields">
+      <label><span id="cv-label">9등급제 등급</span> <select id="cv-grade"></select></label>
+    </div>
+    <p class="calc-notice">{CONVERT_NOTICE}</p>
+    <div class="calc-result" id="cv-out" aria-live="polite"></div>
+  </div>
+
+  <h2>두 등급제의 누적비율</h2>
+  <div class="ach-tables">
+    <div>
+      <h3>9등급제</h3>
+      <div class="table-wrap"><table class="calc-table"><thead><tr><th>등급</th><th>석차백분율</th></tr></thead>
+        <tbody>{nine.map(r => <tr><td>{r.grade}등급</td><td>{rangeText(r.lo, r.hi)}</td></tr>)}</tbody></table></div>
+    </div>
+    <div>
+      <h3>5등급제</h3>
+      <div class="table-wrap"><table class="calc-table"><thead><tr><th>등급</th><th>석차백분율</th></tr></thead>
+        <tbody>{five.map(r => <tr><td>{r.grade}등급</td><td>{rangeText(r.lo, r.hi)}</td></tr>)}</tbody></table></div>
+    </div>
+  </div>
+  <p class="meta">두 등급제는 적용 학년과 과목 구성, 수강자 집단이 달라 같은 백분율이라도 실력이 같다고 볼 수 없습니다.</p>
+</Naesin>
+<script>
+  import { FIVE_GRADE_CUM, NINE_GRADE_CUM, pctRange, overlapGrades } from '../../naesin/rules';
+  import { $, disclaimer } from '../../naesin/ui';
+  const sel = $<HTMLSelectElement>('cv-grade'), out = $('cv-out'), label = $('cv-label');
+  const dir = () => (document.querySelector('input[name="cv-dir"]:checked') as HTMLInputElement).value as '9to5' | '5to9';
+  const rangeText = (lo: number, hi: number) => (lo === 0 ? `상위 ${hi}% 이하` : `상위 ${lo}% 초과 ~ ${hi}% 이하`);
+  const fill = () => {
+    const from = dir() === '9to5' ? NINE_GRADE_CUM : FIVE_GRADE_CUM;
+    const keep = Math.min(Number(sel.value) || 1, from.length);
+    sel.innerHTML = from.map((_, i) => `<option value="${i + 1}">${i + 1}등급</option>`).join('');
+    sel.value = String(keep);
+    label.textContent = dir() === '9to5' ? '9등급제 등급' : '5등급제 등급';
+  };
+  // 0~100% 막대 위에 구간을 그림. mark 구간은 진하게
+  const bar = (cum: readonly number[], name: string, mark: Set<number>, lo: number, hi: number) => `
+    <div class="cv-bar" aria-hidden="true"><span class="cv-bar-name">${name}</span><div class="cv-track">
+      ${cum.map((_, i) => { const r = pctRange(cum, i + 1); return `<span class="cv-seg${mark.has(i + 1) ? ' on' : ''}" style="width:${r.hi - r.lo}%">${r.hi - r.lo >= 5 ? i + 1 : ''}</span>`; }).join('')}
+      <span class="cv-window" style="left:${lo}%;width:${hi - lo}%"></span>
+    </div></div>`;
+  const run = () => {
+    const nineToFive = dir() === '9to5';
+    const fromCum = nineToFive ? NINE_GRADE_CUM : FIVE_GRADE_CUM, toCum = nineToFive ? FIVE_GRADE_CUM : NINE_GRADE_CUM;
+    const fromName = nineToFive ? '9등급제' : '5등급제', toName = nineToFive ? '5등급제' : '9등급제';
+    const g = Number(sel.value);
+    const { lo, hi } = pctRange(fromCum, g);
+    const hits = overlapGrades(fromCum, toCum, g);
+    const span = hits.length === 1 ? `${hits[0].grade}등급` : `${hits[0].grade}~${hits[hits.length - 1].grade}등급`;
+    const rows = hits.map(h => `<tr><td>${h.grade}등급</td><td>${rangeText(h.range.lo, h.range.hi)}</td><td>${rangeText(h.lo, h.hi)}</td></tr>`).join('');
+    const marks = new Set(hits.map(h => h.grade));
+    out.innerHTML = `
+      <div class="result-main"><span class="result-label">${fromName} ${g}등급 → ${toName}</span><strong class="result-value">${span}</strong></div>
+      <p>${fromName} ${g}등급은 석차백분율 <strong>${rangeText(lo, hi)}</strong>입니다. 이 범위와 겹치는 ${toName} 등급은 다음과 같습니다.</p>
+      <div class="table-wrap"><table class="calc-table"><thead><tr><th>${toName}</th><th>그 등급의 범위</th><th>겹치는 구간</th></tr></thead><tbody>${rows}</tbody></table></div>
+      ${bar(fromCum, fromName, new Set([g]), lo, hi)}
+      ${bar(toCum, toName, marks, lo, hi)}
+      ${disclaimer()}`;
+  };
+  document.querySelectorAll('input[name="cv-dir"]').forEach(r => r.addEventListener('change', () => { fill(); run(); }));
+  sel.addEventListener('change', run);
+  fill();
+  run();
+</script>

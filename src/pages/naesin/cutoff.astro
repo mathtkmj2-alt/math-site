@@ -1,0 +1,36 @@
+---
+import Naesin from '../../layouts/Naesin.astro';
+import { u } from '../../url';
+import { naesinPath } from '../../naesin/pages';
+---
+<Naesin slug="cutoff" kind="calc" title="5등급제 등급 커트라인표 (수강자 수별 석차 범위)"
+  description="수강자 수만 넣으면 고교 내신 5등급제 1~5등급의 누적인원과 석차 범위를 표로 보여 줍니다. 수강자 수가 적을 때 1등급이 나오는지도 확인할 수 있습니다."
+  lead="수강자 수를 넣으면 1~5등급이 각각 몇 등부터 몇 등까지인지 보여 줍니다.">
+  <div class="calc" id="co">
+    <div class="calc-fields">
+      <label>수강자 수 <input id="co-n" type="number" inputmode="numeric" min="1" step="1" placeholder="예: 30" /></label>
+    </div>
+    <div class="calc-result" id="co-out" aria-live="polite"><p class="calc-message">수강자 수를 넣으면 바로 표를 만듭니다.</p></div>
+  </div>
+  <p class="meta">누적인원은 수강자 수 × 누적비율을 반올림한 값입니다. 왜 인원에 따라 등급이 달라지는지는 <a href={u(naesinPath('class-size'))}>수강자 수가 등급을 바꾸는 이유</a>에서 설명합니다. 동점자가 등급 경계에 걸리면 이 표와 다르게 정해질 수 있습니다.</p>
+</Naesin>
+<script>
+  import { cumCount, FIVE_GRADE_CUM, SMALL_CLASS_MAX } from '../../naesin/rules';
+  import { $, num, disclaimer, message, rangeTable } from '../../naesin/ui';
+  const n = $<HTMLInputElement>('co-n'), out = $('co-out');
+  const run = () => {
+    const N = num(n);
+    if (Number.isNaN(N)) { out.innerHTML = message('수강자 수를 넣으면 바로 표를 만듭니다.'); return; }
+    if (!Number.isInteger(N) || N < 1) { out.innerHTML = message('수강자 수를 1 이상의 자연수로 넣어 주세요.'); return; }
+    const notes: string[] = [];
+    if (cumCount(N, FIVE_GRADE_CUM[0]) === 0) notes.push('이 인원에서는 1등급이 나오지 않습니다.');
+    if (N <= SMALL_CLASS_MAX) notes.push(`수강자가 ${SMALL_CLASS_MAX}명 이하인 과목은 학교에 따라 등급 대신 '·'으로 적을 수 있습니다.`);
+    out.innerHTML = `
+      ${notes.map(t => `<p class="calc-alert">${t}</p>`).join('')}
+      <h3>수강자 ${N}명의 등급별 석차 범위</h3>
+      ${rangeTable(N)}
+      ${disclaimer()}`;
+  };
+  n.addEventListener('input', run);
+  run();
+</script>

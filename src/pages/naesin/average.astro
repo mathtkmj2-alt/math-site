@@ -1,0 +1,74 @@
+---
+import Naesin from '../../layouts/Naesin.astro';
+import { u } from '../../url';
+import { naesinPath } from '../../naesin/pages';
+import { FIVE_GRADE_CUM } from '../../naesin/rules';
+const grades = FIVE_GRADE_CUM.map((_, i) => i + 1);
+---
+<Naesin slug="average" kind="calc" title="학기 평균 등급 계산기 (학점 가중 평균)"
+  description="과목별 학점과 5등급제 석차등급을 넣으면 학점으로 가중한 학기 평균 등급을 소수 둘째 자리까지 계산합니다. 과목은 자유롭게 추가·삭제할 수 있습니다."
+  lead="과목별 학점과 등급을 넣으면 학점으로 가중한 평균 등급을 구합니다. 평균 등급 = Σ(등급 × 학점) ÷ Σ학점">
+  <div class="calc" id="av">
+    <div class="calc-rows" id="av-rows">
+      <div class="calc-row avg-row calc-row-head" aria-hidden="true"><span>과목명</span><span>학점</span><span>등급</span><span></span></div>
+    </div>
+    <button type="button" class="calc-add" id="av-add">+ 과목 추가</button>
+    <div class="calc-result" id="av-out" aria-live="polite"></div>
+  </div>
+  <template id="av-row">
+    <div class="calc-row avg-row">
+      <label><span class="sr-only">과목명</span><input class="f-name" type="text" placeholder="과목명" /></label>
+      <label><span class="row-label">학점</span><input class="f-credit" type="number" inputmode="numeric" min="0" step="any" placeholder="학점" /></label>
+      <label><span class="row-label">등급</span><select class="f-grade"><option value="">등급</option>{grades.map(g => <option value={g}>{g}등급</option>)}</select></label>
+      <button type="button" class="calc-remove" aria-label="이 과목 삭제">삭제</button>
+    </div>
+  </template>
+  <p class="meta">석차등급이 나오지 않는 과목(체육·예술, 과학탐구실험, 교양 등)은 넣지 마세요. 어떤 과목이 해당하는지는 <a href={u(naesinPath('no-rank-subjects'))}>석차등급이 나오지 않는 과목</a>에 정리했습니다. 대학마다 반영 과목과 방법이 달라, 이 평균은 대입 환산 점수와 다를 수 있습니다.</p>
+</Naesin>
+<script>
+  import { roundHalfUp } from '../../naesin/rules';
+  import { $, num, disclaimer, message, fixed } from '../../naesin/ui';
+  const rows = $('av-rows'), tpl = $<HTMLTemplateElement>('av-row'), out = $('av-out');
+  const DEFAULTS = [['공통국어1', 4], ['공통수학1', 4], ['공통영어1', 4], ['한국사1', 3], ['통합사회1', 4], ['통합과학1', 4]] as const;
+  const addRow = (name = '', credit: number | '' = '') => {
+    const frag = tpl.content.cloneNode(true) as DocumentFragment;
+    (frag.querySelector('.f-name') as HTMLInputElement).value = name;
+    (frag.querySelector('.f-credit') as HTMLInputElement).value = String(credit);
+    rows.appendChild(frag);
+  };
+  DEFAULTS.forEach(([n, c]) => addRow(n, c));
+  $('av-add').addEventListener('click', () => { addRow(); run(); });
+  rows.addEventListener('click', e => {
+    const btn = (e.target as HTMLElement).closest('.calc-remove');
+    if (!btn) return;
+    if (rows.querySelectorAll('.calc-row:not(.calc-row-head)').length <= 1) return;
+    btn.closest('.calc-row')!.remove();
+    run();
+  });
+  const run = () => {
+    const items = [...rows.querySelectorAll('.calc-row:not(.calc-row-head)')].map(r => ({
+      credit: num(r.querySelector('.f-credit') as HTMLInputElement),
+      grade: Number((r.querySelector('.f-grade') as HTMLSelectElement).value) || NaN,
+    }));
+    const done = items.filter(it => !Number.isNaN(it.credit) && !Number.isNaN(it.grade));
+    if (!done.length) { out.innerHTML = message('과목별 학점과 등급을 고르면 바로 계산합니다.'); return; }
+    if (done.some(it => it.credit < 0)) { out.innerHTML = message('학점은 0 이상으로 넣어 주세요.'); return; }
+    const credits = done.reduce((s, it) => s + it.credit, 0);
+    if (credits <= 0) { out.innerHTML = message('학점의 합이 0보다 커야 합니다.'); return; }
+    const sum = done.reduce((s, it) => s + it.grade * it.credit, 0);
+    const avg = roundHalfUp(sum / credits, 2);
+    const skipped = items.length - done.length;
+    out.innerHTML = `
+      <div class="result-main"><span class="result-label">학기 평균 등급</span><strong class="result-value">${fixed(avg, 2)}등급</strong></div>
+      <dl class="result-list">
+        <div><dt>Σ(등급 × 학점)</dt><dd>${roundHalfUp(sum, 4)}</dd></div>
+        <div><dt>Σ학점</dt><dd>${roundHalfUp(credits, 4)}</dd></div>
+        <div><dt>계산에 넣은 과목</dt><dd>${done.length}개</dd></div>
+      </dl>
+      ${skipped ? `<p class="calc-alert">학점이나 등급이 비어 있는 과목 ${skipped}개는 빼고 계산했습니다.</p>` : ''}
+      ${disclaimer()}`;
+  };
+  $('av').addEventListener('input', run);
+  $('av').addEventListener('change', run);
+  run();
+</script>

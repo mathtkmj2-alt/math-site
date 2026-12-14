@@ -69,6 +69,7 @@ math-site/
 | `/level/<학교급>/<학년>-<학기>/` | 같은 파일 | 한 학기의 목록 (초등·중등만) |
 | `/concepts/<학교급>/<id>` | `pages/concepts/[...id].astro` | 개념 쪽 |
 | `/about`, `/privacy` | `pages/about.astro`, `privacy.astro` | 소개, 개인정보처리방침 |
+| `/naesin/` 아래 | `pages/naesin/*.astro` | 내신 계산 (아래 참고) |
 | `/robots.txt` | `pages/robots.txt.ts` | 사이트맵 위치를 알려 주는 파일 |
 | `/sitemap-index.xml` | 자동 생성 | 모든 쪽 주소 |
 
@@ -83,6 +84,21 @@ math-site/
 - 학년·과목 쪽 제목에는 검색어를 넣습니다. 예: "미적분Ⅱ 공식 정리 (미적분2)", "중1 1학기 수학 개념·공식 정리". 흔한 다른 표기는 `GRADE_ALIAS`에 있습니다.
 - 예전 주소 `/level/<학교급>/?grade=…&term=…`로 들어오면 새 주소로 넘깁니다(`[level].astro`의 짧은 스크립트).
 - 모든 내부 링크는 `u()`를 거칩니다. 사이트가 하위 경로(`/math-site/`)에 배포되어도 링크가 맞게 됩니다.
+
+### 내신 계산 (`/naesin/`)
+
+같은 운영자가 함께 운영하는 **별도 서비스**로 보이게 만들었습니다. `Base.astro`에 `site="naesin"`을 넘기면 머리글·바닥글·제목 뒤 이름("| 내신 계산")·강조색(청록)이 바뀝니다. 글꼴·카드·광고 방식은 개념 노트와 같습니다. 개념 노트 머리글에는 학교급 메뉴와 떨어진 테두리 버튼("내신 계산")으로만 연결합니다.
+
+- 규칙 숫자(누적비율, 성취도 기준, 9등급 비율 등)는 모두 `src/naesin/rules.ts` 한 곳에 상수로 있습니다. 계산 함수도 이 파일에 있고, 설명 쪽의 예시 숫자도 이 함수로 빌드할 때 계산합니다.
+- 쪽 목록은 `src/naesin/pages.ts`, 공통 틀은 `layouts/Naesin.astro`, 계산 결과 화면 도우미는 `src/naesin/ui.ts`입니다.
+- 계산은 모두 브라우저에서 합니다. 입력란은 `<form>`을 쓰지 않아 주소나 서버로 값이 나가지 않고, 아무것도 저장하지 않습니다.
+- 계산기 쪽 광고는 계산기와 결과 아래에만 둡니다.
+
+| 주소 | 내용 |
+|---|---|
+| `/naesin/` | 첫 화면 (계산기·설명 목록, 고등 수학 개념 연결) |
+| `rank-grade/`, `cutoff/`, `achievement/`, `average/`, `convert/` | 계산기 5개 |
+| `five-grade-system/`, `class-size/`, `ties/`, `no-rank-subjects/`, `faq/` | 설명 5개 |
 
 ## 5. 콘텐츠 모델
 

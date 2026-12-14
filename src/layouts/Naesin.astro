@@ -1,0 +1,34 @@
+---
+// 내신 계산 쪽 공통 틀: 내신 계산 머리글(Base site="naesin") + 제목 + 본문 + 안내 + 광고 + 다른 쪽 목록
+import Base from './Base.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { u } from '../url';
+import { CALCULATORS, GUIDES, naesinPath } from '../naesin/pages';
+import { PRIVACY_NOTE } from '../naesin/rules';
+interface Props { slug: string; kind: 'calc' | 'guide'; title: string; description: string; lead?: string }
+const { slug, kind, title, description, lead } = Astro.props;
+const page = [...CALCULATORS, ...GUIDES].find(p => p.slug === slug)!;
+const others = (kind === 'calc' ? CALCULATORS : GUIDES).filter(p => p.slug !== slug);
+const cross = kind === 'calc' ? GUIDES : CALCULATORS;
+---
+<Base site="naesin" title={title} description={description}>
+  <article class="naesin-page">
+    <p class="eyebrow naesin-eyebrow"><a href={u(naesinPath())}>내신 계산</a> › {kind === 'calc' ? '계산기' : '설명'}</p>
+    <h1>{page.title}</h1>
+    {lead && <p>{lead}</p>}
+    {kind === 'guide' && <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_TOP} />}
+    <slot />
+    {kind === 'calc' && <p class="calc-privacy">{PRIVACY_NOTE}</p>}
+    <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_BOTTOM} />
+    <section>
+      <h2>{kind === 'calc' ? '다른 계산기' : '다른 설명'}</h2>
+      <ul class="card-list naesin-cards">
+        {others.map(p => <li><a href={u(naesinPath(p.slug))}><strong>{p.title}</strong><div class="sub">{p.desc}</div></a></li>)}
+      </ul>
+      <h2>{kind === 'calc' ? '함께 보면 좋은 설명' : '계산기'}</h2>
+      <ul class="card-list naesin-cards">
+        {cross.map(p => <li><a href={u(naesinPath(p.slug))}><strong>{p.title}</strong><div class="sub">{p.desc}</div></a></li>)}
+      </ul>
+    </section>
+  </article>
+</Base>

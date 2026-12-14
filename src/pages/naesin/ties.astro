@@ -1,0 +1,51 @@
+---
+import Naesin from '../../layouts/Naesin.astro';
+import { u } from '../../url';
+import { naesinPath } from '../../naesin/pages';
+import { FIVE_GRADE_CUM, cumCounts, rankGrade } from '../../naesin/rules';
+const N = 30;
+const counts = cumCounts(N);
+const ex1 = { rank: 5, ties: 3, r: rankGrade(N, 5, 3) };   // 한 등급 안
+const ex2 = { rank: 9, ties: 4, r: rankGrade(N, 9, 4) };   // 2·3등급 경계, 아래쪽으로
+const ex3 = { rank: 2, ties: 3, r: rankGrade(N, 2, 3) };   // 1·2등급 경계, 위쪽으로
+const last = (e: { rank: number; ties: number }) => e.rank + e.ties - 1;
+---
+<Naesin slug="ties" kind="guide" title="내신 동점자와 중간석차 계산법"
+  description="성적표의 석차 '5(3)'을 읽는 법과, 동점자가 등급 경계에 걸릴 때 중간석차 백분율로 등급을 정하는 방법을 고교 내신 5등급제 예시로 설명합니다."
+  lead="점수가 같은 학생이 여럿이면 석차도 같습니다. 대부분은 그대로 등급이 정해지지만, 동점자가 등급 경계에 걸리면 중간석차로 등급을 정합니다.">
+  <h2>"5(3)" 읽는 법</h2>
+  <p>성적표에는 동점자 가운데 가장 높은 석차를 적고, 괄호 안에 동점자 수(나를 포함)를 적습니다.</p>
+  <p class="rule-box">5(3) → 석차 5등, 동점자 3명. 세 사람이 5등·6등·7등 자리를 함께 차지합니다.</p>
+
+  <h2>동점자가 한 등급 안에 있으면 그대로</h2>
+  <p>동점자가 차지한 자리가 모두 한 등급 안에 있으면 그 등급을 그대로 받습니다. 중간석차는 쓰지 않습니다.</p>
+
+  <h2>등급 경계에 걸리면 중간석차</h2>
+  <p>동점자의 자리가 두 등급에 걸치면, 가장 높은 석차로 정하면 아래 등급 자리까지 위 등급을 받게 되고, 가장 낮은 석차로 정하면 위 등급 자리에 있던 학생까지 손해를 봅니다. 그래서 동점자 자리의 한가운데인 <strong>중간석차</strong>로 등급을 정합니다.</p>
+  <p class="rule-box">중간석차 = 석차 + (동점자 수 − 1) ÷ 2<br />중간석차 백분율 = 중간석차 ÷ 수강자 수 × 100</p>
+  <p>이 백분율이 등급의 누적비율({FIVE_GRADE_CUM.map(p => `${p}%`).join(', ')}) 이하인 가장 높은 등급을 받습니다. 동점자 모두가 같은 등급을 받습니다.</p>
+
+  <h2>계산 예시 (수강자 {N}명)</h2>
+  <p>수강자 {N}명이면 누적인원은 1등급 {counts[0]}명, 2등급 {counts[1]}명, 3등급 {counts[2]}명, 4등급 {counts[3]}명, 5등급 {counts[4]}명입니다. 따라서 1등급은 1~{counts[0]}등, 2등급은 {counts[0] + 1}~{counts[1]}등, 3등급은 {counts[1] + 1}~{counts[2]}등입니다.</p>
+  <div class="table-wrap"><table class="calc-table">
+    <thead><tr><th>표기</th><th>차지한 자리</th><th>경계에 걸림</th><th>중간석차</th><th>백분율</th><th>등급</th></tr></thead>
+    <tbody>
+      {[ex1, ex2, ex3].map(e => (
+        <tr>
+          <td>{e.rank}({e.ties})</td>
+          <td>{e.rank}~{last(e)}등</td>
+          <td>{e.r.crossesBoundary ? `${e.r.firstGrade}·${e.r.lastGrade}등급` : '아니요'}</td>
+          <td>{e.r.crossesBoundary ? e.r.midRank : '—'}</td>
+          <td>{e.r.crossesBoundary ? `${e.r.midPct.toFixed(1)}%` : '—'}</td>
+          <td><strong>{e.r.grade}등급</strong></td>
+        </tr>
+      ))}
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>{ex1.rank}({ex1.ties})</strong>: {ex1.rank}~{last(ex1)}등이 모두 {ex1.r.grade}등급 안이므로 그대로 {ex1.r.grade}등급입니다.</li>
+    <li><strong>{ex2.rank}({ex2.ties})</strong>: {ex2.rank}~{last(ex2)}등이 {ex2.r.firstGrade}등급({counts[1]}등까지)과 {ex2.r.lastGrade}등급에 걸칩니다. 중간석차 {ex2.rank} + ({ex2.ties} − 1) ÷ 2 = {ex2.r.midRank}, 백분율 {ex2.r.midRank} ÷ {N} × 100 = {ex2.r.midPct.toFixed(1)}%. {FIVE_GRADE_CUM[1]}%보다 크고 {FIVE_GRADE_CUM[2]}% 이하이므로 넷 모두 <strong>{ex2.r.grade}등급</strong>입니다.</li>
+    <li><strong>{ex3.rank}({ex3.ties})</strong>: {ex3.rank}~{last(ex3)}등이 {ex3.r.firstGrade}등급({counts[0]}등까지)과 {ex3.r.lastGrade}등급에 걸칩니다. 중간석차 {ex3.r.midRank}, 백분율 {ex3.r.midPct.toFixed(1)}%. {FIVE_GRADE_CUM[0]}% 이하이므로 셋 모두 <strong>{ex3.r.grade}등급</strong>입니다. 1등급 누적인원({counts[0]}명)보다 많은 학생이 1등급을 받게 됩니다.</li>
+  </ul>
+  <p>내 성적표의 석차와 동점자 수로 바로 계산하려면 <a href={u(naesinPath('rank-grade'))}>석차등급 계산</a>을 쓰세요.</p>
+</Naesin>

@@ -1,0 +1,100 @@
+---
+import Naesin from '../../layouts/Naesin.astro';
+import { ACHIEVEMENT, ACHIEVEMENT_TYPES, achievementTable } from '../../naesin/rules';
+const tables = ACHIEVEMENT_TYPES.map(t => ({ type: t, label: ACHIEVEMENT[t].label, rows: achievementTable(t) }));
+---
+<Naesin slug="achievement" kind="calc" title="성취도 계산기 (성취율·A~E)"
+  description="중간·기말고사와 수행평가 점수, 만점, 반영비율을 넣으면 성취율과 성취도(A~E)를 계산합니다. 공통과목, 선택과목, 과학탐구실험, 체육·예술 기준을 따로 적용합니다."
+  lead="평가 항목별 점수, 만점, 반영비율을 넣으면 성취율(소수 첫째 자리)과 성취도를 구합니다.">
+  <div class="calc" id="ac">
+    <fieldset class="calc-choice">
+      <legend>과목 종류</legend>
+      {ACHIEVEMENT_TYPES.map((t, i) => (
+        <label><input type="radio" name="ac-type" value={t} checked={i === 0} /> {ACHIEVEMENT[t].label}</label>
+      ))}
+    </fieldset>
+    <div class="calc-rows" id="ac-rows">
+      <div class="calc-row calc-row-head" aria-hidden="true"><span>평가 항목</span><span>내 점수</span><span>만점</span><span>반영비율(%)</span><span></span></div>
+    </div>
+    <button type="button" class="calc-add" id="ac-add">+ 평가 항목 추가</button>
+    <div class="calc-result" id="ac-out" aria-live="polite"></div>
+  </div>
+  <template id="ac-row">
+    <div class="calc-row">
+      <label><span class="sr-only">평가 항목</span><input class="f-name" type="text" placeholder="항목 이름" /></label>
+      <label><span class="row-label">내 점수</span><input class="f-score" type="number" inputmode="decimal" min="0" step="any" placeholder="점수" /></label>
+      <label><span class="row-label">만점</span><input class="f-max" type="number" inputmode="decimal" min="0" step="any" value="100" /></label>
+      <label><span class="row-label">비율(%)</span><input class="f-weight" type="number" inputmode="decimal" min="0" step="any" /></label>
+      <button type="button" class="calc-remove" aria-label="이 항목 삭제">삭제</button>
+    </div>
+  </template>
+
+  <h2>과목 종류별 성취도 기준</h2>
+  <div class="ach-tables">
+    {tables.map(t => (
+      <div>
+        <h3>{t.label}</h3>
+        <div class="table-wrap"><table class="calc-table">
+          <thead><tr><th>성취도</th><th>성취율</th></tr></thead>
+          <tbody>{t.rows.map(r => <tr><td>{r.grade}</td><td>{r.range}</td></tr>)}</tbody>
+        </table></div>
+      </div>
+    ))}
+  </div>
+  <p class="meta">공통과목 기준에서 과학탐구실험은 빠집니다. 선택과목 기준에서 체육·예술 과목은 빠집니다.</p>
+</Naesin>
+<script>
+  import { ACHIEVEMENT, achievementOf, roundHalfUp, type AchievementType } from '../../naesin/rules';
+  import { $, num, esc, disclaimer, message, fixed } from '../../naesin/ui';
+  const rows = $('ac-rows'), tpl = $<HTMLTemplateElement>('ac-row'), out = $('ac-out');
+  const DEFAULTS = [['중간고사', 35], ['기말고사', 35], ['수행평가', 30]] as const;
+  const addRow = (name = '', weight: number | '' = '') => {
+    const frag = tpl.content.cloneNode(true) as DocumentFragment;
+    (frag.querySelector('.f-name') as HTMLInputElement).value = name;
+    (frag.querySelector('.f-weight') as HTMLInputElement).value = String(weight);
+    rows.appendChild(frag);
+  };
+  DEFAULTS.forEach(([n, w]) => addRow(n, w));
+  $('ac-add').addEventListener('click', () => { addRow(); run(); });
+  rows.addEventListener('click', e => {
+    const btn = (e.target as HTMLElement).closest('.calc-remove');
+    if (!btn) return;
+    if (rows.querySelectorAll('.calc-row:not(.calc-row-head)').length <= 1) return;
+    btn.closest('.calc-row')!.remove();
+    run();
+  });
+  const run = () => {
+    const type = (document.querySelector('input[name="ac-type"]:checked') as HTMLInputElement).value as AchievementType;
+    const items = [...rows.querySelectorAll('.calc-row:not(.calc-row-head)')].map((r, i) => {
+      const q = (c: string) => r.querySelector(c) as HTMLInputElement;
+      return { name: q('.f-name').value.trim() || `${i + 1}번 항목`, score: num(q('.f-score')), max: num(q('.f-max')), weight: num(q('.f-weight')) };
+    });
+    if (items.some(it => Number.isNaN(it.score))) { out.innerHTML = message('모든 항목의 점수를 넣으면 바로 계산합니다.'); return; }
+    for (const it of items) {
+      if (Number.isNaN(it.max) || it.max <= 0) { out.innerHTML = message(`${it.name}의 만점을 0보다 큰 수로 넣어 주세요.`); return; }
+      if (it.score < 0 || it.score > it.max) { out.innerHTML = message(`${it.name}의 점수는 0 이상, 만점(${it.max}) 이하로 넣어 주세요.`); return; }
+      if (Number.isNaN(it.weight) || it.weight < 0) { out.innerHTML = message(`${it.name}의 반영비율을 0 이상으로 넣어 주세요.`); return; }
+    }
+    const totalW = items.reduce((s, it) => s + it.weight, 0);
+    if (totalW <= 0) { out.innerHTML = message('반영비율의 합이 0보다 커야 합니다.'); return; }
+    const raw = items.reduce((s, it) => s + (it.score / it.max) * it.weight, 0) / totalW * 100;
+    const rate = roundHalfUp(raw, 1);
+    const a = achievementOf(type, rate);
+    const wNote = Math.abs(totalW - 100) > 1e-9
+      ? `<p class="calc-alert">반영비율의 합이 ${roundHalfUp(totalW, 2)}%입니다. 합이 100%가 되도록 비율을 맞추어 계산했습니다.</p>` : '';
+    const parts = items.map(it => `<tr><td>${esc(it.name)}</td><td>${it.score} / ${it.max}</td><td>${it.weight}%</td><td>${fixed(roundHalfUp((it.score / it.max) * it.weight * 100 / totalW, 2), 2)}</td></tr>`).join('');
+    out.innerHTML = `
+      ${wNote}
+      <div class="result-main">
+        <div><span class="result-label">성취율</span><strong class="result-value">${fixed(rate, 1)}%</strong></div>
+        <div><span class="result-label">성취도 (${ACHIEVEMENT[type].label})</span><strong class="result-value">${a.grade ?? '—'}</strong></div>
+      </div>
+      ${a.message ? `<p class="calc-alert">${a.message}</p>` : ''}
+      <div class="table-wrap"><table class="calc-table"><thead><tr><th>항목</th><th>점수</th><th>반영비율</th><th>반영 점수</th></tr></thead><tbody>${parts}</tbody></table></div>
+      <p class="meta">성취율은 소수 둘째 자리에서 반올림한 값으로 성취도를 정했습니다.</p>
+      ${disclaimer()}`;
+  };
+  $('ac').addEventListener('input', run);
+  $('ac').addEventListener('change', run);
+  run();
+</script>

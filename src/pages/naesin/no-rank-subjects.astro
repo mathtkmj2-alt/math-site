@@ -1,0 +1,32 @@
+---
+import Naesin from '../../layouts/Naesin.astro';
+import { u } from '../../url';
+import { naesinPath } from '../../naesin/pages';
+import { NO_RANK_SUBJECTS, SMALL_CLASS_MAX, achievementTable, ACHIEVEMENT } from '../../naesin/rules';
+const lab = achievementTable('scienceLab'), pe = achievementTable('peArts');
+---
+<Naesin slug="no-rank-subjects" kind="guide" title="석차등급이 나오지 않는 고등학교 과목"
+  description="고교 내신 5등급제에서 석차등급 없이 성취도나 이수 여부만 적는 과목을 정리합니다. 사회·과학 융합선택, 과학탐구실험, 체육·예술, 교양, 수강자가 적은 과목."
+  lead="모든 과목에 1~5등급이 나오지는 않습니다. 다음 과목은 석차등급 없이 성취도나 이수 여부만 적습니다.">
+  <h2>과목별 정리</h2>
+  <div class="table-wrap"><table class="calc-table">
+    <thead><tr><th>과목</th><th>성적표에 적는 것</th></tr></thead>
+    <tbody>{NO_RANK_SUBJECTS.map(s => <tr><td>{s.name}</td><td>{s.record}</td></tr>)}</tbody>
+  </table></div>
+  <p>이 과목들은 석차등급이 없으므로 <a href={u(naesinPath('average'))}>학기 평균 등급</a>을 계산할 때 넣지 않습니다.</p>
+
+  <h2>{ACHIEVEMENT.scienceLab.label}과 {ACHIEVEMENT.peArts.label}의 성취도</h2>
+  <p>이 과목들은 A~E가 아니라 세 단계 성취도를 씁니다.</p>
+  <div class="ach-tables">
+    <div><h3>{ACHIEVEMENT.scienceLab.label}</h3>
+      <div class="table-wrap"><table class="calc-table"><thead><tr><th>성취도</th><th>성취율</th></tr></thead>
+        <tbody>{lab.map(r => <tr><td>{r.grade}</td><td>{r.range}</td></tr>)}</tbody></table></div></div>
+    <div><h3>{ACHIEVEMENT.peArts.label}</h3>
+      <div class="table-wrap"><table class="calc-table"><thead><tr><th>성취도</th><th>성취율</th></tr></thead>
+        <tbody>{pe.map(r => <tr><td>{r.grade}</td><td>{r.range}</td></tr>)}</tbody></table></div></div>
+  </div>
+
+  <h2>수강자가 {SMALL_CLASS_MAX}명 이하인 과목</h2>
+  <p>석차등급이 나오는 과목이라도 수강자가 {SMALL_CLASS_MAX}명 이하이면, 학교에 따라 등급 대신 '·'으로 적을 수 있습니다. 인원이 적으면 한 명의 차이로 등급이 크게 바뀌기 때문입니다. 자세한 내용은 <a href={u(naesinPath('class-size'))}>수강자 수가 등급을 바꾸는 이유</a>를 보세요.</p>
+  <p>어떤 과목이 어디에 해당하는지는 학교의 교육과정 편성표와 학업성적관리규정에서 확인할 수 있습니다.</p>
+</Naesin>

@@ -3,13 +3,16 @@ import { u } from '../url';
 import GradeMenu from '../components/GradeMenu.astro';
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
-interface Props { title: string; description?: string }
-const { title, description = '초등·중등·고등 수학 개념과 공식, 그리고 유도 과정을 한곳에 정리했습니다.' } = Astro.props;
+// site: 'note'는 수학 개념 노트(기본), 'naesin'은 같은 운영자의 별도 서비스인 내신 계산(머리글·바닥글·색이 다름)
+interface Props { title: string; description?: string; site?: 'note' | 'naesin' }
+const { title, description = '초등·중등·고등 수학 개념과 공식, 그리고 유도 과정을 한곳에 정리했습니다.', site = 'note' } = Astro.props;
+const naesin = site === 'naesin';
 // 배포 환경변수가 없어도 게시자 ID는 고정값으로 넣습니다(검색엔진 확인 메타태그와 같은 방식).
 const client = import.meta.env.PUBLIC_ADSENSE_CLIENT || 'ca-pub-8664760068391972';
 const googleVerify = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || 'O8VQ673AoXmEUj62V9SoiXNSgXr_GW_yUG-3PstelOg';
 const naverVerify = import.meta.env.PUBLIC_NAVER_SITE_VERIFICATION || '8e968f78b974fd7d7f51bfd55376a5732885113e';
-const fullTitle = title === '수학 개념 노트' ? title : `${title} | 수학 개념 노트`;
+const brand = naesin ? '내신 계산' : '수학 개념 노트';
+const fullTitle = title === brand ? title : `${title} | ${brand}`;
 ---
 <!doctype html>
 <html lang="ko">
@@ -19,7 +22,7 @@ const fullTitle = title === '수학 개념 노트' ? title : `${title} | 수학 
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="manifest" href={u('/manifest.webmanifest')} />
-  <meta name="theme-color" content="#2f5bd3" />
+  <meta name="theme-color" content={naesin ? '#0f766e' : '#2f5bd3'} />
   <link rel="apple-touch-icon" href={u('/icons/icon-180.png')} />
   <link rel="icon" type="image/png" sizes="32x32" href={u('/icons/favicon-32.png')} />
   <link rel="icon" type="image/png" sizes="192x192" href={u('/icons/icon-192.png')} />
@@ -42,18 +45,31 @@ const fullTitle = title === '수학 개념 노트' ? title : `${title} | 수학 
     gtag('config', 'G-J5TLRZNXFJ');
   </script>
 </head>
-<body>
+<body class={naesin ? 'naesin' : undefined}>
+  {naesin ? (
+  <header class="site-header naesin-header">
+    <a href={u("/naesin/")} class="logo naesin-logo"><span class="naesin-mark" aria-hidden="true">5</span>내신 계산</a>
+    <nav>
+      <a href={u("/naesin/#calculators")}>계산기</a>
+      <a href={u("/naesin/#guides")}>설명</a>
+      <a href={u("/")} class="other-site">수학 개념 노트</a>
+    </nav>
+  </header>
+  ) : (
   <header class="site-header">
     <a href={u("/")} class="logo">수학 개념 노트</a>
     <nav>
       <a href={u("/level/elementary")}>초등</a>
       <a href={u("/level/middle")}>중등</a>
       <a href={u("/level/high")}>고등</a>
+      <a href={u("/naesin/")} class="naesin-pill">내신 계산</a>
     </nav>
     <GradeMenu />
   </header>
+  )}
   <main><slot /></main>
   <footer class="site-footer">
+    {naesin && <p class="naesin-foot">내신 계산은 <a href={u("/")}>수학 개념 노트</a>를 만드는 MJ Works가 함께 운영합니다.</p>}
     <a href={u("/about")}>소개</a> · <a href={u("/terms")}>이용약관</a> · <a href={u("/privacy")}>개인정보처리방침</a>
     <p>© {new Date().getFullYear()} MJ Works</p>
   </footer>

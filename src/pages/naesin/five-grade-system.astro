@@ -1,0 +1,41 @@
+---
+import Naesin from '../../layouts/Naesin.astro';
+import { u } from '../../url';
+import { naesinPath } from '../../naesin/pages';
+import { START_YEAR, ALL_GRADES_YEAR, FIVE_GRADE_CUM, NINE_GRADE_CUM, ACHIEVEMENT, achievementTable } from '../../naesin/rules';
+const five = FIVE_GRADE_CUM.map((p, i) => ({ grade: i + 1, cum: p, size: p - (i ? FIVE_GRADE_CUM[i - 1] : 0) }));
+const common = achievementTable('common');
+---
+<Naesin slug="five-grade-system" kind="guide" title="고교 내신 5등급제, 무엇이 바뀌었나"
+  description={`${START_YEAR}학년도 고1부터 적용되는 고교 내신 5등급제를 정리합니다. 적용 시기, 등급별 비율, 성취도 A~E와 석차등급을 함께 적는 방식.`}
+  lead={`${START_YEAR}학년도 고등학교 1학년부터 2022 개정 교육과정이 적용되면서 내신 석차등급이 9등급에서 5등급으로 바뀌었습니다.`}>
+  <h2>언제부터 적용되나</h2>
+  <ul>
+    <li><strong>{START_YEAR}학년도 고1</strong>부터 5등급제를 적용합니다.</li>
+    <li>이 학생들이 학년이 올라가면서 차례로 넓어져, <strong>{ALL_GRADES_YEAR}학년도</strong>에는 고1~3 전 학년이 5등급제입니다.</li>
+    <li>{START_YEAR}학년도 이전에 고1이었던 학생은 졸업할 때까지 9등급제를 그대로 씁니다. 그래서 {START_YEAR}~{ALL_GRADES_YEAR - 1}학년도에는 한 학교 안에 두 등급제가 함께 있습니다.</li>
+  </ul>
+
+  <h2>등급별 비율</h2>
+  <p>등급은 수강자 안에서의 석차로 정합니다. 위에서부터 누적한 비율은 다음과 같습니다.</p>
+  <div class="table-wrap"><table class="calc-table">
+    <thead><tr><th>등급</th><th>누적비율</th><th>그 등급의 비율</th></tr></thead>
+    <tbody>{five.map(r => <tr><td>{r.grade}등급</td><td>{r.cum}%</td><td>{r.size}%</td></tr>)}</tbody>
+  </table></div>
+  <p>9등급제의 누적비율은 {NINE_GRADE_CUM.join(', ')}%였습니다. 9등급제의 1등급은 상위 {NINE_GRADE_CUM[0]}%였지만, 5등급제의 1등급은 상위 {FIVE_GRADE_CUM[0]}%까지입니다. 두 등급제를 견주어 보려면 <a href={u(naesinPath('convert'))}>9등급 ↔ 5등급 참고 환산</a>을 쓰세요.</p>
+
+  <h2>성취도와 석차등급을 함께 적는다</h2>
+  <p>성적표에는 과목마다 <strong>성취도</strong>와 <strong>석차등급</strong>을 함께 적습니다.</p>
+  <ul>
+    <li><strong>성취도</strong>: 다른 학생과 견주지 않고, 내가 얻은 성취율(평가 점수를 반영비율대로 합한 백분율)로 정합니다. 공통과목과 선택과목은 A~E 다섯 단계입니다.</li>
+    <li><strong>석차등급</strong>: 같은 과목을 들은 학생 안에서의 석차로 정하는 1~5등급입니다.</li>
+  </ul>
+  <p>그래서 같은 A라도 석차등급은 다를 수 있습니다. 시험이 쉬워 A가 많이 나오면 A를 받고도 2등급 이하가 될 수 있습니다.</p>
+  <h3>{ACHIEVEMENT.common.label}의 성취도 기준</h3>
+  <div class="table-wrap"><table class="calc-table">
+    <thead><tr><th>성취도</th><th>성취율</th></tr></thead>
+    <tbody>{common.map(r => <tr><td>{r.grade}</td><td>{r.range}</td></tr>)}</tbody>
+  </table></div>
+  <p>선택과목, 과학탐구실험, 체육·예술은 기준이 다릅니다. 과목 종류별 기준과 계산은 <a href={u(naesinPath('achievement'))}>성취도 계산</a>에 있습니다.</p>
+  <p>과목에 따라 석차등급 없이 성취도나 이수 여부만 적기도 합니다. <a href={u(naesinPath('no-rank-subjects'))}>석차등급이 나오지 않는 과목</a>을 참고하세요.</p>
+</Naesin>

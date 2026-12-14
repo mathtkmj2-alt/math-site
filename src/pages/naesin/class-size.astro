@@ -1,0 +1,35 @@
+---
+import Naesin from '../../layouts/Naesin.astro';
+import { u } from '../../url';
+import { naesinPath } from '../../naesin/pages';
+import { FIVE_GRADE_CUM, cumCounts, SMALL_CLASS_MAX } from '../../naesin/rules';
+const sizes = [4, 5, 6, 10, 13, 15, 20, 25, 30];
+const rows = sizes.map(n => ({ n, counts: cumCounts(n) }));
+const p1 = FIVE_GRADE_CUM[0];
+const at = (n: number) => (n * p1) / 100;
+---
+<Naesin slug="class-size" kind="guide" title="수강자 수가 내신 등급을 바꾸는 이유"
+  description="고교 내신 5등급제에서 등급별 누적인원은 수강자 수 × 누적비율을 반올림해 정합니다. 수강자 5명이면 1등급이 1명, 4명이면 0명인 이유를 예시로 설명합니다."
+  lead="같은 석차라도 그 과목을 들은 학생 수에 따라 등급이 달라집니다. 등급별 인원을 반올림으로 정하기 때문입니다.">
+  <h2>누적인원은 반올림으로 정한다</h2>
+  <p>각 등급까지 들어갈 수 있는 인원(누적인원)은 다음과 같이 구합니다.</p>
+  <p class="rule-box">누적인원 = 수강자 수 × 누적비율 → 소수 첫째 자리에서 반올림(0.5는 올림)</p>
+  <p>석차가 어느 등급의 누적인원 이하이면, 그중 가장 높은 등급을 받습니다. 누적비율은 1등급부터 {FIVE_GRADE_CUM.map(p => `${p}%`).join(', ')}입니다.</p>
+
+  <h2>5명이면 1등급 1명, 4명이면 0명</h2>
+  <ul>
+    <li>수강자 5명: 5 × {p1}% = {at(5)} → 반올림하면 <strong>1명</strong>. 1등이 1등급입니다.</li>
+    <li>수강자 4명: 4 × {p1}% = {at(4)} → 반올림하면 <strong>0명</strong>. 1등을 해도 1등급이 나오지 않습니다.</li>
+  </ul>
+  <p>인원이 적은 과목일수록 한 명의 차이가 등급 칸을 크게 흔듭니다. 수강자가 {SMALL_CLASS_MAX}명 이하인 과목은 학교에 따라 등급 대신 '·'으로 적을 수도 있습니다.</p>
+
+  <h2>수강자 수별 누적인원</h2>
+  <div class="table-wrap"><table class="calc-table">
+    <thead><tr><th>수강자</th>{FIVE_GRADE_CUM.map((_, i) => <th>{i + 1}등급까지</th>)}</tr></thead>
+    <tbody>{rows.map(r => <tr><td>{r.n}명</td>{r.counts.map(c => <td>{c}명</td>)}</tr>)}</tbody>
+  </table></div>
+  <p>예를 들어 수강자 13명이면 2등급까지 {cumCounts(13)[1]}명이므로, 4등은 2등급이고 5등부터 3등급입니다. 다른 인원은 <a href={u(naesinPath('cutoff'))}>등급 커트라인표</a>에서 바로 확인할 수 있습니다.</p>
+
+  <h2>같은 비율이라도 칸이 비거나 몰릴 수 있다</h2>
+  <p>반올림 때문에 두 등급의 누적인원이 같아지면 그 사이 등급은 아무도 받지 못합니다. 예를 들어 수강자 4명이면 4등급까지 4명, 5등급까지도 4명이어서 5등급이 나오지 않습니다. 동점자가 등급 경계에 걸리면 또 다른 규칙이 적용되는데, 이는 <a href={u(naesinPath('ties'))}>동점자와 중간석차</a>에서 설명합니다.</p>
+</Naesin>
