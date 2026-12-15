@@ -218,3 +218,6 @@ body.naesin { --accent: #0f766e; --naesin-soft: #e6f4f1; }
 .cv-seg:last-of-type { border-right: 0; }
 .cv-seg.on { background: var(--naesin-soft, var(--box)); color: var(--fg); font-weight: 700; }
 .cv-window { position: absolute; top: 0; bottom: 0; border: 2px solid var(--accent); border-radius: 4px; pointer-events: none; }
+/* 첫 화면의 내신 계산 칸: 학교급 칸과 같은 모양, 내신 계산 색(청록) */
+.level-card.naesin-card { border-left-color: #0f766e !important; }
+@media (prefers-color-scheme: dark) { .level-card.naesin-card { border-left-color: #4fd1c5 !important; } }

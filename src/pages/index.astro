@@ -8,7 +8,7 @@ const levels = Object.keys(LEVELS) as Level[];
 ---
 <Base title="수학 개념 노트">
   <h1>초·중·고 수학 개념·공식 정리</h1>
-  <p>수학 개념과 공식을 학년·학기별로 찾기 쉽게 정리했습니다. 회원가입 없이 바로 볼 수 있습니다.</p>
+  <p>수학 개념 노트는 초등 4학년부터 고등학교까지 교과서에 나오는 수학 개념과 공식을 학년·학기별로 정리한 무료 사이트입니다. 공식만 적어 두지 않고 그 공식이 왜 성립하는지 유도 과정을 함께 보여 줍니다. 고등학생을 위한 내신 5등급제 계산기도 함께 운영하며, 회원가입은 필요 없습니다.</p>
   <InstallButton />
   <ul class="card-list">
     {levels.map(key => (
@@ -17,6 +17,10 @@ const levels = Object.keys(LEVELS) as Level[];
         <div class="sub">{LEVELS[key].desc}</div>
       </a></li>
     ))}
+    <li><a class="level-card naesin-card" href={u('/naesin/')}>
+      <strong>고교 내신 5등급제 계산기</strong>
+      <div class="sub">석차등급, 등급 커트라인, 성취도, 평균 등급을 바로 계산합니다.</div>
+    </a></li>
   </ul>
 
   <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_LIST} />
