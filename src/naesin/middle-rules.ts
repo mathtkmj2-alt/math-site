@@ -24,6 +24,8 @@ export interface MiddleInput {
   att: Record<number, YearAttendance>;
   svc: Record<number, number>;   // 학년별 봉사 시간 (경기는 1학년 칸에 3년 합계)
   extra: Record<string, number>; // 지역별 추가 항목
+  pct?: Record<string, number | null>;   // 학기별 석차백분율(%) — 충북. 빈칸은 null
+  rank?: { rank: number; total: number }; // 전 학년 교과 석차와 3학년 재적 수 — 전남·경북
 }
 export interface Part { label: string; score: number; max: number; note?: string }
 export interface Result { parts: Part[]; total: number; max: number; warnings: string[] }
@@ -36,6 +38,8 @@ export interface Region {
   total: number;          // 만점
   source: { title: string; url: string; publisher: string };
   scope: string;          // 어떤 학교 입학전형에 쓰이는지
+  /** 교과 입력 방식: counts = 성취도별 과목 수(기본), semPct = 학기별 석차백분율, rank = 전 학년 석차와 3학년 학생 수 */
+  grades?: 'counts' | 'semPct' | 'rank';
   semesters: Semester[];  // 입력받는 학기
   optionalSemesters: boolean; // 학기별로 '성적 없음'을 고를 수 있는지
   usesRaw: boolean;       // 일반교과 원점수를 쓰는지
@@ -402,7 +406,148 @@ export const jeonbuk: Region = {
   },
 };
 
-export const REGIONS: Region[] = [gyeonggi, gangwon, chungnam, jeonbuk, gyeongnam, jeju];
+// ── 충청북도 ─────────────────────────────────────────────────
+// 원문: 2027학년도 충청북도 고등학교 입학전형 기본계획, 고입 내신성적 산출 지침
+// 교과는 학기마다 같은 학교 안 석차백분율로 매깁니다. 학교에서 받은 석차백분율을 넣어야 합니다.
+const CB_SVC = (y: number, h: number) => { // 학년별 봉사 가산점 (1학년 권장 5시간, 2·3학년 10시간, 1시간당 0.2점)
+  const full = y === 1 ? 5 : 10;
+  const hh = Math.floor(Math.max(0, h));
+  return hh >= full ? 1 : Math.max(0, hh - (full - 5)) * 0.2;
+};
+export const chungbuk: Region = {
+  slug: 'chungbuk', name: '충청북도', total: 300,
+  source: { title: '2027학년도 충청북도 고등학교 입학전형 기본계획 (중학교 내신성적 산출 지침)', url: 'https://www.hischool.go.kr/entrance/sido/view.do?nttId=21275', publisher: '충청북도교육청 (고입정보포털 게시)' },
+  scope: '충북 고등학교 입학전형 내신성적에 적용됩니다. 평준화 지역(청주·충주 등)과 비평준화 지역 일반고 모두 이 점수를 씁니다.',
+  grades: 'semPct',
+  semesters: pick('1-1', '2-1', '2-2', '3-1', '3-2'), optionalSemesters: false, usesRaw: false,
+  service: 'perYear', extrasTitle: '행동특성 · 창의적 체험활동',
+  extras: [
+    ...YEARS.map(y => ({ id: `bh${y}`, label: `${y}학년 행동특성 가산점`, min: 0, max: 1, step: 1, value: 0, hint: '효행상·봉사상·모범학생상·선행상 등 학교장 수상이 있으면 1점 (학년별 1회)' })),
+    ...YEARS.map(y => ({ id: `cr${y}`, label: `${y}학년 창의적 체험활동 가산점`, min: 0, max: 1, step: 0.05, value: 0, hint: '학급 실장·부실장, 학생회 서기·부장급 이상 0.6점 / 창체 관련 학교장 수상 1점. 학년별 최대 1점' })),
+  ],
+  summary: [
+    { label: '교과 (기본 150점 + 1학년 10·2학년 30·3학년 50점)', value: '240점' },
+    { label: '출석 (3년 합산)', value: '24점' },
+    { label: '행동특성 (기본 9점 + 학년별 가산 1점)', value: '12점' },
+    { label: '창의적 체험활동 (기본 9점 + 학년별 가산 1점)', value: '12점' },
+    { label: '봉사활동 (기본 9점 + 학년별 가산 1점)', value: '12점' },
+  ],
+  notes: [
+    '교과 성적 = 240 − {18 × M1 + 27 × (M21 + M22) + 45 × (M31 + M32)} ÷ 180. M은 학기별 석차백분율(%)이고, 1학년은 1학기만 씁니다.',
+    '학기별 석차백분율은 학기별 평균 성적(성취도 평균 + 원점수 평균 × 0.05)으로 매긴 학교 안 석차 ÷ 학생 수 × 100입니다. 학교에서 확인해 넣으세요.',
+    '한 학년에 한 학기 성적만 있으면 그 성적을 두 학기에 똑같이 씁니다.',
+    '출석은 3년 미인정 결석 일수로 매기며, 미인정 지각·조퇴·결과 3회를 결석 1일로 봅니다(0일 24점, 2일마다 1점씩 줄어 15일 이상 16점).',
+    '봉사활동은 학년마다 기본 3점에 가산점을 더합니다. 1학년은 5시간, 2·3학년은 10시간이 만점이고 모자라는 1시간마다 0.2점씩 줄어듭니다.',
+  ],
+  compute(input) {
+    const parts: Part[] = [], warnings: string[] = [];
+    const m = input.pct ?? {};
+    const g = (k: string) => m[k] ?? null;
+    const yearPair = (a: string, b: string, y: number): [number, number] | null => {
+      const x = g(a), z = g(b);
+      if (x === null && z === null) return null;
+      if (x === null || z === null) warnings.push(`${y}학년은 한 학기 성적만 있어 지침에 따라 그 성적을 두 학기에 똑같이 썼습니다.`);
+      return [x ?? z!, z ?? x!];
+    };
+    const m2 = yearPair('2-1', '2-2', 2), m3 = yearPair('3-1', '3-2', 3);
+    let m1 = g('1-1');
+    if (!m2 || !m3) { warnings.push('2학년과 3학년 석차백분율을 학년마다 한 학기 이상 넣어 주세요.'); return { parts, total: NaN, max: 300, warnings }; }
+    if (m1 === null) { m1 = round((m2[0] + m2[1]) / 2, 3); warnings.push('1학년 성적이 없어 2학년 석차백분율 평균으로 대신 계산했습니다. 실제로는 학교가 2·3학년 성적으로 산출하므로 조금 다를 수 있습니다.'); }
+    const r3 = (x: number) => round(x, 3);
+    const subj = 240 - (18 * r3(m1) + 27 * (r3(m2[0]) + r3(m2[1])) + 45 * (r3(m3[0]) + r3(m3[1]))) / 180;
+    parts.push({ label: '교과', score: round(subj, 3), max: 240 });
+    const d = totalAbsent(input);
+    parts.push({ label: `출석 (3년 결석 ${d}일로 계산)`, score: Math.max(16, 24 - Math.ceil(d / 2)), max: 24 });
+    parts.push({ label: '행동특성', score: 9 + sum(YEARS.map(y => Math.min(1, input.extra[`bh${y}`] ?? 0))), max: 12 });
+    parts.push({ label: '창의적 체험활동', score: round(9 + sum(YEARS.map(y => Math.min(1, input.extra[`cr${y}`] ?? 0))), 3), max: 12 });
+    parts.push({ label: '봉사활동', score: round(9 + sum(YEARS.map(y => CB_SVC(y, input.svc[y] ?? 0))), 3), max: 12 });
+    return { parts, total: round(sum(parts.map(p => p.score)), 3), max: 300, warnings };
+  },
+};
+
+// ── 전라남도 ─────────────────────────────────────────────────
+// 원문: 2027학년도 전라남도 고등학교 입학전형 기본계획 中 2027학년도 중학교 내신 성적 산출 지침
+export const jeonnam: Region = {
+  slug: 'jeonnam', name: '전라남도', total: 300,
+  source: { title: '2027학년도 전라남도 고등학교 입학전형 기본계획 (2027학년도 중학교 내신 성적 산출 지침)', url: 'https://www.hischool.go.kr/entrance/sido/view.do?nttId=21278', publisher: '전라남도교육청 (2026. 3., 고입정보포털 게시)' },
+  scope: '전라남도교육청 관할 고등학교 입학전형에 적용됩니다. 광주광역시는 별도 교육청 지침을 따르므로 해당하지 않습니다.',
+  grades: 'rank',
+  semesters: [], optionalSemesters: false, usesRaw: false,
+  service: 'none', extrasTitle: '창의적 체험활동 · 행동 특성',
+  extras: [
+    ...YEARS.map(y => ({ id: `cr${y}`, label: `${y}학년 창의적 체험활동 가감점`, min: -1, max: 1, step: 0.1, value: 0, hint: '기본 11점에서 ±1점 범위. 정·부반장, 학생회 간부, 교내상, 활동 우수자는 가산 / 활동 소극·미인정 이탈은 감점 (학업성적관리위원회 결정)' })),
+    ...YEARS.map(y => ({ id: `bh${y}`, label: `${y}학년 행동 특성 가감점`, min: -1, max: 1, step: 0.1, value: 0, hint: '기본 5점에서 ±1점 범위. 효행상·선행상·봉사상은 가산 / 선도규정 징계는 감점' })),
+  ],
+  summary: [
+    { label: '교과 (기본 84점 + 석차 반영 126점)', value: '210점' },
+    { label: '출석 (기본 20점, 3년 결석 일수에 따라 감점)', value: '36점' },
+    { label: '창의적 체험활동 (학년당 기본 11점 ±1점, 봉사 포함)', value: '36점' },
+    { label: '행동 특성 (학년당 기본 5점 ±1점)', value: '18점' },
+  ],
+  notes: [
+    '교과 성적 = 210 − 126 × (개인별 평균 평점의 석차 − 1) ÷ 고입전형 성적 산출 대상자 수. 소수 둘째 자리까지 구합니다.',
+    '평균 평점은 전 학년 모든 과목(체육·예술 포함)의 성취도 평점(A 5점 … E 1점, 체육·예술 A 5·B 4·C 3점) 평균입니다. 석차는 같은 중학교 3학년 안에서 매기며 학교에서 확인해야 합니다.',
+    '대상자 수는 성적 산출일 기준 그 중학교 3학년 재적생 수입니다.',
+    '출석은 3년 미인정 결석 일수로 매기며, 미인정 지각·조퇴·결과 3회를 결석 1일로 봅니다(0일 36점, 2일마다 1점씩 줄어 31일 이상 20점).',
+    '봉사활동은 따로 점수를 매기지 않고 창의적 체험활동 안에 들어갑니다.',
+  ],
+  compute(input) {
+    const parts: Part[] = [], warnings: string[] = [];
+    const rk = input.rank;
+    if (!rk || !(rk.total >= 1) || !(rk.rank >= 1) || rk.rank > rk.total) { warnings.push('석차와 3학년 학생 수를 넣어 주세요. 석차는 학생 수보다 클 수 없습니다.'); return { parts, total: NaN, max: 300, warnings }; }
+    parts.push({ label: `교과 (${rk.total}명 중 ${rk.rank}등)`, score: round(210 - 126 * (rk.rank - 1) / rk.total, 2), max: 210 });
+    const d = totalAbsent(input);
+    parts.push({ label: `출석 (3년 결석 ${d}일로 계산)`, score: Math.max(20, 36 - Math.ceil(d / 2)), max: 36 });
+    parts.push({ label: '창의적 체험활동', score: round(33 + sum(YEARS.map(y => input.extra[`cr${y}`] ?? 0)), 3), max: 36 });
+    parts.push({ label: '행동 특성', score: round(15 + sum(YEARS.map(y => input.extra[`bh${y}`] ?? 0)), 3), max: 18 });
+    return { parts, total: round(sum(parts.map(p => p.score)), 3), max: 300, warnings };
+  },
+};
+
+// ── 경상북도 ─────────────────────────────────────────────────
+// 원문: 2027학년도 경상북도 고등학교 입학전형 기본계획(변경본) [부록 1] 2027학년도 고입전형 중학교 내신 성적 산출지침
+const GB_SVC = (h: number) => (h >= 10 ? 6 : h >= 6 ? 5 : 4);
+export const gyeongbuk: Region = {
+  slug: 'gyeongbuk', name: '경상북도', total: 300,
+  source: { title: '2027학년도 경상북도 고등학교 입학전형 기본계획(변경본) [부록 1] 고입전형 중학교 내신 성적 산출지침', url: 'https://www.hischool.go.kr/entrance/sido/view.do?nttId=21279', publisher: '경상북도교육청 (고입정보포털 게시)' },
+  scope: '경북 고등학교 입학전형 내신성적에 적용됩니다. 평준화 지역(포항시)과 비평준화 지역 일반고 모두 이 점수를 씁니다.',
+  grades: 'rank',
+  semesters: [], optionalSemesters: false, usesRaw: false,
+  service: 'perYear', extrasTitle: '행동특성 · 창의적 체험활동',
+  extras: [
+    ...YEARS.map(y => ({ id: `bh${y}`, label: `${y}학년 행동특성 가산점`, min: 0, max: 1, step: 1, value: 0, hint: '선행상·효행상·모범학생상 등 교내상이 있으면 1점' })),
+    ...YEARS.map(y => ({ id: `cr${y}`, label: `${y}학년 창의적 체험활동 가산점`, min: 0, max: 1, step: 0.5, value: 0, hint: '학급 실장·부실장, 학생회 서기·부장급 이상 1년 1점(한 학기 0.5점) / 창체 관련 교내상 1점. 학년별 최대 1점' })),
+  ],
+  summary: [
+    { label: '교과 (기본 96점 + 석차 반영 144점)', value: '240점' },
+    { label: '출석 (3년 합산)', value: '18점' },
+    { label: '봉사활동 (학년당 6점)', value: '18점' },
+    { label: '행동특성 (학년당 기본 3점 + 가산 1점)', value: '12점' },
+    { label: '창의적 체험활동 (봉사 제외, 학년당 기본 3점 + 가산 1점)', value: '12점' },
+  ],
+  notes: [
+    '교과 성적 = 96 + 144 × (1 − 개인별 석차 ÷ 3학년 재적자 수). 재적자가 10명 이하면 10명으로 계산하고, 소수 셋째 자리까지 구합니다.',
+    '석차는 학기별 성취도 평균 평점(A 5점 … E 1점, 체육·예술 A 5·B 4·C 3점)을 모든 학기에 걸쳐 더한 총합으로 같은 중학교 3학년 안에서 매깁니다. 학교에서 확인해야 합니다.',
+    '출석은 3년 미인정 결석 일수로 매기며, 미인정 지각·조퇴·결과 3회를 결석 1일로 봅니다(0일 18점, 2일마다 1점씩 줄어 17일 이상 9점).',
+    '봉사활동은 학년마다 10시간 이상 6점, 6~9시간 5점, 5시간 이하 4점입니다.',
+  ],
+  compute(input) {
+    const parts: Part[] = [], warnings: string[] = [];
+    const rk = input.rank;
+    if (!rk || !(rk.total >= 1) || !(rk.rank >= 1) || rk.rank > rk.total) { warnings.push('석차와 3학년 학생 수를 넣어 주세요. 석차는 학생 수보다 클 수 없습니다.'); return { parts, total: NaN, max: 300, warnings }; }
+    const n = Math.max(10, rk.total);
+    if (rk.total <= 10) warnings.push('3학년 재적자가 10명 이하라 지침에 따라 10명으로 계산했습니다.');
+    parts.push({ label: `교과 (${rk.total}명 중 ${rk.rank}등)`, score: round(96 + 144 * (1 - rk.rank / n), 3), max: 240 });
+    const d = totalAbsent(input);
+    parts.push({ label: `출석 (3년 결석 ${d}일로 계산)`, score: Math.max(9, 18 - Math.ceil(d / 2)), max: 18 });
+    for (const y of YEARS) { const h = Math.floor(Math.max(0, input.svc[y] ?? 0)); parts.push({ label: `${y}학년 봉사활동 (${h}시간)`, score: GB_SVC(h), max: 6 }); }
+    parts.push({ label: '행동특성', score: 9 + sum(YEARS.map(y => Math.min(1, input.extra[`bh${y}`] ?? 0))), max: 12 });
+    parts.push({ label: '창의적 체험활동 (봉사 제외)', score: 9 + sum(YEARS.map(y => Math.min(1, input.extra[`cr${y}`] ?? 0))), max: 12 });
+    return { parts, total: round(sum(parts.map(p => p.score)), 3), max: 300, warnings };
+  },
+};
+
+export const REGIONS: Region[] = [gyeonggi, gangwon, chungbuk, chungnam, jeonbuk, jeonnam, gyeongbuk, gyeongnam, jeju];
 
 /** 지침 원문은 확인했지만, 교과 점수를 학교 안 석차로 매겨 성적표만으로는 계산할 수 없어 아직 만들지 않은 지역 */
-export const PENDING_REGIONS = ['충청북도', '전라남도', '경상북도'];
+export const PENDING_REGIONS: string[] = [];

@@ -35,7 +35,19 @@ const others = REGIONS.filter(x => x.slug !== r.slug);
     </tbody></table></div>
 
     <div class="calc mc" id="mc" data-region={r.slug}>
-      <h2 class="mc-h">1. 교과 성적</h2>
+      <h2 class="mc-h">1. 교과 성적{r.grades === 'rank' ? ' (석차)' : r.grades === 'semPct' ? ' (학기별 석차백분율)' : ''}</h2>
+      {r.grades === 'semPct' ? <>
+        <p class="hint">학기마다 학교에서 받은 <strong>석차백분율(%)</strong>을 넣으세요. 석차백분율 = 학기별 석차 ÷ 성적 산출 학생 수 × 100 이며, 숫자가 작을수록 상위입니다. 자유학기 등으로 성적이 없는 학기는 비워 두세요.</p>
+        <div class="calc-fields">
+          {r.semesters.map(s => <label>{s.label} 석차백분율(%)<input type="number" inputmode="decimal" min="0" max="100" step="any" data-pct={s.key} placeholder="예: 12.5" /></label>)}
+        </div>
+      </> : r.grades === 'rank' ? <>
+        <p class="hint">{r.slug === 'jeonnam' ? '전 학년 평균 평점' : '전 학기 성취도 평균 평점의 총합'}으로 매긴 <strong>같은 중학교 3학년 안의 교과 석차</strong>와 3학년 학생 수(재적 수)를 넣으세요. 석차는 학교에서 확인할 수 있습니다.</p>
+        <div class="calc-fields">
+          <label>교과 석차(등)<input type="number" inputmode="numeric" min="1" step="1" data-rank="rank" placeholder="예: 25" /></label>
+          <label>3학년 학생 수(명)<input type="number" inputmode="numeric" min="1" step="1" data-rank="total" placeholder="예: 200" /></label>
+        </div>
+      </> : <>
       <p class="hint">{r.semesters[0].key === '12' ? '1·2학년, 3학년으로 나눠 학기 구분 없이 성취도별 과목 수를 모두 더해 넣으세요. 같은 과목도 학기마다 따로 셉니다.' : '학기마다 성취도별 과목 수를 넣으세요.'} 성적표에서 A가 6과목, B가 2과목이면 A칸에 6, B칸에 2를 넣으면 됩니다.{r.usesRaw && ' 원점수 평균은 체육·음악·미술을 뺀 일반교과 원점수의 평균입니다.'}</p>
       {r.semesters.map(s => (
         <fieldset class="mc-sem" data-sem={s.key}>
@@ -55,6 +67,7 @@ const others = REGIONS.filter(x => x.slug !== r.slug);
           </div>
         </fieldset>
       ))}
+      </>}
 
       <h2 class="mc-h">2. 출결</h2>
       <p class="hint">학년마다 미인정(무단) 결석 일수와, 미인정 지각·조퇴·결과 횟수의 합을 넣으세요. 질병·기타 결석은 넣지 않습니다. 지각·조퇴·결과는 3회를 결석 1일로 계산합니다.</p>
@@ -79,7 +92,7 @@ const others = REGIONS.filter(x => x.slug !== r.slug);
         {r.extras.map(f => <label>{f.label}<input type="number" inputmode="decimal" min={f.min} max={f.max} step={f.step} value={f.value} data-extra={f.id} />{f.hint && <span class="hint">{f.hint}</span>}</label>)}
       </div>
 
-      <div class="calc-result" id="mc-out" aria-live="polite"><p class="calc-message">학기별 과목 수를 넣으면 바로 계산합니다.</p></div>
+      <div class="calc-result" id="mc-out" aria-live="polite"><p class="calc-message">{r.grades === 'rank' ? '석차와 학생 수를 넣으면 바로 계산합니다.' : r.grades === 'semPct' ? '학기별 석차백분율을 넣으면 바로 계산합니다.' : '학기별 과목 수를 넣으면 바로 계산합니다.'}</p></div>
     </div>
     <p class="calc-privacy">{PRIVACY_NOTE}</p>
 
@@ -97,7 +110,6 @@ const others = REGIONS.filter(x => x.slug !== r.slug);
       <ul class="card-list naesin-cards region-grid">
         {others.map(o => <li><a href={u(`/goip/${o.slug}/`)}><strong>{o.name}</strong></a></li>)}
       </ul>
-      <p class="meta"><a href={u('/goip/')}>고입 내신 계산 첫 화면</a>에서 아직 계산기가 없는 지역과 그 이유를 볼 수 있습니다.</p>
     </section>
   </article>
 </Base>
@@ -125,6 +137,22 @@ const others = REGIONS.filter(x => x.slug !== r.slug);
       input.sem[fs.dataset.sem!] = { on: on ? on.checked : true, gen: g, pe: p, rawAvg: raw || 0 };
     }
     if (bad) return '과목 수는 0 이상의 정수로 넣어 주세요.';
+    if (region.grades === 'semPct') {
+      input.pct = {};
+      for (const el of root.querySelectorAll<HTMLInputElement>('[data-pct]')) {
+        const t = el.value.trim();
+        if (t === '') { input.pct[el.dataset.pct!] = null; continue; }
+        const n = Number(t);
+        if (!Number.isFinite(n) || n <= 0 || n > 100) return '석차백분율은 0보다 크고 100 이하인 수로 넣어 주세요.';
+        input.pct[el.dataset.pct!] = n;
+      }
+    }
+    if (region.grades === 'rank') {
+      const rank = val(root.querySelector('[data-rank="rank"]')), total = val(root.querySelector('[data-rank="total"]'));
+      if ([rank, total].some(x => Number.isNaN(x) || x < 0 || !Number.isInteger(x))) return '석차와 학생 수는 자연수로 넣어 주세요.';
+      if (rank > 0 && total > 0 && rank > total) return '석차는 3학년 학생 수보다 클 수 없습니다.';
+      input.rank = { rank, total };
+    }
     for (const y of [1, 2, 3]) {
       const absent = val(root.querySelector(`[data-att="${y}"][data-f="absent"]`));
       const late = val(root.querySelector(`[data-att="${y}"][data-f="late"]`));
@@ -145,9 +173,16 @@ const others = REGIONS.filter(x => x.slug !== r.slug);
   const run = () => {
     const input = read();
     if (typeof input === 'string') { out.innerHTML = message(input); return; }
-    const anyCourse = Object.values(input.sem).some(s => s.on && s.gen.some(n => n > 0));
-    if (!anyCourse) { out.innerHTML = message('학기별 일반교과 과목 수를 넣으면 바로 계산합니다.'); return; }
+    if (region.grades === 'semPct') {
+      if (!Object.values(input.pct ?? {}).some(x => x !== null)) { out.innerHTML = message('학기별 석차백분율을 넣으면 바로 계산합니다.'); return; }
+    } else if (region.grades === 'rank') {
+      if (!input.rank || !input.rank.rank || !input.rank.total) { out.innerHTML = message('석차와 3학년 학생 수를 넣으면 바로 계산합니다.'); return; }
+    } else {
+      const anyCourse = Object.values(input.sem).some(s => s.on && s.gen.some(n => n > 0));
+      if (!anyCourse) { out.innerHTML = message('학기별 일반교과 과목 수를 넣으면 바로 계산합니다.'); return; }
+    }
     const res = region.compute(input);
+    if (Number.isNaN(res.total)) { out.innerHTML = message(res.warnings[0] ?? '입력값을 확인해 주세요.'); return; }
     const rows = res.parts.map(p => `<tr><td>${esc(p.label)}</td><td>${show(p.score)}</td><td>${show(p.max)}</td></tr>`).join('');
     out.innerHTML = `
       <div class="result-main"><span class="result-label">고입 내신 점수</span><strong class="result-value">${show(res.total)}점</strong><span class="result-label">/ ${res.max}점</span></div>

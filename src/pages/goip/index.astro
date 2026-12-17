@@ -5,9 +5,10 @@ import InstallButton from '../../components/InstallButton.astro';
 import { u } from '../../url';
 import { REGIONS, PENDING_REGIONS, ADMISSION_YEAR } from '../../naesin/middle-rules';
 import { PRIVACY_NOTE } from '../../naesin/rules';
+const SHORT: Record<string, string> = { gyeonggi: '경기', gangwon: '강원', chungbuk: '충북', chungnam: '충남', jeonbuk: '전북', jeonnam: '전남', gyeongbuk: '경북', gyeongnam: '경남', jeju: '제주' };
 ---
 <Base site="goip" title="중학생 고입 내신 계산기 (지역별)"
-  description={`${ADMISSION_YEAR} 고등학교 입학전형용 중학교 내신 점수를 시·도교육청 지침대로 계산합니다. 경기·강원·경남·제주 지역별 계산기.`}>
+  description={`${ADMISSION_YEAR} 고등학교 입학전형용 중학교 내신 점수를 시·도교육청 지침대로 계산합니다. ${REGIONS.map(r => SHORT[r.slug] ?? r.name).join('·')} 지역별 계산기.`}>
   <article class="naesin-page">
     <p class="eyebrow naesin-eyebrow">중학생·학부모를 위한</p>
     <h1>중학생 고입 내신 계산기</h1>
@@ -20,8 +21,10 @@ import { PRIVACY_NOTE } from '../../naesin/rules';
       {REGIONS.map(r => <li><a href={u(`/goip/${r.slug}/`)}><strong>{r.name}</strong></a></li>)}
     </ul>
 
-    <h2>아직 계산기가 없는 지역</h2>
+    {PENDING_REGIONS.length > 0 && <>
+      <h2>아직 계산기가 없는 지역</h2>
     <p>{PENDING_REGIONS.join(', ')}은(는) {ADMISSION_YEAR} 지침 원문을 확인했지만, 교과 점수를 같은 학교 학생들 사이의 석차로 매겨서 성적표만으로는 계산할 수 없습니다.</p>
+    </>}
 
     <h2 id="notes">알아 두면 좋은 점</h2>
     <ul>
