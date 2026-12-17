@@ -19,6 +19,7 @@ const cross = kind === 'calc' ? GUIDES : CALCULATORS;
     {kind === 'guide' && <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_TOP} />}
     <slot />
     {kind === 'calc' && <p class="calc-privacy">{PRIVACY_NOTE}</p>}
+    <a class="note-link-card" href={u('/level/high/')}><strong>고등 수학 개념 보기 →</strong><span class="sub">수학 개념 노트 · 공통수학1·2부터 미적분, 확률과 통계, 기하까지</span></a>
     <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_BOTTOM} />
     <section>
       <h2>{kind === 'calc' ? '다른 계산기' : '다른 설명'}</h2>

@@ -90,6 +90,7 @@ const others = REGIONS.filter(x => x.slug !== r.slug);
     <h2>지침에서 꼭 볼 점</h2>
     <ul>{r.notes.map(n => <li>{n}</li>)}</ul>
 
+    <a class="note-link-card" href={u('/level/middle/')}><strong>중학교 수학 개념 보기 →</strong><span class="sub">수학 개념 노트 · 중1~중3 개념과 공식, 유도 과정</span></a>
     <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_BOTTOM} />
 
     <section>

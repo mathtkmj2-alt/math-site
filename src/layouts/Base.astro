@@ -11,6 +11,14 @@ const naesin = site === 'naesin';
 const client = import.meta.env.PUBLIC_ADSENSE_CLIENT || 'ca-pub-8664760068391972';
 const googleVerify = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || 'O8VQ673AoXmEUj62V9SoiXNSgXr_GW_yUG-3PstelOg';
 const naverVerify = import.meta.env.PUBLIC_NAVER_SITE_VERIFICATION || '8e968f78b974fd7d7f51bfd55376a5732885113e';
+// 맨 위 서비스 바: 지금 있는 서비스를 주소로 판단 (/naesin/ 첫 화면은 두 내신을 함께 보여 주므로 둘 다 강조하지 않음)
+const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
+const service = !naesin ? 'note' : /^\/naesin\/middle(\/|$)/.test(path) ? 'middle' : /^\/naesin\/?$/.test(path) ? '' : 'high';
+const SERVICES = [
+  { id: 'note', href: '/', full: '수학 개념 노트', short: '개념 노트', dot: 'note' },
+  { id: 'middle', href: '/naesin/middle/', full: '중등 고입 내신', short: '중등 고입 내신', dot: 'naesin' },
+  { id: 'high', href: '/naesin/#calculators', full: '고등 내신 5등급제', short: '고등 5등급제', dot: 'naesin' },
+];
 const brand = naesin ? '내신 계산' : '수학 개념 노트';
 const fullTitle = title === brand ? title : `${title} | ${brand}`;
 ---
@@ -46,13 +54,24 @@ const fullTitle = title === brand ? title : `${title} | ${brand}`;
   </script>
 </head>
 <body class={naesin ? 'naesin' : undefined}>
+  <nav class="family-bar" aria-label="서비스">
+    <div class="family-inner">
+      {SERVICES.map(v => <a href={u(v.href)} class={v.id === service ? 'on' : undefined} aria-current={v.id === service ? 'page' : undefined}><span class={`fam-dot ${v.dot}`} aria-hidden="true"></span><span class="fam-full">{v.full}</span><span class="fam-short">{v.short}</span></a>)}
+    </div>
+  </nav>
   {naesin ? (
   <header class="site-header naesin-header">
     <a href={u("/naesin/")} class="logo naesin-logo"><span class="naesin-mark" aria-hidden="true">5</span>내신 계산</a>
     <nav>
-      <a href={u("/naesin/middle/")}>중등 고입</a>
-      <a href={u("/naesin/#calculators")}>고등 5등급제</a>
-      <a href={u("/")} class="other-site">수학 개념 노트</a>
+      {service === 'middle' ? <>
+        <a href={u("/naesin/middle/")}>지역 고르기</a>
+      </> : service === 'high' ? <>
+        <a href={u("/naesin/#calculators")}>계산기</a>
+        <a href={u("/naesin/#guides")}>설명</a>
+      </> : <>
+        <a href={u("/naesin/#middle")}>중등 고입</a>
+        <a href={u("/naesin/#calculators")}>고등 5등급제</a>
+      </>}
     </nav>
   </header>
   ) : (
@@ -62,7 +81,6 @@ const fullTitle = title === brand ? title : `${title} | ${brand}`;
       <a href={u("/level/elementary")}>초등</a>
       <a href={u("/level/middle")}>중등</a>
       <a href={u("/level/high")}>고등</a>
-      <a href={u("/naesin/")} class="naesin-pill">내신 계산</a>
     </nav>
     <GradeMenu />
   </header>
