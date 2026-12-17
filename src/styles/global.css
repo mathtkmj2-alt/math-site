@@ -220,6 +220,7 @@ body.goip { --accent: #b45309; --naesin-soft: #fdf1e3; }
 /* 중등 고입 내신 계산기 */
 .mc-source { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 10px 14px; margin: 16px 0; font-size: .95rem; }
 .mc-source p { margin: .3em 0; }
+.mc-source .mc-notice { margin-top: .6em; padding-top: .6em; border-top: 1px dashed var(--line); }
 .mc .mc-h { font-size: 1.1rem; margin: 1.4em 0 .4em; }
 .mc .mc-h:first-child { margin-top: 0; }
 .mc .hint { display: block; font-size: .85rem; color: var(--muted); font-weight: 400; }

@@ -5,7 +5,7 @@ import InstallButton from '../../components/InstallButton.astro';
 import { u } from '../../url';
 import { REGIONS, PENDING_REGIONS, ADMISSION_YEAR } from '../../naesin/middle-rules';
 import { PRIVACY_NOTE } from '../../naesin/rules';
-const SHORT: Record<string, string> = { gyeonggi: '경기', gangwon: '강원', chungbuk: '충북', chungnam: '충남', jeonbuk: '전북', jeonnam: '전남', gyeongbuk: '경북', gyeongnam: '경남', jeju: '제주' };
+const SHORT: Record<string, string> = { gyeonggi: '경기', gangwon: '강원', chungbuk: '충북', chungnam: '충남', jeonbuk: '전북', jeonnam: '전남광주(구 전남)', gyeongbuk: '경북', gyeongnam: '경남', jeju: '제주' };
 ---
 <Base site="goip" title="중학생 고입 내신 계산기 (지역별)"
   description={`${ADMISSION_YEAR} 고등학교 입학전형용 중학교 내신 점수를 시·도교육청 지침대로 계산합니다. ${REGIONS.map(r => SHORT[r.slug] ?? r.name).join('·')} 지역별 계산기.`}>

@@ -17,15 +17,16 @@ const years = [1, 2, 3];
 const others = REGIONS.filter(x => x.slug !== r.slug);
 ---
 <Base site="goip" title={`${r.name} 고입 내신 계산기 (${ADMISSION_YEAR}, ${r.total}점)`}
-  description={`${r.name}교육청 ${ADMISSION_YEAR} 고등학교 입학전형 내신성적 산출 지침에 따라 중학교 교과 성적, 출결, 봉사활동 등으로 고입 내신 점수(${r.total}점 만점)를 계산합니다.`}>
+  description={`${r.office ?? r.name + '교육청'} ${ADMISSION_YEAR} 고등학교 입학전형 내신성적 산출 지침에 따라 중학교 교과 성적, 출결, 봉사활동 등으로 고입 내신 점수(${r.total}점 만점)를 계산합니다.`}>
   <article class="naesin-page">
     <p class="eyebrow naesin-eyebrow"><a href={u('/goip/')}>고입 내신 계산</a> › 지역별 계산기</p>
     <h1>{r.name} 고입 내신 계산기</h1>
-    <p>{ADMISSION_YEAR} 고등학교 입학전형(지금 중학교 3학년)용 내신 점수를 {r.name}교육청 지침대로 계산합니다. 만점은 <strong>{r.total}점</strong>입니다.</p>
+    <p>{ADMISSION_YEAR} 고등학교 입학전형(지금 중학교 3학년)용 내신 점수를 {r.office ?? r.name + '교육청'} 지침대로 계산합니다. 만점은 <strong>{r.total}점</strong>입니다.</p>
 
     <div class="mc-source">
       <p><strong>근거 지침</strong> <a href={r.source.url} rel="noopener" target="_blank">{r.source.title}</a> · {r.source.publisher}</p>
       <p>{r.scope}</p>
+      {r.notice && <p class="mc-notice"><strong>지역 이름 안내</strong> {r.notice}</p>}
     </div>
 
     <h2>영역별 배점</h2>

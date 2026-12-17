@@ -35,6 +35,8 @@ export interface Semester { key: string; label: string }
 export interface Region {
   slug: string;
   name: string;           // 경기도
+  office?: string;        // 지침을 낸 교육청 이름 (없으면 name + '교육청')
+  notice?: string;        // 지역 이름·적용 범위에 대한 따로 알릴 설명
   total: number;          // 만점
   source: { title: string; url: string; publisher: string };
   scope: string;          // 어떤 학교 입학전형에 쓰이는지
@@ -510,9 +512,10 @@ export const chungbuk: Region = {
 // ── 전라남도 ─────────────────────────────────────────────────
 // 원문: 2027학년도 전라남도 고등학교 입학전형 기본계획 中 2027학년도 중학교 내신 성적 산출 지침
 export const jeonnam: Region = {
-  slug: 'jeonnam', name: '전라남도', total: 300,
+  slug: 'jeonnam', name: '전남광주통합특별시(구 전남)', office: '전라남도교육청', total: 300,
+  notice: '광주광역시와 전라남도는 전남광주통합특별시로 합쳐졌지만, 2027학년도 고입에는 통합특별시 전체에 하나로 적용되는 지침이 아직 없습니다. 옛 전남 지역은 전라남도교육청이 낸 2027학년도 기본계획을, 옛 광주 지역은 따로 나온 「2027학년도 전남광주통합특별시(구 광주) 고등학교 신입생 전형요강」을 따릅니다. 이 계산기는 옛 전남 지역(목포·여수·순천 등) 기준이라, 옛 광주 지역 고등학교에 지원한다면 맞지 않습니다.',
   source: { title: '2027학년도 전라남도 고등학교 입학전형 기본계획 (2027학년도 중학교 내신 성적 산출 지침)', url: 'https://www.hischool.go.kr/entrance/sido/view.do?nttId=21278', publisher: '전라남도교육청 (2026. 3., 고입정보포털 게시)' },
-  scope: '구 전라남도 지역 고등학교 입학전형에 적용됩니다. 구 광주 지역은 「2027학년도 전남광주통합특별시(구 광주) 고등학교 신입생 전형요강」을 따로 따르므로 이 계산기와 다릅니다.',
+  scope: '옛 전남 지역 고등학교 입학전형에 적용됩니다.',
   grades: 'rank',
   semesters: [], optionalSemesters: false, usesRaw: false,
   service: 'none', extrasTitle: '창의적 체험활동 · 행동 특성',
