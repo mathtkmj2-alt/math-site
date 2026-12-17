@@ -1,5 +1,5 @@
 ---
-// 내신 계산 쪽 공통 틀: 내신 계산 머리글(Base site="naesin") + 제목 + 본문 + 안내 + 광고 + 다른 쪽 목록
+// 고등 내신 계산 쪽 공통 틀: 고등 내신 계산 머리글(Base site="naesin") + 제목 + 본문 + 안내 + 광고 + 다른 쪽 목록
 import Base from './Base.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { u } from '../url';
@@ -13,7 +13,7 @@ const cross = kind === 'calc' ? GUIDES : CALCULATORS;
 ---
 <Base site="naesin" title={title} description={description}>
   <article class="naesin-page">
-    <p class="eyebrow naesin-eyebrow"><a href={u(naesinPath('high'))}>고등 내신 계산</a> › {kind === 'calc' ? '계산기' : '설명'}</p>
+    <p class="eyebrow naesin-eyebrow"><a href={u(naesinPath())}>고등 내신 계산</a> › {kind === 'calc' ? '계산기' : '설명'}</p>
     <h1>{page.title}</h1>
     {lead && <p>{lead}</p>}
     {kind === 'guide' && <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_TOP} />}

@@ -1,14 +1,14 @@
-// 고입 내신 계산(중학생) 홈 화면 바로가기(웹 앱 설치)용 정보. 수학 개념 노트와 따로 설치되도록 id·start_url·scope를 나눕니다.
+// 고등 내신 계산(5등급제) 홈 화면 바로가기(웹 앱 설치)용 정보. 수학 개념 노트와 따로 설치되도록 id·start_url·scope를 나눕니다.
 import type { APIRoute } from 'astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const GET: APIRoute = () => new Response(JSON.stringify({
-  id: `${base}/naesin/middle/`,
-  name: '고입 내신 계산',
-  short_name: '고입 내신',
-  description: '시·도교육청 지침대로 중학교 고입 내신 점수를 계산합니다',
+  id: `${base}/naesin/`,
+  name: '고등 내신 계산',
+  short_name: '고등 내신',
+  description: '고교 내신 5등급제 석차등급, 성취도, 평균 등급을 계산합니다',
   lang: 'ko',
-  start_url: `${base}/naesin/middle/`,
-  scope: `${base}/naesin/middle/`,
+  start_url: `${base}/naesin/`,
+  scope: `${base}/naesin/`,
   display: 'standalone',
   background_color: '#fbfaf7',
   theme_color: '#0f766e',

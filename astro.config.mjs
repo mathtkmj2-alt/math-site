@@ -9,6 +9,15 @@ import remarkFigure from './src/remark-figure.mjs';
 export default defineConfig({
   site: process.env.SITE_URL || 'http://localhost:4321',
   base: process.env.BASE_PATH || '/',
+  // 고입 내신 계산을 /goip/로 옮기기 전 잠시 쓰던 주소
+  redirects: {
+    '/naesin/middle': '/goip/',
+    '/naesin/middle/gyeonggi': '/goip/gyeonggi/',
+    '/naesin/middle/gangwon': '/goip/gangwon/',
+    '/naesin/middle/gyeongnam': '/goip/gyeongnam/',
+    '/naesin/middle/jeju': '/goip/jeju/',
+    '/naesin/high': '/naesin/',
+  },
   integrations: [sitemap()],
   markdown: {
     remarkPlugins: [remarkFigure, remarkMath],

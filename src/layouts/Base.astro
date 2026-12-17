@@ -3,26 +3,22 @@ import { u } from '../url';
 import GradeMenu from '../components/GradeMenu.astro';
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
-// site: 'note'는 수학 개념 노트(기본), 'naesin'은 같은 운영자의 별도 서비스인 내신 계산(머리글·바닥글·색이 다름)
-interface Props { title: string; description?: string; site?: 'note' | 'naesin' }
+// site: 'note' = 수학 개념 노트(기본), 'goip' = 고입 내신 계산(중학생), 'naesin' = 고등 내신 계산(5등급제).
+// 세 서비스는 같은 운영자가 따로 운영하는 별개 서비스로, 머리글·이름·색·홈 화면 바로가기가 각각 다릅니다.
+interface Props { title: string; description?: string; site?: 'note' | 'goip' | 'naesin' }
 const { title, description = '초등·중등·고등 수학 개념과 공식, 그리고 유도 과정을 한곳에 정리했습니다.', site = 'note' } = Astro.props;
-const naesin = site === 'naesin';
+const calc = site !== 'note';
 // 배포 환경변수가 없어도 게시자 ID는 고정값으로 넣습니다(검색엔진 확인 메타태그와 같은 방식).
 const client = import.meta.env.PUBLIC_ADSENSE_CLIENT || 'ca-pub-8664760068391972';
 const googleVerify = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || 'O8VQ673AoXmEUj62V9SoiXNSgXr_GW_yUG-3PstelOg';
 const naverVerify = import.meta.env.PUBLIC_NAVER_SITE_VERIFICATION || '8e968f78b974fd7d7f51bfd55376a5732885113e';
-// 지금 있는 서비스를 주소로 판단합니다. 내신은 같은 도메인 안에서 두 서비스로 나뉩니다:
-//   /naesin/middle/… → 고입 내신 계산(중학생), 그 밖의 /naesin/… → 고등 내신 계산(5등급제), /naesin/ 자체는 둘 중 고르는 안내 화면
-const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
-const service = !naesin ? 'note' : /^\/naesin\/middle(\/|$)/.test(path) ? 'middle' : /^\/naesin\/?$/.test(path) ? '' : 'high';
-const SERVICES = [
-  { id: 'note', href: '/', full: '수학 개념 노트', short: '개념 노트', dot: 'note' },
-  { id: 'middle', href: '/naesin/middle/', full: '중등 고입 내신', short: '중등 고입 내신', dot: 'naesin' },
-  { id: 'high', href: '/naesin/high/', full: '고등 내신 5등급제', short: '고등 5등급제', dot: 'naesin' },
-];
-const NAESIN_BRAND = { middle: { name: '고입 내신 계산', home: '/naesin/middle/' }, high: { name: '고등 내신 계산', home: '/naesin/high/' }, '': { name: '내신 계산', home: '/naesin/' } } as const;
-const nb = naesin ? NAESIN_BRAND[service as 'middle' | 'high' | ''] : null;
-const brand = nb ? nb.name : '수학 개념 노트';
+const SITES = {
+  note: { name: '수학 개념 노트', home: '/', bar: '수학 개념 노트', short: '개념 노트', color: '#2f5bd3', manifest: '/manifest.webmanifest', icon180: '/icons/icon-180.png', appTitle: '수학 노트' },
+  goip: { name: '고입 내신 계산', home: '/goip/', bar: '중등 고입 내신', short: '중등 고입 내신', color: '#b45309', manifest: '/goip/manifest.webmanifest', icon180: '/icons/goip-180.png', appTitle: '고입 내신' },
+  naesin: { name: '고등 내신 계산', home: '/naesin/', bar: '고등 내신 5등급제', short: '고등 5등급제', color: '#0f766e', manifest: '/naesin/manifest.webmanifest', icon180: '/icons/naesin-180.png', appTitle: '고등 내신' },
+} as const;
+const me = SITES[site];
+const brand = me.name;
 const fullTitle = title === brand ? title : `${title} | ${brand}`;
 ---
 <!doctype html>
@@ -32,14 +28,14 @@ const fullTitle = title === brand ? title : `${title} | ${brand}`;
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
-  <link rel="manifest" href={u(service === 'middle' ? '/naesin/middle/manifest.webmanifest' : naesin ? '/naesin/high/manifest.webmanifest' : '/manifest.webmanifest')} />
-  <meta name="theme-color" content={naesin ? '#0f766e' : '#2f5bd3'} />
-  <link rel="apple-touch-icon" href={u(naesin ? '/icons/naesin-180.png' : '/icons/icon-180.png')} />
-  {naesin
-    ? <link rel="icon" type="image/svg+xml" href={u('/icons/naesin.svg')} />
+  <link rel="manifest" href={u(me.manifest)} />
+  <meta name="theme-color" content={me.color} />
+  <link rel="apple-touch-icon" href={u(me.icon180)} />
+  {calc
+    ? <link rel="icon" type="image/svg+xml" href={u(`/icons/${site}.svg`)} />
     : <link rel="icon" type="image/png" sizes="32x32" href={u('/icons/favicon-32.png')} />}
-  {!naesin && <link rel="icon" type="image/png" sizes="192x192" href={u('/icons/icon-192.png')} />}
-  <meta name="apple-mobile-web-app-title" content={service === 'middle' ? '고입 내신' : naesin ? '고등 내신' : '수학 노트'} />
+  {!calc && <link rel="icon" type="image/png" sizes="192x192" href={u('/icons/icon-192.png')} />}
+  <meta name="apple-mobile-web-app-title" content={me.appTitle} />
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   <meta property="og:title" content={fullTitle} />
@@ -58,25 +54,22 @@ const fullTitle = title === brand ? title : `${title} | ${brand}`;
     gtag('config', 'G-J5TLRZNXFJ');
   </script>
 </head>
-<body class={naesin ? 'naesin' : undefined}>
+<body class={calc ? `calc-site ${site}` : undefined}>
   <nav class="family-bar" aria-label="서비스">
     <div class="family-inner">
-      {SERVICES.map(v => <a href={u(v.href)} class={v.id === service ? 'on' : undefined} aria-current={v.id === service ? 'page' : undefined}><span class={`fam-dot ${v.dot}`} aria-hidden="true"></span><span class="fam-full">{v.full}</span><span class="fam-short">{v.short}</span></a>)}
+      {(Object.keys(SITES) as (keyof typeof SITES)[]).map(k => <a href={u(SITES[k].home)} class={k === site ? 'on' : undefined} aria-current={k === site ? 'page' : undefined}><span class={`fam-dot ${k}`} aria-hidden="true"></span><span class="fam-full">{SITES[k].bar}</span><span class="fam-short">{SITES[k].short}</span></a>)}
     </div>
   </nav>
-  {naesin ? (
+  {calc ? (
   <header class="site-header naesin-header">
-    <a href={u(nb!.home)} class="logo naesin-logo"><span class="naesin-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor"><rect x="1.5" y="10" width="4" height="6.5" rx="1"/><rect x="7" y="6" width="4" height="10.5" rx="1"/><rect x="12.5" y="1.5" width="4" height="15" rx="1"/></svg></span>{nb!.name}{service === 'high' && <span class="naesin-sub">5등급제</span>}</a>
+    <a href={u(me.home)} class="logo naesin-logo"><span class="naesin-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor"><rect x="1.5" y="10" width="4" height="6.5" rx="1"/><rect x="7" y="6" width="4" height="10.5" rx="1"/><rect x="12.5" y="1.5" width="4" height="15" rx="1"/></svg></span>{me.name}</a>
     <nav>
-      {service === 'middle' ? <>
-        <a href={u("/naesin/middle/")}>지역 고르기</a>
-        <a href={u("/naesin/middle/#notes")}>알아 둘 점</a>
-      </> : service === 'high' ? <>
-        <a href={u("/naesin/high/#calculators")}>계산기</a>
-        <a href={u("/naesin/high/#guides")}>설명</a>
+      {site === 'goip' ? <>
+        <a href={u("/goip/#regions")}>지역</a>
+        <a href={u("/goip/#notes")}>안내</a>
       </> : <>
-        <a href={u("/naesin/middle/")}>고입 내신</a>
-        <a href={u("/naesin/high/")}>고등 내신</a>
+        <a href={u("/naesin/#calculators")}>계산기</a>
+        <a href={u("/naesin/#guides")}>설명</a>
       </>}
     </nav>
   </header>
@@ -93,7 +86,7 @@ const fullTitle = title === brand ? title : `${title} | ${brand}`;
   )}
   <main><slot /></main>
   <footer class="site-footer">
-    {naesin && <p class="naesin-foot">{brand}은 <a href={u("/")}>수학 개념 노트</a>를 만드는 MJ Works가 함께 운영합니다.</p>}
+    {calc && <p class="naesin-foot">{brand}은 <a href={u("/")}>수학 개념 노트</a>를 만드는 MJ Works가 함께 운영합니다.</p>}
     <a href={u("/about")}>소개</a> · <a href={u("/terms")}>이용약관</a> · <a href={u("/privacy")}>개인정보처리방침</a>
     <p>© {new Date().getFullYear()} MJ Works</p>
   </footer>

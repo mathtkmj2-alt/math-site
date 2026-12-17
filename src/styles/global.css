@@ -136,7 +136,8 @@ h1, h2 { word-break: keep-all; }
 
 /* ── 내신 계산: 같은 운영자의 별도 서비스. 글꼴·카드 모양은 같고, 색(청록)·머리글이 다름 ── */
 body.naesin { --accent: #0f766e; --naesin-soft: #e6f4f1; }
-@media (prefers-color-scheme: dark) { body.naesin { --accent: #4fd1c5; --naesin-soft: #15302d; } }
+body.goip { --accent: #b45309; --naesin-soft: #fdf1e3; }
+@media (prefers-color-scheme: dark) { body.naesin { --accent: #4fd1c5; --naesin-soft: #15302d; } body.goip { --accent: #f5a524; --naesin-soft: #33260f; } }
 /* 수학 개념 노트 머리글의 "내신 계산" 버튼: 학교급 메뉴와 구분되는 테두리 버튼 */
 @media (max-width: 400px) { .site-header nav a { margin-left: 12px; } }
 /* 내신 계산 머리글 */
@@ -248,6 +249,7 @@ body.naesin { --accent: #0f766e; --naesin-soft: #e6f4f1; }
 .fam-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
 .fam-dot.note { background: #7ea2ff; }
 .fam-dot.naesin { background: #4fd1c5; }
+.fam-dot.goip { background: #f5a524; }
 .fam-short { display: none; }
 @media (max-width: 480px) {
   .family-inner { padding: 0; }
@@ -265,7 +267,6 @@ body.naesin { --accent: #0f766e; --naesin-soft: #e6f4f1; }
 .naesin-link-card strong, .note-link-card strong { display: block; }
 .naesin-link-card .sub, .note-link-card .sub { display: block; color: var(--muted); font-size: .9rem; margin-top: 2px; }
 @media (prefers-color-scheme: dark) { .naesin-link-card { border-left-color: #4fd1c5; } .note-link-card { border-left-color: #7ea2ff; } }
-.naesin-sub { font-size: .72rem; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 0 7px; margin-left: 2px; }
-.naesin-choose li a { padding: 18px 18px; }
-.naesin-choose strong { font-size: 1.15rem; }
-.choose-who { display: block; font-size: .8rem; font-weight: 700; color: var(--accent); margin-bottom: 2px; }
+
+.naesin-link-card.goip { border-left-color: #b45309; }
+@media (prefers-color-scheme: dark) { .naesin-link-card.goip { border-left-color: #f5a524; } }

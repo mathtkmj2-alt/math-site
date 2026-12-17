@@ -69,7 +69,8 @@ math-site/
 | `/level/<학교급>/<학년>-<학기>/` | 같은 파일 | 한 학기의 목록 (초등·중등만) |
 | `/concepts/<학교급>/<id>` | `pages/concepts/[...id].astro` | 개념 쪽 |
 | `/about`, `/privacy` | `pages/about.astro`, `privacy.astro` | 소개, 개인정보처리방침 |
-| `/naesin/` 아래 | `pages/naesin/*.astro` | 내신 계산 (아래 참고) |
+| `/naesin/` 아래 | `pages/naesin/*.astro` | 고등 내신 계산 (아래 참고) |
+| `/goip/` 아래 | `pages/goip/*.astro` | 고입 내신 계산 (아래 참고) |
 | `/robots.txt` | `pages/robots.txt.ts` | 사이트맵 위치를 알려 주는 파일 |
 | `/sitemap-index.xml` | 자동 생성 | 모든 쪽 주소 |
 
@@ -85,34 +86,35 @@ math-site/
 - 예전 주소 `/level/<학교급>/?grade=…&term=…`로 들어오면 새 주소로 넘깁니다(`[level].astro`의 짧은 스크립트).
 - 모든 내부 링크는 `u()`를 거칩니다. 사이트가 하위 경로(`/math-site/`)에 배포되어도 링크가 맞게 됩니다.
 
-### 내신 계산 (`/naesin/`)
+### 고입 내신 계산 (`/goip/`) · 고등 내신 계산 (`/naesin/`)
 
-같은 도메인 안에서 **고입 내신 계산**(`/naesin/middle/…`, 중학생)과 **고등 내신 계산**(그 밖의 `/naesin/…`, 5등급제) 두 서비스로 나뉩니다. `Base.astro`가 주소를 보고 머리글 이름·메뉴·제목 뒤 이름·바닥글 문구를 바꿉니다. 고등 계산기·설명 쪽 주소는 예전 그대로입니다.
+수학 개념 노트와 같은 도메인에 있지만, 같은 운영자가 따로 운영하는 **별개 서비스 두 개**입니다. 서로 묶는 "내신 계산" 같은 상위 화면은 두지 않습니다.
 
-홈 화면 바로가기도 서비스마다 따로 설치됩니다. `pages/naesin/middle/manifest.webmanifest.ts`(start·scope `/naesin/middle/`)와 `pages/naesin/high/manifest.webmanifest.ts`(start `/naesin/high/`, scope `/naesin/`)가 있고, `Base.astro`가 쪽마다 맞는 manifest·아이콘(`public/icons/naesin-*.png`)·홈 화면 이름을 넣습니다. 바로가기 버튼(`InstallButton`)은 두 첫 화면에 있습니다.
+- 쪽마다 `Base.astro`에 `site`를 넘깁니다: `note`(개념 노트) · `goip`(고입 내신, 주황) · `naesin`(고등 내신, 청록). 머리글 이름·메뉴·색·제목 뒤 이름·바닥글 문구·홈 화면 바로가기(manifest, 아이콘, 이름)가 서비스마다 다릅니다.
+- 모든 쪽 맨 위 **서비스 바**에서 세 서비스를 한 번에 오갑니다. 개념 쪽 본문 아래에는 학교급에 맞는 서비스 연결 카드가, 각 계산 서비스에는 같은 학교급 개념 노트 카드가 있습니다.
+- 계산은 모두 브라우저에서 합니다. 입력란은 `<form>`을 쓰지 않아 주소나 서버로 값이 나가지 않고, 아무것도 저장하지 않습니다. 계산기 쪽 광고는 계산기와 결과 아래에만 둡니다.
 
-같은 운영자가 함께 운영하는 **별도 서비스**로 보이게 만들었습니다. `Base.astro`에 `site="naesin"`을 넘기면 머리글·바닥글·제목 뒤 이름("| 내신 계산")·강조색(청록)이 바뀝니다. 글꼴·카드·광고 방식은 개념 노트와 같습니다. 모든 쪽 맨 위에는 `Base.astro`의 **서비스 바**(수학 개념 노트 · 중등 고입 내신 · 고등 내신 5등급제)가 있어 세 서비스를 한 번에 오갑니다. 지금 있는 서비스는 주소로 판단해 강조합니다(`/naesin/` 첫 화면은 두 내신을 함께 보여 주므로 강조 없음). 중등·고등 개념 쪽 본문 아래에는 해당 학교급 내신 계산기로 가는 연결 카드가, 내신 쪽에는 같은 학교급 개념 노트로 가는 카드가 있습니다.
-
-- 규칙 숫자(누적비율, 성취도 기준, 9등급 비율 등)는 모두 `src/naesin/rules.ts` 한 곳에 상수로 있습니다. 계산 함수도 이 파일에 있고, 설명 쪽의 예시 숫자도 이 함수로 빌드할 때 계산합니다.
-- 쪽 목록은 `src/naesin/pages.ts`, 공통 틀은 `layouts/Naesin.astro`, 계산 결과 화면 도우미는 `src/naesin/ui.ts`입니다.
-- 계산은 모두 브라우저에서 합니다. 입력란은 `<form>`을 쓰지 않아 주소나 서버로 값이 나가지 않고, 아무것도 저장하지 않습니다.
-- 계산기 쪽 광고는 계산기와 결과 아래에만 둡니다.
+**고등 내신 계산** (`/naesin/`)
+- 규칙 숫자(누적비율, 성취도 기준, 9등급 비율 등)와 계산 함수는 `src/naesin/rules.ts`, 쪽 목록은 `src/naesin/pages.ts`, 공통 틀은 `layouts/Naesin.astro`, 결과 화면 도우미는 `src/naesin/ui.ts`입니다.
 
 | 주소 | 내용 |
 |---|---|
-| `/naesin/` | 고입 내신 / 고등 내신 중 고르는 안내 화면 (예전 `#calculators`·`#guides` 주소는 `high/`로 넘김) |
-| `high/` | 고등 내신 계산(5등급제) 첫 화면 (계산기·설명 목록, 고등 수학 개념 연결) |
+| `/naesin/` | 첫 화면 (계산기·설명 목록, 홈 화면 바로가기, 고등 개념 연결) |
 | `rank-grade/`, `cutoff/`, `achievement/`, `average/`, `convert/` | 계산기 5개 |
 | `five-grade-system/`, `class-size/`, `ties/`, `no-rank-subjects/`, `faq/` | 설명 5개 |
-| `middle/` | 중등 고입 내신 첫 화면 (지역 목록, 아직 없는 지역 안내) |
-| `middle/gyeonggi/`, `middle/gangwon/`, `middle/gyeongnam/`, `middle/jeju/` | 지역별 고입 내신 계산기 (`pages/naesin/middle/[region].astro` 하나로 만듦) |
 
-#### 중등 고입 내신 (`/naesin/middle/`)
-
+**고입 내신 계산** (`/goip/`)
 - 시·도마다 계산 방법이 달라, 규칙 숫자와 계산식은 지역별로 `src/naesin/middle-rules.ts`의 `Region` 객체 하나에 모았습니다. 각 객체에 근거 지침 제목·주소, 배점표, 주의 사항, `compute()`가 있습니다.
 - **교육청 지침 원문을 직접 열어 확인한 지역만** 넣습니다(현재 2027학년도 경기·강원·경남·제주). 확인하지 못한 지역은 `PENDING_REGIONS`에 적어 두면 첫 화면에 안내됩니다.
-- 지역을 추가하려면 `Region` 객체를 하나 만들어 `REGIONS`에 넣으면 됩니다. 쪽과 목록은 자동으로 생깁니다. 해마다 지침이 바뀌면 `ADMISSION_YEAR`와 숫자를 고칩니다.
+- 지역을 추가하려면 `Region` 객체를 `REGIONS`에 넣으면 쪽과 목록이 자동으로 생깁니다. 해마다 지침이 바뀌면 `ADMISSION_YEAR`와 숫자를 고칩니다.
 - 입학전형에 실제로 쓰는 석차백분율은 학교 전체 성적이 있어야 나오므로 계산하지 않고, 쪽에서 그렇게 설명합니다.
+
+| 주소 | 내용 |
+|---|---|
+| `/goip/` | 첫 화면 (지역 목록, 아직 없는 지역 안내, 홈 화면 바로가기) |
+| `/goip/gyeonggi/`, `gangwon/`, `gyeongnam/`, `jeju/` | 지역별 계산기 (`pages/goip/[region].astro` 하나로 만듦) |
+
+잠시 쓰던 `/naesin/middle/…`, `/naesin/high/` 주소는 `astro.config.mjs`의 `redirects`로 새 주소로 넘깁니다.
 
 ## 5. 콘텐츠 모델
 
