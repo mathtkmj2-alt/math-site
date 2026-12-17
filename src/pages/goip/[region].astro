@@ -36,7 +36,7 @@ const others = REGIONS.filter(x => x.slug !== r.slug);
 
     <div class="calc mc" id="mc" data-region={r.slug}>
       <h2 class="mc-h">1. 교과 성적</h2>
-      <p class="hint">학기마다 성취도별 과목 수를 넣으세요. 성적표에서 A가 6과목, B가 2과목이면 A칸에 6, B칸에 2를 넣으면 됩니다.{r.usesRaw && ' 원점수 평균은 체육·음악·미술을 뺀 일반교과 원점수의 평균입니다.'}</p>
+      <p class="hint">{r.semesters[0].key === '12' ? '1·2학년, 3학년으로 나눠 학기 구분 없이 성취도별 과목 수를 모두 더해 넣으세요. 같은 과목도 학기마다 따로 셉니다.' : '학기마다 성취도별 과목 수를 넣으세요.'} 성적표에서 A가 6과목, B가 2과목이면 A칸에 6, B칸에 2를 넣으면 됩니다.{r.usesRaw && ' 원점수 평균은 체육·음악·미술을 뺀 일반교과 원점수의 평균입니다.'}</p>
       {r.semesters.map(s => (
         <fieldset class="mc-sem" data-sem={s.key}>
           <legend>{s.label}{r.optionalSemesters && <label class="mc-on"><input type="checkbox" data-f="on" checked /> 성적 있음</label>}</legend>
@@ -65,7 +65,7 @@ const others = REGIONS.filter(x => x.slug !== r.slug);
         </>)}
       </div>
 
-      {r.slug !== 'gyeongnam' && <>
+      {r.service !== 'none' && <>
         <h2 class="mc-h">3. 봉사활동</h2>
         <div class="calc-fields">
           {r.service === 'total'
@@ -74,7 +74,7 @@ const others = REGIONS.filter(x => x.slug !== r.slug);
         </div>
       </>}
 
-      <h2 class="mc-h">{r.slug === 'gyeongnam' ? '3' : '4'}. {r.slug === 'jeju' ? '자율·동아리·학교스포츠클럽·독서' : r.slug === 'gangwon' ? '자율·동아리·스포츠클럽' : '학교활동'}</h2>
+      <h2 class="mc-h">{r.service === 'none' ? '3' : '4'}. {r.extrasTitle}</h2>
       <div class="calc-fields">
         {r.extras.map(f => <label>{f.label}<input type="number" inputmode="decimal" min={f.min} max={f.max} step={f.step} value={f.value} data-extra={f.id} />{f.hint && <span class="hint">{f.hint}</span>}</label>)}
       </div>
