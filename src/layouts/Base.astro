@@ -32,8 +32,10 @@ const fullTitle = title === brand ? title : `${title} | ${brand}`;
   <link rel="manifest" href={u('/manifest.webmanifest')} />
   <meta name="theme-color" content={naesin ? '#0f766e' : '#2f5bd3'} />
   <link rel="apple-touch-icon" href={u('/icons/icon-180.png')} />
-  <link rel="icon" type="image/png" sizes="32x32" href={u('/icons/favicon-32.png')} />
-  <link rel="icon" type="image/png" sizes="192x192" href={u('/icons/icon-192.png')} />
+  {naesin
+    ? <link rel="icon" type="image/svg+xml" href={u('/icons/naesin.svg')} />
+    : <link rel="icon" type="image/png" sizes="32x32" href={u('/icons/favicon-32.png')} />}
+  {!naesin && <link rel="icon" type="image/png" sizes="192x192" href={u('/icons/icon-192.png')} />}
   <meta name="apple-mobile-web-app-title" content="수학 노트" />
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
@@ -61,7 +63,7 @@ const fullTitle = title === brand ? title : `${title} | ${brand}`;
   </nav>
   {naesin ? (
   <header class="site-header naesin-header">
-    <a href={u("/naesin/")} class="logo naesin-logo"><span class="naesin-mark" aria-hidden="true">5</span>내신 계산</a>
+    <a href={u("/naesin/")} class="logo naesin-logo"><span class="naesin-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor"><rect x="1.5" y="10" width="4" height="6.5" rx="1"/><rect x="7" y="6" width="4" height="10.5" rx="1"/><rect x="12.5" y="1.5" width="4" height="15" rx="1"/></svg></span>내신 계산</a>
     <nav>
       {service === 'middle' ? <>
         <a href={u("/naesin/middle/")}>지역 고르기</a>
