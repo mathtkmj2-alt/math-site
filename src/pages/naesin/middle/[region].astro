@@ -1,0 +1,162 @@
+---
+// 중등 고입 내신 계산기: 시·도마다 한 쪽. 숫자와 계산식은 src/naesin/middle-rules.ts 에 있습니다.
+import Base from '../../../layouts/Base.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import { u } from '../../../url';
+import { REGIONS, ADMISSION_YEAR, type Region } from '../../../naesin/middle-rules';
+import { PRIVACY_NOTE } from '../../../naesin/rules';
+import { naesinPath } from '../../../naesin/pages';
+
+export function getStaticPaths() {
+  return REGIONS.map(r => ({ params: { region: r.slug }, props: { region: r } }));
+}
+interface Props { region: Region }
+const { region: r } = Astro.props;
+const GEN = ['A', 'B', 'C', 'D', 'E'];
+const PE = ['A', 'B', 'C'];
+const years = [1, 2, 3];
+const others = REGIONS.filter(x => x.slug !== r.slug);
+---
+<Base site="naesin" title={`${r.name} 고입 내신 계산기 (${ADMISSION_YEAR}, ${r.total}점)`}
+  description={`${r.name}교육청 ${ADMISSION_YEAR} 고등학교 입학전형 내신성적 산출 지침에 따라 중학교 교과 성적, 출결, 봉사활동 등으로 고입 내신 점수(${r.total}점 만점)를 계산합니다.`}>
+  <article class="naesin-page">
+    <p class="eyebrow naesin-eyebrow"><a href={u(naesinPath())}>내신 계산</a> › <a href={u(naesinPath('middle'))}>중등 고입 내신</a></p>
+    <h1>{r.name} 고입 내신 계산기</h1>
+    <p>{ADMISSION_YEAR} 고등학교 입학전형(지금 중학교 3학년)용 내신 점수를 {r.name}교육청 지침대로 계산합니다. 만점은 <strong>{r.total}점</strong>입니다.</p>
+
+    <div class="mc-source">
+      <p><strong>근거 지침</strong> <a href={r.source.url} rel="noopener" target="_blank">{r.source.title}</a> · {r.source.publisher}</p>
+      <p>{r.scope}</p>
+    </div>
+
+    <h2>영역별 배점</h2>
+    <div class="table-wrap"><table class="calc-table mc-table"><thead><tr><th>영역</th><th>배점</th></tr></thead><tbody>
+      {r.summary.map(s => <tr><td>{s.label}</td><td>{s.value}</td></tr>)}
+      <tr class="hit"><td>합계</td><td>{r.total}점</td></tr>
+    </tbody></table></div>
+
+    <div class="calc mc" id="mc" data-region={r.slug}>
+      <h2 class="mc-h">1. 교과 성적</h2>
+      <p class="hint">학기마다 성취도별 과목 수를 넣으세요. 성적표에서 A가 6과목, B가 2과목이면 A칸에 6, B칸에 2를 넣으면 됩니다.{r.usesRaw && ' 원점수 평균은 체육·음악·미술을 뺀 일반교과 원점수의 평균입니다.'}</p>
+      {r.semesters.map(s => (
+        <fieldset class="mc-sem" data-sem={s.key}>
+          <legend>{s.label}{r.optionalSemesters && <label class="mc-on"><input type="checkbox" data-f="on" checked /> 성적 있음</label>}</legend>
+          <div class="mc-group">
+            <span class="mc-group-name">일반교과 과목 수</span>
+            <div class="mc-cells">
+              {GEN.map((g, i) => <label>{g}<input type="number" inputmode="numeric" min="0" step="1" data-f="gen" data-i={i} placeholder="0" /></label>)}
+            </div>
+          </div>
+          {r.usesRaw && <div class="mc-group"><label class="mc-raw">일반교과 원점수 평균<input type="number" inputmode="decimal" min="0" max="100" step="any" data-f="raw" placeholder="예: 88.5" /></label></div>}
+          <div class="mc-group">
+            <span class="mc-group-name">체육·음악·미술 과목 수</span>
+            <div class="mc-cells">
+              {PE.map((g, i) => <label>{g}<input type="number" inputmode="numeric" min="0" step="1" data-f="pe" data-i={i} placeholder="0" /></label>)}
+            </div>
+          </div>
+        </fieldset>
+      ))}
+
+      <h2 class="mc-h">2. 출결</h2>
+      <p class="hint">학년마다 미인정(무단) 결석 일수와, 미인정 지각·조퇴·결과 횟수의 합을 넣으세요. 질병·기타 결석은 넣지 않습니다. 지각·조퇴·결과는 3회를 결석 1일로 계산합니다.</p>
+      <div class="calc-fields">
+        {years.map(y => <>
+          <label>{y}학년 미인정 결석(일)<input type="number" inputmode="numeric" min="0" step="1" data-att={y} data-f="absent" placeholder="0" /></label>
+          <label>{y}학년 미인정 지각·조퇴·결과(회)<input type="number" inputmode="numeric" min="0" step="1" data-att={y} data-f="late" placeholder="0" /></label>
+        </>)}
+      </div>
+
+      {r.slug !== 'gyeongnam' && <>
+        <h2 class="mc-h">3. 봉사활동</h2>
+        <div class="calc-fields">
+          {r.service === 'total'
+            ? <label>{r.serviceLabel}(시간)<input type="number" inputmode="numeric" min="0" step="1" data-svc="1" placeholder="0" /></label>
+            : years.map(y => <label>{y}학년 봉사활동(시간)<input type="number" inputmode="numeric" min="0" step="1" data-svc={y} placeholder="0" /></label>)}
+        </div>
+      </>}
+
+      <h2 class="mc-h">{r.slug === 'gyeongnam' ? '3' : '4'}. {r.slug === 'jeju' ? '자율·동아리·학교스포츠클럽·독서' : r.slug === 'gangwon' ? '자율·동아리·스포츠클럽' : '학교활동'}</h2>
+      <div class="calc-fields">
+        {r.extras.map(f => <label>{f.label}<input type="number" inputmode="decimal" min={f.min} max={f.max} step={f.step} value={f.value} data-extra={f.id} />{f.hint && <span class="hint">{f.hint}</span>}</label>)}
+      </div>
+
+      <div class="calc-result" id="mc-out" aria-live="polite"><p class="calc-message">학기별 과목 수를 넣으면 바로 계산합니다.</p></div>
+    </div>
+    <p class="calc-privacy">{PRIVACY_NOTE}</p>
+
+    <h2>이 점수로 합격이 정해지나요?</h2>
+    <p>고등학교 입학전형에는 이 점수 자체보다 <strong>석차백분율</strong>(같은 중학교 3학년 안에서 내 점수가 위에서 몇 %인지)을 많이 씁니다. 석차백분율은 학교 전체 학생의 점수가 있어야 나오므로 이 계산기로는 구할 수 없습니다. 위 점수는 지침의 계산식을 그대로 따른 참고값이며, 정확한 성적은 학교에서 확인하세요.</p>
+
+    <h2>지침에서 꼭 볼 점</h2>
+    <ul>{r.notes.map(n => <li>{n}</li>)}</ul>
+
+    <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_BOTTOM} />
+
+    <section>
+      <h2>다른 지역 고입 내신 계산기</h2>
+      <ul class="card-list naesin-cards">
+        {others.map(o => <li><a href={u(naesinPath(`middle/${o.slug}`))}><strong>{o.name} ({o.total}점)</strong><div class="sub">{ADMISSION_YEAR} {o.name}교육청 지침</div></a></li>)}
+      </ul>
+      <p class="meta"><a href={u(naesinPath('middle'))}>중등 고입 내신 첫 화면</a>에서 아직 계산기가 없는 지역과 그 이유를 볼 수 있습니다.</p>
+    </section>
+  </article>
+</Base>
+<script>
+  import { REGIONS, type MiddleInput } from '../../../naesin/middle-rules';
+  import { $, disclaimer, message, esc } from '../../../naesin/ui';
+  const root = $('mc'), out = $('mc-out');
+  const region = REGIONS.find(r => r.slug === root.dataset.region)!;
+  const val = (el: Element | null) => {
+    const v = (el as HTMLInputElement | null)?.value.trim() ?? '';
+    const n = v === '' ? 0 : Number(v);
+    return Number.isFinite(n) ? n : NaN;
+  };
+  const read = (): MiddleInput | string => {
+    const input: MiddleInput = { sem: {}, att: {}, svc: {}, extra: {} };
+    let bad = false;
+    for (const fs of root.querySelectorAll<HTMLElement>('.mc-sem')) {
+      const on = fs.querySelector<HTMLInputElement>('[data-f="on"]');
+      fs.classList.toggle('off', !!on && !on.checked);
+      const g = [0, 1, 2, 3, 4].map(i => val(fs.querySelector(`[data-f="gen"][data-i="${i}"]`)));
+      const p = [0, 1, 2].map(i => val(fs.querySelector(`[data-f="pe"][data-i="${i}"]`)));
+      const raw = val(fs.querySelector('[data-f="raw"]'));
+      if ([...g, ...p].some(x => Number.isNaN(x) || x < 0 || !Number.isInteger(x))) bad = true;
+      if (region.usesRaw && (Number.isNaN(raw) || raw < 0 || raw > 100)) return '원점수 평균은 0~100 사이로 넣어 주세요.';
+      input.sem[fs.dataset.sem!] = { on: on ? on.checked : true, gen: g, pe: p, rawAvg: raw || 0 };
+    }
+    if (bad) return '과목 수는 0 이상의 정수로 넣어 주세요.';
+    for (const y of [1, 2, 3]) {
+      const absent = val(root.querySelector(`[data-att="${y}"][data-f="absent"]`));
+      const late = val(root.querySelector(`[data-att="${y}"][data-f="late"]`));
+      if ([absent, late].some(x => Number.isNaN(x) || x < 0)) return '출결 칸에는 0 이상의 수를 넣어 주세요.';
+      input.att[y] = { absent, late };
+      const s = root.querySelector(`[data-svc="${y}"]`);
+      if (s) { const h = val(s); if (Number.isNaN(h) || h < 0) return '봉사활동 시간은 0 이상으로 넣어 주세요.'; input.svc[y] = h; }
+    }
+    for (const f of region.extras) {
+      const el = root.querySelector<HTMLInputElement>(`[data-extra="${f.id}"]`)!;
+      const v = el.value.trim() === '' ? f.value : Number(el.value);
+      if (!Number.isFinite(v) || v < f.min || v > f.max) return `${f.label}은(는) ${f.min}~${f.max} 사이로 넣어 주세요.`;
+      input.extra[f.id] = v;
+    }
+    return input;
+  };
+  const show = (x: number) => String(x);
+  const run = () => {
+    const input = read();
+    if (typeof input === 'string') { out.innerHTML = message(input); return; }
+    const anyCourse = Object.values(input.sem).some(s => s.on && s.gen.some(n => n > 0));
+    if (!anyCourse) { out.innerHTML = message('학기별 일반교과 과목 수를 넣으면 바로 계산합니다.'); return; }
+    const res = region.compute(input);
+    const rows = res.parts.map(p => `<tr><td>${esc(p.label)}</td><td>${show(p.score)}</td><td>${show(p.max)}</td></tr>`).join('');
+    out.innerHTML = `
+      <div class="result-main"><span class="result-label">고입 내신 점수</span><strong class="result-value">${show(res.total)}점</strong><span class="result-label">/ ${res.max}점</span></div>
+      ${res.warnings.map(w => `<p class="calc-alert">${esc(w)}</p>`).join('')}
+      <h3>영역별 점수</h3>
+      <div class="table-wrap"><table class="calc-table mc-table"><thead><tr><th>항목</th><th>점수</th><th>만점</th></tr></thead><tbody>${rows}</tbody></table></div>
+      ${disclaimer()}`;
+  };
+  root.addEventListener('input', run);
+  root.addEventListener('change', run);
+  run();
+</script>

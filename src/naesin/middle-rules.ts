@@ -1,0 +1,290 @@
+// 중학교 고입 내신(고등학교 입학전형용 내신성적) 계산 규칙.
+// 각 시·도 교육청이 공개한 2027학년도(현재 중3, 2027년 3월 고교 입학) 원문 지침에서 확인한 숫자만 넣었습니다.
+// 지침이 바뀌면 이 파일의 숫자만 고치면 됩니다. 계산은 모두 방문자 브라우저에서 하며, 입력값은 저장하거나 보내지 않습니다.
+
+export const ADMISSION_YEAR = '2027학년도';
+
+/** 소수 자리 반올림(0.5는 올림) */
+export const round = (x: number, digits: number) => {
+  const f = 10 ** digits;
+  return Math.round(x * f + 1e-9 * Math.sign(x)) / f;
+};
+
+// ── 입력 형식 ────────────────────────────────────────────────
+/** 한 학기 입력: 일반교과 성취도별 과목 수(A~E), 일반교과 원점수 평균, 체육·예술 성취도별 과목 수(A~C) */
+export interface SemesterInput {
+  on: boolean;          // 성적이 있는 학기인지(자유학기 등은 false)
+  gen: number[];        // [A, B, C, D, E] 과목 수
+  rawAvg: number;       // 일반교과 원점수 평균 (원점수를 쓰는 지역만)
+  pe: number[];         // [A, B, C] 과목 수
+}
+export interface YearAttendance { absent: number; late: number } // 미인정 결석 일수, 미인정 지각·조퇴·결과 횟수 합
+export interface MiddleInput {
+  sem: Record<string, SemesterInput>;
+  att: Record<number, YearAttendance>;
+  svc: Record<number, number>;   // 학년별 봉사 시간 (경기는 1학년 칸에 3년 합계)
+  extra: Record<string, number>; // 지역별 추가 항목
+}
+export interface Part { label: string; score: number; max: number; note?: string }
+export interface Result { parts: Part[]; total: number; max: number; warnings: string[] }
+
+export interface ExtraField { id: string; label: string; min: number; max: number; step: number; value: number; hint?: string }
+export interface Semester { key: string; label: string }
+export interface Region {
+  slug: string;
+  name: string;           // 경기도
+  total: number;          // 만점
+  source: { title: string; url: string; publisher: string };
+  scope: string;          // 어떤 학교 입학전형에 쓰이는지
+  semesters: Semester[];  // 입력받는 학기
+  optionalSemesters: boolean; // 학기별로 '성적 없음'을 고를 수 있는지
+  usesRaw: boolean;       // 일반교과 원점수를 쓰는지
+  service: 'total' | 'perYear';
+  serviceLabel?: string;
+  extras: ExtraField[];
+  summary: { label: string; value: string }[]; // 영역별 배점 표
+  notes: string[];        // 지침에서 옮긴 주의 사항
+  compute: (input: MiddleInput) => Result;
+}
+
+// ── 공통 도우미 ──────────────────────────────────────────────
+const ACH5 = [5, 4, 3, 2, 1];   // 일반교과 A~E 환산점
+const ACH3 = [5, 4, 3];         // 체육·예술 A~C 환산점 (강원·경남·제주)
+const sum = (a: number[]) => a.reduce((s, x) => s + x, 0);
+const genCount = (s: SemesterInput) => sum(s.gen);
+const genAchSum = (s: SemesterInput) => s.gen.reduce((t, n, i) => t + n * ACH5[i], 0);
+const peCount = (s: SemesterInput) => sum(s.pe);
+const peAchSum = (s: SemesterInput) => s.pe.reduce((t, n, i) => t + n * ACH3[i], 0);
+/** 학년별 출결에 쓰는 결석 일수: 미인정 결석 + 미인정 지각·조퇴·결과 3회당 1일(3회 미만 버림) */
+export const absentDays = (a: YearAttendance) => Math.max(0, Math.floor(a.absent)) + Math.floor(Math.max(0, a.late) / 3);
+const YEARS = [1, 2, 3];
+const sem = (key: string, label: string): Semester => ({ key, label });
+const SEM_ALL = [sem('1-1', '1학년 1학기'), sem('1-2', '1학년 2학기'), sem('2-1', '2학년 1학기'), sem('2-2', '2학년 2학기'), sem('3-1', '3학년 1학기'), sem('3-2', '3학년 2학기')];
+const pick = (...keys: string[]) => SEM_ALL.filter(s => keys.includes(s.key));
+
+// ── 경기도 ───────────────────────────────────────────────────
+// 원문: 2027학년도 경기도 고등학교 입학 내신성적 반영지침(2026. 3., 경기도교육청 중등교육과)
+const GG_GEN: Record<string, [number, number, number]> = { // [기본점수, 성취도 평균 배수, 원점수 평균 배수]
+  '1-2': [4, 0.8, 0.04], '2-1': [8, 1.6, 0.08], '2-2': [8, 1.6, 0.08], '3-1': [10, 2, 0.1], '3-2': [10, 2, 0.1],
+};
+const GG_ATT_MAX: Record<number, number> = { 1: 6, 2: 7, 3: 7 };
+const GG_ATT_RATIO = [100, 90, 80, 70, 60, 50, 40]; // 결석 0~5일, 6일 이상
+export const gyeonggi: Region = {
+  slug: 'gyeonggi', name: '경기도', total: 200,
+  source: { title: '2027학년도 경기도 고등학교 입학 내신성적 반영지침', url: 'https://www.goe.go.kr/resource/goe/na/bbs_2425/2026/03/79d6624f-b19f-4c8b-a2e8-a78345acbd92.pdf', publisher: '경기도교육청 (2026. 3.)' },
+  scope: '경기도 내 일반고(자율형공립고 포함)와 특성화고 추천입학제에 적용됩니다. 평준화 지역과 비평준화 지역 모두 이 점수를 씁니다.',
+  semesters: pick('1-2', '2-1', '2-2', '3-1', '3-2'), optionalSemesters: false, usesRaw: true,
+  service: 'total', serviceLabel: '1~3학년 봉사활동 시간 합계',
+  extras: [
+    { id: 'award', label: '교내 수상 인정 학기 수', min: 0, max: 6, step: 1, value: 0, hint: '교내 대회상·행동발달 표창. 한 학기에 1개만 인정, 1개당 0.5점' },
+    { id: 'officer', label: '자치회 임원 활동 개월 수', min: 0, max: 30, step: 1, value: 0, hint: '전교·학년 회장·부회장, 학급 회장·부회장. 월 0.1점 (15일 이상이면 1개월)' },
+  ],
+  summary: [
+    { label: '일반교과 (1학년 2학기 12점, 2학년 48점, 3학년 60점)', value: '120점' },
+    { label: '체육·예술 교과', value: '30점' },
+    { label: '출결 (1학년 6점, 2·3학년 각 7점)', value: '20점' },
+    { label: '봉사활동 (3년간 15시간 이상 만점)', value: '20점' },
+    { label: '학교활동 (기본 8점 + 수상·임원 최대 2점)', value: '10점' },
+  ],
+  notes: [
+    '자유학기제 시행 학기의 교과 성적은 반영하지 않습니다. 재취학·편입학 등으로 한 학기 성적이 전혀 없으면 같은 학년의 다른 학기 성적으로 대체합니다(1학년 2학기는 2학년 1학기로). 이런 경우에는 대체할 학기 성적을 그 칸에 넣으세요.',
+    '학기별 점수는 소수 넷째 자리에서 반올림해 셋째 자리까지 구합니다.',
+    '원점수는 있으나 성취도가 없는 과목은 원점수로 성취도를 정합니다(90점 이상 A, 80점 이상 B, 70점 이상 C, 60점 이상 D, 60점 미만 E).',
+    '동점자는 교과 총점(150점), 일반교과 총점(120점), 3학년 2학기 일반교과 성적 순으로 사정합니다.',
+  ],
+  compute(input) {
+    const parts: Part[] = [], warnings: string[] = [];
+    for (const s of this.semesters) {
+      const x = input.sem[s.key]; const n = genCount(x);
+      const [base, m1, m2] = GG_GEN[s.key];
+      if (!n) { warnings.push(`${s.label} 일반교과 과목 수가 0입니다.`); continue; }
+      const v = round(base + (genAchSum(x) / n) * m1 + x.rawAvg * m2, 3);
+      parts.push({ label: `${s.label} 일반교과`, score: v, max: base * 3 });
+    }
+    const pe = this.semesters.reduce((acc, s) => { input.sem[s.key].pe.forEach((n, i) => acc[i] += n); return acc; }, [0, 0, 0]);
+    const peN = sum(pe);
+    const peScore = round(10 + 20 * (peN ? (3 * pe[0] + 2 * pe[1] + pe[2]) / (3 * peN) : 1 / 3), 3);
+    if (!peN) warnings.push('체육·예술 과목이 없으면 지침에 따라 16.667점을 줍니다.');
+    parts.push({ label: '체육·예술 교과 (반영 학기 전체)', score: peScore, max: 30 });
+    for (const y of YEARS) {
+      const d = absentDays(input.att[y]);
+      const v = round(GG_ATT_MAX[y] * GG_ATT_RATIO[Math.min(d, 6)] / 100, 1);
+      parts.push({ label: `${y}학년 출결 (결석 ${d}일로 계산)`, score: v, max: GG_ATT_MAX[y] });
+    }
+    const h = Math.floor(Math.max(0, input.svc[1] ?? 0));
+    const svc = h >= 15 ? 20 : h <= 7 ? 12 : 20 - (15 - h);
+    parts.push({ label: `봉사활동 (${h}시간)`, score: svc, max: 20 });
+    const act = 8 + Math.min(2, 0.5 * (input.extra.award ?? 0) + 0.1 * (input.extra.officer ?? 0));
+    parts.push({ label: '학교활동 (수상·자치회 임원)', score: round(act, 1), max: 10 });
+    const total = round(sum(parts.map(p => p.score)), 3);
+    return { parts, total, max: 200, warnings };
+  },
+};
+
+// ── 강원특별자치도 ───────────────────────────────────────────
+// 원문: 2027학년도 강원특별자치도 고등학교 입학전형 기본계획(공고) [붙임1] 학교생활기록부 성적 산출 방법
+const GW_K: Record<string, number> = { '1-1': 2, '2-1': 3, '2-2': 3, '3-1': 4, '3-2': 4 };
+export const gangwon: Region = {
+  slug: 'gangwon', name: '강원특별자치도', total: 300,
+  source: { title: '2027학년도 강원특별자치도 고등학교 입학전형 기본계획(공고)', url: 'https://www.gwe.go.kr/main/bbs/view.do?bbsSn=50617&key=m2307210603513', publisher: '강원특별자치도교육청 고입자료실' },
+  scope: '교육감 입학전형(평준화: 춘천·원주·강릉)과 학교장 입학전형(비평준화) 후기 일반고 모두 이 점수로 낸 석차백분율을 씁니다.',
+  semesters: pick('1-1', '2-1', '2-2', '3-1', '3-2'), optionalSemesters: false, usesRaw: true,
+  service: 'perYear',
+  extras: YEARS.map(y => ({ id: `cr${y}`, label: `${y}학년 자율·동아리·스포츠클럽 가산점`, min: 0, max: 1, step: 0.5, value: 0, hint: '학생회 임원(회장·부회장·부장·차장), 학급 반장·부반장, 동아리·학교스포츠클럽 부서별 부장: 한 학기 0.5점, 한 학년 최대 1점' })),
+  summary: [
+    { label: '교과 기본점수', value: '40점' },
+    { label: '일반교과 (1학년 1학기 20점, 2학년 60점, 3학년 80점)', value: '160점' },
+    { label: '예체능 교과 (학기별 8점 × 5학기)', value: '40점' },
+    { label: '출결 (학년별 10점)', value: '30점' },
+    { label: '봉사활동 (학년별 5점, 8시간 이상 만점)', value: '15점' },
+    { label: '자율·동아리·스포츠클럽 (학년별 기본 4점 + 가산 1점)', value: '15점' },
+  ],
+  notes: [
+    '교과는 1학년 1학기와 2·3학년 성적을 반영합니다. 한 학기 성적이 없으면 같은 학년의 성적을 쓰므로, 그 칸에 대체할 학기 성적을 넣으세요.',
+    '일반교과는 국어, 사회(역사 포함), 도덕, 수학, 과학, 기술·가정, 정보, 영어, 한문, 생활 외국어입니다. 성취도와 원점수 중 하나만 있는 과목, 환경·보건·진로와 직업 같은 과목은 빠집니다.',
+    '예체능 교과는 체육, 음악, 미술입니다. 성취도는 A 5점, B 4점, C 3점, D 2점, E 1점으로 환산합니다.',
+    '교과성적(240점)은 소수 넷째 자리에서 반올림해 셋째 자리까지 구합니다.',
+    '결석 일수에는 질병·기타 결석을 넣지 않습니다. 미인정 지각·조퇴·결과는 3회를 결석 1일로 봅니다.',
+  ],
+  compute(input) {
+    const parts: Part[] = [], warnings: string[] = [];
+    let xs = 0, ys = 0;
+    for (const s of this.semesters) {
+      const x = input.sem[s.key], n = genCount(x), k = GW_K[s.key];
+      if (!n) warnings.push(`${s.label} 일반교과 과목 수가 0입니다.`);
+      const X = n ? (genAchSum(x) / n + x.rawAvg * 0.05) * k : 0;
+      const pn = peCount(x);
+      if (!pn) warnings.push(`${s.label} 예체능 과목 수가 0이어서 그 학기 예체능 점수를 0으로 계산했습니다.`);
+      const Y = pn ? (peAchSum(x) / pn) * 1.6 : 0;
+      xs += X; ys += Y;
+      parts.push({ label: `${s.label} 일반교과`, score: round(X, 3), max: k * 10 });
+      parts.push({ label: `${s.label} 예체능`, score: round(Y, 3), max: 8 });
+    }
+    const S = round(40 + xs + ys, 3);
+    parts.unshift({ label: '교과 기본점수', score: 40, max: 40 });
+    for (const y of YEARS) {
+      const d = absentDays(input.att[y]);
+      parts.push({ label: `${y}학년 출결 (결석 ${d}일로 계산)`, score: Math.max(0, 10 - 0.5 * d), max: 10 });
+    }
+    for (const y of YEARS) {
+      const h = Math.floor(Math.max(0, input.svc[y] ?? 0));
+      const v = h >= 8 ? 5 : h >= 1 ? 1.5 + 0.5 * (h - 1) : 1;
+      parts.push({ label: `${y}학년 봉사활동 (${h}시간)`, score: v, max: 5 });
+    }
+    for (const y of YEARS) parts.push({ label: `${y}학년 자율·동아리·스포츠클럽`, score: 4 + Math.min(1, input.extra[`cr${y}`] ?? 0), max: 5 });
+    const nonCourse = sum(parts.filter(p => !/일반교과|예체능|교과 기본점수/.test(p.label)).map(p => p.score));
+    return { parts, total: round(S + nonCourse, 3), max: 300, warnings };
+  },
+};
+
+// ── 경상남도 ─────────────────────────────────────────────────
+// 원문: 2027학년도 경상남도 고등학교 입학전형 기본계획 중 「2027학년도 고등학교 입학전형을 위한 내신성적 산출 지침」
+export const gyeongnam: Region = {
+  slug: 'gyeongnam', name: '경상남도', total: 200,
+  source: { title: '2027학년도 경상남도 고등학교 입학전형 기본계획 — 내신성적 산출 지침', url: 'https://highschool.gne.go.kr/s10/hsa/archive/noticeDetail.do?boardSeq=20', publisher: '경상남도교육청 고입포털 자료실' },
+  scope: '평준화 지역 일반고 배정과 비평준화 지역 일반고 선발 모두 이 지침으로 낸 석차백분율을 씁니다. 자율학교 일반고와 특성화고 등은 학교별로 다를 수 있습니다.',
+  semesters: SEM_ALL, optionalSemesters: true, usesRaw: true,
+  service: 'perYear',
+  extras: YEARS.map(y => ({ id: `act${y}`, label: `${y}학년 학교활동 가산점`, min: 0, max: 2, step: 0.5, value: 0, hint: '예: 모범·효행·선행·봉사상 0.5점, 교내 대회 학교장상 0.5점, 학생회·학급회·동아리 임원 6개월 이상 0.5점. 학년별 최대 2점(학교가 정한 기준을 따름)' })),
+  summary: [
+    { label: '교과 (성적이 있는 학기에 똑같이 나눔)', value: '160점' },
+    { label: '출결 (학년별 10점)', value: '30점' },
+    { label: '학교활동 (기본 4점 + 학년별 가산 최대 2점)', value: '10점' },
+  ],
+  notes: [
+    '교과는 1학년 1학기부터 3학년 2학기까지 성적이 있는 학기만, 학기마다 같은 비율로 반영합니다. 자유학기처럼 성적이 없는 학기는 "성적 없음"으로 두세요.',
+    '학기별 점수 = 20 ÷ (성적이 있는 학기 수) × (성취도 환산점 평균 + 원점수 평균 × 0.03). 성취도 평균에는 체육·예술을 넣고, 원점수 평균에서는 체육·예술을 뺍니다.',
+    '일반교과 A~E는 5~1점, 체육·예술 A~C는 5·4·3점으로 환산합니다. P 또는 "이수"로 적힌 과목은 빠집니다.',
+    '교과 점수는 소수 다섯째 자리에서 반올림해 넷째 자리까지 구합니다.',
+    '미인정 지각·조퇴·결과는 종류와 관계없이 합쳐 3회를 미인정 결석 1일로 봅니다(3회 미만은 버림).',
+  ],
+  compute(input) {
+    const parts: Part[] = [], warnings: string[] = [];
+    const on = this.semesters.filter(s => input.sem[s.key].on);
+    const K = on.length;
+    let course = 0;
+    if (!K) warnings.push('성적이 있는 학기를 하나 이상 고르세요.');
+    for (const s of on) {
+      const x = input.sem[s.key];
+      const b = genCount(x) + peCount(x), d = genCount(x);
+      if (!b || !d) { warnings.push(`${s.label} 과목 수가 0입니다.`); continue; }
+      const v = (20 / K) * ((genAchSum(x) + peAchSum(x)) / b + x.rawAvg * 0.03);
+      course += v;
+      parts.push({ label: `${s.label} 교과`, score: round(v, 4), max: round(160 / K, 4) });
+    }
+    course = round(course, 4);
+    for (const y of YEARS) {
+      const dd = absentDays(input.att[y]);
+      const v = dd === 0 ? 10 : Math.max(6, 10 - 0.5 * Math.ceil(dd / 2));
+      parts.push({ label: `${y}학년 출결 (결석 ${dd}일로 계산)`, score: v, max: 10 });
+    }
+    const bonus = sum(YEARS.map(y => Math.min(2, input.extra[`act${y}`] ?? 0)));
+    parts.push({ label: '학교활동 (기본 4점 + 가산점)', score: round(4 + bonus, 1), max: 10 });
+    const nonCourse = sum(parts.filter(p => !p.label.endsWith('교과')).map(p => p.score));
+    return { parts, total: round(course + nonCourse, 4), max: 200, warnings };
+  },
+};
+
+// ── 제주특별자치도 ───────────────────────────────────────────
+// 원문: 2027학년도 제주특별자치도 고등학교 입학전형 세부계획 Ⅸ. 내신성적 산출 지침
+const JJ_W: Record<string, number> = { '2-1': 48, '2-2': 48, '3-1': 72, '3-2': 72 };
+export const jeju: Region = {
+  slug: 'jeju', name: '제주특별자치도', total: 300,
+  source: { title: '2027학년도 제주특별자치도 고등학교 입학전형 세부계획 — 내신성적 산출 지침', url: 'https://www.jje.go.kr/board/view.jje?menuCd=DOM_000000104007002001&boardId=BBS_0000485&dataSid=1478269', publisher: '제주특별자치도교육청 고입전형안내' },
+  scope: '평준화 지역(제주시 동 지역) 일반고는 3학년 1학기 말까지의 성적으로 낸 1차 내신을, 그 밖의 고등학교는 2차 내신(2026. 11. 20. 기준)을 씁니다.',
+  semesters: pick('2-1', '2-2', '3-1', '3-2'), optionalSemesters: true, usesRaw: false,
+  service: 'perYear',
+  extras: [
+    { id: 'auto', label: '자율활동', min: 4, max: 6, step: 0.1, value: 5, hint: '기본 5점, 가산점·감점 최대 1점(건당 0.1~0.5점, 학교가 정함)' },
+    { id: 'club', label: '동아리활동', min: 5, max: 6, step: 0.1, value: 5, hint: '기본 5점, 가산 최대 1점' },
+    { id: 'sport', label: '학교스포츠클럽', min: 5, max: 6, step: 0.1, value: 5, hint: '기본 5점, 가산 최대 1점' },
+    { id: 'read', label: '독서활동', min: 4, max: 6, step: 0.1, value: 5, hint: '기본 5점, 가산 최대 1점. 독서활동 기록이 없으면 감점될 수 있음' },
+  ],
+  summary: [
+    { label: '교과 (2학년 96점, 3학년 144점, 학기별 48·48·72·72점)', value: '240점' },
+    { label: '출결 (학년별 6점)', value: '18점' },
+    { label: '봉사활동 (학년별 6점, 12시간 이상 만점)', value: '18점' },
+    { label: '자율·동아리·학교스포츠클럽·독서 (각 기본 5점 + 1점)', value: '24점' },
+  ],
+  notes: [
+    '교과는 2·3학년 성적만 반영합니다. 원점수는 쓰지 않고 성취도만 씁니다.',
+    '학기별 점수 = (일반교과·예체능 환산점 합) ÷ (과목 수 × 5) × 배점. 일반교과 A~E는 5~1점, 예체능(체육·음악·미술) A~C는 5·4·3점입니다.',
+    '각 학기 교과 점수는 소수 넷째 자리에서 반올림해 셋째 자리까지 구합니다.',
+    '한 학년의 한 학기 성적이 없으면 같은 학년 다른 학기 점수를 2배로 칩니다. 2학년 성적이 없으면 3학년 성적만으로 240점을 냅니다. 성적이 없는 학기는 "성적 없음"으로 두세요.',
+    '미인정 지각·조퇴·결과는 합쳐 3회를 결석 1일로 봅니다. 같은 날 겹치면 하나로 칩니다.',
+    '자율·동아리·스포츠클럽·독서의 가산점과 감점은 학교 학업성적관리위원회가 정합니다.',
+  ],
+  compute(input) {
+    const parts: Part[] = [], warnings: string[] = [];
+    // 지침 Ⅸ-바): 한 학기 성적이 없으면 같은 학년 다른 학기를 2배, 2학년 성적이 없으면 3학년 성적만으로 240점
+    const on = (k: string) => input.sem[k].on;
+    const y2 = on('2-1') || on('2-2');
+    if (!on('3-1') && !on('3-2')) warnings.push('3학년 성적이 하나도 없으면 이 계산기로 낼 수 없습니다. 학교 학업성적관리위원회가 정합니다.');
+    for (const s of this.semesters) {
+      if (!on(s.key)) continue;
+      const x = input.sem[s.key], T = genCount(x) + peCount(x);
+      const yr = s.key[0], mate = `${yr}-${s.key[2] === '1' ? 2 : 1}`;
+      let w = JJ_W[s.key];
+      if (yr === '3' && !y2) w = 120;
+      if (!on(mate)) w *= 2;
+      if (!T) { warnings.push(`${s.label} 과목 수가 0입니다.`); continue; }
+      parts.push({ label: `${s.label} 교과${w !== JJ_W[s.key] ? ` (지침에 따라 ${w}점 만점으로 환산)` : ''}`, score: round((genAchSum(x) + peAchSum(x)) / (T * 5) * w, 3), max: w });
+    }
+    for (const y of YEARS) {
+      const d = absentDays(input.att[y]);
+      parts.push({ label: `${y}학년 출결 (결석 ${d}일로 계산)`, score: Math.max(1, 6 - 0.5 * d), max: 6 });
+    }
+    for (const y of YEARS) {
+      const h = Math.floor(Math.max(0, input.svc[y] ?? 0));
+      const v = h >= 12 ? 6 : y === 1 ? Math.max(2, 0.5 * h) : h >= 3 ? 0.5 * h : 1;
+      parts.push({ label: `${y}학년 봉사활동 (${h}시간)`, score: v, max: 6 });
+    }
+    for (const f of this.extras) parts.push({ label: f.label, score: round(Math.min(f.max, Math.max(f.min, input.extra[f.id] ?? f.value)), 1), max: 6 });
+    return { parts, total: round(sum(parts.map(p => p.score)), 3), max: 300, warnings };
+  },
+};
+
+export const REGIONS: Region[] = [gyeonggi, gangwon, gyeongnam, jeju];
+
+/** 원문을 열어 확인하지 못해 아직 만들지 않은 지역 */
+export const PENDING_REGIONS = ['충청북도', '충청남도', '전북특별자치도', '전라남도', '경상북도'];

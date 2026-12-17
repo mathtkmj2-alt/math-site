@@ -4,21 +4,29 @@ import AdSlot from '../../components/AdSlot.astro';
 import { u } from '../../url';
 import { CALCULATORS, GUIDES, naesinPath } from '../../naesin/pages';
 import { START_YEAR, PRIVACY_NOTE } from '../../naesin/rules';
+import { REGIONS, ADMISSION_YEAR } from '../../naesin/middle-rules';
 ---
-<Base site="naesin" title="내신 계산" description={`고등학교 내신 5등급제(${START_YEAR}학년도 고1부터) 석차등급, 등급 커트라인, 성취도, 평균 등급을 바로 계산합니다. 학생·학부모용 무료 계산기와 설명.`}>
+<Base site="naesin" title="내신 계산" description={`중학생 고입 내신 점수(시·도별 지침)와 고등학교 내신 5등급제(${START_YEAR}학년도 고1부터) 석차등급, 등급 커트라인, 성취도, 평균 등급을 바로 계산합니다. 학생·학부모용 무료 계산기와 설명.`}>
   <section class="naesin-hero">
-    <p class="eyebrow naesin-eyebrow">고등학생·학부모를 위한</p>
-    <h1>고교 내신 5등급제 계산기</h1>
-    <p>2022 개정 교육과정({START_YEAR}학년도 고1부터)의 성적 규칙으로 석차등급, 등급 커트라인, 성취도, 평균 등급을 계산합니다. 회원가입 없이 바로 쓸 수 있습니다.</p>
+    <p class="eyebrow naesin-eyebrow">중·고등학생과 학부모를 위한</p>
+    <h1>내신 계산</h1>
+    <p>중학생은 고등학교 입학에 쓰는 고입 내신 점수를, 고등학생은 2022 개정 교육과정({START_YEAR}학년도 고1부터)의 5등급제 석차등급과 성취도를 계산할 수 있습니다. 회원가입 없이 바로 쓸 수 있습니다.</p>
     <p class="meta">{PRIVACY_NOTE}</p>
   </section>
 
-  <h2 id="calculators">계산기</h2>
+  <h2 id="middle">중학생 · 고입 내신 계산 <span class="naesin-tag">{ADMISSION_YEAR}</span></h2>
+  <p>고등학교 입학전형에 쓰는 중학교 내신 점수를 시·도교육청 지침대로 계산합니다. 지침 원문을 확인한 지역부터 만들었습니다.</p>
+  <ul class="card-list naesin-cards">
+    {REGIONS.map(r => <li><a href={u(naesinPath(`middle/${r.slug}`))}><strong>{r.name} 고입 내신 · {r.total}점</strong><div class="sub">{r.source.publisher.split(' ')[0]} {ADMISSION_YEAR} 지침</div></a></li>)}
+  </ul>
+  <p class="meta"><a href={u(naesinPath('middle'))}>지역 목록과 아직 계산기가 없는 지역 보기 →</a></p>
+
+  <h2 id="calculators">고등학생 · 5등급제 계산기</h2>
   <ul class="card-list naesin-cards">
     {CALCULATORS.map(p => <li><a href={u(naesinPath(p.slug))}><strong>{p.title}</strong><div class="sub">{p.desc}</div></a></li>)}
   </ul>
 
-  <h2 id="guides">설명</h2>
+  <h2 id="guides">고등학생 · 5등급제 설명</h2>
   <ul class="card-list naesin-cards">
     {GUIDES.map(p => <li><a href={u(naesinPath(p.slug))}><strong>{p.title}</strong><div class="sub">{p.desc}</div></a></li>)}
   </ul>

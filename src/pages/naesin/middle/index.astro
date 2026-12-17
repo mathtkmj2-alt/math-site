@@ -1,0 +1,39 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import { u } from '../../../url';
+import { REGIONS, PENDING_REGIONS, ADMISSION_YEAR } from '../../../naesin/middle-rules';
+import { PRIVACY_NOTE } from '../../../naesin/rules';
+import { naesinPath } from '../../../naesin/pages';
+---
+<Base site="naesin" title="중학생 고입 내신 계산기 (지역별)"
+  description={`${ADMISSION_YEAR} 고등학교 입학전형용 중학교 내신 점수를 시·도교육청 지침대로 계산합니다. 경기·강원·경남·제주 지역별 계산기.`}>
+  <article class="naesin-page">
+    <p class="eyebrow naesin-eyebrow"><a href={u(naesinPath())}>내신 계산</a> › 중등 고입 내신</p>
+    <h1>중학생 고입 내신 계산기</h1>
+    <p>고등학교 입학전형에 쓰는 중학교 내신 점수는 시·도교육청마다 계산 방법이 다릅니다. 반영 학기, 과목 점수 환산, 출결·봉사 배점이 지역마다 달라 지역별로 계산기를 따로 만들었습니다. 사는 지역(진학할 고등학교가 있는 시·도)을 고르세요.</p>
+    <p class="meta">{PRIVACY_NOTE}</p>
+
+    <h2>지역 고르기 ({ADMISSION_YEAR})</h2>
+    <ul class="card-list naesin-cards">
+      {REGIONS.map(r => <li><a href={u(naesinPath(`middle/${r.slug}`))}><strong>{r.name} · {r.total}점 만점</strong><div class="sub">{r.summary.map(s => s.label.split(' (')[0]).join(' · ')}</div></a></li>)}
+    </ul>
+
+    <h2>아직 계산기가 없는 지역</h2>
+    <p>{PENDING_REGIONS.join(', ')}은(는) 교육청이 공개한 {ADMISSION_YEAR} 지침 원문을 아직 직접 확인하지 못해 계산기를 만들지 않았습니다. 원문을 확인하는 대로 추가합니다. 서울·부산·대구·인천·광주·대전·울산·세종은 일반고 대부분이 추첨·배정으로 정해져, 내신 점수로 일반고 합격이 갈리는 경우가 드뭅니다.</p>
+
+    <h2>알아 두면 좋은 점</h2>
+    <ul>
+      <li>계산기는 각 교육청 지침의 계산식을 그대로 옮겼습니다. 지침 원문 링크는 지역별 쪽 위쪽에 있습니다.</li>
+      <li>입학전형에는 이 점수로 낸 같은 학교 안의 석차백분율을 주로 씁니다. 석차백분율은 학교 전체 성적이 있어야 나오므로 계산기로는 구할 수 없습니다.</li>
+      <li>특목고·자사고·특성화고 등은 학교별 전형요강에 따라 반영 방법이 다를 수 있습니다.</li>
+    </ul>
+
+    <h2>고등학생이라면</h2>
+    <ul class="card-list naesin-cards">
+      <li><a href={u(naesinPath())}><strong>고교 내신 5등급제 계산기</strong><div class="sub">석차등급, 등급 커트라인, 성취도, 평균 등급 계산</div></a></li>
+    </ul>
+
+    <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_LIST} />
+  </article>
+</Base>

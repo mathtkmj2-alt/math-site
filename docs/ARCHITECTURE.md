@@ -96,9 +96,18 @@ math-site/
 
 | 주소 | 내용 |
 |---|---|
-| `/naesin/` | 첫 화면 (계산기·설명 목록, 고등 수학 개념 연결) |
+| `/naesin/` | 첫 화면 (중등 고입 지역 목록, 고등 5등급제 계산기·설명 목록, 고등 수학 개념 연결) |
 | `rank-grade/`, `cutoff/`, `achievement/`, `average/`, `convert/` | 계산기 5개 |
 | `five-grade-system/`, `class-size/`, `ties/`, `no-rank-subjects/`, `faq/` | 설명 5개 |
+| `middle/` | 중등 고입 내신 첫 화면 (지역 목록, 아직 없는 지역 안내) |
+| `middle/gyeonggi/`, `middle/gangwon/`, `middle/gyeongnam/`, `middle/jeju/` | 지역별 고입 내신 계산기 (`pages/naesin/middle/[region].astro` 하나로 만듦) |
+
+#### 중등 고입 내신 (`/naesin/middle/`)
+
+- 시·도마다 계산 방법이 달라, 규칙 숫자와 계산식은 지역별로 `src/naesin/middle-rules.ts`의 `Region` 객체 하나에 모았습니다. 각 객체에 근거 지침 제목·주소, 배점표, 주의 사항, `compute()`가 있습니다.
+- **교육청 지침 원문을 직접 열어 확인한 지역만** 넣습니다(현재 2027학년도 경기·강원·경남·제주). 확인하지 못한 지역은 `PENDING_REGIONS`에 적어 두면 첫 화면에 안내됩니다.
+- 지역을 추가하려면 `Region` 객체를 하나 만들어 `REGIONS`에 넣으면 됩니다. 쪽과 목록은 자동으로 생깁니다. 해마다 지침이 바뀌면 `ADMISSION_YEAR`와 숫자를 고칩니다.
+- 입학전형에 실제로 쓰는 석차백분율은 학교 전체 성적이 있어야 나오므로 계산하지 않고, 쪽에서 그렇게 설명합니다.
 
 ## 5. 콘텐츠 모델
 

@@ -221,3 +221,24 @@ body.naesin { --accent: #0f766e; --naesin-soft: #e6f4f1; }
 /* 첫 화면의 내신 계산 칸: 학교급 칸과 같은 모양, 내신 계산 색(청록) */
 .level-card.naesin-card { border-left-color: #0f766e !important; }
 @media (prefers-color-scheme: dark) { .level-card.naesin-card { border-left-color: #4fd1c5 !important; } }
+
+/* 중등 고입 내신 계산기 */
+.mc-source { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 10px 14px; margin: 16px 0; font-size: .95rem; }
+.mc-source p { margin: .3em 0; }
+.mc .mc-h { font-size: 1.1rem; margin: 1.4em 0 .4em; }
+.mc .mc-h:first-child { margin-top: 0; }
+.mc .hint { display: block; font-size: .85rem; color: var(--muted); font-weight: 400; }
+.mc-sem { border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 10px 12px 12px; margin: 10px 0; min-width: 0; }
+.mc-sem legend { font-weight: 700; padding: 0 4px; display: flex; gap: 12px; align-items: center; }
+.mc-sem .mc-on { flex-direction: row; align-items: center; gap: 4px; font-weight: 400; font-size: .9rem; }
+.mc-sem.off .mc-group { opacity: .4; }
+.mc-group { margin-top: 8px; }
+.mc-group-name { display: block; font-size: .85rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+.mc-cells { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; max-width: 420px; }
+.mc-cells label { font-size: .85rem; align-items: center; }
+.mc-cells input { width: 100%; min-width: 0; text-align: center; }
+.mc-raw { max-width: 220px; }
+.mc-sem .mc-on input { width: auto; padding: 0; accent-color: var(--accent); }
+.naesin-tag { font-size: .75rem; font-weight: 600; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 1px 8px; vertical-align: middle; }
+.calc-table.mc-table td:first-child { white-space: normal; text-align: left; }
+.calc-table.mc-table td:not(:first-child), .calc-table.mc-table th:not(:first-child) { width: 1%; }
