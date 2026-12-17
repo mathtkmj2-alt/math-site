@@ -87,6 +87,10 @@ math-site/
 
 ### 내신 계산 (`/naesin/`)
 
+같은 도메인 안에서 **고입 내신 계산**(`/naesin/middle/…`, 중학생)과 **고등 내신 계산**(그 밖의 `/naesin/…`, 5등급제) 두 서비스로 나뉩니다. `Base.astro`가 주소를 보고 머리글 이름·메뉴·제목 뒤 이름·바닥글 문구를 바꿉니다. 고등 계산기·설명 쪽 주소는 예전 그대로입니다.
+
+홈 화면 바로가기도 서비스마다 따로 설치됩니다. `pages/naesin/middle/manifest.webmanifest.ts`(start·scope `/naesin/middle/`)와 `pages/naesin/high/manifest.webmanifest.ts`(start `/naesin/high/`, scope `/naesin/`)가 있고, `Base.astro`가 쪽마다 맞는 manifest·아이콘(`public/icons/naesin-*.png`)·홈 화면 이름을 넣습니다. 바로가기 버튼(`InstallButton`)은 두 첫 화면에 있습니다.
+
 같은 운영자가 함께 운영하는 **별도 서비스**로 보이게 만들었습니다. `Base.astro`에 `site="naesin"`을 넘기면 머리글·바닥글·제목 뒤 이름("| 내신 계산")·강조색(청록)이 바뀝니다. 글꼴·카드·광고 방식은 개념 노트와 같습니다. 모든 쪽 맨 위에는 `Base.astro`의 **서비스 바**(수학 개념 노트 · 중등 고입 내신 · 고등 내신 5등급제)가 있어 세 서비스를 한 번에 오갑니다. 지금 있는 서비스는 주소로 판단해 강조합니다(`/naesin/` 첫 화면은 두 내신을 함께 보여 주므로 강조 없음). 중등·고등 개념 쪽 본문 아래에는 해당 학교급 내신 계산기로 가는 연결 카드가, 내신 쪽에는 같은 학교급 개념 노트로 가는 카드가 있습니다.
 
 - 규칙 숫자(누적비율, 성취도 기준, 9등급 비율 등)는 모두 `src/naesin/rules.ts` 한 곳에 상수로 있습니다. 계산 함수도 이 파일에 있고, 설명 쪽의 예시 숫자도 이 함수로 빌드할 때 계산합니다.
@@ -96,7 +100,8 @@ math-site/
 
 | 주소 | 내용 |
 |---|---|
-| `/naesin/` | 첫 화면 (중등 고입 지역 목록, 고등 5등급제 계산기·설명 목록, 고등 수학 개념 연결) |
+| `/naesin/` | 고입 내신 / 고등 내신 중 고르는 안내 화면 (예전 `#calculators`·`#guides` 주소는 `high/`로 넘김) |
+| `high/` | 고등 내신 계산(5등급제) 첫 화면 (계산기·설명 목록, 고등 수학 개념 연결) |
 | `rank-grade/`, `cutoff/`, `achievement/`, `average/`, `convert/` | 계산기 5개 |
 | `five-grade-system/`, `class-size/`, `ties/`, `no-rank-subjects/`, `faq/` | 설명 5개 |
 | `middle/` | 중등 고입 내신 첫 화면 (지역 목록, 아직 없는 지역 안내) |

@@ -76,10 +76,10 @@ const gradeText = (d.level === 'elementary' ? gradeLabel(d.grade) : d.grade) + (
       {next ? <a class="next" href={u(`/concepts/${next.id}`)}><span class="sub">다음 개념 →</span><strong>{next.data.title}</strong></a> : <span />}
     </nav>
     {d.level === 'middle' && (
-      <a class="naesin-link-card" href={u('/naesin/middle/')}><strong>고등학교 진학 준비 중이라면 · 중등 고입 내신 계산 →</strong><span class="sub">시·도교육청 지침대로 중학교 고입 내신 점수를 계산합니다. 내신 계산은 같은 운영자의 별도 서비스입니다.</span></a>
+      <a class="naesin-link-card" href={u('/naesin/middle/')}><strong>고등학교 진학 준비 중이라면 · 중등 고입 내신 계산 →</strong><span class="sub">시·도교육청 지침대로 중학교 고입 내신 점수를 계산합니다. 고입 내신 계산은 같은 운영자의 별도 서비스입니다.</span></a>
     )}
     {d.level === 'high' && (
-      <a class="naesin-link-card" href={u('/naesin/#calculators')}><strong>내신 성적이 궁금하다면 · 고등 내신 5등급제 계산 →</strong><span class="sub">석차등급, 등급 커트라인, 성취도, 평균 등급을 바로 계산합니다. 내신 계산은 같은 운영자의 별도 서비스입니다.</span></a>
+      <a class="naesin-link-card" href={u('/naesin/high/')}><strong>내신 성적이 궁금하다면 · 고등 내신 5등급제 계산 →</strong><span class="sub">석차등급, 등급 커트라인, 성취도, 평균 등급을 바로 계산합니다. 고등 내신 계산은 같은 운영자의 별도 서비스입니다.</span></a>
     )}
     <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_BOTTOM} />
     {related.length > 0 && (

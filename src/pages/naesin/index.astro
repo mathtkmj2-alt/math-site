@@ -1,40 +1,21 @@
 ---
+// /naesin/: 고입 내신 계산(중학생)과 고등 내신 계산(5등급제) 중 하나를 고르는 안내 화면
 import Base from '../../layouts/Base.astro';
-import AdSlot from '../../components/AdSlot.astro';
 import { u } from '../../url';
-import { CALCULATORS, GUIDES, naesinPath } from '../../naesin/pages';
-import { START_YEAR, PRIVACY_NOTE } from '../../naesin/rules';
 import { REGIONS, ADMISSION_YEAR } from '../../naesin/middle-rules';
+import { START_YEAR, PRIVACY_NOTE } from '../../naesin/rules';
 ---
-<Base site="naesin" title="내신 계산" description={`중학생 고입 내신 점수(시·도별 지침)와 고등학교 내신 5등급제(${START_YEAR}학년도 고1부터) 석차등급, 등급 커트라인, 성취도, 평균 등급을 바로 계산합니다. 학생·학부모용 무료 계산기와 설명.`}>
+<Base site="naesin" title="내신 계산" description={`중학생 고입 내신 계산(시·도교육청 지침)과 고등학교 내신 5등급제 계산 중 맞는 곳을 고르세요.`}>
   <section class="naesin-hero">
-    <p class="eyebrow naesin-eyebrow">중·고등학생과 학부모를 위한</p>
-    <h1>내신 계산</h1>
-    <p>중학생은 고등학교 입학에 쓰는 고입 내신 점수를, 고등학생은 2022 개정 교육과정({START_YEAR}학년도 고1부터)의 5등급제 석차등급과 성취도를 계산할 수 있습니다. 회원가입 없이 바로 쓸 수 있습니다.</p>
+    <h1>어떤 내신을 계산할까요?</h1>
     <p class="meta">{PRIVACY_NOTE}</p>
   </section>
-
-  <h2 id="middle">중학생 · 고입 내신 계산 <span class="naesin-tag">{ADMISSION_YEAR}</span></h2>
-  <p>고등학교 입학전형에 쓰는 중학교 내신 점수를 시·도교육청 지침대로 계산합니다. 지침 원문을 확인한 지역부터 만들었습니다.</p>
-  <ul class="card-list naesin-cards">
-    {REGIONS.map(r => <li><a href={u(naesinPath(`middle/${r.slug}`))}><strong>{r.name} 고입 내신 · {r.total}점</strong><div class="sub">{r.source.publisher.split(' ')[0]} {ADMISSION_YEAR} 지침</div></a></li>)}
+  <ul class="card-list naesin-cards naesin-choose">
+    <li><a href={u('/naesin/middle/')}><span class="choose-who">중학생 · 학부모</span><strong>고입 내신 계산</strong><div class="sub">고등학교 입학전형에 쓰는 중학교 내신 점수를 {REGIONS.map(r => r.name.replace(/특별자치도|도$/, '').replace('상남', '남')).join('·')} 교육청 지침대로 계산합니다. ({ADMISSION_YEAR})</div></a></li>
+    <li><a href={u('/naesin/high/')}><span class="choose-who">고등학생 · 학부모</span><strong>고등 내신 계산 (5등급제)</strong><div class="sub">{START_YEAR}학년도 고1부터 적용되는 5등급제 석차등급, 등급 커트라인, 성취도, 평균 등급을 계산합니다.</div></a></li>
   </ul>
-  <p class="meta"><a href={u(naesinPath('middle'))}>지역 목록과 아직 계산기가 없는 지역 보기 →</a></p>
-
-  <h2 id="calculators">고등학생 · 5등급제 계산기</h2>
-  <ul class="card-list naesin-cards">
-    {CALCULATORS.map(p => <li><a href={u(naesinPath(p.slug))}><strong>{p.title}</strong><div class="sub">{p.desc}</div></a></li>)}
-  </ul>
-
-  <h2 id="guides">고등학생 · 5등급제 설명</h2>
-  <ul class="card-list naesin-cards">
-    {GUIDES.map(p => <li><a href={u(naesinPath(p.slug))}><strong>{p.title}</strong><div class="sub">{p.desc}</div></a></li>)}
-  </ul>
-
-  <h2>수학 공부도 필요하다면</h2>
-  <ul class="card-list">
-    <li><a class="level-card high" href={u('/level/high/')}><strong>고등 수학 개념 보기</strong><div class="sub">수학 개념 노트에서 공통수학1·2부터 미적분, 확률과 통계, 기하까지 공식과 유도 과정을 볼 수 있습니다.</div></a></li>
-  </ul>
-
-  <AdSlot adSlot={import.meta.env.PUBLIC_AD_SLOT_LIST} />
 </Base>
+<script>
+  // 예전 주소(/naesin/#calculators, #guides)로 들어오면 고등 내신 계산 첫 화면의 같은 자리로 보냅니다.
+  if (location.hash === '#calculators' || location.hash === '#guides') location.replace('high/' + location.hash);
+</script>

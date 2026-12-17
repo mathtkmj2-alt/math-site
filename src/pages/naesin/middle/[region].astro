@@ -20,7 +20,7 @@ const others = REGIONS.filter(x => x.slug !== r.slug);
 <Base site="naesin" title={`${r.name} 고입 내신 계산기 (${ADMISSION_YEAR}, ${r.total}점)`}
   description={`${r.name}교육청 ${ADMISSION_YEAR} 고등학교 입학전형 내신성적 산출 지침에 따라 중학교 교과 성적, 출결, 봉사활동 등으로 고입 내신 점수(${r.total}점 만점)를 계산합니다.`}>
   <article class="naesin-page">
-    <p class="eyebrow naesin-eyebrow"><a href={u(naesinPath())}>내신 계산</a> › <a href={u(naesinPath('middle'))}>중등 고입 내신</a></p>
+    <p class="eyebrow naesin-eyebrow"><a href={u(naesinPath('middle'))}>고입 내신 계산</a> › 지역별 계산기</p>
     <h1>{r.name} 고입 내신 계산기</h1>
     <p>{ADMISSION_YEAR} 고등학교 입학전형(지금 중학교 3학년)용 내신 점수를 {r.name}교육청 지침대로 계산합니다. 만점은 <strong>{r.total}점</strong>입니다.</p>
 
@@ -98,7 +98,7 @@ const others = REGIONS.filter(x => x.slug !== r.slug);
       <ul class="card-list naesin-cards">
         {others.map(o => <li><a href={u(naesinPath(`middle/${o.slug}`))}><strong>{o.name} ({o.total}점)</strong><div class="sub">{ADMISSION_YEAR} {o.name}교육청 지침</div></a></li>)}
       </ul>
-      <p class="meta"><a href={u(naesinPath('middle'))}>중등 고입 내신 첫 화면</a>에서 아직 계산기가 없는 지역과 그 이유를 볼 수 있습니다.</p>
+      <p class="meta"><a href={u(naesinPath('middle'))}>고입 내신 계산 첫 화면</a>에서 아직 계산기가 없는 지역과 그 이유를 볼 수 있습니다.</p>
     </section>
   </article>
 </Base>
