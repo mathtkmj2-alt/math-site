@@ -270,3 +270,10 @@ body.goip { --accent: #b45309; --naesin-soft: #fdf1e3; }
 
 .naesin-link-card.goip { border-left-color: #b45309; }
 @media (prefers-color-scheme: dark) { .naesin-link-card.goip { border-left-color: #f5a524; } }
+
+/* 고입 내신 계산 지역 카드: PC 한 줄에 4개, 휴대폰 2개 */
+.region-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.region-grid li a { height: 100%; padding: 14px 12px; text-align: center; word-break: keep-all; }
+.region-grid strong { font-size: 1rem; }
+.region-grid .sub { font-size: .82rem; }
+@media (max-width: 560px) { .region-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

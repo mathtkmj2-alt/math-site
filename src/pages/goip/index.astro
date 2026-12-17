@@ -16,7 +16,7 @@ import { PRIVACY_NOTE } from '../../naesin/rules';
     <InstallButton />
 
     <h2 id="regions">지역 고르기 ({ADMISSION_YEAR})</h2>
-    <ul class="card-list naesin-cards">
+    <ul class="card-list naesin-cards region-grid">
       {REGIONS.map(r => <li><a href={u(`/goip/${r.slug}/`)}><strong>{r.name}</strong></a></li>)}
     </ul>
 

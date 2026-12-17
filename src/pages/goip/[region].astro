@@ -94,8 +94,8 @@ const others = REGIONS.filter(x => x.slug !== r.slug);
 
     <section>
       <h2>다른 지역 고입 내신 계산기</h2>
-      <ul class="card-list naesin-cards">
-        {others.map(o => <li><a href={u(`/goip/${o.slug}/`)}><strong>{o.name}</strong><div class="sub">{ADMISSION_YEAR} {o.name}교육청 지침</div></a></li>)}
+      <ul class="card-list naesin-cards region-grid">
+        {others.map(o => <li><a href={u(`/goip/${o.slug}/`)}><strong>{o.name}</strong></a></li>)}
       </ul>
       <p class="meta"><a href={u('/goip/')}>고입 내신 계산 첫 화면</a>에서 아직 계산기가 없는 지역과 그 이유를 볼 수 있습니다.</p>
     </section>
