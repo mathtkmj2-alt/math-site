@@ -216,8 +216,6 @@ body.goip { --accent: #b45309; --naesin-soft: #fdf1e3; }
 .cv-seg.on { background: var(--naesin-soft, var(--box)); color: var(--fg); font-weight: 700; }
 .cv-window { position: absolute; top: 0; bottom: 0; border: 2px solid var(--accent); border-radius: 4px; pointer-events: none; }
 /* 첫 화면의 내신 계산 칸: 학교급 칸과 같은 모양, 내신 계산 색(청록) */
-.level-card.naesin-card { border-left-color: #0f766e !important; }
-@media (prefers-color-scheme: dark) { .level-card.naesin-card { border-left-color: #4fd1c5 !important; } }
 
 /* 중등 고입 내신 계산기 */
 .mc-source { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 10px 14px; margin: 16px 0; font-size: .95rem; }
