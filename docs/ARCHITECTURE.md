@@ -105,14 +105,14 @@ math-site/
 
 **고입 내신 계산** (`/goip/`)
 - 시·도마다 계산 방법이 달라, 규칙 숫자와 계산식은 지역별로 `src/naesin/middle-rules.ts`의 `Region` 객체 하나에 모았습니다. 각 객체에 근거 지침 제목·주소, 배점표, 주의 사항, `compute()`가 있습니다.
-- **교육청 지침 원문을 직접 열어 확인한 지역만** 넣습니다(현재 2027학년도 경기·강원·충북·충남·전북·전남·경북·경남·제주). 원문을 확인하지 못한 지역은 `PENDING_REGIONS`에 적으면 첫 화면에 안내됩니다. 교과를 학교 안 석차로 매기는 지역은 `grades`로 입력 방식을 바꿉니다: `semPct`(충북, 학기별 석차백분율) · `rank`(전남·경북, 전 학년 석차와 3학년 학생 수). 기본은 `counts`(성취도별 과목 수). 충남·전북처럼 학기가 아니라 '1·2학년 합산 / 3학년' 묶음으로 계산하는 지역은 `semesters`에 `12`, `3` 두 묶음을 씁니다. 봉사 칸이 없는 지역은 `service: 'none'`, 가산점 칸 제목은 `extrasTitle`로 정합니다.
+- **교육청 지침 원문을 직접 열어 확인한 지역만** 넣습니다(현재 2027학년도 경기·강원·충북·충남·전북·전남광주(구 전남·구 광주 따로)·경북·경남·제주). 원문을 확인하지 못한 지역은 `PENDING_REGIONS`에 적으면 첫 화면에 안내됩니다. 교과를 학교 안 석차로 매기는 지역은 `grades`로 입력 방식을 바꿉니다: `semPct`(충북, 학기별 석차백분율) · `rank`(전남·경북, 전 학년 석차와 3학년 학생 수). 기본은 `counts`(성취도별 과목 수). 충남·전북처럼 학기가 아니라 '1·2학년 합산 / 3학년' 묶음으로 계산하는 지역은 `semesters`에 `12`, `3` 두 묶음을 씁니다. 봉사 칸이 없는 지역은 `service: 'none'`, 가산점 칸 제목은 `extrasTitle`로 정합니다.
 - 지역을 추가하려면 `Region` 객체를 `REGIONS`에 넣으면 쪽과 목록이 자동으로 생깁니다. 해마다 지침이 바뀌면 `ADMISSION_YEAR`와 숫자를 고칩니다.
 - 입학전형에 실제로 쓰는 석차백분율은 학교 전체 성적이 있어야 나오므로 계산하지 않고, 쪽에서 그렇게 설명합니다.
 
 | 주소 | 내용 |
 |---|---|
 | `/goip/` | 첫 화면 (지역 목록, 아직 없는 지역 안내, 홈 화면 바로가기) |
-| `/goip/gyeonggi/`, `gangwon/`, `chungbuk/`, `chungnam/`, `jeonbuk/`, `jeonnam/`, `gyeongbuk/`, `gyeongnam/`, `jeju/` | 지역별 계산기 (`pages/goip/[region].astro` 하나로 만듦) |
+| `/goip/gyeonggi/`, `gangwon/`, `chungbuk/`, `chungnam/`, `jeonbuk/`, `jeonnam/`, `gwangju/`, `gyeongbuk/`, `gyeongnam/`, `jeju/` | 지역별 계산기 (`pages/goip/[region].astro` 하나로 만듦) |
 
 잠시 쓰던 `/naesin/middle/…`, `/naesin/high/` 주소는 `astro.config.mjs`의 `redirects`로 새 주소로 넘깁니다.
 

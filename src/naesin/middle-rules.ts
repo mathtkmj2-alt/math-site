@@ -513,7 +513,7 @@ export const chungbuk: Region = {
 // 원문: 2027학년도 전라남도 고등학교 입학전형 기본계획 中 2027학년도 중학교 내신 성적 산출 지침
 export const jeonnam: Region = {
   slug: 'jeonnam', name: '전남광주통합특별시(구 전남)', office: '전라남도교육청', total: 300,
-  notice: '광주광역시와 전라남도는 전남광주통합특별시로 합쳐졌지만, 2027학년도 고입에는 통합특별시 전체에 하나로 적용되는 지침이 아직 없습니다. 옛 전남 지역은 전라남도교육청이 낸 2027학년도 기본계획을, 옛 광주 지역은 따로 나온 「2027학년도 전남광주통합특별시(구 광주) 고등학교 신입생 전형요강」을 따릅니다. 이 계산기는 옛 전남 지역(목포·여수·순천 등) 기준이라, 옛 광주 지역 고등학교에 지원한다면 맞지 않습니다.',
+  notice: '광주광역시와 전라남도는 전남광주통합특별시로 합쳐졌지만, 2027학년도 고입에는 통합특별시 전체에 하나로 적용되는 지침이 아직 없습니다. 옛 전남 지역은 전라남도교육청이 낸 2027학년도 기본계획을, 옛 광주 지역은 따로 나온 「2027학년도 전남광주통합특별시(구 광주) 고등학교 신입생 전형요강」을 따릅니다. 이 계산기는 옛 전남 지역(목포·여수·순천 등) 기준입니다. 옛 광주 지역은 전남광주통합특별시(구 광주) 계산기를 쓰세요.',
   source: { title: '2027학년도 전라남도 고등학교 입학전형 기본계획 (2027학년도 중학교 내신 성적 산출 지침)', url: 'https://www.hischool.go.kr/entrance/sido/view.do?nttId=21278', publisher: '전라남도교육청 (2026. 3., 고입정보포털 게시)' },
   scope: '옛 전남 지역 고등학교 입학전형에 적용됩니다.',
   grades: 'rank',
@@ -551,6 +551,80 @@ export const jeonnam: Region = {
     parts.push({ label: `출석 (3년 결석 ${d}일로 계산)`, score: Math.max(20, 36 - Math.ceil(d / 2)), max: 36 });
     parts.push({ label: '창의적 체험활동', score: round(33 + sum(YEARS.map(y => input.extra[`cr${y}`] ?? 0)), 3), max: 36 });
     parts.push({ label: '행동 특성', score: round(15 + sum(YEARS.map(y => input.extra[`bh${y}`] ?? 0)), 3), max: 18 });
+    return { parts, total: round(sum(parts.map(p => p.score)), 3), max: 300, warnings };
+  },
+};
+
+// ── 전남광주통합특별시(구 광주) ───────────────────────────────
+// 원문: 2027학년도 전남광주통합특별시(구 광주) 고등학교 신입생 입학 전형요강 【부록 1】 2027학년도 고등학교 입학전형을 위한 중학교 내신 성적 산출 지침
+const GJ_W: Record<string, number> = { '1-2': 18, '2-1': 36, '2-2': 36, '3-1': 45, '3-2': 45 };
+const GJ_SVC = (h: number) => (h >= 7 ? 5 : h >= 6 ? 4.5 : h >= 5 ? 4 : h >= 4 ? 3.5 : 3);
+export const gwangju: Region = {
+  slug: 'gwangju', name: '전남광주통합특별시(구 광주)', office: '전남광주통합특별시교육청', total: 300,
+  notice: '광주광역시와 전라남도는 전남광주통합특별시로 합쳐졌지만, 2027학년도 고입에는 통합특별시 전체에 하나로 적용되는 지침이 아직 없습니다. 옛 광주 지역은 「2027학년도 전남광주통합특별시(구 광주) 고등학교 신입생 입학 전형요강」을, 옛 전남 지역은 전라남도교육청이 낸 2027학년도 기본계획을 따릅니다. 이 계산기는 옛 광주 지역 기준입니다. 옛 전남 지역은 전남광주통합특별시(구 전남) 계산기를 쓰세요.',
+  source: { title: '2027학년도 전남광주통합특별시(구 광주) 고등학교 신입생 입학 전형요강 【부록 1】 중학교 내신 성적 산출 지침', url: 'https://www.hischool.go.kr/entrance/sido/view.do?nttId=21266', publisher: '전남광주통합특별시교육청 공고 제2026-10007호 (2026. 7. 10.)' },
+  scope: '옛 광주 지역 교육감 선발 후기 고등학교(평준화 일반고 등) 입학전형에 적용됩니다. 학교장이 선발하는 학교는 각 학교 전형요강을 따릅니다.',
+  semesters: pick('1-2', '2-1', '2-2', '3-1', '3-2'), optionalSemesters: true, usesRaw: false,
+  service: 'perYear', extrasTitle: '창의적 체험활동 · 행동발달',
+  extras: [
+    ...YEARS.map(y => ({ id: `cr${y}`, label: `${y}학년 창의적 체험활동(자율·동아리·진로) 가산점`, min: 0, max: 0.5, step: 0.1, value: 0, hint: '기본 4.5점에 0.5점 범위에서 가산. 정·부반장, 대의원, 학생회 간부, 학교행사 유공 학교장 표창, 동아리 부서 정·부반장 등 (학업성적관리위원회 결정)' })),
+    ...YEARS.map(y => ({ id: `bh${y}`, label: `${y}학년 행동발달 가산점`, min: 0, max: 0.5, step: 0.1, value: 0, hint: '기본 4.5점에 0.5점 범위에서 가산. 교내 효행상·선행상·모범상 등 표창 (학업성적관리위원회 결정)' })),
+  ],
+  summary: [
+    { label: '일반교과 (1학년 18 · 2학년 72 · 3학년 90점)', value: '180점' },
+    { label: '체육·음악·미술 (3년 합산)', value: '60점' },
+    { label: '출석 (학년별 5점)', value: '15점' },
+    { label: '봉사활동 (학년별 기본 3점 + 2점)', value: '15점' },
+    { label: '창의적 체험활동 (학년별 기본 4.5점 + 0.5점)', value: '15점' },
+    { label: '행동발달 (학년별 기본 4.5점 + 0.5점)', value: '15점' },
+  ],
+  notes: [
+    '일반교과는 1학년 2학기 18점, 2학년 학기마다 36점, 3학년 학기마다 45점입니다. 학기 점수 = (성취도 환산점수 합 ÷ (과목 수 × 5)) × 학기 배점. 원점수는 쓰지 않습니다.',
+    '체육·음악·미술은 3년 전체를 합쳐 60 × (A 개수×5 + B 개수×4 + C 개수×3) ÷ (전체 과목 수 × 5)로 계산합니다. 1학년 1학기에 체육·예술 성적이 있으면 1학년 2학기 칸에 더해 넣으세요.',
+    '한 학년에서 한 학기 성적이 없으면 같은 학년 다른 학기 성적으로, 한 학년 성적이 모두 없으면 바로 위 학년 성적으로 대신합니다.',
+    '출석은 학년마다 미인정 결석 일수로 매기며, 미인정 지각·조퇴·결과 3회를 결석 1일로 봅니다(0일 5점, 1~2일 4점 … 9일 이상 0점).',
+    '봉사활동은 학년마다 연간 7시간 이상 5점, 6시간 4.5점, 5시간 4점, 4시간 3.5점, 3시간 이하 3점입니다.',
+  ],
+  selection: [
+    '옛 광주 지역 평준화 일반고는 이 300점 총점으로 같은 중학교 안 석차를 매긴 <strong>석차백분율</strong>(석차 ÷ 3학년 재적자 수 × 100)로 합격자를 정합니다. 학교 전체 점수가 있어야 나오는 값이라 이 계산기로는 구할 수 없습니다.',
+    '남녀 구분 없이 석차백분율이 낮은(성적이 좋은) 순서로 일반고 총 정원만큼 합격자를 뽑습니다. 지원자가 정원보다 적으면 원칙적으로 전원 합격입니다.',
+    '합격자는 석차백분율로 3등급(8% 이하, 8% 초과~80% 이하, 80% 초과)으로 나눈 뒤, 선지원으로 정원의 20%, 후지원으로 80%를 등급별 추첨으로 배정합니다.',
+    '비평준화 일반고(광일고, 호남삼육고, 서진여고 보통과) 등 학교장이 선발하는 학교는 각 학교 전형요강을 따릅니다.',
+    '근거: 2027학년도 전남광주통합특별시(구 광주) 고등학교 신입생 입학 전형요강.',
+  ],
+  compute(input) {
+    const parts: Part[] = [], warnings: string[] = [];
+    const has = (k: string) => input.sem[k].on && genCount(input.sem[k]) > 0;
+    const pairs: Record<number, string[]> = { 1: ['1-2'], 2: ['2-1', '2-2'], 3: ['3-1', '3-2'] };
+    const src: Record<string, string> = {};
+    for (const y of [3, 2, 1]) {
+      const ks = pairs[y];
+      const avail = ks.filter(has);
+      for (const k of ks) {
+        if (has(k)) { src[k] = k; continue; }
+        if (avail.length) { src[k] = avail[0]; warnings.push(`${k.replace('-', '학년 ')}학기 성적이 없어 같은 학년 다른 학기 성적으로 대신했습니다.`); continue; }
+        const up = y < 3 ? pairs[y + 1] : [];
+        const alt = (k.endsWith('-2') ? up[up.length - 1] : up[0]);
+        if (alt && src[alt]) { src[k] = src[alt]; warnings.push(`${y}학년 성적이 없어 ${y + 1}학년 성적으로 대신했습니다.`); }
+      }
+    }
+    let gen = 0;
+    for (const k of Object.keys(GJ_W)) {
+      const from = src[k];
+      if (!from) { warnings.push('2학년과 3학년 일반교과 과목 수를 넣어 주세요.'); return { parts, total: NaN, max: 300, warnings }; }
+      const x = input.sem[from];
+      const v = round(genAchSum(x) / (genCount(x) * 5), 5) * GJ_W[k];
+      gen += v;
+    }
+    parts.push({ label: '일반교과', score: round(gen, 3), max: 180 });
+    const pe = peAll(input, Object.keys(GJ_W));
+    const pn = sum(pe);
+    if (!pn) warnings.push('체육·음악·미술 과목 수가 0이어서 체육·예술 점수를 0으로 계산했습니다.');
+    parts.push({ label: '체육·음악·미술', score: pn ? round(60 * round(pe.reduce((t, c, i) => t + c * ACH3[i], 0) / (pn * 5), 3), 3) : 0, max: 60 });
+    for (const y of YEARS) { const d = absentDays(input.att[y]); parts.push({ label: `${y}학년 출석 (결석 ${d}일로 계산)`, score: Math.max(0, 5 - Math.ceil(d / 2)), max: 5 }); }
+    for (const y of YEARS) { const h = Math.floor(Math.max(0, input.svc[y] ?? 0)); parts.push({ label: `${y}학년 봉사활동 (${h}시간)`, score: GJ_SVC(h), max: 5 }); }
+    parts.push({ label: '창의적 체험활동', score: round(13.5 + sum(YEARS.map(y => Math.min(0.5, input.extra[`cr${y}`] ?? 0))), 3), max: 15 });
+    parts.push({ label: '행동발달', score: round(13.5 + sum(YEARS.map(y => Math.min(0.5, input.extra[`bh${y}`] ?? 0))), 3), max: 15 });
     return { parts, total: round(sum(parts.map(p => p.score)), 3), max: 300, warnings };
   },
 };
@@ -604,7 +678,7 @@ export const gyeongbuk: Region = {
   },
 };
 
-export const REGIONS: Region[] = [gyeonggi, gangwon, chungbuk, chungnam, jeonbuk, jeonnam, gyeongbuk, gyeongnam, jeju];
+export const REGIONS: Region[] = [gyeonggi, gangwon, chungbuk, chungnam, jeonbuk, jeonnam, gwangju, gyeongbuk, gyeongnam, jeju];
 
 /** 지침 원문은 확인했지만, 교과 점수를 학교 안 석차로 매겨 성적표만으로는 계산할 수 없어 아직 만들지 않은 지역 */
 export const PENDING_REGIONS: string[] = [];
